@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BBU Stickman Studio (Lite) — Kenapa Pengguna Narkoba Direhabilitasi?</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --panel: #131a2a;
+    --panel-border: #23304c;
+    --text: #e8eefc;
+    --muted: #93a4c8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #172038 0%, var(--bg) 70%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px 36px;
+  }
+  .studio {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .studio { grid-template-columns: 1fr; max-width: 420px; }
+  }
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .frame-916 {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 9 / 16;
+    background: #000;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px #263452;
+    position: relative;
+  }
+  canvas#stage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #0a0e17;
+  }
+  .controls-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .audio-box {
+    background: #0d1322;
+    border: 1.5px dashed #33466e;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .audio-box.loaded {
+    border-style: solid;
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.07);
+  }
+  .audio-box.error {
+    border-style: solid;
+    border-color: rgba(239, 68, 68, 0.65);
+    background: rgba(239, 68, 68, 0.08);
+  }
+  .audio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .audio-status {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .audio-status strong { color: var(--text); }
+  input[type="file"] { display: none; }
+
+  .progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #0a0f1c;
+    border-radius: 999px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid #22304c;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #22d3ee);
+    border-radius: 999px;
+    transition: width 0.05s linear;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  button, .btn-link {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+  button:active:not(:disabled) { transform: scale(0.98); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-secondary { background: #1e2942; color: var(--text); border: 1px solid #2f4066; }
+  .btn-secondary:hover:not(:disabled) { background: #273657; }
+  .btn-record {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 15px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+  }
+  .btn-record:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-download {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 15px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+  }
+  .rec-panel {
+    display: none;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 12px;
+    padding: 12px 14px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rec-panel.active { display: flex; }
+  .rec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fca5a5;
+  }
+  .rec-note {
+    font-size: 12px;
+    color: #fde68a;
+    line-height: 1.4;
+  }
+  .export-box {
+    display: none;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 12px;
+    padding: 14px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .export-box.active { display: flex; }
+  .export-msg {
+    font-size: 13px;
+    color: #a7f3d0;
+    line-height: 1.45;
+  }
+  .convert-tip {
+    font-size: 12px;
+    color: var(--muted);
+    background: #0d1322;
+    padding: 10px;
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+  .status-line {
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 18px;
+  }
+</style>
+</head>
+<body>
+
+<div class="studio">
+  <!-- Video Frame 9:16 (only canvas inside frame) -->
+  <div class="stage-wrap">
+    <div class="frame-916">
+      <canvas id="stage" width="720" height="1280"></canvas>
+    </div>
+  </div>
+
+  <!-- External Controls (outside video frame) -->
+  <div class="controls-card">
+    <div class="badge-row">
+      <span class="badge">BBU STICKMAN STUDIO (LITE)</span>
+      <span class="meta">720 × 1280 • 30 FPS • 6 Scene</span>
+    </div>
+
+    <h1>Kenapa Pengguna Narkoba Direhabilitasi? (UU No. 35/2009)</h1>
+
+    <!-- Voice-over Loader -->
+    <div class="audio-box" id="audioBox">
+      <div class="audio-row">
+        <div class="audio-status" id="audioStatus">
+          <strong>Voice-over belum dimuat.</strong><br/>
+          Pilih file MP3 voice-over Anda (maks. 20 detik) agar animasi dan ekspor MP4 sinkron penuh, atau klik Play untuk pratinjau visual dulu.
+        </div>
+        <label class="btn-secondary" for="audioFile" style="padding:9px 14px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600;">
+          📂 Muat Audio VO
+        </label>
+        <input id="audioFile" type="file" accept="audio/*" />
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="time-row">
+        <span id="timeNow">00:00.0</span>
+        <span id="sceneLabel">Scene 1 / 6</span>
+        <span id="timeTotal">00:20.0</span>
+      </div>
+      <div class="progress-bar" id="progressBar" title="Klik untuk lompat waktu">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Playback Buttons -->
+    <div class="btn-row">
+      <button class="btn-primary" id="btnPlay">▶ Play</button>
+      <button class="btn-secondary" id="btnPause" disabled>⏸ Pause</button>
+      <button class="btn-secondary" id="btnRestart">↺ Restart</button>
+    </div>
+
+    <!-- Record & Export MP4 -->
+    <button class="btn-record" id="btnRecord">⏺ Record & Export MP4</button>
+
+    <!-- Recording Status -->
+    <div class="rec-panel" id="recPanel">
+      <div class="rec-head">
+        <span id="recText">Merekam... 0d / 20d</span>
+        <button class="btn-secondary" id="btnCancelRec" style="padding:5px 10px; font-size:12px;">Batal</button>
+      </div>
+      <div class="progress-bar" style="height:8px; cursor:default;">
+        <div class="progress-fill" id="recFill" style="background:linear-gradient(90deg,#ef4444,#f59e0b);"></div>
+      </div>
+      <div class="rec-note">⚠ Biarkan tab ini tetap terbuka dan di depan sampai proses rekaman selesai.</div>
+    </div>
+
+    <!-- Download Result -->
+    <div class="export-box" id="exportBox">
+      <div class="export-msg" id="exportMsg">Video berhasil direkam!</div>
+      <a class="btn-link btn-download" id="downloadLink" download="bbu-lite-rehabilitasi-narkotika.mp4">⬇ Download MP4</a>
+      <div class="convert-tip" id="convertTip" style="display:none;"></div>
+    </div>
+
+    <div class="status-line" id="statusLine">Siap diputar. Tekan Play untuk pratinjau atau Record & Export MP4 untuk mengunduh.</div>
+  </div>
+</div>
+
+<audio id="voiceEl" preload="auto" crossorigin="anonymous"></audio>
+
+<script>
+(() => {
+  'use strict';
+
+  const W = 720, H = 1280;
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const voiceEl = document.getElementById('voiceEl');
+
+  const btnPlay = document.getElementById('btnPlay');
+  const btnPause = document.getElementById('btnPause');
+  const btnRestart = document.getElementById('btnRestart');
+  const btnRecord = document.getElementById('btnRecord');
+  const btnCancelRec = document.getElementById('btnCancelRec');
+  const audioFile = document.getElementById('audioFile');
+  const audioBox = document.getElementById('audioBox');
+  const audioStatus = document.getElementById('audioStatus');
+  const progressBar = document.getElementById('progressBar');
+  const progressFill = document.getElementById('progressFill');
+  const timeNow = document.getElementById('timeNow');
+  const timeTotal = document.getElementById('timeTotal');
+  const sceneLabel = document.getElementById('sceneLabel');
+  const statusLine = document.getElementById('statusLine');
+  const recPanel = document.getElementById('recPanel');
+  const recText = document.getElementById('recText');
+  const recFill = document.getElementById('recFill');
+  const exportBox = document.getElementById('exportBox');
+  const exportMsg = document.getElementById('exportMsg');
+  const downloadLink = document.getElementById('downloadLink');
+  const convertTip = document.getElementById('convertTip');
+
+  // --- Utilities ---
+  const clamp01 = v => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0));
+  const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeInOutCubic = t => {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const easeOutBack = t => {
+    t = clamp01(t);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+  const fmtTime = s => {
+    const sec = Math.max(0, Number.isFinite(s) ? s : 0);
+    return `00:${sec < 10 ? '0' : ''}${sec.toFixed(1)}`;
+  };
+
+  // --- Playback / Master Clock State ---
+  let hasVoice = false;
+  let totalDuration = 20.0; // updated from loaded audio metadata
+  let isPlaying = false;
+  let isRecording = false;
+  let demoTime = 0;
+  let lastFrameMs = 0;
+  let rafId = null;
+  let mediaRecorder = null;
+  let recChunks = [];
+  let recCancelled = false;
+  let lastObjectUrl = null;
+  let firedCues = new Set();
+
+  // --- Web Audio API Graph (Clean, No Raw Sustained Oscillators) ---
+  let AC = null, master = null, limiter = null, recDest = null;
+  let busVoice = null, busSfx = null, busMusic = null;
+  let voiceSourceNode = null, noiseBuf = null;
+  let musicNextNoteIdx = 0;
+
+  function initAudioGraph() {
+    if (AC) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    AC = new AudioCtx();
+    master = AC.createGain();
+    master.gain.value = 0.92;
+
+    limiter = AC.createDynamicsCompressor();
+    limiter.threshold.value = -6;
+    limiter.ratio.value = 12;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.25;
+
+    recDest = AC.createMediaStreamDestination();
+    master.connect(limiter);
+    limiter.connect(AC.destination);
+    limiter.connect(recDest);
+
+    // Headroom: voice ~ -3dB (0.71), SFX ~ -16dB (0.16), music ~ -22dB (0.08, ducked when voice plays)
+    busVoice = AC.createGain();
+    busVoice.gain.value = 0.78;
+    busVoice.connect(master);
+
+    busSfx = AC.createGain();
+    busSfx.gain.value = 0.16;
+    busSfx.connect(master);
+
+    busMusic = AC.createGain();
+    busMusic.gain.value = 0.055;
+    busMusic.connect(master);
+
+    // Pre-generate 2s white noise buffer for filtered SFX
+    noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
+    // Connect HTMLAudioElement once
+    voiceSourceNode = AC.createMediaElementSource(voiceEl);
+    voiceSourceNode.connect(busVoice);
+  }
+
+  // Enveloped filtered-noise SFX (no raw sustained oscillators)
+  function sfxWhoosh(when) {
+    if (!AC) return;
+    const t = Math.max(AC.currentTime + 0.01, when);
+    const src = AC.createBufferSource();
+    src.buffer = noiseBuf;
+    const bp = AC.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.value = 1.4;
+    bp.frequency.setValueAtTime(450, t);
+    bp.frequency.exponentialRampToValueAtTime(2800, t + 0.14);
+    bp.frequency.exponentialRampToValueAtTime(650, t + 0.30);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.85, t + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    src.connect(bp).connect(g).connect(busSfx);
+    src.start(t);
+    src.stop(t + 0.35);
+    src.onended = () => { src.disconnect(); bp.disconnect(); g.disconnect(); };
+  }
+
+  function sfxThump(when, strength = 1.0) {
+    if (!AC) return;
+    const t = Math.max(AC.currentTime + 0.01, when);
+    // Low short pitch-drop thump with strict short envelope
+    const osc = AC.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(145, t);
+    osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+    const og = AC.createGain();
+    og.gain.setValueAtTime(0.001, t);
+    og.gain.exponentialRampToValueAtTime(0.9 * strength, t + 0.01);
+    og.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+    osc.connect(og).connect(busSfx);
+    osc.start(t);
+    osc.stop(t + 0.20);
+    osc.onended = () => { osc.disconnect(); og.disconnect(); };
+
+    // Soft filtered noise transient
+    const src = AC.createBufferSource();
+    src.buffer = noiseBuf;
+    const lp = AC.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(900, t);
+    const ng = AC.createGain();
+    ng.gain.setValueAtTime(0.001, t);
+    ng.gain.exponentialRampToValueAtTime(0.45 * strength, t + 0.008);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    src.connect(lp).connect(ng).connect(busSfx);
+    src.start(t);
+    src.stop(t + 0.14);
+    src.onended = () => { src.disconnect(); lp.disconnect(); ng.disconnect(); };
+  }
+
+  function sfxPop(when, freq = 660) {
+    if (!AC) return;
+    const t = Math.max(AC.currentTime + 0.01, when);
+    const osc = AC.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq * 0.72, t);
+    osc.frequency.exponentialRampToValueAtTime(freq, t + 0.045);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.42, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    osc.connect(g).connect(busSfx);
+    osc.start(t);
+    osc.stop(t + 0.11);
+    osc.onended = () => { osc.disconnect(); g.disconnect(); };
+  }
+
+  function sfxStep(when) {
+    if (!AC) return;
+    const t = Math.max(AC.currentTime + 0.01, when);
+    const src = AC.createBufferSource();
+    src.buffer = noiseBuf;
+    const lp = AC.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(420, t);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.55, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+    src.connect(lp).connect(g).connect(busSfx);
+    src.start(t);
+    src.stop(t + 0.09);
+    src.onended = () => { src.disconnect(); lp.disconnect(); g.disconnect(); };
+  }
+
+  // Gentle enveloped plucked background pulse (no sustained drone, auto-ducked)
+  const musicNotes = [220, 261.63, 329.63, 293.66, 220, 261.63, 392.00, 329.63];
+  function triggerSoftMusicNote(tSec) {
+    if (!AC || !isPlaying) return;
+    const step = Math.floor(tSec / 1.25);
+    if (step < musicNextNoteIdx) return;
+    musicNextNoteIdx = step + 1;
+    // Fade in 1s, fade out 1s
+    let envScale = 1;
+    if (tSec < 1.0) envScale = clamp01(tSec / 1.0);
+    else if (tSec > totalDuration - 1.2) envScale = clamp01((totalDuration - tSec) / 1.2);
+    if (envScale <= 0.02) return;
+
+    // Ducking when voice-over is loaded (~ -8 dB quieter)
+    const duck = hasVoice ? 0.42 : 0.78;
+    const now = AC.currentTime + 0.01;
+    const freq = musicNotes[step % musicNotes.length];
+    const osc = AC.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    const lp = AC.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(620, now);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(0.5 * envScale * duck, now + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+    osc.connect(lp).connect(g).connect(busMusic);
+    osc.start(now);
+    osc.stop(now + 0.60);
+    osc.onended = () => { osc.disconnect(); lp.disconnect(); g.disconnect(); };
+  }
+
+  // --- Offscreen Cached Painterly Backdrops (Heavy Layer Caching) ---
+  const bgCache = {};
+  function makeOffscreen(w, h, drawFn) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    drawFn(c.getContext('2d'), w, h);
+    return c;
+  }
+
+  function buildCaches() {
+    // Oversized canvases (840x1420) so camera pan/zoom never shows gaps
+    const OW = 860, OH = 1440;
+
+    // Scene 1 Back: Night red-carpet press sky with soft spotlights
+    bgCache.s1 = makeOffscreen(OW, OH, (g, w, h) => {
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#0a0f24');
+      grad.addColorStop(0.55, '#1b1638');
+      grad.addColorStop(1, '#2d1836');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, w, h);
+      // Warm/cool bokeh glow
+      [[180, 260, 220, 'rgba(96,165,250,0.18)'], [660, 340, 260, 'rgba(244,114,182,0.16)'], [430, 560, 300, 'rgba(251,191,36,0.10)']].forEach(([x, y, r, col]) => {
+        const rg = g.createRadialGradient(x, y, 10, x, y, r);
+        rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = rg; g.fillRect(0, 0, w, h);
+      });
+    });
+
+    // Scene 2 Back: Warm mahogany courtroom with golden window light
+    bgCache.s2 = makeOffscreen(OW, OH, (g, w, h) => {
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#2a1810');
+      grad.addColorStop(0.5, '#462617');
+      grad.addColorStop(1, '#1d100a');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, w, h);
+      // Tall wood panels
+      g.strokeStyle = 'rgba(255,210,150,0.08)';
+      g.lineWidth = 4;
+      for (let x = 70; x < w; x += 120) {
+        g.strokeRect(x, 120, 90, 760);
+      }
+      // Golden god rays
+      const rg = g.createRadialGradient(640, 180, 20, 480, 520, 620);
+      rg.addColorStop(0, 'rgba(254,240,138,0.28)');
+      rg.addColorStop(0.6, 'rgba(245,158,11,0.10)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rg;
+      g.fillRect(0, 0, w, h);
+    });
+
+    // Scene 3 Back: Split contrast (Cool left vs Warm-Teal right)
+    bgCache.s3 = makeOffscreen(OW, OH, (g, w, h) => {
+      const gl = g.createLinearGradient(0, 0, 0, h);
+      gl.addColorStop(0, '#111827'); gl.addColorStop(0.6, '#1e293b'); gl.addColorStop(1, '#2b141a');
+      g.fillStyle = gl; g.fillRect(0, 0, w / 2, h);
+
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#0f2933'); gr.addColorStop(0.6, '#134e4a'); gr.addColorStop(1, '#1f3a34');
+      g.fillStyle = gr; g.fillRect(w / 2, 0, w / 2, h);
+
+      const midGlow = g.createLinearGradient(w / 2 - 40, 0, w / 2 + 40, 0);
+      midGlow.addColorStop(0, 'rgba(255,255,255,0)');
+      midGlow.addColorStop(0.5, 'rgba(251,191,36,0.35)');
+      midGlow.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = midGlow; g.fillRect(w / 2 - 40, 0, 80, h);
+    });
+
+    // Scene 4 Back: Cool dramatic prison corridor
+    bgCache.s4 = makeOffscreen(OW, OH, (g, w, h) => {
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#0b1220');
+      grad.addColorStop(0.5, '#1e293b');
+      grad.addColorStop(1, '#0f172a');
+      g.fillStyle = grad; g.fillRect(0, 0, w, h);
+      // Brick texture hints
+      g.strokeStyle = 'rgba(148,163,184,0.08)';
+      g.lineWidth = 2;
+      for (let y = 120; y < 960; y += 54) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+        const off = ((y / 54) % 2) * 45;
+        for (let x = off; x < w; x += 90) {
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 54); g.stroke();
+        }
+      }
+      // Overhead cold spotlight
+      const sp = g.createRadialGradient(w / 2, 180, 20, w / 2, 460, 480);
+      sp.addColorStop(0, 'rgba(186,230,253,0.26)');
+      sp.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = sp; g.fillRect(0, 0, w, h);
+    });
+
+    // Scene 5 Back: Bright warm rehab clinic morning
+    bgCache.s5 = makeOffscreen(OW, OH, (g, w, h) => {
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#d1fae5');
+      grad.addColorStop(0.45, '#ecfeff');
+      grad.addColorStop(1, '#cbd5e1');
+      g.fillStyle = grad; g.fillRect(0, 0, w, h);
+      // Warm sunlight glow
+      const sun = g.createRadialGradient(640, 210, 30, 520, 360, 560);
+      sun.addColorStop(0, 'rgba(254,240,138,0.65)');
+      sun.addColorStop(0.5, 'rgba(167,243,208,0.25)');
+      sun.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = sun; g.fillRect(0, 0, w, h);
+    });
+
+    // Scene 6 Back: Golden sunrise breaking twilight
+    bgCache.s6 = makeOffscreen(OW, OH, (g, w, h) => {
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#1e1b4b');
+      grad.addColorStop(0.42, '#7c2d12');
+      grad.addColorStop(0.72, '#f59e0b');
+      grad.addColorStop(1, '#451a03');
+      g.fillStyle = grad; g.fillRect(0, 0, w, h);
+      const sun = g.createRadialGradient(w / 2, 620, 20, w / 2, 620, 520);
+      sun.addColorStop(0, 'rgba(254,249,195,0.65)');
+      sun.addColorStop(0.5, 'rgba(251,146,60,0.28)');
+      sun.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = sun; g.fillRect(0, 0, w, h);
+    });
+  }
+  buildCaches();
+
+  // --- Atmospheric Particles ---
+  const particles = Array.from({ length: 28 }, (_, i) => ({
+    x: (i * 97) % W,
+    y: (i * 151) % H,
+    r: 2 + (i % 4) * 1.4,
+    speed: 14 + (i % 5) * 9,
+    phase: i * 0.7
+  }));
+
+  function drawAtmosphere(c, t, color, rise = false) {
+    c.save();
+    c.fillStyle = color;
+    for (const p of particles) {
+      const px = (p.x + Math.sin(t * 0.8 + p.phase) * 24 + W) % W;
+      const py = rise
+        ? (H - ((p.y + t * p.speed * 2.2) % H))
+        : ((p.y + t * p.speed * 0.6) % H);
+      c.globalAlpha = 0.25 + 0.35 * Math.sin(t * 2 + p.phase);
+      c.beginPath();
+      c.arc(px, py, p.r, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+  }
+
+  // --- Perspective Floor + Contact Shadow ---
+  function drawFloor(c, yTop, topCol, botCol, lineCol) {
+    const grad = c.createLinearGradient(0, yTop, 0, H);
+    grad.addColorStop(0, topCol);
+    grad.addColorStop(1, botCol);
+    c.fillStyle = grad;
+    c.fillRect(-100, yTop, W + 200, H - yTop + 120);
+
+    // Subtle perspective lines
+    c.save();
+    c.strokeStyle = lineCol;
+    c.lineWidth = 2;
+    for (let i = -3; i <= 3; i++) {
+      c.beginPath();
+      c.moveTo(W / 2 + i * 70, yTop);
+      c.lineTo(W / 2 + i * 260, H + 40);
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  function drawContactShadow(c, x, y, rx = 56, ry = 14, alpha = 0.38) {
+    c.save();
+    c.fillStyle = `rgba(0,0,0,${alpha})`;
+    c.beginPath();
+    c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
+
+  // --- Jointed Stickman Rig (Consistent Lite Style: white egg head, thick black outline, deadpan half-lidded eyes, smirk, 1 raised brow) ---
+  function drawStickman(c, opts) {
+    const {
+      x, y, scale = 1, facing = 1, t = 0,
+      torsoLean = 0, headTilt = 0,
+      lArm = [0.4, 0.3], rArm = [-0.4, -0.3], // [upperAngle, lowerAngle]
+      lLeg = [0.18, 0.05], rLeg = [-0.18, 0.05],
+      costume = 'casual', // 'artist', 'judge', 'detective', 'dealer', 'doctor', 'hero'
+      prop = null // 'gavel', 'briefcase', 'clipboard', 'hammer'
+    } = opts;
+
+    const breathe = Math.sin(t * 3.1) * 2.5;
+    const blink = (t % 3.6) > 3.48;
+
+    c.save();
+    c.translate(x, y);
+    c.scale(scale * facing, scale);
+
+    const hipY = -98 + breathe * 0.4;
+    const shoulderY = -205 + breathe;
+
+    // Legs (jointed)
+    function drawLimb(sx, sy, a1, len1, a2, len2, lw = 11) {
+      const mx = sx + Math.sin(a1) * len1;
+      const my = sy + Math.cos(a1) * len1;
+      const ex = mx + Math.sin(a1 + a2) * len2;
+      const ey = my + Math.cos(a1 + a2) * len2;
+      c.strokeStyle = '#0b0e14';
+      c.lineWidth = lw;
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(sx, sy);
+      c.lineTo(mx, my);
+      c.lineTo(ex, ey);
+      c.stroke();
+      return { mx, my, ex, ey };
+    }
+
+    drawLimb(-8, hipY, lLeg[0], 54, lLeg[1], 48, 11);
+    drawLimb(8, hipY, rLeg[0], 54, rLeg[1], 48, 11);
+
+    // Torso
+    c.save();
+    c.translate(0, hipY);
+    c.rotate(torsoLean);
+    const sY = shoulderY - hipY;
+
+    // Back arm
+    drawLimb(0, sY + 10, lArm[0], 50, lArm[1], 46, 10);
+
+    // Torso line
+    c.strokeStyle = '#0b0e14';
+    c.lineWidth = 13;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(0, sY);
+    c.stroke();
+
+    // Costumes on torso
+    if (costume === 'judge') {
+      c.fillStyle = '#111827';
+      c.strokeStyle = '#000';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-24, sY + 4); c.lineTo(24, sY + 4);
+      c.lineTo(36, 12); c.lineTo(-36, 12);
+      c.closePath(); c.fill(); c.stroke();
+      // White jabot collar
+      c.fillStyle = '#f8fafc';
+      c.beginPath();
+      c.moveTo(-10, sY + 6); c.lineTo(10, sY + 6); c.lineTo(0, sY + 34); c.closePath();
+      c.fill();
+    } else if (costume === 'doctor') {
+      c.fillStyle = '#f8fafc';
+      c.strokeStyle = '#0f172a';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-22, sY + 6); c.lineTo(22, sY + 6);
+      c.lineTo(30, 14); c.lineTo(-30, 14);
+      c.closePath(); c.fill(); c.stroke();
+      // Teal tie/collar + stethoscope
+      c.strokeStyle = '#0d9488'; c.lineWidth = 5;
+      c.beginPath(); c.arc(0, sY + 14, 14, 0.1, Math.PI - 0.1); c.stroke();
+    } else if (costume === 'artist') {
+      c.fillStyle = '#be123c';
+      c.strokeStyle = '#0b0e14';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-21, sY + 6); c.lineTo(21, sY + 6);
+      c.lineTo(24, -8); c.lineTo(-24, -8);
+      c.closePath(); c.fill(); c.stroke();
+    } else if (costume === 'dealer') {
+      c.fillStyle = '#334155';
+      c.strokeStyle = '#0b0e14';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-22, sY + 6); c.lineTo(22, sY + 6);
+      c.lineTo(26, -4); c.lineTo(-26, -4);
+      c.closePath(); c.fill(); c.stroke();
+    } else if (costume === 'detective') {
+      c.fillStyle = '#b45309';
+      c.strokeStyle = '#0b0e14';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-22, sY + 6); c.lineTo(22, sY + 6);
+      c.lineTo(30, 10); c.lineTo(-30, 10);
+      c.closePath(); c.fill(); c.stroke();
+    }
+
+    // Front arm + Prop attached to correct hand
+    const hand = drawLimb(0, sY + 10, rArm[0], 50, rArm[1], 46, 10);
+
+    if (prop === 'gavel') {
+      c.save();
+      c.translate(hand.ex, hand.ey);
+      c.rotate(rArm[0] + rArm[1] - 0.4);
+      c.strokeStyle = '#78350f'; c.lineWidth = 8;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -48); c.stroke();
+      c.fillStyle = '#92400e'; c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
+      c.fillRect(-22, -62, 44, 22); c.strokeRect(-22, -62, 44, 22);
+      c.restore();
+    } else if (prop === 'briefcase') {
+      c.save();
+      c.translate(hand.ex, hand.ey + 18);
+      c.fillStyle = '#1e293b'; c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
+      c.fillRect(-24, -14, 48, 34); c.strokeRect(-24, -14, 48, 34);
+      c.strokeStyle = '#94a3b8'; c.lineWidth = 3;
+      c.strokeRect(-9, -22, 18, 8);
+      c.restore();
+    } else if (prop === 'clipboard') {
+      c.save();
+      c.translate(hand.ex, hand.ey);
+      c.rotate(-0.2);
+      c.fillStyle = '#d97706'; c.strokeStyle = '#0b0e14'; c.lineWidth = 3;
+      c.fillRect(-16, -24, 32, 42); c.strokeRect(-16, -24, 32, 42);
+      c.fillStyle = '#fff';
+      c.fillRect(-12, -16, 24, 30);
+      c.restore();
+    }
+
+    // Head (Consistent egg-shaped white head, thick black outline)
+    c.save();
+    c.translate(0, sY - 38);
+    c.rotate(headTilt);
+
+    c.fillStyle = '#ffffff';
+    c.strokeStyle = '#0b0e14';
+    c.lineWidth = 7;
+    c.beginPath();
+    c.ellipse(0, 0, 34, 40, 0, 0, Math.PI * 2);
+    c.fill();
+    c.stroke();
+
+    // Eyes: deadpan half-lidded (or blinking)
+    const ex1 = -10, ex2 = 14, ey = -4;
+    if (blink) {
+      c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(ex1 - 6, ey); c.lineTo(ex1 + 6, ey);
+      c.moveTo(ex2 - 6, ey); c.lineTo(ex2 + 6, ey);
+      c.stroke();
+    } else {
+      c.fillStyle = '#0b0e14';
+      c.beginPath(); c.arc(ex1, ey + 2, 4.2, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(ex2, ey + 2, 4.2, 0, Math.PI * 2); c.fill();
+      // Half-lids
+      c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(ex1 - 8, ey - 2); c.lineTo(ex1 + 8, ey - 2);
+      c.moveTo(ex2 - 8, ey - 2); c.lineTo(ex2 + 8, ey - 2);
+      c.stroke();
+    }
+
+    // One raised eyebrow + one flat eyebrow (signature Lite expression)
+    c.strokeStyle = '#0b0e14'; c.lineWidth = 4; c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(ex1 - 8, ey - 12); c.lineTo(ex1 + 7, ey - 10); // flat
+    c.moveTo(ex2 - 7, ey - 15); c.quadraticCurveTo(ex2 + 1, ey - 22, ex2 + 9, ey - 14); // raised
+    c.stroke();
+
+    // Smirk mouth
+    c.beginPath();
+    c.moveTo(-6, 15);
+    c.quadraticCurveTo(6, 18, 16, 10);
+    c.stroke();
+
+    // Headgear per costume
+    if (costume === 'artist') {
+      // Dark celebrity sunglasses slightly lowered so brow shows
+      c.fillStyle = 'rgba(15,23,42,0.88)';
+      c.strokeStyle = '#000'; c.lineWidth = 3;
+      c.fillRect(-24, -8, 22, 13); c.strokeRect(-24, -8, 22, 13);
+      c.fillRect(3, -8, 22, 13); c.strokeRect(3, -8, 22, 13);
+      c.beginPath(); c.moveTo(-2, -3); c.lineTo(3, -3); c.stroke();
+    } else if (costume === 'dealer') {
+      // Dark beanie
+      c.fillStyle = '#1e293b'; c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
+      c.beginPath();
+      c.arc(0, -18, 34, Math.PI, 0);
+      c.closePath(); c.fill(); c.stroke();
+    }
+
+    c.restore(); // head
+    c.restore(); // torso
+    c.restore(); // root
+  }
+
+  // --- Bold On-Screen Text (Safe Area, Pop-In & Clean Exit) ---
+  function drawKeyText(c, lines, p, yPos = 220, accent = '#fde047') {
+    const enter = easeOutBack(clamp01(p / 0.16));
+    const exit = p > 0.88 ? clamp01((1 - p) / 0.12) : 1;
+    const sc = enter * (0.85 + 0.15 * exit);
+    c.save();
+    c.translate(W / 2, yPos);
+    c.scale(sc, sc);
+    c.globalAlpha = clamp01(p / 0.08) * exit;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = '900 50px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+    lines.forEach((line, idx) => {
+      const ly = idx * 62;
+      c.lineWidth = 14;
+      c.strokeStyle = '#090d16';
+      c.lineJoin = 'round';
+      c.strokeText(line, 0, ly);
+      c.fillStyle = idx === 0 ? accent : '#ffffff';
+      c.fillText(line, 0, ly);
+    });
+    c.restore();
+  }
+
+  // --- Watermark ("BBU Lite", small in corner) ---
+  function drawWatermark(c) {
+    c.save();
+    c.globalAlpha = 0.62;
+    c.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    c.textAlign = 'right';
+    c.textBaseline = 'top';
+    c.lineWidth = 5;
+    c.strokeStyle = 'rgba(0,0,0,0.65)';
+    c.strokeText('BBU Lite', W - 26, 26);
+    c.fillStyle = '#e2e8f0';
+    c.fillText('BBU Lite', W - 26, 26);
+    c.restore();
+  }
+
+  // --- Safe Fallback (never blank screen) ---
+  function drawSafeFallback(c, sceneIdx) {
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1e293b'); g.addColorStop(1, '#0f172a');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    drawFloor(c, 920, '#334155', '#0f172a', 'rgba(255,255,255,0.08)');
+    drawContactShadow(c, W / 2, 990);
+    drawStickman(c, { x: W / 2, y: 990, scale: 1.15, t: 0 });
+    drawKeyText(c, [`SCENE ${sceneIdx + 1}`], 0.5, 240);
+  }
+
+  // --- 6 Scenes (Normalized 0..1 proportions so they sync seamlessly to any <=20.5s VO) ---
+  const scenes = [
+    {
+      name: 'Scene 1 / 6 — Konferensi Pers',
+      fStart: 0.00, fEnd: 0.21,
+      cues: [
+        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
+        { at: 0.14, fn: () => sfxPop(AC.currentTime, 700) },
+        { at: 0.45, fn: () => sfxPop(AC.currentTime, 880) }
+      ],
+      draw(c, p, t) {
+        const camZoom = lerp(1.0, 1.07, easeInOutCubic(p));
+        const camX = lerp(-18, 18, easeInOutCubic(p));
+        c.save();
+        c.translate(W / 2, H / 2);
+        c.scale(camZoom, camZoom);
+        c.translate(-W / 2 + camX * 0.25, -H / 2);
+
+        // Layer 1 (Back)
+        c.drawImage(bgCache.s1, -70 - camX * 0.2, -80);
+
+        // Layer 2 (Mid): Press wall + Red carpet floor + Velvet ropes + Paparazzi flash
+        c.save();
+        c.translate(-camX * 0.55, 0);
+        // Press backdrop board
+        c.fillStyle = '#1e293b';
+        c.strokeStyle = '#38bdf8';
+        c.lineWidth = 4;
+        c.fillRect(60, 420, 600, 440);
+        c.strokeRect(60, 420, 600, 440);
+        c.fillStyle = 'rgba(255,255,255,0.12)';
+        c.font = '800 30px sans-serif';
+        c.textAlign = 'center';
+        for (let row = 0; row < 3; row++) {
+          c.fillText('PRESS  •  MEDIA  •  NEWS', W / 2, 510 + row * 110);
+        }
+
+        // Red carpet floor
+        drawFloor(c, 860, '#7f1d1d', '#3b0712', 'rgba(253,224,71,0.14)');
+
+        // Floating comparison icons (Handcuffs X vs Rehab +)
+        const bob = Math.sin(t * 4) * 8;
+        c.fillStyle = 'rgba(15,23,42,0.85)';
+        c.strokeStyle = '#ef4444'; c.lineWidth = 5;
+        c.beginPath(); c.arc(170, 560 + bob, 54, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#f87171'; c.font = '900 44px sans-serif';
+        c.fillText('✕', 170, 576 + bob);
+
+        c.fillStyle = 'rgba(15,23,42,0.85)';
+        c.strokeStyle = '#10b981'; c.lineWidth = 5;
+        c.beginPath(); c.arc(550, 560 - bob, 54, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#34d399'; c.font = '900 50px sans-serif';
+        c.fillText('+', 550, 577 - bob);
+
+        // Character: Artist stickman shrugging smoothly (anticipation -> shrug -> settle)
+        const shrug = p < 0.25 ? lerp(0, -0.15, p / 0.25) : lerp(-0.15, 1.0, easeOutBack((p - 0.25) / 0.35));
+        drawContactShadow(c, W / 2, 1020, 68, 16, 0.45);
+        drawStickman(c, {
+          x: W / 2, y: 1020, scale: 1.28, t,
+          costume: 'artist',
+          headTilt: shrug * 0.14,
+          lArm: [lerp(0.35, 1.15, shrug), lerp(0.2, -0.95, shrug)],
+          rArm: [lerp(-0.35, -1.15, shrug), lerp(-0.2, 0.95, shrug)],
+          lLeg: [0.16, 0.04], rLeg: [-0.16, 0.04]
+        });
+        c.restore();
+
+        // Layer 3 (Front): Blurred dark microphones & camera silhouettes at bottom corners
+        c.save();
+        c.translate(-camX * 1.15, 0);
+        c.fillStyle = '#050811';
+        c.beginPath(); c.arc(70, 1210, 120, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(660, 1220, 130, 0, Math.PI * 2); c.fill();
+        // Mic sticking up
+        c.strokeStyle = '#090d18'; c.lineWidth = 14;
+        c.beginPath(); c.moveTo(120, 1290); c.lineTo(190, 1110); c.stroke();
+        c.fillStyle = '#1e293b';
+        c.beginPath(); c.ellipse(196, 1096, 22, 30, 0.35, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        // Paparazzi camera flash pulse
+        const flash = Math.max(0, Math.sin(p * Math.PI * 6) - 0.82) * 3.5;
+        if (flash > 0) {
+          c.fillStyle = `rgba(255,255,255,${clamp01(flash * 0.28)})`;
+          c.fillRect(0, 0, W, H);
+        }
+
+        drawAtmosphere(c, t, '#fde68a', false);
+        c.restore();
+
+        drawKeyText(c, ['REHAB, BUKAN', 'PENJARA?'], p, 225, '#fde047');
+      }
+    },
+    {
+      name: 'Scene 2 / 6 — Ruang Sidang UU 35/2009',
+      fStart: 0.21, fEnd: 0.38,
+      cues: [
+        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
+        { at: 0.42, fn: () => sfxThump(AC.currentTime, 1.0) },
+        { at: 0.46, fn: () => sfxPop(AC.currentTime, 620) }
+      ],
+      draw(c, p, t) {
+        // Brief impact shake on gavel hit around p=0.42
+        const hitDist = Math.abs(p - 0.44);
+        const shake = hitDist < 0.08 ? Math.sin(p * 180) * (1 - hitDist / 0.08) * 10 : 0;
+        const panX = lerp(-24, 24, easeInOutCubic(p));
+
+        c.save();
+        c.translate(shake, shake * 0.6);
+
+        // Layer 1 (Back)
+        c.drawImage(bgCache.s2, -70 - panX * 0.25, -80);
+
+        // Layer 2 (Mid): Courtroom pillars, law book, judge bench
+        c.save();
+        c.translate(-panX * 0.6, 0);
+        drawFloor(c, 910, '#3b1f12', '#170c06', 'rgba(254,215,170,0.10)');
+
+        // Judge Stickman with gavel (anticipation -> strike -> follow-through)
+        let armUp = -0.5;
+        if (p < 0.30) armUp = lerp(-0.4, -2.25, easeInOutCubic(p / 0.30)); // anticipation raise
+        else if (p < 0.44) armUp = lerp(-2.25, -0.55, easeOutCubic((p - 0.30) / 0.14)); // fast strike
+        else armUp = lerp(-0.55, -0.75, easeOutBack((p - 0.44) / 0.25)); // follow-through
+
+        drawStickman(c, {
+          x: 320, y: 970, scale: 1.25, t,
+          costume: 'judge', prop: 'gavel',
+          torsoLean: p > 0.32 && p < 0.5 ? 0.08 : 0,
+          lArm: [0.45, 0.25],
+          rArm: [armUp, -0.35]
+        });
+
+        // Wooden Judge Bench in front of judge waist
+        const benchG = c.createLinearGradient(0, 840, 0, 1080);
+        benchG.addColorStop(0, '#78350f'); benchG.addColorStop(1, '#451a03');
+        c.fillStyle = benchG;
+        c.strokeStyle = '#1c0a00'; c.lineWidth = 6;
+        c.fillRect(100, 855, 520, 210);
+        c.strokeRect(100, 855, 520, 210);
+        // Bench top trim
+        c.fillStyle = '#92400e';
+        c.fillRect(85, 835, 550, 28);
+        c.strokeRect(85, 835, 550, 28);
+
+        // Law Book "UU 35/2009" on bench
+        c.fillStyle = '#b91c1c';
+        c.fillRect(420, 790, 140, 45);
+        c.strokeRect(420, 790, 140, 45);
+        c.fillStyle = '#fef08a';
+        c.font = '800 18px sans-serif';
+        c.textAlign = 'center';
+        c.fillText('UU 35 / 2009', 490, 819);
+
+        // Impact ring on gavel strike
+        if (p >= 0.42 && p < 0.65) {
+          const rp = (p - 0.42) / 0.23;
+          c.strokeStyle = `rgba(254,240,138,${1 - rp})`;
+          c.lineWidth = 6 * (1 - rp);
+          c.beginPath();
+          c.arc(385, 835, 18 + rp * 75, Math.PI, 0);
+          c.stroke();
+        }
+        c.restore();
+
+        // Layer 3 (Front): Foreground wooden railing silhouettes
+        c.save();
+        c.translate(-panX * 1.2, 0);
+        c.fillStyle = '#140802';
+        c.fillRect(-40, 1140, W + 80, 160);
+        for (let x = 20; x <= W; x += 120) {
+          c.fillRect(x, 1070, 26, 90);
+        }
+        c.restore();
+
+        drawAtmosphere(c, t, '#fde68a', false);
+        c.restore();
+
+        drawKeyText(c, ['UU NARKOTIKA', 'NO. 35 TAHUN 2009'], p, 225, '#fbbf24');
+      }
+    },
+    {
+      name: 'Scene 3 / 6 — Pengedar vs Pecandu',
+      fStart: 0.38, fEnd: 0.51,
+      cues: [
+        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
+        { at: 0.25, fn: () => sfxPop(AC.currentTime, 520) },
+        { at: 0.62, fn: () => sfxPop(AC.currentTime, 740) }
+      ],
+      draw(c, p, t) {
+        const zoom = lerp(1.08, 1.0, easeOutCubic(p));
+        c.save();
+        c.translate(W / 2, H / 2);
+        c.scale(zoom, zoom);
+        c.translate(-W / 2, -H / 2);
+
+        // Layer 1 (Back)
+        c.drawImage(bgCache.s3, -70, -80);
+
+        // Layer 2 (Mid): Split floor + Signpost
+        drawFloor(c, 890, '#1e293b', '#090d16', 'rgba(255,255,255,0.08)');
+
+        // Center Signpost
+        c.fillStyle = '#475569'; c.strokeStyle = '#0b0e14'; c.lineWidth = 5;
+        c.fillRect(W / 2 - 10, 440, 20, 470);
+        c.strokeRect(W / 2 - 10, 440, 20, 470);
+
+        // Left sign: PENGEDAR
+        const lPop = easeOutBack(clamp01((p - 0.12) / 0.25));
+        c.save();
+        c.translate(W / 2 - 10, 520);
+        c.scale(lPop, lPop);
+        c.fillStyle = '#dc2626'; c.strokeStyle = '#0b0e14'; c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(0, -34); c.lineTo(-220, -34); c.lineTo(-265, 0); c.lineTo(-220, 34); c.lineTo(0, 34);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#fff'; c.font = '900 30px sans-serif'; c.textAlign = 'center';
+        c.fillText('PENGEDAR', -115, 11);
+        c.restore();
+
+        // Right sign: PECANDU
+        const rPop = easeOutBack(clamp01((p - 0.48) / 0.25));
+        c.save();
+        c.translate(W / 2 + 10, 610);
+        c.scale(rPop, rPop);
+        c.fillStyle = '#0d9488'; c.strokeStyle = '#0b0e14'; c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(0, -34); c.lineTo(220, -34); c.lineTo(265, 0); c.lineTo(220, 34); c.lineTo(0, 34);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = '#fff'; c.font = '900 30px sans-serif'; c.textAlign = 'center';
+        c.fillText('PECANDU', 115, 11);
+        c.restore();
+
+        // Detective stickman pointing left then right
+        const pointRight = easeInOutCubic(clamp01((p - 0.45) / 0.25));
+        drawContactShadow(c, W / 2, 1020, 66, 15, 0.45);
+        drawStickman(c, {
+          x: W / 2, y: 1020, scale: 1.24, t,
+          costume: 'detective',
+          headTilt: lerp(-0.14, 0.14, pointRight),
+          lArm: [lerp(1.45, 0.35, pointRight), lerp(0.1, 0.25, pointRight)],
+          rArm: [lerp(-0.35, -1.45, pointRight), lerp(-0.25, -0.1, pointRight)]
+        });
+
+        // Layer 3 (Front): Dark side frame columns
+        c.fillStyle = 'rgba(5,8,15,0.82)';
+        c.fillRect(-10, 0, 44, H);
+        c.fillRect(W - 34, 0, 44, H);
+
+        drawAtmosphere(c, t, '#93c5fd', false);
+        c.restore();
+
+        drawKeyText(c, ['HUKUM MEMBEDAKAN', '2 KATEGORI'], p, 225, '#38bdf8');
+      }
+    },
+    {
+      name: 'Scene 4 / 6 — Pengedar Wajib Dipenjara',
+      fStart: 0.51, fEnd: 0.65,
+      cues: [
+        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
+        { at: 0.14, fn: () => sfxStep(AC.currentTime) },
+        { at: 0.32, fn: () => sfxStep(AC.currentTime) },
+        { at: 0.52, fn: () => sfxThump(AC.currentTime, 1.1) }
+      ],
+      draw(c, p, t) {
+        const hitDist = Math.abs(p - 0.54);
+        const shake = hitDist < 0.09 ? Math.sin(p * 170) * (1 - hitDist / 0.09) * 12 : 0;
+        const zoom = lerp(1.0, 1.07, easeInOutCubic(p));
+
+        c.save();
+        c.translate(W / 2 + shake, H / 2 + shake * 0.4);
+        c.scale(zoom, zoom);
+        c.translate(-W / 2, -H / 2);
+
+        // Layer 1 (Back)
+        c.drawImage(bgCache.s4, -70, -80);
+
+        // Layer 2 (Mid): Prison floor + Cell frame + Walking Dealer
+        drawFloor(c, 900, '#334155', '#0f172a', 'rgba(148,163,184,0.12)');
+
+        // Cell plate
+        c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 4;
+        c.fillRect(W / 2 - 80, 420, 160, 56); c.strokeRect(W / 2 - 80, 420, 160, 56);
+        c.fillStyle = '#e2e8f0'; c.font = '800 28px monospace'; c.textAlign = 'center';
+        c.fillText('SEL 04', W / 2, 458);
+
+        // Dealer walks into center then stops as bars slam
+        const walkP = clamp01(p / 0.46);
+        const charX = lerp(220, W / 2, easeOutCubic(walkP));
+        const stride = walkP < 1 ? Math.sin(walkP * Math.PI * 4) * 0.42 : 0;
+
+        drawContactShadow(c, charX, 1020, 66, 15, 0.48);
+        drawStickman(c, {
+          x: charX, y: 1020, scale: 1.26, t,
+          costume: 'dealer', prop: 'briefcase',
+          lLeg: [0.15 + stride, 0.1], rLeg: [-0.15 - stride, 0.1],
+          lArm: [0.35 - stride * 0.6, 0.2], rArm: [-0.25 + stride * 0.4, 0.1]
+        });
+
+        // Iron jail bars slamming down at p = 0.42..0.54
+        const barDrop = easeOutCubic(clamp01((p - 0.40) / 0.14));
+        const barY = lerp(-900, 0, barDrop);
+        c.save();
+        c.translate(0, barY);
+        c.fillStyle = '#0f172a';
+        c.strokeStyle = '#475569'; c.lineWidth = 4;
+        for (let bx = 90; bx <= W - 90; bx += 90) {
+          c.fillRect(bx - 10, 360, 20, 760);
+          c.strokeRect(bx - 10, 360, 20, 760);
+        }
+        c.fillRect(60, 500, W - 120, 22);
+        c.fillRect(60, 1060, W - 120, 26);
+        c.restore();
+
+        // Layer 3 (Front): Dark vignette bars at edges
+        c.fillStyle = 'rgba(2,6,23,0.75)';
+        c.fillRect(-10, 0, 55, H);
+        c.fillRect(W - 45, 0, 55, H);
+
+        drawAtmosphere(c, t, '#94a3b8', false);
+        c.restore();
+
+        drawKeyText(c, ['PENGEDAR', 'WAJIB DIPENJARA'], p, 225, '#f87171');
+      }
+    },
+    {
+      name: 'Scene 5 / 6 — Pecandu Wajib Direhabilitasi',
+      fStart: 0.65, fEnd: 0.77,
+      cues: [
+        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
+        { at: 0.25, fn: () => sfxPop(AC.currentTime, 780) }
+      ],
+      draw(c, p, t) {
+        const panX = lerp(20, -20, easeInOutCubic(p));
+        c.save();
+
+        // Layer 1 (Back)
+        c.drawImage(bgCache.s5, -70 - panX * 0.2, -80);
+
+        // Layer 2 (Mid): Clinic window, medical cross board, doctor + patient stickman
+        c.save();
+        c.translate(-panX * 0.55, 0);
+
+        // Bright clinic window frame
+        c.fillStyle = 'rgba(255,255,255,0.55)';
+        c.strokeStyle = '#94a3b8'; c.lineWidth = 6;
+        c.fillRect(90, 390, 250, 320); c.strokeRect(90, 390, 250, 320);
+        c.beginPath(); c.moveTo(215, 390); c.lineTo(215, 710); c.stroke();
+        c.beginPath(); c.moveTo(90, 550); c.lineTo(340, 550); c.stroke();
+
+        // Rehab Clinic Sign Board
+        c.fillStyle = '#ffffff'; c.strokeStyle = '#0d9488'; c.lineWidth = 6;
+        c.fillRect(400, 420, 240, 220); c.strokeRect(400, 420, 240, 220);
+        // Green medical cross
+        c.fillStyle = '#10b981';
+        c.fillRect(502, 465, 36, 110);
+        c.fillRect(465, 502, 110, 36);
+        c.fillStyle = '#0f766e'; c.font = '800 22px sans-serif'; c.textAlign = 'center';
+        c.fillText('REHABILITASI', 520, 616);
+
+        drawFloor(c, 895, '#e2e8f0', '#94a3b8', 'rgba(15,118,110,0.12)');
+
+        // Doctor gesturing warmly to patient
+        const gesture = easeOutBack(clamp01((p - 0.15) / 0.35));
+        drawContactShadow(c, 255, 1020, 62, 14, 0.28);
+        drawStickman(c, {
+          x: 255, y: 1020, scale: 1.18, t,
+          costume: 'doctor', prop: 'clipboard',
+          lArm: [0.35, 0.2],
+          rArm: [lerp(-0.3, -1.15, gesture), lerp(-0.2, -0.35, gesture)]
+        });
+
+        // Patient nodding relieved
+        const nod = Math.sin(p * Math.PI * 3) * 0.10;
+        drawContactShadow(c, 475, 1020, 62, 14, 0.28);
+        drawStickman(c, {
+          x: 475, y: 1020, scale: 1.18, facing: -1, t,
+          costume: 'casual',
+          headTilt: nod,
+          lArm: [0.3, 0.35], rArm: [-0.3, -0.25]
+        });
+        c.restore();
+
+        // Layer 3 (Front): Foreground plant leaves silhouettes
+        c.save();
+        c.translate(-panX * 1.1, 0);
+        c.fillStyle = '#064e3b';
+        c.beginPath(); c.ellipse(40, 1210, 110, 55, -0.5, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(690, 1220, 120, 58, 0.45, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        drawAtmosphere(c, t, '#34d399', true);
+        c.restore();
+
+        drawKeyText(c, ['PECANDU WAJIB', 'DIREHABILITASI'], p, 225, '#10b981');
+      }
+    },
+    {
+      name: 'Scene 6 / 6 — Putus Rantai Kecanduan',
+      fStart: 0.77, fEnd: 1.00,
+      cues: [
+        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
+        { at: 0.40, fn: () => sfxThump(AC.currentTime, 1.2) },
+        { at: 0.46, fn: () => sfxPop(AC.currentTime, 880) },
+        { at: 0.56, fn: () => sfxPop(AC.currentTime, 1046) }
+      ],
+      draw(c, p, t) {
+        // Peak visual: chain snap at p = 0.40!
+        const snapP = clamp01((p - 0.40) / 0.22);
+        const hitDist = Math.abs(p - 0.42);
+        const shake = hitDist < 0.08 ? Math.sin(p * 190) * (1 - hitDist / 0.08) * 14 : 0;
+        const camZoom = p < 0.40
+          ? lerp(1.0, 1.10, easeInOutCubic(p / 0.40))
+          : lerp(1.10, 1.02, easeOutCubic((p - 0.40) / 0.60));
+
+        c.save();
+        c.translate(W / 2 + shake, H / 2 + shake * 0.5);
+        c.scale(camZoom, camZoom);
+        c.translate(-W / 2, -H / 2);
+
+        // Layer 1 (Back)
+        c.drawImage(bgCache.s6, -70, -80);
+
+        // Layer 2 (Mid): Perspective sunrise floor + Giant Chain + Hero Stickman
+        drawFloor(c, 920, '#78350f', '#270e04', 'rgba(253,224,71,0.18)');
+
+        // Giant Chain across mid-frame that snaps apart at p=0.40
+        const gap = easeOutCubic(snapP) * 190;
+        const drop = easeOutCubic(snapP) * 80;
+        function drawChainHalf(dir) {
+          c.save();
+          c.translate(W / 2 + dir * (30 + gap), 610 + drop);
+          c.rotate(dir * snapP * 0.32);
+          c.strokeStyle = '#1e293b';
+          c.lineWidth = 18;
+          for (let i = 0; i < 4; i++) {
+            const cx = dir * (i * 78 + 30);
+            c.beginPath();
+            c.ellipse(cx, 0, 44, 24, 0, 0, Math.PI * 2);
+            c.stroke();
+            c.strokeStyle = '#94a3b8';
+            c.lineWidth = 5;
+            c.beginPath();
+            c.ellipse(cx, -3, 38, 18, 0, Math.PI, 0);
+            c.stroke();
+            c.strokeStyle = '#1e293b';
+            c.lineWidth = 18;
+          }
+          c.restore();
+        }
+        drawChainHalf(-1);
+        drawChainHalf(1);
+
+        // Golden burst when chain snaps
+        if (p >= 0.40 && p < 0.72) {
+          const bp = (p - 0.40) / 0.32;
+          c.save();
+          c.translate(W / 2, 610);
+          c.strokeStyle = `rgba(254,240,138,${1 - bp})`;
+          c.lineWidth = 8 * (1 - bp);
+          for (let i = 0; i < 10; i++) {
+            const ang = (i / 10) * Math.PI * 2;
+            c.beginPath();
+            c.moveTo(Math.cos(ang) * (20 + bp * 50), Math.sin(ang) * (20 + bp * 50));
+            c.lineTo(Math.cos(ang) * (50 + bp * 150), Math.sin(ang) * (50 + bp * 150));
+            c.stroke();
+          }
+          c.restore();
+        }
+
+        // Stickman anticipation -> power break -> celebrate pose
+        let lA = [0.4, 0.3], rA = [-0.4, -0.3], yOff = 0;
+        if (p < 0.36) {
+          // Anticipation crouch & pull arms inward
+          const a = easeInOutCubic(p / 0.36);
+          lA = [lerp(0.4, -0.3, a), lerp(0.3, -0.8, a)];
+          rA = [lerp(-0.4, 0.3, a), lerp(-0.3, 0.8, a)];
+          yOff = a * 18;
+        } else if (p < 0.55) {
+          // Explosive break outward
+          const b = easeOutBack((p - 0.36) / 0.19);
+          lA = [lerp(-0.3, 2.35, b), lerp(-0.8, -0.2, b)];
+          rA = [lerp(0.3, -2.35, b), lerp(0.8, 0.2, b)];
+          yOff = lerp(18, -14, b);
+        } else {
+          // Hero celebration sway
+          const sway = Math.sin(t * 5) * 0.12;
+          lA = [2.45 + sway, -0.25];
+          rA = [-2.45 - sway, 0.25];
+          yOff = -6 + Math.sin(t * 6) * 4;
+        }
+
+        drawContactShadow(c, W / 2, 1025, 70, 16, 0.42);
+        drawStickman(c, {
+          x: W / 2, y: 1025 + yOff, scale: 1.28, t,
+          costume: 'casual',
+          lArm: lA, rArm: rA
+        });
+
+        // Badge "PASAL 103" floating below
+        const badgePop = easeOutBack(clamp01((p - 0.10) / 0.22));
+        c.save();
+        c.translate(W / 2, 1125);
+        c.scale(badgePop, badgePop);
+        c.fillStyle = 'rgba(15,23,42,0.88)';
+        c.strokeStyle = '#fbbf24'; c.lineWidth = 4;
+        c.beginPath();
+        c.roundRect(-220, -34, 440, 68, 18);
+        c.fill(); c.stroke();
+        c.fillStyle = '#fde047'; c.font = '800 28px sans-serif'; c.textAlign = 'center';
+        c.fillText('PASAL 103 • DIHITUNG HUKUMAN', 0, 10);
+        c.restore();
+
+        // Layer 3 (Front): Rising golden sparks + dark corner frames
+        drawAtmosphere(c, t, '#fde047', true);
+        c.fillStyle = 'rgba(20,8,2,0.55)';
+        c.beginPath(); c.arc(0, H, 150, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(W, H, 150, 0, Math.PI * 2); c.fill();
+
+        c.restore();
+
+        if (p < 0.45) {
+          drawKeyText(c, ['REHAB = MASA', 'HUKUMAN'], p / 0.45, 225, '#fde047');
+        } else {
+          drawKeyText(c, ['PUTUS RANTAI', 'KECANDUAN!'], (p - 0.45) / 0.55, 225, '#fef08a');
+        }
+      }
+    }
+  ];
+
+  // --- Scene Timing Resolver ---
+  function getCurrentTime() {
+    if (hasVoice) return Number.isFinite(voiceEl.currentTime) ? voiceEl.currentTime : 0;
+    return demoTime;
+  }
+
+  function findScene(t) {
+    const dur = Math.max(0.001, totalDuration);
+    const frac = clamp01(t / dur);
+    for (let i = 0; i < scenes.length; i++) {
+      if (frac >= scenes[i].fStart && frac < scenes[i].fEnd) return { idx: i, scene: scenes[i] };
+    }
+    return { idx: scenes.length - 1, scene: scenes[scenes.length - 1] };
+  }
+
+  function processAudioCues(t, idx, p) {
+    if (!isPlaying || !AC) return;
+    triggerSoftMusicNote(t);
+    const s = scenes[idx];
+    for (let ci = 0; ci < s.cues.length; ci++) {
+      const key = `${idx}:${ci}`;
+      if (!firedCues.has(key) && p >= s.cues[ci].at) {
+        firedCues.add(key);
+        try { s.cues[ci].fn(); } catch (_) {}
+      }
+    }
+  }
+
+  // --- Main Render Loop (requestAnimationFrame synced to master clock) ---
+  function renderFrame(nowMs) {
+    if (isPlaying && !hasVoice) {
+      if (lastFrameMs > 0) {
+        demoTime += (nowMs - lastFrameMs) / 1000;
+        if (demoTime >= totalDuration) {
+          demoTime = totalDuration;
+          handlePlaybackEnded();
+        }
+      }
+    }
+    lastFrameMs = nowMs;
+
+    const t = getCurrentTime();
+    const dur = Math.max(0.001, totalDuration);
+    const { idx, scene } = findScene(t);
+    const sStart = scene.fStart * dur;
+    const sEnd = scene.fEnd * dur;
+    const p = clamp01((t - sStart) / Math.max(0.001, sEnd - sStart));
+
+    ctx.clearRect(0, 0, W, H);
+    try {
+      scene.draw(ctx, p, t);
+    } catch (err) {
+      drawSafeFallback(ctx, idx);
+    }
+    drawWatermark(ctx);
+
+    processAudioCues(t, idx, p);
+
+    // Update UI
+    const pct = clamp01(t / dur) * 100;
+    progressFill.style.width = `${pct.toFixed(2)}%`;
+    timeNow.textContent = fmtTime(t);
+    timeTotal.textContent = fmtTime(dur);
+    sceneLabel.textContent = scene.name;
+
+    if (isRecording) {
+      recText.textContent = `Merekam... ${Math.floor(t)}d / ${Math.ceil(dur)}d`;
+      recFill.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function handlePlaybackEnded() {
+    isPlaying = false;
+    btnPlay.disabled = false;
+    btnPause.disabled = true;
+    if (isRecording && !recCancelled) {
+      finishRecordingWithFade();
+    } else {
+      statusLine.textContent = 'Pratinjau selesai. Tekan Record & Export MP4 untuk menyimpan sebagai file video.';
+    }
+  }
+
+  // --- Controls ---
+  async function startPlay() {
+    initAudioGraph();
+    if (AC.state === 'suspended') await AC.resume();
+    master.gain.cancelScheduledValues(AC.currentTime);
+    master.gain.setValueAtTime(0.92, AC.currentTime);
+
+    if (hasVoice) {
+      if (voiceEl.currentTime >= totalDuration - 0.05) {
+        voiceEl.currentTime = 0;
+        firedCues.clear();
+        musicNextNoteIdx = 0;
+      }
+      await voiceEl.play();
+    } else {
+      if (demoTime >= totalDuration - 0.05) {
+        demoTime = 0;
+        firedCues.clear();
+        musicNextNoteIdx = 0;
+      }
+    }
+    isPlaying = true;
+    lastFrameMs = performance.now();
+    btnPlay.disabled = true;
+    btnPause.disabled = false;
+    statusLine.textContent = hasVoice
+      ? 'Memutar pratinjau sinkron dengan voice-over...'
+      : 'Memutar pratinjau visual (muat file MP3 VO agar suara narasi ikut terekam).';
+  }
+
+  function pausePlay() {
+    isPlaying = false;
+    if (hasVoice) voiceEl.pause();
+    btnPlay.disabled = false;
+    btnPause.disabled = true;
+    statusLine.textContent = 'Dijeda.';
+  }
+
+  function resetAllState() {
+    isPlaying = false;
+    if (hasVoice) {
+      voiceEl.pause();
+      voiceEl.currentTime = 0;
+    }
+    demoTime = 0;
+    firedCues.clear();
+    musicNextNoteIdx = 0;
+    btnPlay.disabled = false;
+    btnPause.disabled = true;
+  }
+
+  btnPlay.addEventListener('click', () => startPlay().catch(console.error));
+  btnPause.addEventListener('click', pausePlay);
+  btnRestart.addEventListener('click', () => {
+    resetAllState();
+    startPlay().catch(console.error);
+  });
+
+  progressBar.addEventListener('click', e => {
+    if (isRecording) return;
+    const rect = progressBar.getBoundingClientRect();
+    const frac = clamp01((e.clientX - rect.left) / rect.width);
+    const targetT = frac * totalDuration;
+    if (hasVoice) voiceEl.currentTime = targetT;
+    else demoTime = targetT;
+    firedCues.clear();
+    musicNextNoteIdx = Math.floor(targetT / 1.25);
+  });
+
+  voiceEl.addEventListener('ended', handlePlaybackEnded);
+
+  // --- Load Voice-Over MP3 + Duration Check (Lite Max 20.5s) ---
+  audioFile.addEventListener('change', () => {
+    const file = audioFile.files && audioFile.files[0];
+    if (!file) return;
+    resetAllState();
+    const url = URL.createObjectURL(file);
+    voiceEl.src = url;
+    voiceEl.load();
+    audioStatus.innerHTML = `Memeriksa audio <strong>${file.name}</strong>...`;
+
+    voiceEl.onloadedmetadata = () => {
+      const d = voiceEl.duration;
+      if (!Number.isFinite(d) || d <= 0) {
+        audioBox.className = 'audio-box error';
+        audioStatus.innerHTML = '<strong>Gagal membaca audio.</strong> Coba file MP3/WAV lain.';
+        hasVoice = false;
+        return;
+      }
+      if (d > 20.5) {
+        audioBox.className = 'audio-box error';
+        audioStatus.innerHTML = `<strong>Durasi ${d.toFixed(1)} detik melebihi batas Lite (maks. 20 detik).</strong><br/>Unggah audio yang lebih pendek (≤ 20 detik).`;
+        hasVoice = false;
+        btnRecord.disabled = true;
+        return;
+      }
+      hasVoice = true;
+      totalDuration = d;
+      btnRecord.disabled = false;
+      audioBox.className = 'audio-box loaded';
+      audioStatus.innerHTML = `<strong>Voice-over siap:</strong> ${file.name} (${d.toFixed(1)} detik).<br/>Master clock tersinkronisasi penuh.`;
+      statusLine.textContent = 'Voice-over dimuat. Tekan Play untuk pratinjau atau Record & Export MP4.';
+    };
+  });
+
+  // --- Record & Export MP4 (720x1280, 30 FPS) ---
+  function pickMime() {
+    const candidates = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    return candidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  }
+
+  function finishRecordingWithFade() {
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+    if (AC && master) {
+      const t = AC.currentTime;
+      master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.linearRampToValueAtTime(0.0001, t + 0.4);
+    }
+    setTimeout(() => {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+    }, 500);
+  }
+
+  btnRecord.addEventListener('click', async () => {
+    if (isRecording) return;
+    resetAllState();
+    initAudioGraph();
+    if (AC.state === 'suspended') await AC.resume();
+    master.gain.cancelScheduledValues(AC.currentTime);
+    master.gain.setValueAtTime(0.92, AC.currentTime);
+
+    exportBox.classList.remove('active');
+    recPanel.classList.add('active');
+    recCancelled = false;
+    isRecording = true;
+    btnRecord.disabled = true;
+    btnPlay.disabled = true;
+    btnPause.disabled = true;
+    btnRestart.disabled = true;
+
+    const mime = pickMime();
+    const stream = new MediaStream([
+      ...canvas.captureStream(30).getVideoTracks(),
+      ...recDest.stream.getAudioTracks()
+    ]);
+
+    recChunks = [];
+    mediaRecorder = new MediaRecorder(stream, {
+      mimeType: mime || undefined,
+      videoBitsPerSecond: 5_000_000
+    });
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data && e.data.size > 0) recChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      isRecording = false;
+      recPanel.classList.remove('active');
+      btnRecord.disabled = false;
+      btnRestart.disabled = false;
+      btnPlay.disabled = false;
+      btnPause.disabled = true;
+
+      if (recCancelled) {
+        statusLine.textContent = 'Rekaman dibatalkan.';
+        return;
+      }
+
+      const actualMime = mediaRecorder.mimeType || mime || 'video/webm';
+      const isMp4 = actualMime.toLowerCase().includes('mp4');
+      const ext = isMp4 ? 'mp4' : 'webm';
+      const blob = new Blob(recChunks, { type: actualMime });
+
+      if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+      lastObjectUrl = URL.createObjectURL(blob);
+
+      downloadLink.href = lastObjectUrl;
+      downloadLink.download = `bbu-lite-rehabilitasi-narkotika.${ext}`;
+      downloadLink.textContent = isMp4 ? '⬇ Download MP4' : '⬇ Download WebM';
+      exportMsg.textContent = isMp4
+        ? `Berhasil! Video MP4 (720×1280, 30 FPS) siap diunduh.`
+        : `Berhasil direkam dalam format WebM (browser ini belum mendukung perekaman MP4 langsung).`;
+
+      if (!isMp4) {
+        convertTip.style.display = 'block';
+        convertTip.innerHTML = '<strong>Cara cepat ubah ke MP4:</strong><br/>1. Buka <b>CapCut</b> atau <b>CloudConvert</b> (gratis).<br/>2. Impor file WebM yang baru diunduh.<br/>3. Ekspor sebagai MP4 (720×1280, 30 FPS).';
+      } else {
+        convertTip.style.display = 'none';
+      }
+
+      exportBox.classList.add('active');
+      statusLine.textContent = 'Ekspor selesai! Klik tombol Download di atas.';
+    };
+
+    mediaRecorder.start(250);
+    await startPlay();
+    statusLine.textContent = 'Merekam video real-time...';
+  });
+
+  btnCancelRec.addEventListener('click', () => {
+    if (!isRecording) return;
+    recCancelled = true;
+    resetAllState();
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+    }
+  });
+
+  // Start idle render loop immediately so frame 0 is visible
+  rafId = requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
