@@ -1,1845 +1,2105 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BBU Stickman Studio (Lite) — Kenapa Pengguna Narkoba Direhabilitasi?</title>
-<style>
-  :root {
-    --bg: #0b0f19;
-    --panel: #131a2a;
-    --panel-border: #23304c;
-    --text: #e8eefc;
-    --muted: #93a4c8;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --danger: #ef4444;
-    --success: #10b981;
-    --warn: #f59e0b;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(circle at top, #172038 0%, var(--bg) 70%);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px 16px 36px;
-  }
-  .studio {
-    width: 100%;
-    max-width: 920px;
-    display: grid;
-    grid-template-columns: minmax(280px, 360px) 1fr;
-    gap: 24px;
-    align-items: start;
-  }
-  @media (max-width: 780px) {
-    .studio { grid-template-columns: 1fr; max-width: 420px; }
-  }
-  .stage-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .frame-916 {
-    width: 100%;
-    max-width: 360px;
-    aspect-ratio: 9 / 16;
-    background: #000;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px #263452;
-    position: relative;
-  }
-  canvas#stage {
-    width: 100%;
-    height: 100%;
-    display: block;
-    background: #0a0e17;
-  }
-  .controls-card {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-radius: 16px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  }
-  .badge-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .badge {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(59, 130, 246, 0.16);
-    color: #93c5fd;
-    border: 1px solid rgba(59, 130, 246, 0.35);
-  }
-  .meta {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  h1 {
-    margin: 0;
-    font-size: 19px;
-    line-height: 1.3;
-  }
-  .audio-box {
-    background: #0d1322;
-    border: 1.5px dashed #33466e;
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .audio-box.loaded {
-    border-style: solid;
-    border-color: rgba(16, 185, 129, 0.55);
-    background: rgba(16, 185, 129, 0.07);
-  }
-  .audio-box.error {
-    border-style: solid;
-    border-color: rgba(239, 68, 68, 0.65);
-    background: rgba(239, 68, 68, 0.08);
-  }
-  .audio-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .audio-status {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-  .audio-status strong { color: var(--text); }
-  input[type="file"] { display: none; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu-Motion Studio v3 — Zero-Freeze & Strict Sync</title>
 
-  .progress-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .time-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .progress-bar {
-    width: 100%;
-    height: 10px;
-    background: #0a0f1c;
-    border-radius: 999px;
-    overflow: hidden;
-    cursor: pointer;
-    border: 1px solid #22304c;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #3b82f6, #22d3ee);
-    border-radius: 999px;
-    transition: width 0.05s linear;
-  }
-  .btn-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  button, .btn-link {
-    appearance: none;
-    border: none;
-    border-radius: 10px;
-    padding: 11px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    text-decoration: none;
-    transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
-  }
-  button:active:not(:disabled) { transform: scale(0.98); }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-  .btn-secondary { background: #1e2942; color: var(--text); border: 1px solid #2f4066; }
-  .btn-secondary:hover:not(:disabled) { background: #273657; }
-  .btn-record {
-    width: 100%;
-    padding: 13px 18px;
-    font-size: 15px;
-    background: linear-gradient(135deg, #ef4444, #dc2626);
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
-  }
-  .btn-record:hover:not(:disabled) { filter: brightness(1.08); }
-  .btn-download {
-    width: 100%;
-    padding: 13px 18px;
-    font-size: 15px;
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #fff;
-  }
-  .rec-panel {
-    display: none;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    border-radius: 12px;
-    padding: 12px 14px;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .rec-panel.active { display: flex; }
-  .rec-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 600;
-    color: #fca5a5;
-  }
-  .rec-note {
-    font-size: 12px;
-    color: #fde68a;
-    line-height: 1.4;
-  }
-  .export-box {
-    display: none;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.45);
-    border-radius: 12px;
-    padding: 14px;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .export-box.active { display: flex; }
-  .export-msg {
-    font-size: 13px;
-    color: #a7f3d0;
-    line-height: 1.45;
-  }
-  .convert-tip {
-    font-size: 12px;
-    color: var(--muted);
-    background: #0d1322;
-    padding: 10px;
-    border-radius: 8px;
-    line-height: 1.5;
-  }
-  .status-line {
-    font-size: 12px;
-    color: var(--muted);
-    min-height: 18px;
-  }
-</style>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#0B0E14',
+              panel: '#141821',
+              card: '#1E2430',
+              coral: '#F88379',
+              cyan: '#67D5E8',
+              amber: '#F5C77E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & range slider styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0E14; }
+    ::-webkit-scrollbar-thumb { background: #2A3242; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3B465C; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(241, 245, 249, 0.12);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #67D5E8;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Proportional 9:16 stage container */
+    .stage-wrapper {
+      aspect-ratio: 9 / 16;
+      height: calc(100vh - 140px);
+      max-height: 760px;
+      width: auto;
+      max-width: 100%;
+    }
+    @media (max-width: 1024px) {
+      .stage-wrapper {
+        height: auto;
+        width: 100%;
+        max-width: 360px;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="bg-[#0B0E14] text-[#F1F5F9] font-sans antialiased min-h-screen selection:bg-[#67D5E8]/30 selection:text-white">
 
-<div class="studio">
-  <!-- Video Frame 9:16 (only canvas inside frame) -->
-  <div class="stage-wrap">
-    <div class="frame-916">
-      <canvas id="stage" width="720" height="1280"></canvas>
+  <!-- Global Drag & Drop Overlay -->
+  <div id="dropOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0E14]/90 backdrop-blur-md border-4 border-dashed border-[#67D5E8] m-4 rounded-3xl pointer-events-none">
+    <div class="text-center p-8">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#67D5E8]/15 flex items-center justify-center text-[#67D5E8]">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+      </div>
+      <h2 class="font-display text-2xl font-bold text-white">Lepaskan File Audio Voice-Over</h2>
+      <p class="text-[#94A3B8] mt-1">Format MP3 atau WAV — Auto-Stretch Guard akan menyesuaikan timeline otomatis</p>
     </div>
   </div>
 
-  <!-- External Controls (outside video frame) -->
-  <div class="controls-card">
-    <div class="badge-row">
-      <span class="badge">BBU STICKMAN STUDIO (LITE)</span>
-      <span class="meta">720 × 1280 • 30 FPS • 6 Scene</span>
+  <!-- Custom Modal Dialog (Replaces alert/confirm) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#1E2430] border border-white/10 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modalTitle" class="font-display text-lg font-bold text-white mb-2">Konfirmasi</h3>
+      <p id="modalMessage" class="text-sm text-[#94A3B8] leading-relaxed mb-6"></p>
+      <div id="modalActions" class="flex items-center justify-end gap-3"></div>
     </div>
+  </div>
 
-    <h1>Kenapa Pengguna Narkoba Direhabilitasi? (UU No. 35/2009)</h1>
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Voice-over Loader -->
-    <div class="audio-box" id="audioBox">
-      <div class="audio-row">
-        <div class="audio-status" id="audioStatus">
-          <strong>Voice-over belum dimuat.</strong><br/>
-          Pilih file MP3 voice-over Anda (maks. 20 detik) agar animasi dan ekspor MP4 sinkron penuh, atau klik Play untuk pratinjau visual dulu.
+  <!-- Recording Warning Banner -->
+  <div id="recordingBanner" class="hidden fixed top-0 left-0 right-0 z-40 bg-[#F88379] text-[#0B0E14] font-semibold text-xs sm:text-sm py-2.5 px-4 text-center shadow-lg">
+    <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#0B0E14] animate-pulse mr-2 align-middle"></span>
+    Sedang merekam 1080x1920... Pastikan tab ini tetap terbuka dan aktif di depan agar hasil mulus.
+  </div>
+
+  <!-- Main Studio Layout -->
+  <div class="max-w-[1440px] mx-auto px-4 py-4 lg:py-6">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#67D5E8] to-[#F5C77E] flex items-center justify-center text-[#0B0E14] font-display font-extrabold text-lg shadow-lg">
+          EM
         </div>
-        <label class="btn-secondary" for="audioFile" style="padding:9px 14px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600;">
-          📂 Muat Audio VO
-        </label>
-        <input id="audioFile" type="file" accept="audio/*" />
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-tight">
+            Edu-Motion Studio <span class="text-[#67D5E8]">v3</span>
+          </h1>
+          <p class="text-xs text-[#94A3B8]">Zero-Freeze & Strict Sync • Kenapa Artis Narkoba Direhabilitasi?</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-[#1E2430] border border-white/10 text-[#67D5E8] font-medium">1080 × 1920</span>
+        <span class="px-2.5 py-1 rounded-full bg-[#1E2430] border border-white/10 text-[#F5C77E] font-medium">30 FPS</span>
+        <span class="px-2.5 py-1 rounded-full bg-[#1E2430] border border-white/10 text-[#94A3B8]">No Watermark</span>
+      </div>
+    </header>
+
+    <!-- 2-Column Responsive Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Sticky 9:16 Stage Preview & Transport -->
+      <div class="lg:col-span-5 lg:sticky lg:top-6 flex flex-col items-center">
+        <!-- Stage Top Info -->
+        <div class="w-full max-w-[428px] flex items-center justify-between mb-2 px-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+            Stage Preview 9:16
+          </span>
+          <span id="stageSceneBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#1E2430] text-[#67D5E8] border border-white/10">
+            Scene 1 / 14
+          </span>
+        </div>
+
+        <!-- 9:16 Canvas Frame -->
+        <div class="stage-wrapper relative rounded-2xl overflow-hidden bg-[#12151C] border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+          <canvas id="renderCanvas" width="1080" height="1920" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Transport Bar -->
+        <div class="w-full max-w-[428px] mt-3 bg-[#141821] border border-white/10 rounded-2xl p-3">
+          <div class="flex items-center gap-3 mb-2">
+            <button id="btnPlayPause" class="w-10 h-10 rounded-xl bg-[#67D5E8] hover:bg-[#52c6db] text-[#0B0E14] flex items-center justify-center transition active:scale-95 shrink-0" title="Play / Pause">
+              <svg id="iconPlay" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button id="btnRestart" class="w-9 h-9 rounded-xl bg-[#1E2430] hover:bg-[#272f3f] text-[#F1F5F9] border border-white/10 flex items-center justify-center transition active:scale-95 shrink-0" title="Restart (0.00s)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+            <div class="flex-1 flex flex-col">
+              <input id="seekSlider" type="range" min="0" max="85.5" step="0.05" value="0" class="w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-[#94A3B8] mt-1">
+                <span id="timeCurrent">00:00.0</span>
+                <span id="clockModeLabel" class="text-[#F5C77E]">Virtual Clock</span>
+                <span id="timeTotal">01:25.5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Studio Control Panels -->
+      <div class="lg:col-span-7 flex flex-col gap-4 pb-12">
+
+        <!-- CARD 1: Audio Voice-Over -->
+        <section class="bg-[#141821] border border-white/10 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#67D5E8]/15 text-[#67D5E8] flex items-center justify-center text-xs font-bold">1</span>
+              Audio Voice-Over (Single Source of Truth)
+            </h2>
+            <span id="voStatusBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 text-[#94A3B8] border border-white/10">Belum dimuat</span>
+          </div>
+
+          <label for="voInput" class="block cursor-pointer group">
+            <div class="border-2 border-dashed border-white/15 group-hover:border-[#67D5E8]/60 bg-[#1E2430]/60 rounded-xl p-4 text-center transition">
+              <p class="text-sm font-medium text-white group-hover:text-[#67D5E8] transition">
+                Klik untuk Upload Voice-Over (MP3 / WAV) atau Drag & Drop ke halaman ini
+              </p>
+              <p id="voFileInfo" class="text-xs text-[#94A3B8] mt-1">
+                Auto-Stretch Guard aktif: timeline & subtitle otomatis menyesuaikan durasi audio asli.
+              </p>
+            </div>
+            <input id="voInput" type="file" accept="audio/*" class="hidden" />
+          </label>
+        </section>
+
+        <!-- CARD 2: Sinkronisasi Presisi (Tap-to-Sync) -->
+        <section class="bg-[#141821] border border-white/10 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#F5C77E]/15 text-[#F5C77E] flex items-center justify-center text-xs font-bold">2</span>
+              Sinkronisasi Presisi
+            </h2>
+            <button id="btnTapSync" class="px-4 py-2 rounded-xl bg-[#F5C77E] hover:bg-[#e8b86d] text-[#0B0E14] font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+              <span>🎯 Tap-to-Sync (Spasi)</span>
+            </button>
+          </div>
+
+          <p class="text-xs text-[#94A3B8]">
+            Cocokkan perpindahan scene secara real-time dengan ritme narasi Voice-Over Anda cukup dengan menekan tombol <kbd class="px-1.5 py-0.5 rounded bg-[#1E2430] border border-white/15 text-white font-mono">Spasi</kbd>.
+          </p>
+
+          <!-- Active Tap-to-Sync Guide Box -->
+          <div id="tapSyncBox" class="hidden mt-4 p-4 rounded-xl bg-[#1E2430] border border-[#F5C77E]/40">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span id="tapSyncCurrent" class="font-bold text-[#F5C77E]">Sedang di Scene 1</span>
+              <button id="btnCancelSync" class="text-[#F88379] hover:underline">Batalkan</button>
+            </div>
+            <p class="text-xs text-[#94A3B8] mb-1">Tekan <strong class="text-white">SPASI</strong> tepat saat masuk kalimat berikutnya:</p>
+            <div id="tapSyncNextText" class="text-sm font-medium text-white bg-[#12151C] p-3 rounded-lg border border-white/10 mb-3">
+              "Kok nggak dipenjara? Hukum tajam ke bawah!"
+            </div>
+            <button id="btnTapMark" class="w-full py-2.5 rounded-xl bg-[#67D5E8] hover:bg-[#52c6db] text-[#0B0E14] font-bold text-sm transition active:scale-98">
+              Tandai Pindah Scene (Spasi)
+            </button>
+          </div>
+        </section>
+
+        <!-- CARD 3: Visual & BGM -->
+        <section class="bg-[#141821] border border-white/10 rounded-2xl p-4 sm:p-5">
+          <h2 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2 mb-4">
+            <span class="w-6 h-6 rounded-lg bg-[#67D5E8]/15 text-[#67D5E8] flex items-center justify-center text-xs font-bold">3</span>
+            Visual & BGM (Auto-Ducking)
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <!-- Subtitle Toggle -->
+            <label class="flex items-center justify-between p-3 rounded-xl bg-[#1E2430] border border-white/10 cursor-pointer">
+              <div>
+                <div class="text-xs font-semibold text-white">Subtitle Konvensional</div>
+                <div class="text-[11px] text-[#94A3B8]">Pill 1–2 baris (73%–82%)</div>
+              </div>
+              <input id="toggleSubtitle" type="checkbox" checked class="w-4 h-4 accent-[#67D5E8] rounded" />
+            </label>
+
+            <!-- Safe Zone Toggle -->
+            <label class="flex items-center justify-between p-3 rounded-xl bg-[#1E2430] border border-white/10 cursor-pointer">
+              <div>
+                <div class="text-xs font-semibold text-white">Safe Zone Guide</div>
+                <div class="text-[11px] text-[#94A3B8]">TikTok / Reels / Shorts</div>
+              </div>
+              <input id="toggleSafeZone" type="checkbox" class="w-4 h-4 accent-[#67D5E8] rounded" />
+            </label>
+          </div>
+
+          <!-- BGM Upload & Auto-Ducking -->
+          <div class="p-3.5 rounded-xl bg-[#1E2430] border border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <label for="bgmInput" class="px-3 py-1.5 rounded-lg bg-[#141821] hover:bg-white/10 border border-white/10 text-xs font-medium text-white cursor-pointer transition">
+                  + Upload BGM (Opsional)
+                </label>
+                <input id="bgmInput" type="file" accept="audio/*" class="hidden" />
+                <span id="bgmName" class="text-xs text-[#94A3B8] truncate max-w-[160px]">Tidak ada BGM</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <span id="duckDot" class="w-2 h-2 rounded-full bg-[#94A3B8]"></span>
+                <span id="duckStatus" class="text-[#94A3B8]">Auto-Ducking: Standby</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-[#94A3B8] shrink-0">Volume BGM</span>
+              <input id="bgmVolSlider" type="range" min="0" max="1" step="0.01" value="0.28" class="flex-1" />
+              <span id="bgmVolLabel" class="text-xs font-mono text-white w-9 text-right">28%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 4: Export Full HD -->
+        <section class="bg-[#141821] border border-white/10 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-[#F88379]/15 text-[#F88379] flex items-center justify-center text-xs font-bold">4</span>
+                Export Full HD (Atomic Sync-Start)
+              </h2>
+              <p class="text-xs text-[#94A3B8] mt-1">1080×1920 • 30 FPS • 8 Mbps • Tanpa Watermark</p>
+            </div>
+            <button id="btnRecord" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#F88379] to-[#F5C77E] hover:opacity-95 text-[#0B0E14] font-display font-extrabold text-sm shadow-lg transition active:scale-95 flex items-center gap-2">
+              <span id="recDot" class="w-2.5 h-2.5 rounded-full bg-[#0B0E14]"></span>
+              <span id="btnRecordLabel">Record & Export MP4</span>
+            </button>
+          </div>
+
+          <!-- Export Result Area -->
+          <div id="exportResult" class="hidden mt-4 p-4 rounded-xl bg-[#1E2430] border border-[#67D5E8]/40">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-white">Render Selesai!</div>
+                <div id="exportMeta" class="text-xs text-[#94A3B8]">Format siap diunduh.</div>
+              </div>
+              <a id="btnDownload" href="#" download="edu-motion-narkotika.mp4" class="px-4 py-2 rounded-xl bg-[#67D5E8] hover:bg-[#52c6db] text-[#0B0E14] font-bold text-xs sm:text-sm transition">
+                Download Video
+              </a>
+            </div>
+            <!-- FFmpeg helper if WebM -->
+            <div id="ffmpegBox" class="hidden mt-3 pt-3 border-t border-white/10">
+              <p class="text-[11px] text-[#F5C77E] mb-1.5">Browser merekam dalam format WebM. Konversi cepat ke MP4 (H.264/AAC) dengan FFmpeg:</p>
+              <div class="flex items-center gap-2">
+                <code id="ffmpegCmd" class="flex-1 text-[11px] font-mono bg-[#0B0E14] text-[#67D5E8] px-3 py-2 rounded-lg border border-white/10 overflow-x-auto whitespace-nowrap">ffmpeg -i video.webm -c:v libx264 -c:a aac output.mp4</code>
+                <button id="btnCopyFfmpeg" class="px-3 py-2 rounded-lg bg-[#141821] hover:bg-white/10 border border-white/10 text-xs font-semibold text-white shrink-0">Copy</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 5: Panel Quick-Sync (Collapsible) -->
+        <section class="bg-[#141821] border border-white/10 rounded-2xl overflow-hidden">
+          <button id="btnToggleQuickSync" class="w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+            <h2 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-white/10 text-white flex items-center justify-center text-xs font-bold">5</span>
+              Panel Quick-Sync (Editor 14 Scene)
+            </h2>
+            <svg id="quickSyncChevron" class="w-5 h-5 text-[#94A3B8] transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="quickSyncBody" class="hidden px-4 sm:px-5 pb-5 border-t border-white/10">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-xs text-[#94A3B8]">Edit headline, subtitle, atau timestamp manual:</span>
+              <button id="btnResetTiming" class="px-3 py-1.5 rounded-lg bg-[#1E2430] hover:bg-[#F88379]/20 text-[#F88379] border border-[#F88379]/30 text-xs font-semibold transition">
+                Reset ke Timing Awal
+              </button>
+            </div>
+            <div id="quickSyncList" class="flex flex-col gap-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </section>
+
       </div>
     </div>
-
-    <!-- Progress -->
-    <div class="progress-wrap">
-      <div class="time-row">
-        <span id="timeNow">00:00.0</span>
-        <span id="sceneLabel">Scene 1 / 6</span>
-        <span id="timeTotal">00:20.0</span>
-      </div>
-      <div class="progress-bar" id="progressBar" title="Klik untuk lompat waktu">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-    </div>
-
-    <!-- Playback Buttons -->
-    <div class="btn-row">
-      <button class="btn-primary" id="btnPlay">▶ Play</button>
-      <button class="btn-secondary" id="btnPause" disabled>⏸ Pause</button>
-      <button class="btn-secondary" id="btnRestart">↺ Restart</button>
-    </div>
-
-    <!-- Record & Export MP4 -->
-    <button class="btn-record" id="btnRecord">⏺ Record & Export MP4</button>
-
-    <!-- Recording Status -->
-    <div class="rec-panel" id="recPanel">
-      <div class="rec-head">
-        <span id="recText">Merekam... 0d / 20d</span>
-        <button class="btn-secondary" id="btnCancelRec" style="padding:5px 10px; font-size:12px;">Batal</button>
-      </div>
-      <div class="progress-bar" style="height:8px; cursor:default;">
-        <div class="progress-fill" id="recFill" style="background:linear-gradient(90deg,#ef4444,#f59e0b);"></div>
-      </div>
-      <div class="rec-note">⚠ Biarkan tab ini tetap terbuka dan di depan sampai proses rekaman selesai.</div>
-    </div>
-
-    <!-- Download Result -->
-    <div class="export-box" id="exportBox">
-      <div class="export-msg" id="exportMsg">Video berhasil direkam!</div>
-      <a class="btn-link btn-download" id="downloadLink" download="bbu-lite-rehabilitasi-narkotika.mp4">⬇ Download MP4</a>
-      <div class="convert-tip" id="convertTip" style="display:none;"></div>
-    </div>
-
-    <div class="status-line" id="statusLine">Siap diputar. Tekan Play untuk pratinjau atau Record & Export MP4 untuk mengunduh.</div>
   </div>
-</div>
 
-<audio id="voiceEl" preload="auto" crossorigin="anonymous"></audio>
+  <!-- Hidden HTML5 Audio Elements -->
+  <audio id="voiceEl" crossorigin="anonymous" preload="auto"></audio>
+  <audio id="bgmEl" crossorigin="anonymous" loop preload="auto"></audio>
 
-<script>
-(() => {
-  'use strict';
+  <script>
+    /* =========================================================================
+       EDU-MOTION STUDIO v3 — ZERO-FREEZE & STRICT SYNC
+       Single-File Architecture:
+       1. Locked Palette & Design Tokens
+       2. Default Timeline (14 Scenes, 85.5s, Zero Gaps)
+       3. Offscreen Canvas Background Cache (bgCache)
+       4. Easing & Typography Utilities
+       5. 7 Modular Templates (TEMPLATES)
+       6. Web Audio API (Master Clock, Auto-Stretch, Auto-Ducking, Procedural SFX)
+       7. Render Loop, Tap-to-Sync, Quick-Sync UI & Atomic Sync-Start Recorder
+       ========================================================================= */
 
-  const W = 720, H = 1280;
-  const canvas = document.getElementById('stage');
-  const ctx = canvas.getContext('2d');
-  const voiceEl = document.getElementById('voiceEl');
+    // --- 1. DESIGN TOKENS (LOCKED DEEP SLATE EDITORIAL / FORENSIK) ---
+    const PALETTE = {
+      bgTop: '#12151C',
+      bgBottom: '#171D28',
+      surface: '#1E2430',
+      border: 'rgba(241, 245, 249, 0.10)',
+      textPrimary: '#F1F5F9',
+      textSecondary: '#94A3B8',
+      coral: '#F88379',
+      cyan: '#67D5E8',
+      amber: '#F5C77E',
+    };
 
-  const btnPlay = document.getElementById('btnPlay');
-  const btnPause = document.getElementById('btnPause');
-  const btnRestart = document.getElementById('btnRestart');
-  const btnRecord = document.getElementById('btnRecord');
-  const btnCancelRec = document.getElementById('btnCancelRec');
-  const audioFile = document.getElementById('audioFile');
-  const audioBox = document.getElementById('audioBox');
-  const audioStatus = document.getElementById('audioStatus');
-  const progressBar = document.getElementById('progressBar');
-  const progressFill = document.getElementById('progressFill');
-  const timeNow = document.getElementById('timeNow');
-  const timeTotal = document.getElementById('timeTotal');
-  const sceneLabel = document.getElementById('sceneLabel');
-  const statusLine = document.getElementById('statusLine');
-  const recPanel = document.getElementById('recPanel');
-  const recText = document.getElementById('recText');
-  const recFill = document.getElementById('recFill');
-  const exportBox = document.getElementById('exportBox');
-  const exportMsg = document.getElementById('exportMsg');
-  const downloadLink = document.getElementById('downloadLink');
-  const convertTip = document.getElementById('convertTip');
+    const W = 1080;
+    const H = 1920;
 
-  // --- Utilities ---
-  const clamp01 = v => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0));
-  const lerp = (a, b, t) => a + (b - a) * clamp01(t);
-  const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
-  const easeInOutCubic = t => {
-    t = clamp01(t);
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  };
-  const easeOutBack = t => {
-    t = clamp01(t);
-    const c1 = 1.70158, c3 = c1 + 1;
-    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-  };
-  const fmtTime = s => {
-    const sec = Math.max(0, Number.isFinite(s) ? s : 0);
-    return `00:${sec < 10 ? '0' : ''}${sec.toFixed(1)}`;
-  };
+    // --- 2. DEFAULT TIMELINE ARRAY (14 SCENES, TOTAL 85.50s, NO GAPS) ---
+    function createDefaultTimeline() {
+      return [
+        {
+          start: 0.00, end: 4.40, template: 'FlatHumanScene',
+          badge: 'OPINI PUBLIK', title: 'ARTIS NARKOBA', highlight: 'CUMA REHAB?',
+          accent: '#F88379', variant: 'public_outrage',
+          subs: [{ s: 0.00, e: 4.40, t: 'Tiap kali ada artis ketangkap narkoba lalu cuma direhabilitasi, publik langsung marah.' }]
+        },
+        {
+          start: 4.40, end: 7.80, template: 'KineticTypo',
+          badge: 'PERTANYAAN KLASIK',
+          lines: ['KOK NGGAK', 'DIPENJARA?', 'HUKUM TAJAM', 'KE BAWAH?'],
+          accent: '#F88379',
+          subs: [{ s: 4.40, e: 7.80, t: 'Kok nggak dipenjara? Hukum tajam ke bawah!' }]
+        },
+        {
+          start: 7.80, end: 14.50, template: 'IconFocus',
+          badge: 'FAKTA HUKUM & FORENSIK', title: 'BUKAN JALAN PINTAS',
+          desc: 'Rehabilitasi bukan cara kabur dari hukuman.',
+          icon: 'scales_forensic', accent: '#67D5E8',
+          subs: [
+            { s: 7.80, e: 9.20, t: 'Tunggu dulu.' },
+            { s: 9.20, e: 14.50, t: 'Secara hukum dan forensik, rehabilitasi itu bukan jalan pintas buat kabur dari hukuman.' }
+          ]
+        },
+        {
+          start: 14.50, end: 22.00, template: 'ComparisonSplit',
+          badge: 'UU NO. 35 TAHUN 2009', title: 'DUA PERAN BERBEDA',
+          left: { label: 'PENGEDAR', sub: 'Pelaku Jaringan & Distribusi', color: '#F88379' },
+          right: { label: 'PENYALAHGUNA', sub: 'Pecandu & Korban Narkotika', color: '#67D5E8' },
+          accent: '#67D5E8',
+          subs: [
+            { s: 14.50, e: 19.00, t: 'Undang-Undang Nomor 35 Tahun 2009 tentang Narkotika memisahkan tegas dua peran:' },
+            { s: 19.00, e: 22.00, t: 'pengedar dan penyalahguna.' }
+          ]
+        },
+        {
+          start: 22.00, end: 27.20, template: 'StatHighlight',
+          badge: 'PIDANA PENGEDAR', valueText: '4 THN – MATI', targetNum: 4,
+          unit: 'TAHUN MINIMAL', sublabel: 'Hingga Pidana Penjara Seumur Hidup / Hukuman Mati',
+          barRatio: 0.95, accent: '#F88379',
+          subs: [{ s: 22.00, e: 27.20, t: 'Pengedar dijerat pidana penjara berat, mulai dari 4 tahun hingga hukuman mati.' }]
+        },
+        {
+          start: 27.20, end: 36.80, template: 'DiagramFlow',
+          badge: 'PASAL 54 & PASAL 127 (3)', title: 'WAJIB REHABILITASI',
+          steps: ['Pecandu & Korban Penyalahgunaan', 'Rehabilitasi Medis (Pemulihan Fisik)', 'Rehabilitasi Sosial (Pemulihan Perilaku)'],
+          accent: '#67D5E8',
+          subs: [
+            { s: 27.20, e: 31.80, t: 'Sebaliknya, Pasal 54 dan Pasal 127 ayat 3 menegaskan:' },
+            { s: 31.80, e: 36.80, t: 'pecandu dan korban penyalahgunaan wajib menjalani rehabilitasi medis dan sosial.' }
+          ]
+        },
+        {
+          start: 36.80, end: 43.20, template: 'IconFocus',
+          badge: 'PASAL 103 AYAT 2', title: 'DIHITUNG MASA HUKUMAN',
+          desc: 'Masa rehabilitasi tercatat sah sebagai masa menjalani pidana.',
+          icon: 'gavel_calendar', accent: '#F5C77E',
+          subs: [{ s: 36.80, e: 43.20, t: 'Bahkan, menurut Pasal 103 ayat 2, masa rehabilitasi itu sendiri dihitung sebagai masa menjalani hukuman.' }]
+        },
+        {
+          start: 43.20, end: 51.00, template: 'KineticTypo',
+          badge: 'SEMA NO. 4 TAHUN 2010',
+          lines: ['TIDAK BISA', 'ASAL REHAB.', 'SYARAT FORENSIK', 'SANGAT KETAT.'],
+          accent: '#F5C77E',
+          subs: [
+            { s: 43.20, e: 46.50, t: 'Tapi, tidak semua orang bisa asal minta rehab.' },
+            { s: 46.50, e: 51.00, t: 'Berdasarkan SEMA Nomor 4 Tahun 2010, ada syarat forensik yang ketat.' }
+          ]
+        },
+        {
+          start: 51.00, end: 57.50, template: 'StatHighlight',
+          badge: 'BATAS BARANG BUKTI', valueText: '≤ 1 GRAM', targetNum: 1,
+          unit: 'MAKS. SABU / 1 HARI', sublabel: 'Tidak boleh melebihi batas pemakaian 1 hari saat tertangkap',
+          barRatio: 0.28, accent: '#F5C77E',
+          subs: [{ s: 51.00, e: 57.50, t: 'Barang bukti saat tertangkap tidak boleh melebihi batas pakai satu hari, misalnya sabu maksimal 1 gram.' }]
+        },
+        {
+          start: 57.50, end: 66.20, template: 'DiagramFlow',
+          badge: 'VERIFIKASI FORENSIK', title: '3 SYARAT WAJIB',
+          steps: ['1. Uji Laboratorium Forensik Positif', '2. Asesmen Medis Dokter Jiwa', '3. Tidak Terlibat Jaringan Peredaran Gelap'],
+          accent: '#67D5E8',
+          subs: [
+            { s: 57.50, e: 61.50, t: 'Hasil uji laboratorium forensik wajib positif, ada asesmen dokter jiwa,' },
+            { s: 61.50, e: 66.20, t: 'dan yang terpenting tidak terbukti terlibat jaringan peredaran gelap.' }
+          ]
+        },
+        {
+          start: 66.20, end: 71.40, template: 'IconFocus',
+          badge: 'PERSPEKTIF MEDIS', title: 'GANGGUAN OTAK KRONIS',
+          desc: 'Adiksi mengubah sirkuit saraf & kontrol impuls secara klinis.',
+          icon: 'brain_neural', accent: '#67D5E8',
+          subs: [{ s: 66.20, e: 71.40, t: 'Kenapa harus direhab? Karena secara medis, adiksi adalah gangguan otak kronis.' }]
+        },
+        {
+          start: 71.40, end: 77.80, template: 'DiagramFlow',
+          badge: 'EFEK TANPA PEMULIHAN', title: 'SIKLUS BERULANG',
+          steps: ['Penjara Murni Tanpa Pemulihan', 'Rantai Permintaan Tidak Terputus', 'Risiko Tinggi Pengulangan Kasus'],
+          accent: '#F88379',
+          subs: [{ s: 71.40, e: 77.80, t: 'Memenjarakan pengguna murni tanpa pemulihan tidak memutus rantai permintaan, malah memicu pengulangan kasus.' }]
+        },
+        {
+          start: 77.80, end: 82.50, template: 'ComparisonSplit',
+          badge: 'INTI HUKUM NARKOTIKA', title: 'PERBEDAAN PENANGANAN',
+          left: { label: 'PENJAHAT JARINGAN', sub: 'Pidana Penjara Berat', color: '#F88379' },
+          right: { label: 'PASIEN ADIKSI', sub: 'Pemulihan & Rehabilitasi', color: '#67D5E8' },
+          accent: '#67D5E8',
+          subs: [{ s: 77.80, e: 82.50, t: 'Jadi, hukum membedakan mana penjahat jaringan dan mana pasien adiksi.' }]
+        },
+        {
+          start: 82.50, end: 85.50, template: 'CTASlide',
+          badge: 'EDUKASI HUKUM & FORENSIK',
+          title: 'Like dan share video ini ke teman-teman kalian.',
+          accent: '#67D5E8',
+          subs: [{ s: 82.50, e: 85.50, t: 'Like dan share video ini ke teman-teman kalian.' }]
+        }
+      ];
+    }
 
-  // --- Playback / Master Clock State ---
-  let hasVoice = false;
-  let totalDuration = 20.0; // updated from loaded audio metadata
-  let isPlaying = false;
-  let isRecording = false;
-  let demoTime = 0;
-  let lastFrameMs = 0;
-  let rafId = null;
-  let mediaRecorder = null;
-  let recChunks = [];
-  let recCancelled = false;
-  let lastObjectUrl = null;
-  let firedCues = new Set();
+    let TIMELINE = createDefaultTimeline();
 
-  // --- Web Audio API Graph (Clean, No Raw Sustained Oscillators) ---
-  let AC = null, master = null, limiter = null, recDest = null;
-  let busVoice = null, busSfx = null, busMusic = null;
-  let voiceSourceNode = null, noiseBuf = null;
-  let musicNextNoteIdx = 0;
+    // --- APPLICATION STATE ---
+    const state = {
+      isPlaying: false,
+      isRecording: false,
+      hasVO: false,
+      hasBGM: false,
+      bgmVolume: 0.28,
+      showSubtitle: true,
+      showSafeZone: false,
+      virtualTime: 0,
+      lastFrameTs: 0,
+      lastSceneIdx: -1,
+      lastDomUpdateTs: 0,
+      tapSyncActive: false,
+      tapSyncIdx: 0,
+      sfxTriggered: new Set(),
+    };
 
-  function initAudioGraph() {
-    if (AC) return;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    AC = new AudioCtx();
-    master = AC.createGain();
-    master.gain.value = 0.92;
+    // --- DOM REFERENCES ---
+    const canvas = document.getElementById('renderCanvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const voiceEl = document.getElementById('voiceEl');
+    const bgmEl = document.getElementById('bgmEl');
 
-    limiter = AC.createDynamicsCompressor();
-    limiter.threshold.value = -6;
-    limiter.ratio.value = 12;
-    limiter.attack.value = 0.003;
-    limiter.release.value = 0.25;
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const iconPlay = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const btnRestart = document.getElementById('btnRestart');
+    const seekSlider = document.getElementById('seekSlider');
+    const timeCurrent = document.getElementById('timeCurrent');
+    const timeTotal = document.getElementById('timeTotal');
+    const clockModeLabel = document.getElementById('clockModeLabel');
+    const stageSceneBadge = document.getElementById('stageSceneBadge');
 
-    recDest = AC.createMediaStreamDestination();
-    master.connect(limiter);
-    limiter.connect(AC.destination);
-    limiter.connect(recDest);
+    const voInput = document.getElementById('voInput');
+    const voStatusBadge = document.getElementById('voStatusBadge');
+    const voFileInfo = document.getElementById('voFileInfo');
+    const bgmInput = document.getElementById('bgmInput');
+    const bgmName = document.getElementById('bgmName');
+    const bgmVolSlider = document.getElementById('bgmVolSlider');
+    const bgmVolLabel = document.getElementById('bgmVolLabel');
+    const duckDot = document.getElementById('duckDot');
+    const duckStatus = document.getElementById('duckStatus');
 
-    // Headroom: voice ~ -3dB (0.71), SFX ~ -16dB (0.16), music ~ -22dB (0.08, ducked when voice plays)
-    busVoice = AC.createGain();
-    busVoice.gain.value = 0.78;
-    busVoice.connect(master);
+    const toggleSubtitle = document.getElementById('toggleSubtitle');
+    const toggleSafeZone = document.getElementById('toggleSafeZone');
 
-    busSfx = AC.createGain();
-    busSfx.gain.value = 0.16;
-    busSfx.connect(master);
+    const btnTapSync = document.getElementById('btnTapSync');
+    const tapSyncBox = document.getElementById('tapSyncBox');
+    const tapSyncCurrent = document.getElementById('tapSyncCurrent');
+    const tapSyncNextText = document.getElementById('tapSyncNextText');
+    const btnTapMark = document.getElementById('btnTapMark');
+    const btnCancelSync = document.getElementById('btnCancelSync');
 
-    busMusic = AC.createGain();
-    busMusic.gain.value = 0.055;
-    busMusic.connect(master);
+    const btnRecord = document.getElementById('btnRecord');
+    const btnRecordLabel = document.getElementById('btnRecordLabel');
+    const recordingBanner = document.getElementById('recordingBanner');
+    const exportResult = document.getElementById('exportResult');
+    const exportMeta = document.getElementById('exportMeta');
+    const btnDownload = document.getElementById('btnDownload');
+    const ffmpegBox = document.getElementById('ffmpegBox');
+    const ffmpegCmd = document.getElementById('ffmpegCmd');
+    const btnCopyFfmpeg = document.getElementById('btnCopyFfmpeg');
 
-    // Pre-generate 2s white noise buffer for filtered SFX
-    noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
-    const data = noiseBuf.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const btnToggleQuickSync = document.getElementById('btnToggleQuickSync');
+    const quickSyncBody = document.getElementById('quickSyncBody');
+    const quickSyncChevron = document.getElementById('quickSyncChevron');
+    const quickSyncList = document.getElementById('quickSyncList');
+    const btnResetTiming = document.getElementById('btnResetTiming');
 
-    // Connect HTMLAudioElement once
-    voiceSourceNode = AC.createMediaElementSource(voiceEl);
-    voiceSourceNode.connect(busVoice);
-  }
+    // --- 3. OFFSCREEN CANVAS BACKGROUND CACHE (ZERO-FREEZE) ---
+    const bgCache = document.createElement('canvas');
+    bgCache.width = W;
+    bgCache.height = H;
 
-  // Enveloped filtered-noise SFX (no raw sustained oscillators)
-  function sfxWhoosh(when) {
-    if (!AC) return;
-    const t = Math.max(AC.currentTime + 0.01, when);
-    const src = AC.createBufferSource();
-    src.buffer = noiseBuf;
-    const bp = AC.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.Q.value = 1.4;
-    bp.frequency.setValueAtTime(450, t);
-    bp.frequency.exponentialRampToValueAtTime(2800, t + 0.14);
-    bp.frequency.exponentialRampToValueAtTime(650, t + 0.30);
-    const g = AC.createGain();
-    g.gain.setValueAtTime(0.001, t);
-    g.gain.exponentialRampToValueAtTime(0.85, t + 0.12);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-    src.connect(bp).connect(g).connect(busSfx);
-    src.start(t);
-    src.stop(t + 0.35);
-    src.onended = () => { src.disconnect(); bp.disconnect(); g.disconnect(); };
-  }
+    function buildBackgroundCache() {
+      const bctx = bgCache.getContext('2d');
 
-  function sfxThump(when, strength = 1.0) {
-    if (!AC) return;
-    const t = Math.max(AC.currentTime + 0.01, when);
-    // Low short pitch-drop thump with strict short envelope
-    const osc = AC.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(145, t);
-    osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
-    const og = AC.createGain();
-    og.gain.setValueAtTime(0.001, t);
-    og.gain.exponentialRampToValueAtTime(0.9 * strength, t + 0.01);
-    og.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-    osc.connect(og).connect(busSfx);
-    osc.start(t);
-    osc.stop(t + 0.20);
-    osc.onended = () => { osc.disconnect(); og.disconnect(); };
+      // Deep Slate Gradient
+      const grad = bctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, PALETTE.bgTop);
+      grad.addColorStop(1, PALETTE.bgBottom);
+      bctx.fillStyle = grad;
+      bctx.fillRect(0, 0, W, H);
 
-    // Soft filtered noise transient
-    const src = AC.createBufferSource();
-    src.buffer = noiseBuf;
-    const lp = AC.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(900, t);
-    const ng = AC.createGain();
-    ng.gain.setValueAtTime(0.001, t);
-    ng.gain.exponentialRampToValueAtTime(0.45 * strength, t + 0.008);
-    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-    src.connect(lp).connect(ng).connect(busSfx);
-    src.start(t);
-    src.stop(t + 0.14);
-    src.onended = () => { src.disconnect(); lp.disconnect(); ng.disconnect(); };
-  }
-
-  function sfxPop(when, freq = 660) {
-    if (!AC) return;
-    const t = Math.max(AC.currentTime + 0.01, when);
-    const osc = AC.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq * 0.72, t);
-    osc.frequency.exponentialRampToValueAtTime(freq, t + 0.045);
-    const g = AC.createGain();
-    g.gain.setValueAtTime(0.001, t);
-    g.gain.exponentialRampToValueAtTime(0.42, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-    osc.connect(g).connect(busSfx);
-    osc.start(t);
-    osc.stop(t + 0.11);
-    osc.onended = () => { osc.disconnect(); g.disconnect(); };
-  }
-
-  function sfxStep(when) {
-    if (!AC) return;
-    const t = Math.max(AC.currentTime + 0.01, when);
-    const src = AC.createBufferSource();
-    src.buffer = noiseBuf;
-    const lp = AC.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(420, t);
-    const g = AC.createGain();
-    g.gain.setValueAtTime(0.001, t);
-    g.gain.exponentialRampToValueAtTime(0.55, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
-    src.connect(lp).connect(g).connect(busSfx);
-    src.start(t);
-    src.stop(t + 0.09);
-    src.onended = () => { src.disconnect(); lp.disconnect(); g.disconnect(); };
-  }
-
-  // Gentle enveloped plucked background pulse (no sustained drone, auto-ducked)
-  const musicNotes = [220, 261.63, 329.63, 293.66, 220, 261.63, 392.00, 329.63];
-  function triggerSoftMusicNote(tSec) {
-    if (!AC || !isPlaying) return;
-    const step = Math.floor(tSec / 1.25);
-    if (step < musicNextNoteIdx) return;
-    musicNextNoteIdx = step + 1;
-    // Fade in 1s, fade out 1s
-    let envScale = 1;
-    if (tSec < 1.0) envScale = clamp01(tSec / 1.0);
-    else if (tSec > totalDuration - 1.2) envScale = clamp01((totalDuration - tSec) / 1.2);
-    if (envScale <= 0.02) return;
-
-    // Ducking when voice-over is loaded (~ -8 dB quieter)
-    const duck = hasVoice ? 0.42 : 0.78;
-    const now = AC.currentTime + 0.01;
-    const freq = musicNotes[step % musicNotes.length];
-    const osc = AC.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-    const lp = AC.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(620, now);
-    const g = AC.createGain();
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.exponentialRampToValueAtTime(0.5 * envScale * duck, now + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-    osc.connect(lp).connect(g).connect(busMusic);
-    osc.start(now);
-    osc.stop(now + 0.60);
-    osc.onended = () => { osc.disconnect(); lp.disconnect(); g.disconnect(); };
-  }
-
-  // --- Offscreen Cached Painterly Backdrops (Heavy Layer Caching) ---
-  const bgCache = {};
-  function makeOffscreen(w, h, drawFn) {
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    drawFn(c.getContext('2d'), w, h);
-    return c;
-  }
-
-  function buildCaches() {
-    // Oversized canvases (840x1420) so camera pan/zoom never shows gaps
-    const OW = 860, OH = 1440;
-
-    // Scene 1 Back: Night red-carpet press sky with soft spotlights
-    bgCache.s1 = makeOffscreen(OW, OH, (g, w, h) => {
-      const grad = g.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#0a0f24');
-      grad.addColorStop(0.55, '#1b1638');
-      grad.addColorStop(1, '#2d1836');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, w, h);
-      // Warm/cool bokeh glow
-      [[180, 260, 220, 'rgba(96,165,250,0.18)'], [660, 340, 260, 'rgba(244,114,182,0.16)'], [430, 560, 300, 'rgba(251,191,36,0.10)']].forEach(([x, y, r, col]) => {
-        const rg = g.createRadialGradient(x, y, 10, x, y, r);
-        rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = rg; g.fillRect(0, 0, w, h);
-      });
-    });
-
-    // Scene 2 Back: Warm mahogany courtroom with golden window light
-    bgCache.s2 = makeOffscreen(OW, OH, (g, w, h) => {
-      const grad = g.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#2a1810');
-      grad.addColorStop(0.5, '#462617');
-      grad.addColorStop(1, '#1d100a');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, w, h);
-      // Tall wood panels
-      g.strokeStyle = 'rgba(255,210,150,0.08)';
-      g.lineWidth = 4;
-      for (let x = 70; x < w; x += 120) {
-        g.strokeRect(x, 120, 90, 760);
+      // Subtle Editorial Grid
+      bctx.strokeStyle = 'rgba(241, 245, 249, 0.03)';
+      bctx.lineWidth = 1;
+      const step = 60;
+      bctx.beginPath();
+      for (let x = 0; x <= W; x += step) {
+        bctx.moveTo(x, 0);
+        bctx.lineTo(x, H);
       }
-      // Golden god rays
-      const rg = g.createRadialGradient(640, 180, 20, 480, 520, 620);
-      rg.addColorStop(0, 'rgba(254,240,138,0.28)');
-      rg.addColorStop(0.6, 'rgba(245,158,11,0.10)');
-      rg.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = rg;
-      g.fillRect(0, 0, w, h);
-    });
+      for (let y = 0; y <= H; y += step) {
+        bctx.moveTo(0, y);
+        bctx.lineTo(W, y);
+      }
+      bctx.stroke();
 
-    // Scene 3 Back: Split contrast (Cool left vs Warm-Teal right)
-    bgCache.s3 = makeOffscreen(OW, OH, (g, w, h) => {
-      const gl = g.createLinearGradient(0, 0, 0, h);
-      gl.addColorStop(0, '#111827'); gl.addColorStop(0.6, '#1e293b'); gl.addColorStop(1, '#2b141a');
-      g.fillStyle = gl; g.fillRect(0, 0, w / 2, h);
-
-      const gr = g.createLinearGradient(0, 0, 0, h);
-      gr.addColorStop(0, '#0f2933'); gr.addColorStop(0.6, '#134e4a'); gr.addColorStop(1, '#1f3a34');
-      g.fillStyle = gr; g.fillRect(w / 2, 0, w / 2, h);
-
-      const midGlow = g.createLinearGradient(w / 2 - 40, 0, w / 2 + 40, 0);
-      midGlow.addColorStop(0, 'rgba(255,255,255,0)');
-      midGlow.addColorStop(0.5, 'rgba(251,191,36,0.35)');
-      midGlow.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = midGlow; g.fillRect(w / 2 - 40, 0, 80, h);
-    });
-
-    // Scene 4 Back: Cool dramatic prison corridor
-    bgCache.s4 = makeOffscreen(OW, OH, (g, w, h) => {
-      const grad = g.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#0b1220');
-      grad.addColorStop(0.5, '#1e293b');
-      grad.addColorStop(1, '#0f172a');
-      g.fillStyle = grad; g.fillRect(0, 0, w, h);
-      // Brick texture hints
-      g.strokeStyle = 'rgba(148,163,184,0.08)';
-      g.lineWidth = 2;
-      for (let y = 120; y < 960; y += 54) {
-        g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
-        const off = ((y / 54) % 2) * 45;
-        for (let x = off; x < w; x += 90) {
-          g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 54); g.stroke();
+      // Subtle Dot Matrix on intersections
+      bctx.fillStyle = 'rgba(241, 245, 249, 0.06)';
+      for (let x = 0; x <= W; x += step) {
+        for (let y = 0; y <= H; y += step) {
+          bctx.fillRect(x - 1, y - 1, 2, 2);
         }
       }
-      // Overhead cold spotlight
-      const sp = g.createRadialGradient(w / 2, 180, 20, w / 2, 460, 480);
-      sp.addColorStop(0, 'rgba(186,230,253,0.26)');
-      sp.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = sp; g.fillRect(0, 0, w, h);
-    });
 
-    // Scene 5 Back: Bright warm rehab clinic morning
-    bgCache.s5 = makeOffscreen(OW, OH, (g, w, h) => {
-      const grad = g.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#d1fae5');
-      grad.addColorStop(0.45, '#ecfeff');
-      grad.addColorStop(1, '#cbd5e1');
-      g.fillStyle = grad; g.fillRect(0, 0, w, h);
-      // Warm sunlight glow
-      const sun = g.createRadialGradient(640, 210, 30, 520, 360, 560);
-      sun.addColorStop(0, 'rgba(254,240,138,0.65)');
-      sun.addColorStop(0.5, 'rgba(167,243,208,0.25)');
-      sun.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = sun; g.fillRect(0, 0, w, h);
-    });
+      // Subtle Ambient Top Glow
+      const topGlow = bctx.createRadialGradient(W * 0.5, H * 0.15, 20, W * 0.5, H * 0.15, 700);
+      topGlow.addColorStop(0, 'rgba(103, 213, 232, 0.06)');
+      topGlow.addColorStop(1, 'rgba(103, 213, 232, 0)');
+      bctx.fillStyle = topGlow;
+      bctx.fillRect(0, 0, W, H);
 
-    // Scene 6 Back: Golden sunrise breaking twilight
-    bgCache.s6 = makeOffscreen(OW, OH, (g, w, h) => {
-      const grad = g.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#1e1b4b');
-      grad.addColorStop(0.42, '#7c2d12');
-      grad.addColorStop(0.72, '#f59e0b');
-      grad.addColorStop(1, '#451a03');
-      g.fillStyle = grad; g.fillRect(0, 0, w, h);
-      const sun = g.createRadialGradient(w / 2, 620, 20, w / 2, 620, 520);
-      sun.addColorStop(0, 'rgba(254,249,195,0.65)');
-      sun.addColorStop(0.5, 'rgba(251,146,60,0.28)');
-      sun.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = sun; g.fillRect(0, 0, w, h);
-    });
-  }
-  buildCaches();
+      // Editorial Radial Vignette
+      const vig = bctx.createRadialGradient(W / 2, H / 2, W * 0.35, W / 2, H / 2, H * 0.72);
+      vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      vig.addColorStop(1, 'rgba(6, 8, 12, 0.55)');
+      bctx.fillStyle = vig;
+      bctx.fillRect(0, 0, W, H);
+    }
 
-  // --- Atmospheric Particles ---
-  const particles = Array.from({ length: 28 }, (_, i) => ({
-    x: (i * 97) % W,
-    y: (i * 151) % H,
-    r: 2 + (i % 4) * 1.4,
-    speed: 14 + (i % 5) * 9,
-    phase: i * 0.7
-  }));
+    buildBackgroundCache();
 
-  function drawAtmosphere(c, t, color, rise = false) {
-    c.save();
-    c.fillStyle = color;
-    for (const p of particles) {
-      const px = (p.x + Math.sin(t * 0.8 + p.phase) * 24 + W) % W;
-      const py = rise
-        ? (H - ((p.y + t * p.speed * 2.2) % H))
-        : ((p.y + t * p.speed * 0.6) % H);
-      c.globalAlpha = 0.25 + 0.35 * Math.sin(t * 2 + p.phase);
+    // --- 4. EASING & DRAWING UTILITIES ---
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function easeOutExpo(t) {
+      t = clamp(t);
+      return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+
+    function easeOutBack(t) {
+      t = clamp(t);
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    function easeInOutCubic(t) {
+      t = clamp(t);
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
       c.beginPath();
-      c.arc(px, py, p.r, 0, Math.PI * 2);
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function wrapTextLines(c, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + ' ' + words[i] : words[i];
+        if (c.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = words[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    // Masked Typography Reveal (ctx.clip)
+    function drawMaskedText(c, text, x, y, progress, font, color, align = 'center') {
+      const p = easeOutExpo(progress);
+      c.save();
+      c.font = font;
+      c.textAlign = align;
+      c.textBaseline = 'middle';
+      const metrics = c.measureText(text);
+      const textH = parseInt(font.match(/(\d+)px/)?.[1] || '64', 10) * 1.25;
+      const clipX = align === 'center' ? x - metrics.width / 2 - 20 : x - 20;
+      const clipW = metrics.width + 40;
+
+      c.beginPath();
+      c.rect(clipX, y - textH / 2, clipW, textH);
+      c.clip();
+
+      c.fillStyle = color;
+      c.globalAlpha = clamp(progress * 1.8);
+      c.fillText(text, x, y + (1 - p) * (textH * 0.85));
+      c.restore();
+    }
+
+    // Editorial Top Badge
+    function drawBadge(c, text, accent, progress, y = 310) {
+      const p = easeOutBack(progress);
+      c.save();
+      c.translate(W / 2, y);
+      c.scale(0.85 + 0.15 * p, 0.85 + 0.15 * p);
+      c.globalAlpha = clamp(progress * 2);
+
+      c.font = '700 26px "Inter", sans-serif';
+      const tw = c.measureText(text).width;
+      const pw = tw + 56;
+      const ph = 54;
+
+      drawRoundRect(c, -pw / 2, -ph / 2, pw, ph, 27);
+      c.fillStyle = PALETTE.surface;
       c.fill();
-    }
-    c.restore();
-  }
-
-  // --- Perspective Floor + Contact Shadow ---
-  function drawFloor(c, yTop, topCol, botCol, lineCol) {
-    const grad = c.createLinearGradient(0, yTop, 0, H);
-    grad.addColorStop(0, topCol);
-    grad.addColorStop(1, botCol);
-    c.fillStyle = grad;
-    c.fillRect(-100, yTop, W + 200, H - yTop + 120);
-
-    // Subtle perspective lines
-    c.save();
-    c.strokeStyle = lineCol;
-    c.lineWidth = 2;
-    for (let i = -3; i <= 3; i++) {
-      c.beginPath();
-      c.moveTo(W / 2 + i * 70, yTop);
-      c.lineTo(W / 2 + i * 260, H + 40);
+      c.lineWidth = 2;
+      c.strokeStyle = accent;
       c.stroke();
-    }
-    c.restore();
-  }
 
-  function drawContactShadow(c, x, y, rx = 56, ry = 14, alpha = 0.38) {
-    c.save();
-    c.fillStyle = `rgba(0,0,0,${alpha})`;
-    c.beginPath();
-    c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-    c.fill();
-    c.restore();
-  }
-
-  // --- Jointed Stickman Rig (Consistent Lite Style: white egg head, thick black outline, deadpan half-lidded eyes, smirk, 1 raised brow) ---
-  function drawStickman(c, opts) {
-    const {
-      x, y, scale = 1, facing = 1, t = 0,
-      torsoLean = 0, headTilt = 0,
-      lArm = [0.4, 0.3], rArm = [-0.4, -0.3], // [upperAngle, lowerAngle]
-      lLeg = [0.18, 0.05], rLeg = [-0.18, 0.05],
-      costume = 'casual', // 'artist', 'judge', 'detective', 'dealer', 'doctor', 'hero'
-      prop = null // 'gavel', 'briefcase', 'clipboard', 'hammer'
-    } = opts;
-
-    const breathe = Math.sin(t * 3.1) * 2.5;
-    const blink = (t % 3.6) > 3.48;
-
-    c.save();
-    c.translate(x, y);
-    c.scale(scale * facing, scale);
-
-    const hipY = -98 + breathe * 0.4;
-    const shoulderY = -205 + breathe;
-
-    // Legs (jointed)
-    function drawLimb(sx, sy, a1, len1, a2, len2, lw = 11) {
-      const mx = sx + Math.sin(a1) * len1;
-      const my = sy + Math.cos(a1) * len1;
-      const ex = mx + Math.sin(a1 + a2) * len2;
-      const ey = my + Math.cos(a1 + a2) * len2;
-      c.strokeStyle = '#0b0e14';
-      c.lineWidth = lw;
-      c.lineCap = 'round';
-      c.lineJoin = 'round';
+      // Accent dot
       c.beginPath();
-      c.moveTo(sx, sy);
-      c.lineTo(mx, my);
-      c.lineTo(ex, ey);
-      c.stroke();
-      return { mx, my, ex, ey };
-    }
-
-    drawLimb(-8, hipY, lLeg[0], 54, lLeg[1], 48, 11);
-    drawLimb(8, hipY, rLeg[0], 54, rLeg[1], 48, 11);
-
-    // Torso
-    c.save();
-    c.translate(0, hipY);
-    c.rotate(torsoLean);
-    const sY = shoulderY - hipY;
-
-    // Back arm
-    drawLimb(0, sY + 10, lArm[0], 50, lArm[1], 46, 10);
-
-    // Torso line
-    c.strokeStyle = '#0b0e14';
-    c.lineWidth = 13;
-    c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(0, 0);
-    c.lineTo(0, sY);
-    c.stroke();
-
-    // Costumes on torso
-    if (costume === 'judge') {
-      c.fillStyle = '#111827';
-      c.strokeStyle = '#000';
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(-24, sY + 4); c.lineTo(24, sY + 4);
-      c.lineTo(36, 12); c.lineTo(-36, 12);
-      c.closePath(); c.fill(); c.stroke();
-      // White jabot collar
-      c.fillStyle = '#f8fafc';
-      c.beginPath();
-      c.moveTo(-10, sY + 6); c.lineTo(10, sY + 6); c.lineTo(0, sY + 34); c.closePath();
+      c.arc(-pw / 2 + 24, 0, 6, 0, Math.PI * 2);
+      c.fillStyle = accent;
       c.fill();
-    } else if (costume === 'doctor') {
-      c.fillStyle = '#f8fafc';
-      c.strokeStyle = '#0f172a';
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(-22, sY + 6); c.lineTo(22, sY + 6);
-      c.lineTo(30, 14); c.lineTo(-30, 14);
-      c.closePath(); c.fill(); c.stroke();
-      // Teal tie/collar + stethoscope
-      c.strokeStyle = '#0d9488'; c.lineWidth = 5;
-      c.beginPath(); c.arc(0, sY + 14, 14, 0.1, Math.PI - 0.1); c.stroke();
-    } else if (costume === 'artist') {
-      c.fillStyle = '#be123c';
-      c.strokeStyle = '#0b0e14';
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(-21, sY + 6); c.lineTo(21, sY + 6);
-      c.lineTo(24, -8); c.lineTo(-24, -8);
-      c.closePath(); c.fill(); c.stroke();
-    } else if (costume === 'dealer') {
-      c.fillStyle = '#334155';
-      c.strokeStyle = '#0b0e14';
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(-22, sY + 6); c.lineTo(22, sY + 6);
-      c.lineTo(26, -4); c.lineTo(-26, -4);
-      c.closePath(); c.fill(); c.stroke();
-    } else if (costume === 'detective') {
-      c.fillStyle = '#b45309';
-      c.strokeStyle = '#0b0e14';
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(-22, sY + 6); c.lineTo(22, sY + 6);
-      c.lineTo(30, 10); c.lineTo(-30, 10);
-      c.closePath(); c.fill(); c.stroke();
-    }
 
-    // Front arm + Prop attached to correct hand
-    const hand = drawLimb(0, sY + 10, rArm[0], 50, rArm[1], 46, 10);
-
-    if (prop === 'gavel') {
-      c.save();
-      c.translate(hand.ex, hand.ey);
-      c.rotate(rArm[0] + rArm[1] - 0.4);
-      c.strokeStyle = '#78350f'; c.lineWidth = 8;
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -48); c.stroke();
-      c.fillStyle = '#92400e'; c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
-      c.fillRect(-22, -62, 44, 22); c.strokeRect(-22, -62, 44, 22);
-      c.restore();
-    } else if (prop === 'briefcase') {
-      c.save();
-      c.translate(hand.ex, hand.ey + 18);
-      c.fillStyle = '#1e293b'; c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
-      c.fillRect(-24, -14, 48, 34); c.strokeRect(-24, -14, 48, 34);
-      c.strokeStyle = '#94a3b8'; c.lineWidth = 3;
-      c.strokeRect(-9, -22, 18, 8);
-      c.restore();
-    } else if (prop === 'clipboard') {
-      c.save();
-      c.translate(hand.ex, hand.ey);
-      c.rotate(-0.2);
-      c.fillStyle = '#d97706'; c.strokeStyle = '#0b0e14'; c.lineWidth = 3;
-      c.fillRect(-16, -24, 32, 42); c.strokeRect(-16, -24, 32, 42);
-      c.fillStyle = '#fff';
-      c.fillRect(-12, -16, 24, 30);
+      c.fillStyle = accent;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(text, 8, 1);
       c.restore();
     }
 
-    // Head (Consistent egg-shaped white head, thick black outline)
-    c.save();
-    c.translate(0, sY - 38);
-    c.rotate(headTilt);
+    // --- 5. MODULAR TEMPLATES (7 RENDERERS) ---
+    const TEMPLATES = {
 
-    c.fillStyle = '#ffffff';
-    c.strokeStyle = '#0b0e14';
-    c.lineWidth = 7;
-    c.beginPath();
-    c.ellipse(0, 0, 34, 40, 0, 0, Math.PI * 2);
-    c.fill();
-    c.stroke();
+      // 1. FlatHumanScene: Proportional flat-vector human + outrage bubbles + camera flash
+      FlatHumanScene(c, scene, localT, dur) {
+        drawBadge(c, scene.badge, scene.accent, localT / 0.45, 310);
 
-    // Eyes: deadpan half-lidded (or blinking)
-    const ex1 = -10, ex2 = 14, ey = -4;
-    if (blink) {
-      c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(ex1 - 6, ey); c.lineTo(ex1 + 6, ey);
-      c.moveTo(ex2 - 6, ey); c.lineTo(ex2 + 6, ey);
-      c.stroke();
-    } else {
-      c.fillStyle = '#0b0e14';
-      c.beginPath(); c.arc(ex1, ey + 2, 4.2, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.arc(ex2, ey + 2, 4.2, 0, Math.PI * 2); c.fill();
-      // Half-lids
-      c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(ex1 - 8, ey - 2); c.lineTo(ex1 + 8, ey - 2);
-      c.moveTo(ex2 - 8, ey - 2); c.lineTo(ex2 + 8, ey - 2);
-      c.stroke();
-    }
+        // Masked Title
+        drawMaskedText(c, scene.title, W / 2, 430, (localT - 0.12) / 0.55, '800 84px "Plus Jakarta Sans", sans-serif', PALETTE.textPrimary);
+        drawMaskedText(c, scene.highlight, W / 2, 530, (localT - 0.25) / 0.55, '800 88px "Plus Jakarta Sans", sans-serif', scene.accent);
 
-    // One raised eyebrow + one flat eyebrow (signature Lite expression)
-    c.strokeStyle = '#0b0e14'; c.lineWidth = 4; c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(ex1 - 8, ey - 12); c.lineTo(ex1 + 7, ey - 10); // flat
-    c.moveTo(ex2 - 7, ey - 15); c.quadraticCurveTo(ex2 + 1, ey - 22, ex2 + 9, ey - 14); // raised
-    c.stroke();
-
-    // Smirk mouth
-    c.beginPath();
-    c.moveTo(-6, 15);
-    c.quadraticCurveTo(6, 18, 16, 10);
-    c.stroke();
-
-    // Headgear per costume
-    if (costume === 'artist') {
-      // Dark celebrity sunglasses slightly lowered so brow shows
-      c.fillStyle = 'rgba(15,23,42,0.88)';
-      c.strokeStyle = '#000'; c.lineWidth = 3;
-      c.fillRect(-24, -8, 22, 13); c.strokeRect(-24, -8, 22, 13);
-      c.fillRect(3, -8, 22, 13); c.strokeRect(3, -8, 22, 13);
-      c.beginPath(); c.moveTo(-2, -3); c.lineTo(3, -3); c.stroke();
-    } else if (costume === 'dealer') {
-      // Dark beanie
-      c.fillStyle = '#1e293b'; c.strokeStyle = '#0b0e14'; c.lineWidth = 4;
-      c.beginPath();
-      c.arc(0, -18, 34, Math.PI, 0);
-      c.closePath(); c.fill(); c.stroke();
-    }
-
-    c.restore(); // head
-    c.restore(); // torso
-    c.restore(); // root
-  }
-
-  // --- Bold On-Screen Text (Safe Area, Pop-In & Clean Exit) ---
-  function drawKeyText(c, lines, p, yPos = 220, accent = '#fde047') {
-    const enter = easeOutBack(clamp01(p / 0.16));
-    const exit = p > 0.88 ? clamp01((1 - p) / 0.12) : 1;
-    const sc = enter * (0.85 + 0.15 * exit);
-    c.save();
-    c.translate(W / 2, yPos);
-    c.scale(sc, sc);
-    c.globalAlpha = clamp01(p / 0.08) * exit;
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.font = '900 50px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-
-    lines.forEach((line, idx) => {
-      const ly = idx * 62;
-      c.lineWidth = 14;
-      c.strokeStyle = '#090d16';
-      c.lineJoin = 'round';
-      c.strokeText(line, 0, ly);
-      c.fillStyle = idx === 0 ? accent : '#ffffff';
-      c.fillText(line, 0, ly);
-    });
-    c.restore();
-  }
-
-  // --- Watermark ("BBU Lite", small in corner) ---
-  function drawWatermark(c) {
-    c.save();
-    c.globalAlpha = 0.62;
-    c.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    c.textAlign = 'right';
-    c.textBaseline = 'top';
-    c.lineWidth = 5;
-    c.strokeStyle = 'rgba(0,0,0,0.65)';
-    c.strokeText('BBU Lite', W - 26, 26);
-    c.fillStyle = '#e2e8f0';
-    c.fillText('BBU Lite', W - 26, 26);
-    c.restore();
-  }
-
-  // --- Safe Fallback (never blank screen) ---
-  function drawSafeFallback(c, sceneIdx) {
-    const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#1e293b'); g.addColorStop(1, '#0f172a');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    drawFloor(c, 920, '#334155', '#0f172a', 'rgba(255,255,255,0.08)');
-    drawContactShadow(c, W / 2, 990);
-    drawStickman(c, { x: W / 2, y: 990, scale: 1.15, t: 0 });
-    drawKeyText(c, [`SCENE ${sceneIdx + 1}`], 0.5, 240);
-  }
-
-  // --- 6 Scenes (Normalized 0..1 proportions so they sync seamlessly to any <=20.5s VO) ---
-  const scenes = [
-    {
-      name: 'Scene 1 / 6 — Konferensi Pers',
-      fStart: 0.00, fEnd: 0.21,
-      cues: [
-        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
-        { at: 0.14, fn: () => sfxPop(AC.currentTime, 700) },
-        { at: 0.45, fn: () => sfxPop(AC.currentTime, 880) }
-      ],
-      draw(c, p, t) {
-        const camZoom = lerp(1.0, 1.07, easeInOutCubic(p));
-        const camX = lerp(-18, 18, easeInOutCubic(p));
+        // Stage Card for Flat Human Illustration
+        const cardP = easeOutExpo((localT - 0.15) / 0.6);
         c.save();
-        c.translate(W / 2, H / 2);
-        c.scale(camZoom, camZoom);
-        c.translate(-W / 2 + camX * 0.25, -H / 2);
+        c.translate(W / 2, 920 + (1 - cardP) * 60);
+        c.globalAlpha = cardP;
 
-        // Layer 1 (Back)
-        c.drawImage(bgCache.s1, -70 - camX * 0.2, -80);
+        drawRoundRect(c, -420, -290, 840, 580, 36);
+        c.fillStyle = PALETTE.surface;
+        c.fill();
+        c.lineWidth = 2;
+        c.strokeStyle = PALETTE.border;
+        c.stroke();
 
-        // Layer 2 (Mid): Press wall + Red carpet floor + Velvet ropes + Paparazzi flash
-        c.save();
-        c.translate(-camX * 0.55, 0);
-        // Press backdrop board
-        c.fillStyle = '#1e293b';
-        c.strokeStyle = '#38bdf8';
-        c.lineWidth = 4;
-        c.fillRect(60, 420, 600, 440);
-        c.strokeRect(60, 420, 600, 440);
-        c.fillStyle = 'rgba(255,255,255,0.12)';
-        c.font = '800 30px sans-serif';
-        c.textAlign = 'center';
-        for (let row = 0; row < 3; row++) {
-          c.fillText('PRESS  •  MEDIA  •  NEWS', W / 2, 510 + row * 110);
+        // Subtle Camera Flash Pulses (News/Paparazzi feel)
+        const flashCycle = (localT * 1.4) % 1;
+        if (flashCycle < 0.18) {
+          const fa = (1 - flashCycle / 0.18) * 0.22;
+          const fg = c.createRadialGradient(-280, -170, 5, -280, -170, 180);
+          fg.addColorStop(0, `rgba(245, 199, 126, ${fa})`);
+          fg.addColorStop(1, 'rgba(245, 199, 126, 0)');
+          c.fillStyle = fg;
+          c.fillRect(-420, -290, 840, 580);
         }
 
-        // Red carpet floor
-        drawFloor(c, 860, '#7f1d1d', '#3b0712', 'rgba(253,224,71,0.14)');
+        // Secondary Motion (breathing / firm nod / arm gesture)
+        const bob = Math.sin(localT * 4.2) * 5;
+        const armWave = Math.sin(localT * 6.5) * 0.12;
 
-        // Floating comparison icons (Handcuffs X vs Rehab +)
-        const bob = Math.sin(t * 4) * 8;
-        c.fillStyle = 'rgba(15,23,42,0.85)';
-        c.strokeStyle = '#ef4444'; c.lineWidth = 5;
-        c.beginPath(); c.arc(170, 560 + bob, 54, 0, Math.PI * 2); c.fill(); c.stroke();
-        c.fillStyle = '#f87171'; c.font = '900 44px sans-serif';
-        c.fillText('✕', 170, 576 + bob);
+        // Proportional Flat-Vector Human Character (Center-Left)
+        c.save();
+        c.translate(-60, 60 + bob);
 
-        c.fillStyle = 'rgba(15,23,42,0.85)';
-        c.strokeStyle = '#10b981'; c.lineWidth = 5;
-        c.beginPath(); c.arc(550, 560 - bob, 54, 0, Math.PI * 2); c.fill(); c.stroke();
-        c.fillStyle = '#34d399'; c.font = '900 50px sans-serif';
-        c.fillText('+', 550, 577 - bob);
+        // Torso / Shoulders (Jacket)
+        c.fillStyle = '#2B3548';
+        drawRoundRect(c, -110, -20, 220, 220, 48);
+        c.fill();
+        // Inner shirt collar
+        c.fillStyle = '#E2E8F0';
+        c.beginPath();
+        c.moveTo(-36, -20);
+        c.lineTo(36, -20);
+        c.lineTo(0, 42);
+        c.closePath();
+        c.fill();
 
-        // Character: Artist stickman shrugging smoothly (anticipation -> shrug -> settle)
-        const shrug = p < 0.25 ? lerp(0, -0.15, p / 0.25) : lerp(-0.15, 1.0, easeOutBack((p - 0.25) / 0.35));
-        drawContactShadow(c, W / 2, 1020, 68, 16, 0.45);
-        drawStickman(c, {
-          x: W / 2, y: 1020, scale: 1.28, t,
-          costume: 'artist',
-          headTilt: shrug * 0.14,
-          lArm: [lerp(0.35, 1.15, shrug), lerp(0.2, -0.95, shrug)],
-          rArm: [lerp(-0.35, -1.15, shrug), lerp(-0.2, 0.95, shrug)],
-          lLeg: [0.16, 0.04], rLeg: [-0.16, 0.04]
-        });
+        // Left Arm (Articulated, raised in frustration)
+        c.save();
+        c.translate(-95, 15);
+        c.rotate(-0.55 + armWave);
+        c.fillStyle = '#2B3548';
+        drawRoundRect(c, -26, -110, 52, 130, 26);
+        c.fill();
+        // Hand
+        c.fillStyle = '#E8B89A';
+        c.beginPath();
+        c.arc(0, -118, 24, 0, Math.PI * 2);
+        c.fill();
         c.restore();
 
-        // Layer 3 (Front): Blurred dark microphones & camera silhouettes at bottom corners
+        // Right Arm
         c.save();
-        c.translate(-camX * 1.15, 0);
-        c.fillStyle = '#050811';
-        c.beginPath(); c.arc(70, 1210, 120, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(660, 1220, 130, 0, Math.PI * 2); c.fill();
-        // Mic sticking up
-        c.strokeStyle = '#090d18'; c.lineWidth = 14;
-        c.beginPath(); c.moveTo(120, 1290); c.lineTo(190, 1110); c.stroke();
-        c.fillStyle = '#1e293b';
-        c.beginPath(); c.ellipse(196, 1096, 22, 30, 0.35, 0, Math.PI * 2); c.fill();
+        c.translate(95, 15);
+        c.rotate(0.45 - armWave * 0.8);
+        c.fillStyle = '#2B3548';
+        drawRoundRect(c, -26, -100, 52, 125, 26);
+        c.fill();
+        c.fillStyle = '#E8B89A';
+        c.beginPath();
+        c.arc(0, -108, 24, 0, Math.PI * 2);
+        c.fill();
         c.restore();
 
-        // Paparazzi camera flash pulse
-        const flash = Math.max(0, Math.sin(p * Math.PI * 6) - 0.82) * 3.5;
-        if (flash > 0) {
-          c.fillStyle = `rgba(255,255,255,${clamp01(flash * 0.28)})`;
-          c.fillRect(0, 0, W, H);
-        }
+        // Neck
+        c.fillStyle = '#D9A484';
+        drawRoundRect(c, -22, -62, 44, 52, 16);
+        c.fill();
 
-        drawAtmosphere(c, t, '#fde68a', false);
-        c.restore();
+        // Head
+        c.fillStyle = '#E8B89A';
+        drawRoundRect(c, -56, -168, 112, 124, 52);
+        c.fill();
 
-        drawKeyText(c, ['REHAB, BUKAN', 'PENJARA?'], p, 225, '#fde047');
-      }
-    },
-    {
-      name: 'Scene 2 / 6 — Ruang Sidang UU 35/2009',
-      fStart: 0.21, fEnd: 0.38,
-      cues: [
-        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
-        { at: 0.42, fn: () => sfxThump(AC.currentTime, 1.0) },
-        { at: 0.46, fn: () => sfxPop(AC.currentTime, 620) }
-      ],
-      draw(c, p, t) {
-        // Brief impact shake on gavel hit around p=0.42
-        const hitDist = Math.abs(p - 0.44);
-        const shake = hitDist < 0.08 ? Math.sin(p * 180) * (1 - hitDist / 0.08) * 10 : 0;
-        const panX = lerp(-24, 24, easeInOutCubic(p));
+        // Hair (Stylized Editorial Vector)
+        c.fillStyle = '#12151C';
+        c.beginPath();
+        c.arc(0, -130, 60, Math.PI, 0, false);
+        c.lineTo(58, -115);
+        c.quadraticCurveTo(20, -138, -58, -112);
+        c.closePath();
+        c.fill();
 
-        c.save();
-        c.translate(shake, shake * 0.6);
+        // Angry / Firm Eyebrows
+        c.strokeStyle = '#12151C';
+        c.lineWidth = 6;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(-32, -116); c.lineTo(-10, -106);
+        c.moveTo(32, -116); c.lineTo(10, -106);
+        c.stroke();
 
-        // Layer 1 (Back)
-        c.drawImage(bgCache.s2, -70 - panX * 0.25, -80);
+        // Eyes
+        c.fillStyle = '#12151C';
+        c.beginPath();
+        c.arc(-20, -94, 5.5, 0, Math.PI * 2);
+        c.arc(20, -94, 5.5, 0, Math.PI * 2);
+        c.fill();
 
-        // Layer 2 (Mid): Courtroom pillars, law book, judge bench
-        c.save();
-        c.translate(-panX * 0.6, 0);
-        drawFloor(c, 910, '#3b1f12', '#170c06', 'rgba(254,215,170,0.10)');
+        // Firm / Outraged Mouth
+        c.strokeStyle = '#993B3B';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.arc(0, -60, 16, Math.PI * 1.15, Math.PI * 1.85);
+        c.stroke();
 
-        // Judge Stickman with gavel (anticipation -> strike -> follow-through)
-        let armUp = -0.5;
-        if (p < 0.30) armUp = lerp(-0.4, -2.25, easeInOutCubic(p / 0.30)); // anticipation raise
-        else if (p < 0.44) armUp = lerp(-2.25, -0.55, easeOutCubic((p - 0.30) / 0.14)); // fast strike
-        else armUp = lerp(-0.55, -0.75, easeOutBack((p - 0.44) / 0.25)); // follow-through
+        c.restore(); // End human
 
-        drawStickman(c, {
-          x: 320, y: 970, scale: 1.25, t,
-          costume: 'judge', prop: 'gavel',
-          torsoLean: p > 0.32 && p < 0.5 ? 0.08 : 0,
-          lArm: [0.45, 0.25],
-          rArm: [armUp, -0.35]
-        });
-
-        // Wooden Judge Bench in front of judge waist
-        const benchG = c.createLinearGradient(0, 840, 0, 1080);
-        benchG.addColorStop(0, '#78350f'); benchG.addColorStop(1, '#451a03');
-        c.fillStyle = benchG;
-        c.strokeStyle = '#1c0a00'; c.lineWidth = 6;
-        c.fillRect(100, 855, 520, 210);
-        c.strokeRect(100, 855, 520, 210);
-        // Bench top trim
-        c.fillStyle = '#92400e';
-        c.fillRect(85, 835, 550, 28);
-        c.strokeRect(85, 835, 550, 28);
-
-        // Law Book "UU 35/2009" on bench
-        c.fillStyle = '#b91c1c';
-        c.fillRect(420, 790, 140, 45);
-        c.strokeRect(420, 790, 140, 45);
-        c.fillStyle = '#fef08a';
-        c.font = '800 18px sans-serif';
-        c.textAlign = 'center';
-        c.fillText('UU 35 / 2009', 490, 819);
-
-        // Impact ring on gavel strike
-        if (p >= 0.42 && p < 0.65) {
-          const rp = (p - 0.42) / 0.23;
-          c.strokeStyle = `rgba(254,240,138,${1 - rp})`;
-          c.lineWidth = 6 * (1 - rp);
-          c.beginPath();
-          c.arc(385, 835, 18 + rp * 75, Math.PI, 0);
+        // Public Outrage Reaction Bubbles (Right side)
+        const bubbles = [
+          { text: 'KOK REHAB?!', y: -160, delay: 0.45, color: PALETTE.coral },
+          { text: 'TIDAK ADIL!', y: -45, delay: 0.85, color: PALETTE.amber },
+          { text: '#HUKUMTAJAMKEBAWAH', y: 70, delay: 1.25, color: PALETTE.textPrimary }
+        ];
+        bubbles.forEach((b) => {
+          const bp = easeOutBack((localT - b.delay) / 0.45);
+          if (bp <= 0) return;
+          c.save();
+          c.translate(215, b.y);
+          c.scale(bp, bp);
+          c.font = '700 24px "Inter", sans-serif';
+          const bw = Math.max(220, c.measureText(b.text).width + 44);
+          drawRoundRect(c, -bw / 2, -32, bw, 64, 20);
+          c.fillStyle = '#12151C';
+          c.fill();
+          c.lineWidth = 2;
+          c.strokeStyle = b.color;
           c.stroke();
-        }
-        c.restore();
-
-        // Layer 3 (Front): Foreground wooden railing silhouettes
-        c.save();
-        c.translate(-panX * 1.2, 0);
-        c.fillStyle = '#140802';
-        c.fillRect(-40, 1140, W + 80, 160);
-        for (let x = 20; x <= W; x += 120) {
-          c.fillRect(x, 1070, 26, 90);
-        }
-        c.restore();
-
-        drawAtmosphere(c, t, '#fde68a', false);
-        c.restore();
-
-        drawKeyText(c, ['UU NARKOTIKA', 'NO. 35 TAHUN 2009'], p, 225, '#fbbf24');
-      }
-    },
-    {
-      name: 'Scene 3 / 6 — Pengedar vs Pecandu',
-      fStart: 0.38, fEnd: 0.51,
-      cues: [
-        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
-        { at: 0.25, fn: () => sfxPop(AC.currentTime, 520) },
-        { at: 0.62, fn: () => sfxPop(AC.currentTime, 740) }
-      ],
-      draw(c, p, t) {
-        const zoom = lerp(1.08, 1.0, easeOutCubic(p));
-        c.save();
-        c.translate(W / 2, H / 2);
-        c.scale(zoom, zoom);
-        c.translate(-W / 2, -H / 2);
-
-        // Layer 1 (Back)
-        c.drawImage(bgCache.s3, -70, -80);
-
-        // Layer 2 (Mid): Split floor + Signpost
-        drawFloor(c, 890, '#1e293b', '#090d16', 'rgba(255,255,255,0.08)');
-
-        // Center Signpost
-        c.fillStyle = '#475569'; c.strokeStyle = '#0b0e14'; c.lineWidth = 5;
-        c.fillRect(W / 2 - 10, 440, 20, 470);
-        c.strokeRect(W / 2 - 10, 440, 20, 470);
-
-        // Left sign: PENGEDAR
-        const lPop = easeOutBack(clamp01((p - 0.12) / 0.25));
-        c.save();
-        c.translate(W / 2 - 10, 520);
-        c.scale(lPop, lPop);
-        c.fillStyle = '#dc2626'; c.strokeStyle = '#0b0e14'; c.lineWidth = 5;
-        c.beginPath();
-        c.moveTo(0, -34); c.lineTo(-220, -34); c.lineTo(-265, 0); c.lineTo(-220, 34); c.lineTo(0, 34);
-        c.closePath(); c.fill(); c.stroke();
-        c.fillStyle = '#fff'; c.font = '900 30px sans-serif'; c.textAlign = 'center';
-        c.fillText('PENGEDAR', -115, 11);
-        c.restore();
-
-        // Right sign: PECANDU
-        const rPop = easeOutBack(clamp01((p - 0.48) / 0.25));
-        c.save();
-        c.translate(W / 2 + 10, 610);
-        c.scale(rPop, rPop);
-        c.fillStyle = '#0d9488'; c.strokeStyle = '#0b0e14'; c.lineWidth = 5;
-        c.beginPath();
-        c.moveTo(0, -34); c.lineTo(220, -34); c.lineTo(265, 0); c.lineTo(220, 34); c.lineTo(0, 34);
-        c.closePath(); c.fill(); c.stroke();
-        c.fillStyle = '#fff'; c.font = '900 30px sans-serif'; c.textAlign = 'center';
-        c.fillText('PECANDU', 115, 11);
-        c.restore();
-
-        // Detective stickman pointing left then right
-        const pointRight = easeInOutCubic(clamp01((p - 0.45) / 0.25));
-        drawContactShadow(c, W / 2, 1020, 66, 15, 0.45);
-        drawStickman(c, {
-          x: W / 2, y: 1020, scale: 1.24, t,
-          costume: 'detective',
-          headTilt: lerp(-0.14, 0.14, pointRight),
-          lArm: [lerp(1.45, 0.35, pointRight), lerp(0.1, 0.25, pointRight)],
-          rArm: [lerp(-0.35, -1.45, pointRight), lerp(-0.25, -0.1, pointRight)]
-        });
-
-        // Layer 3 (Front): Dark side frame columns
-        c.fillStyle = 'rgba(5,8,15,0.82)';
-        c.fillRect(-10, 0, 44, H);
-        c.fillRect(W - 34, 0, 44, H);
-
-        drawAtmosphere(c, t, '#93c5fd', false);
-        c.restore();
-
-        drawKeyText(c, ['HUKUM MEMBEDAKAN', '2 KATEGORI'], p, 225, '#38bdf8');
-      }
-    },
-    {
-      name: 'Scene 4 / 6 — Pengedar Wajib Dipenjara',
-      fStart: 0.51, fEnd: 0.65,
-      cues: [
-        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
-        { at: 0.14, fn: () => sfxStep(AC.currentTime) },
-        { at: 0.32, fn: () => sfxStep(AC.currentTime) },
-        { at: 0.52, fn: () => sfxThump(AC.currentTime, 1.1) }
-      ],
-      draw(c, p, t) {
-        const hitDist = Math.abs(p - 0.54);
-        const shake = hitDist < 0.09 ? Math.sin(p * 170) * (1 - hitDist / 0.09) * 12 : 0;
-        const zoom = lerp(1.0, 1.07, easeInOutCubic(p));
-
-        c.save();
-        c.translate(W / 2 + shake, H / 2 + shake * 0.4);
-        c.scale(zoom, zoom);
-        c.translate(-W / 2, -H / 2);
-
-        // Layer 1 (Back)
-        c.drawImage(bgCache.s4, -70, -80);
-
-        // Layer 2 (Mid): Prison floor + Cell frame + Walking Dealer
-        drawFloor(c, 900, '#334155', '#0f172a', 'rgba(148,163,184,0.12)');
-
-        // Cell plate
-        c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 4;
-        c.fillRect(W / 2 - 80, 420, 160, 56); c.strokeRect(W / 2 - 80, 420, 160, 56);
-        c.fillStyle = '#e2e8f0'; c.font = '800 28px monospace'; c.textAlign = 'center';
-        c.fillText('SEL 04', W / 2, 458);
-
-        // Dealer walks into center then stops as bars slam
-        const walkP = clamp01(p / 0.46);
-        const charX = lerp(220, W / 2, easeOutCubic(walkP));
-        const stride = walkP < 1 ? Math.sin(walkP * Math.PI * 4) * 0.42 : 0;
-
-        drawContactShadow(c, charX, 1020, 66, 15, 0.48);
-        drawStickman(c, {
-          x: charX, y: 1020, scale: 1.26, t,
-          costume: 'dealer', prop: 'briefcase',
-          lLeg: [0.15 + stride, 0.1], rLeg: [-0.15 - stride, 0.1],
-          lArm: [0.35 - stride * 0.6, 0.2], rArm: [-0.25 + stride * 0.4, 0.1]
-        });
-
-        // Iron jail bars slamming down at p = 0.42..0.54
-        const barDrop = easeOutCubic(clamp01((p - 0.40) / 0.14));
-        const barY = lerp(-900, 0, barDrop);
-        c.save();
-        c.translate(0, barY);
-        c.fillStyle = '#0f172a';
-        c.strokeStyle = '#475569'; c.lineWidth = 4;
-        for (let bx = 90; bx <= W - 90; bx += 90) {
-          c.fillRect(bx - 10, 360, 20, 760);
-          c.strokeRect(bx - 10, 360, 20, 760);
-        }
-        c.fillRect(60, 500, W - 120, 22);
-        c.fillRect(60, 1060, W - 120, 26);
-        c.restore();
-
-        // Layer 3 (Front): Dark vignette bars at edges
-        c.fillStyle = 'rgba(2,6,23,0.75)';
-        c.fillRect(-10, 0, 55, H);
-        c.fillRect(W - 45, 0, 55, H);
-
-        drawAtmosphere(c, t, '#94a3b8', false);
-        c.restore();
-
-        drawKeyText(c, ['PENGEDAR', 'WAJIB DIPENJARA'], p, 225, '#f87171');
-      }
-    },
-    {
-      name: 'Scene 5 / 6 — Pecandu Wajib Direhabilitasi',
-      fStart: 0.65, fEnd: 0.77,
-      cues: [
-        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
-        { at: 0.25, fn: () => sfxPop(AC.currentTime, 780) }
-      ],
-      draw(c, p, t) {
-        const panX = lerp(20, -20, easeInOutCubic(p));
-        c.save();
-
-        // Layer 1 (Back)
-        c.drawImage(bgCache.s5, -70 - panX * 0.2, -80);
-
-        // Layer 2 (Mid): Clinic window, medical cross board, doctor + patient stickman
-        c.save();
-        c.translate(-panX * 0.55, 0);
-
-        // Bright clinic window frame
-        c.fillStyle = 'rgba(255,255,255,0.55)';
-        c.strokeStyle = '#94a3b8'; c.lineWidth = 6;
-        c.fillRect(90, 390, 250, 320); c.strokeRect(90, 390, 250, 320);
-        c.beginPath(); c.moveTo(215, 390); c.lineTo(215, 710); c.stroke();
-        c.beginPath(); c.moveTo(90, 550); c.lineTo(340, 550); c.stroke();
-
-        // Rehab Clinic Sign Board
-        c.fillStyle = '#ffffff'; c.strokeStyle = '#0d9488'; c.lineWidth = 6;
-        c.fillRect(400, 420, 240, 220); c.strokeRect(400, 420, 240, 220);
-        // Green medical cross
-        c.fillStyle = '#10b981';
-        c.fillRect(502, 465, 36, 110);
-        c.fillRect(465, 502, 110, 36);
-        c.fillStyle = '#0f766e'; c.font = '800 22px sans-serif'; c.textAlign = 'center';
-        c.fillText('REHABILITASI', 520, 616);
-
-        drawFloor(c, 895, '#e2e8f0', '#94a3b8', 'rgba(15,118,110,0.12)');
-
-        // Doctor gesturing warmly to patient
-        const gesture = easeOutBack(clamp01((p - 0.15) / 0.35));
-        drawContactShadow(c, 255, 1020, 62, 14, 0.28);
-        drawStickman(c, {
-          x: 255, y: 1020, scale: 1.18, t,
-          costume: 'doctor', prop: 'clipboard',
-          lArm: [0.35, 0.2],
-          rArm: [lerp(-0.3, -1.15, gesture), lerp(-0.2, -0.35, gesture)]
-        });
-
-        // Patient nodding relieved
-        const nod = Math.sin(p * Math.PI * 3) * 0.10;
-        drawContactShadow(c, 475, 1020, 62, 14, 0.28);
-        drawStickman(c, {
-          x: 475, y: 1020, scale: 1.18, facing: -1, t,
-          costume: 'casual',
-          headTilt: nod,
-          lArm: [0.3, 0.35], rArm: [-0.3, -0.25]
-        });
-        c.restore();
-
-        // Layer 3 (Front): Foreground plant leaves silhouettes
-        c.save();
-        c.translate(-panX * 1.1, 0);
-        c.fillStyle = '#064e3b';
-        c.beginPath(); c.ellipse(40, 1210, 110, 55, -0.5, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.ellipse(690, 1220, 120, 58, 0.45, 0, Math.PI * 2); c.fill();
-        c.restore();
-
-        drawAtmosphere(c, t, '#34d399', true);
-        c.restore();
-
-        drawKeyText(c, ['PECANDU WAJIB', 'DIREHABILITASI'], p, 225, '#10b981');
-      }
-    },
-    {
-      name: 'Scene 6 / 6 — Putus Rantai Kecanduan',
-      fStart: 0.77, fEnd: 1.00,
-      cues: [
-        { at: 0.02, fn: () => sfxWhoosh(AC.currentTime) },
-        { at: 0.40, fn: () => sfxThump(AC.currentTime, 1.2) },
-        { at: 0.46, fn: () => sfxPop(AC.currentTime, 880) },
-        { at: 0.56, fn: () => sfxPop(AC.currentTime, 1046) }
-      ],
-      draw(c, p, t) {
-        // Peak visual: chain snap at p = 0.40!
-        const snapP = clamp01((p - 0.40) / 0.22);
-        const hitDist = Math.abs(p - 0.42);
-        const shake = hitDist < 0.08 ? Math.sin(p * 190) * (1 - hitDist / 0.08) * 14 : 0;
-        const camZoom = p < 0.40
-          ? lerp(1.0, 1.10, easeInOutCubic(p / 0.40))
-          : lerp(1.10, 1.02, easeOutCubic((p - 0.40) / 0.60));
-
-        c.save();
-        c.translate(W / 2 + shake, H / 2 + shake * 0.5);
-        c.scale(camZoom, camZoom);
-        c.translate(-W / 2, -H / 2);
-
-        // Layer 1 (Back)
-        c.drawImage(bgCache.s6, -70, -80);
-
-        // Layer 2 (Mid): Perspective sunrise floor + Giant Chain + Hero Stickman
-        drawFloor(c, 920, '#78350f', '#270e04', 'rgba(253,224,71,0.18)');
-
-        // Giant Chain across mid-frame that snaps apart at p=0.40
-        const gap = easeOutCubic(snapP) * 190;
-        const drop = easeOutCubic(snapP) * 80;
-        function drawChainHalf(dir) {
-          c.save();
-          c.translate(W / 2 + dir * (30 + gap), 610 + drop);
-          c.rotate(dir * snapP * 0.32);
-          c.strokeStyle = '#1e293b';
-          c.lineWidth = 18;
-          for (let i = 0; i < 4; i++) {
-            const cx = dir * (i * 78 + 30);
-            c.beginPath();
-            c.ellipse(cx, 0, 44, 24, 0, 0, Math.PI * 2);
-            c.stroke();
-            c.strokeStyle = '#94a3b8';
-            c.lineWidth = 5;
-            c.beginPath();
-            c.ellipse(cx, -3, 38, 18, 0, Math.PI, 0);
-            c.stroke();
-            c.strokeStyle = '#1e293b';
-            c.lineWidth = 18;
-          }
+          c.fillStyle = b.color;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(b.text, 0, 2);
           c.restore();
-        }
-        drawChainHalf(-1);
-        drawChainHalf(1);
-
-        // Golden burst when chain snaps
-        if (p >= 0.40 && p < 0.72) {
-          const bp = (p - 0.40) / 0.32;
-          c.save();
-          c.translate(W / 2, 610);
-          c.strokeStyle = `rgba(254,240,138,${1 - bp})`;
-          c.lineWidth = 8 * (1 - bp);
-          for (let i = 0; i < 10; i++) {
-            const ang = (i / 10) * Math.PI * 2;
-            c.beginPath();
-            c.moveTo(Math.cos(ang) * (20 + bp * 50), Math.sin(ang) * (20 + bp * 50));
-            c.lineTo(Math.cos(ang) * (50 + bp * 150), Math.sin(ang) * (50 + bp * 150));
-            c.stroke();
-          }
-          c.restore();
-        }
-
-        // Stickman anticipation -> power break -> celebrate pose
-        let lA = [0.4, 0.3], rA = [-0.4, -0.3], yOff = 0;
-        if (p < 0.36) {
-          // Anticipation crouch & pull arms inward
-          const a = easeInOutCubic(p / 0.36);
-          lA = [lerp(0.4, -0.3, a), lerp(0.3, -0.8, a)];
-          rA = [lerp(-0.4, 0.3, a), lerp(-0.3, 0.8, a)];
-          yOff = a * 18;
-        } else if (p < 0.55) {
-          // Explosive break outward
-          const b = easeOutBack((p - 0.36) / 0.19);
-          lA = [lerp(-0.3, 2.35, b), lerp(-0.8, -0.2, b)];
-          rA = [lerp(0.3, -2.35, b), lerp(0.8, 0.2, b)];
-          yOff = lerp(18, -14, b);
-        } else {
-          // Hero celebration sway
-          const sway = Math.sin(t * 5) * 0.12;
-          lA = [2.45 + sway, -0.25];
-          rA = [-2.45 - sway, 0.25];
-          yOff = -6 + Math.sin(t * 6) * 4;
-        }
-
-        drawContactShadow(c, W / 2, 1025, 70, 16, 0.42);
-        drawStickman(c, {
-          x: W / 2, y: 1025 + yOff, scale: 1.28, t,
-          costume: 'casual',
-          lArm: lA, rArm: rA
         });
 
-        // Badge "PASAL 103" floating below
-        const badgePop = easeOutBack(clamp01((p - 0.10) / 0.22));
+        c.restore(); // End stage card
+      },
+
+      // 2. KineticTypo: Giant Masked Typography + Highlight Bar
+      KineticTypo(c, scene, localT, dur) {
+        drawBadge(c, scene.badge, scene.accent, localT / 0.4, 340);
+
+        const lines = scene.lines || [];
+        const startY = 590;
+        const lineGap = 155;
+
+        lines.forEach((line, i) => {
+          const delay = 0.15 + i * 0.28;
+          const p = (localT - delay) / 0.5;
+          const y = startY + i * lineGap;
+          const isHighlight = i === lines.length - 1 || i === 1;
+
+          // Highlight bar behind key line
+          if (isHighlight && p > 0) {
+            const bp = easeOutExpo(p);
+            c.save();
+            c.font = '800 96px "Plus Jakarta Sans", sans-serif';
+            const tw = c.measureText(line).width;
+            drawRoundRect(c, W / 2 - (tw * bp) / 2 - 28, y - 56, (tw + 56) * bp, 112, 20);
+            c.fillStyle = scene.accent;
+            c.globalAlpha = 0.16;
+            c.fill();
+            c.restore();
+          }
+
+          drawMaskedText(
+            c, line, W / 2, y, p,
+            '800 96px "Plus Jakarta Sans", sans-serif',
+            isHighlight ? scene.accent : PALETTE.textPrimary
+          );
+        });
+
+        // Clean Geometric Accent Line at bottom
+        const lineP = easeOutExpo((localT - 0.5) / 0.6);
         c.save();
-        c.translate(W / 2, 1125);
-        c.scale(badgePop, badgePop);
-        c.fillStyle = 'rgba(15,23,42,0.88)';
-        c.strokeStyle = '#fbbf24'; c.lineWidth = 4;
+        c.fillStyle = scene.accent;
+        drawRoundRect(c, W / 2 - 160 * lineP, startY + lines.length * lineGap + 20, 320 * lineP, 8, 4);
+        c.fill();
+        c.restore();
+      },
+
+      // 3. IconFocus: Minimalist Outlined Vector Icon + Explanation Card
+      IconFocus(c, scene, localT, dur) {
+        drawBadge(c, scene.badge, scene.accent, localT / 0.4, 320);
+
+        const iconP = easeOutBack((localT - 0.12) / 0.55);
+        const floatY = Math.sin(localT * 3) * 8;
+
+        // Icon Halo & Vector Drawing
+        c.save();
+        c.translate(W / 2, 650 + floatY);
+        c.scale(iconP, iconP);
+
+        // Soft Glow (shadowBlur <= 10 for Zero-Freeze)
         c.beginPath();
-        c.roundRect(-220, -34, 440, 68, 18);
-        c.fill(); c.stroke();
-        c.fillStyle = '#fde047'; c.font = '800 28px sans-serif'; c.textAlign = 'center';
-        c.fillText('PASAL 103 • DIHITUNG HUKUMAN', 0, 10);
+        c.arc(0, 0, 170, 0, Math.PI * 2);
+        c.fillStyle = PALETTE.surface;
+        c.fill();
+        c.lineWidth = 3;
+        c.strokeStyle = scene.accent;
+        c.shadowColor = scene.accent;
+        c.shadowBlur = 10;
+        c.stroke();
+        c.shadowBlur = 0;
+
+        c.strokeStyle = scene.accent;
+        c.fillStyle = scene.accent;
+        c.lineWidth = 8;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+
+        if (scene.icon === 'scales_forensic') {
+          // Scales of Justice + Magnifying Glass
+          c.beginPath();
+          c.moveTo(0, -85); c.lineTo(0, 75);
+          c.moveTo(-45, 75); c.lineTo(45, 75);
+          c.moveTo(-80, -45); c.lineTo(80, -45);
+          // Left pan
+          c.moveTo(-80, -45); c.lineTo(-105, 15); c.lineTo(-55, 15); c.closePath();
+          // Right pan
+          c.moveTo(80, -45); c.lineTo(55, 15); c.lineTo(105, 15); c.closePath();
+          c.stroke();
+          // Forensic Loupe overlay
+          c.strokeStyle = PALETTE.amber;
+          c.beginPath();
+          c.arc(52, 48, 34, 0, Math.PI * 2);
+          c.moveTo(76, 72); c.lineTo(104, 100);
+          c.stroke();
+        } else if (scene.icon === 'gavel_calendar') {
+          // Legal Calendar + Gavel
+          drawRoundRect(c, -85, -70, 140, 140, 20);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(-85, -25); c.lineTo(55, -25);
+          c.moveTo(-45, -88); c.lineTo(-45, -55);
+          c.moveTo(15, -88); c.lineTo(15, -55);
+          c.stroke();
+          // Gavel tilted
+          c.save();
+          c.translate(45, 35);
+          c.rotate(-0.65);
+          c.strokeStyle = PALETTE.textPrimary;
+          drawRoundRect(c, -35, -22, 70, 44, 10);
+          c.fillStyle = PALETTE.surface;
+          c.fill();
+          c.stroke();
+          c.beginPath();
+          c.moveTo(0, 22); c.lineTo(0, 82);
+          c.stroke();
+          c.restore();
+        } else if (scene.icon === 'brain_neural') {
+          // Minimalist Brain Silhouette + Neural Nodes
+          c.beginPath();
+          c.arc(-34, -20, 54, Math.PI * 0.5, Math.PI * 1.65);
+          c.arc(34, -20, 54, Math.PI * 1.35, Math.PI * 0.5);
+          c.moveTo(0, -72); c.lineTo(0, 68);
+          c.stroke();
+          // Pulsing Neural Nodes
+          const nodes = [[-45, -25], [-25, 22], [42, -30], [28, 25], [0, -10]];
+          nodes.forEach(([nx, ny], idx) => {
+            const pulse = 7 + Math.sin(localT * 5 + idx) * 2.5;
+            c.beginPath();
+            c.arc(nx, ny, pulse, 0, Math.PI * 2);
+            c.fillStyle = idx % 2 === 0 ? PALETTE.amber : PALETTE.cyan;
+            c.fill();
+          });
+        }
         c.restore();
 
-        // Layer 3 (Front): Rising golden sparks + dark corner frames
-        drawAtmosphere(c, t, '#fde047', true);
-        c.fillStyle = 'rgba(20,8,2,0.55)';
-        c.beginPath(); c.arc(0, H, 150, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(W, H, 150, 0, Math.PI * 2); c.fill();
+        // Title & Explanation Card
+        drawMaskedText(c, scene.title, W / 2, 920, (localT - 0.25) / 0.5, '800 68px "Plus Jakarta Sans", sans-serif', PALETTE.textPrimary);
+
+        const descP = easeOutExpo((localT - 0.4) / 0.55);
+        c.save();
+        c.translate(W / 2, 1085 + (1 - descP) * 40);
+        c.globalAlpha = descP;
+        drawRoundRect(c, -430, -85, 860, 170, 28);
+        c.fillStyle = PALETTE.surface;
+        c.fill();
+        c.lineWidth = 2;
+        c.strokeStyle = PALETTE.border;
+        c.stroke();
+
+        c.font = '500 36px "Inter", sans-serif';
+        c.fillStyle = PALETTE.textSecondary;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        const lines = wrapTextLines(c, scene.desc || '', 760);
+        lines.forEach((ln, idx) => {
+          const ly = (idx - (lines.length - 1) / 2) * 48;
+          c.fillText(ln, 0, ly);
+        });
+        c.restore();
+      },
+
+      // 4. ComparisonSplit: Two Contrasting Cards (Top vs Bottom for 9:16 readability)
+      ComparisonSplit(c, scene, localT, dur) {
+        drawBadge(c, scene.badge, scene.accent, localT / 0.4, 300);
+        drawMaskedText(c, scene.title, W / 2, 405, (localT - 0.12) / 0.5, '800 66px "Plus Jakarta Sans", sans-serif', PALETTE.textPrimary);
+
+        const cards = [
+          { data: scene.left, y: 670, delay: 0.25, dir: -1 },
+          { data: scene.right, y: 1050, delay: 0.55, dir: 1 }
+        ];
+
+        cards.forEach(({ data, y, delay, dir }) => {
+          const p = easeOutBack((localT - delay) / 0.55);
+          c.save();
+          c.translate(W / 2 + (1 - p) * 140 * dir, y);
+          c.globalAlpha = clamp((localT - delay) / 0.3);
+
+          drawRoundRect(c, -430, -140, 860, 280, 32);
+          c.fillStyle = PALETTE.surface;
+          c.fill();
+          c.lineWidth = 3;
+          c.strokeStyle = data.color;
+          c.stroke();
+
+          // Left vertical accent bar
+          drawRoundRect(c, -404, -105, 16, 210, 8);
+          c.fillStyle = data.color;
+          c.fill();
+
+          c.textAlign = 'left';
+          c.textBaseline = 'middle';
+          c.font = '800 58px "Plus Jakarta Sans", sans-serif';
+          c.fillStyle = data.color;
+          c.fillText(data.label, -350, -32);
+
+          c.font = '500 36px "Inter", sans-serif';
+          c.fillStyle = PALETTE.textPrimary;
+          c.fillText(data.sub, -350, 44);
+          c.restore();
+        });
+
+        // VS Divider Pill
+        const vsP = easeOutBack((localT - 0.45) / 0.4);
+        c.save();
+        c.translate(W / 2, 860);
+        c.scale(vsP, vsP);
+        c.beginPath();
+        c.arc(0, 0, 44, 0, Math.PI * 2);
+        c.fillStyle = PALETTE.bgTop;
+        c.fill();
+        c.lineWidth = 3;
+        c.strokeStyle = PALETTE.border;
+        c.stroke();
+        c.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        c.fillStyle = PALETTE.textSecondary;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('VS', 0, 2);
+        c.restore();
+      },
+
+      // 5. StatHighlight: Animated Big Number + Progress Bar / Ring
+      StatHighlight(c, scene, localT, dur) {
+        drawBadge(c, scene.badge, scene.accent, localT / 0.4, 320);
+
+        const cardP = easeOutExpo((localT - 0.1) / 0.55);
+        c.save();
+        c.translate(W / 2, 800 + (1 - cardP) * 50);
+        c.globalAlpha = cardP;
+
+        drawRoundRect(c, -440, -330, 880, 660, 36);
+        c.fillStyle = PALETTE.surface;
+        c.fill();
+        c.lineWidth = 2;
+        c.strokeStyle = PALETTE.border;
+        c.stroke();
+
+        // Big Value Display
+        const numP = easeOutExpo((localT - 0.2) / 0.85);
+        c.font = '800 118px "Plus Jakarta Sans", sans-serif';
+        c.fillStyle = scene.accent;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(scene.valueText, 0, -125);
+
+        // Unit
+        c.font = '700 34px "Inter", sans-serif';
+        c.fillStyle = PALETTE.textPrimary;
+        c.fillText(scene.unit, 0, -25);
+
+        // Animated Meter Bar
+        const barW = 720;
+        const barH = 34;
+        drawRoundRect(c, -barW / 2, 48, barW, barH, 17);
+        c.fillStyle = '#12151C';
+        c.fill();
+
+        const fillW = Math.max(34, barW * (scene.barRatio || 0.5) * numP);
+        drawRoundRect(c, -barW / 2, 48, fillW, barH, 17);
+        c.fillStyle = scene.accent;
+        c.fill();
+
+        // Sublabel
+        c.font = '500 32px "Inter", sans-serif';
+        c.fillStyle = PALETTE.textSecondary;
+        const subLines = wrapTextLines(c, scene.sublabel || '', 740);
+        subLines.forEach((ln, idx) => {
+          c.fillText(ln, 0, 155 + idx * 44);
+        });
 
         c.restore();
+      },
 
-        if (p < 0.45) {
-          drawKeyText(c, ['REHAB = MASA', 'HUKUMAN'], p / 0.45, 225, '#fde047');
-        } else {
-          drawKeyText(c, ['PUTUS RANTAI', 'KECANDUAN!'], (p - 0.45) / 0.55, 225, '#fef08a');
-        }
+      // 6. DiagramFlow: Step-by-Step Progressive Checklist / Flow
+      DiagramFlow(c, scene, localT, dur) {
+        drawBadge(c, scene.badge, scene.accent, localT / 0.4, 300);
+        drawMaskedText(c, scene.title, W / 2, 405, (localT - 0.12) / 0.5, '800 68px "Plus Jakarta Sans", sans-serif', PALETTE.textPrimary);
+
+        const steps = scene.steps || [];
+        const startY = 580;
+        const gap = 225;
+
+        steps.forEach((step, i) => {
+          const delay = 0.25 + i * 0.55;
+          const p = easeOutBack((localT - delay) / 0.5);
+          const y = startY + i * gap;
+
+          // Progressive Connecting Arrow from previous node
+          if (i > 0) {
+            const arrowP = easeOutExpo((localT - (delay - 0.25)) / 0.35);
+            if (arrowP > 0) {
+              const y1 = y - gap + 78;
+              const y2 = y - 78;
+              const curY = lerp(y1, y2, arrowP);
+              c.save();
+              c.strokeStyle = scene.accent;
+              c.lineWidth = 5;
+              c.beginPath();
+              c.moveTo(W / 2, y1);
+              c.lineTo(W / 2, curY);
+              c.stroke();
+              if (arrowP > 0.8) {
+                c.fillStyle = scene.accent;
+                c.beginPath();
+                c.moveTo(W / 2 - 12, curY - 10);
+                c.lineTo(W / 2 + 12, curY - 10);
+                c.lineTo(W / 2, curY + 6);
+                c.closePath();
+                c.fill();
+              }
+              c.restore();
+            }
+          }
+
+          if (p <= 0) return;
+
+          c.save();
+          c.translate(W / 2, y);
+          c.scale(0.85 + 0.15 * p, 0.85 + 0.15 * p);
+          c.globalAlpha = clamp((localT - delay) / 0.25);
+
+          drawRoundRect(c, -430, -76, 860, 152, 26);
+          c.fillStyle = PALETTE.surface;
+          c.fill();
+          c.lineWidth = 2.5;
+          c.strokeStyle = scene.accent;
+          c.stroke();
+
+          // Step Index Circle
+          c.beginPath();
+          c.arc(-355, 0, 32, 0, Math.PI * 2);
+          c.fillStyle = scene.accent;
+          c.fill();
+          c.font = '800 32px "Plus Jakarta Sans", sans-serif';
+          c.fillStyle = '#0B0E14';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(String(i + 1), -355, 2);
+
+          // Step Text
+          c.font = '600 34px "Inter", sans-serif';
+          c.fillStyle = PALETTE.textPrimary;
+          c.textAlign = 'left';
+          const lines = wrapTextLines(c, step, 680);
+          lines.forEach((ln, idx) => {
+            const ly = (idx - (lines.length - 1) / 2) * 42;
+            c.fillText(ln, -295, ly);
+          });
+          c.restore();
+        });
+      },
+
+      // 7. CTASlide: Clean Editorial Closing + Bouncing Like & Share
+      CTASlide(c, scene, localT, dur) {
+        drawBadge(c, scene.badge, scene.accent, localT / 0.4, 380);
+
+        const titleP = easeOutExpo((localT - 0.15) / 0.6);
+        c.save();
+        c.translate(W / 2, 660 + (1 - titleP) * 40);
+        c.globalAlpha = titleP;
+        c.font = '800 66px "Plus Jakarta Sans", sans-serif';
+        c.fillStyle = PALETTE.textPrimary;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        const lines = wrapTextLines(c, scene.title, 860);
+        lines.forEach((ln, idx) => {
+          c.fillText(ln, 0, idx * 86);
+        });
+        c.restore();
+
+        // Bouncing Like & Share Pills
+        const bounce1 = 1 + Math.sin(localT * 5) * 0.05;
+        const bounce2 = 1 + Math.sin(localT * 5 + 1.4) * 0.05;
+        const btnP = easeOutBack((localT - 0.35) / 0.5);
+
+        // Like Button
+        c.save();
+        c.translate(W / 2 - 190, 1020);
+        c.scale(btnP * bounce1, btnP * bounce1);
+        drawRoundRect(c, -155, -62, 310, 124, 62);
+        c.fillStyle = PALETTE.coral;
+        c.fill();
+        c.font = '800 38px "Plus Jakarta Sans", sans-serif';
+        c.fillStyle = '#0B0E14';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('♥  LIKE', 0, 2);
+        c.restore();
+
+        // Share Button
+        c.save();
+        c.translate(W / 2 + 190, 1020);
+        c.scale(btnP * bounce2, btnP * bounce2);
+        drawRoundRect(c, -155, -62, 310, 124, 62);
+        c.fillStyle = PALETTE.cyan;
+        c.fill();
+        c.font = '800 38px "Plus Jakarta Sans", sans-serif';
+        c.fillStyle = '#0B0E14';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('↗  SHARE', 0, 2);
+        c.restore();
       }
-    }
-  ];
-
-  // --- Scene Timing Resolver ---
-  function getCurrentTime() {
-    if (hasVoice) return Number.isFinite(voiceEl.currentTime) ? voiceEl.currentTime : 0;
-    return demoTime;
-  }
-
-  function findScene(t) {
-    const dur = Math.max(0.001, totalDuration);
-    const frac = clamp01(t / dur);
-    for (let i = 0; i < scenes.length; i++) {
-      if (frac >= scenes[i].fStart && frac < scenes[i].fEnd) return { idx: i, scene: scenes[i] };
-    }
-    return { idx: scenes.length - 1, scene: scenes[scenes.length - 1] };
-  }
-
-  function processAudioCues(t, idx, p) {
-    if (!isPlaying || !AC) return;
-    triggerSoftMusicNote(t);
-    const s = scenes[idx];
-    for (let ci = 0; ci < s.cues.length; ci++) {
-      const key = `${idx}:${ci}`;
-      if (!firedCues.has(key) && p >= s.cues[ci].at) {
-        firedCues.add(key);
-        try { s.cues[ci].fn(); } catch (_) {}
-      }
-    }
-  }
-
-  // --- Main Render Loop (requestAnimationFrame synced to master clock) ---
-  function renderFrame(nowMs) {
-    if (isPlaying && !hasVoice) {
-      if (lastFrameMs > 0) {
-        demoTime += (nowMs - lastFrameMs) / 1000;
-        if (demoTime >= totalDuration) {
-          demoTime = totalDuration;
-          handlePlaybackEnded();
-        }
-      }
-    }
-    lastFrameMs = nowMs;
-
-    const t = getCurrentTime();
-    const dur = Math.max(0.001, totalDuration);
-    const { idx, scene } = findScene(t);
-    const sStart = scene.fStart * dur;
-    const sEnd = scene.fEnd * dur;
-    const p = clamp01((t - sStart) / Math.max(0.001, sEnd - sStart));
-
-    ctx.clearRect(0, 0, W, H);
-    try {
-      scene.draw(ctx, p, t);
-    } catch (err) {
-      drawSafeFallback(ctx, idx);
-    }
-    drawWatermark(ctx);
-
-    processAudioCues(t, idx, p);
-
-    // Update UI
-    const pct = clamp01(t / dur) * 100;
-    progressFill.style.width = `${pct.toFixed(2)}%`;
-    timeNow.textContent = fmtTime(t);
-    timeTotal.textContent = fmtTime(dur);
-    sceneLabel.textContent = scene.name;
-
-    if (isRecording) {
-      recText.textContent = `Merekam... ${Math.floor(t)}d / ${Math.ceil(dur)}d`;
-      recFill.style.width = `${pct.toFixed(1)}%`;
-    }
-
-    rafId = requestAnimationFrame(renderFrame);
-  }
-
-  function handlePlaybackEnded() {
-    isPlaying = false;
-    btnPlay.disabled = false;
-    btnPause.disabled = true;
-    if (isRecording && !recCancelled) {
-      finishRecordingWithFade();
-    } else {
-      statusLine.textContent = 'Pratinjau selesai. Tekan Record & Export MP4 untuk menyimpan sebagai file video.';
-    }
-  }
-
-  // --- Controls ---
-  async function startPlay() {
-    initAudioGraph();
-    if (AC.state === 'suspended') await AC.resume();
-    master.gain.cancelScheduledValues(AC.currentTime);
-    master.gain.setValueAtTime(0.92, AC.currentTime);
-
-    if (hasVoice) {
-      if (voiceEl.currentTime >= totalDuration - 0.05) {
-        voiceEl.currentTime = 0;
-        firedCues.clear();
-        musicNextNoteIdx = 0;
-      }
-      await voiceEl.play();
-    } else {
-      if (demoTime >= totalDuration - 0.05) {
-        demoTime = 0;
-        firedCues.clear();
-        musicNextNoteIdx = 0;
-      }
-    }
-    isPlaying = true;
-    lastFrameMs = performance.now();
-    btnPlay.disabled = true;
-    btnPause.disabled = false;
-    statusLine.textContent = hasVoice
-      ? 'Memutar pratinjau sinkron dengan voice-over...'
-      : 'Memutar pratinjau visual (muat file MP3 VO agar suara narasi ikut terekam).';
-  }
-
-  function pausePlay() {
-    isPlaying = false;
-    if (hasVoice) voiceEl.pause();
-    btnPlay.disabled = false;
-    btnPause.disabled = true;
-    statusLine.textContent = 'Dijeda.';
-  }
-
-  function resetAllState() {
-    isPlaying = false;
-    if (hasVoice) {
-      voiceEl.pause();
-      voiceEl.currentTime = 0;
-    }
-    demoTime = 0;
-    firedCues.clear();
-    musicNextNoteIdx = 0;
-    btnPlay.disabled = false;
-    btnPause.disabled = true;
-  }
-
-  btnPlay.addEventListener('click', () => startPlay().catch(console.error));
-  btnPause.addEventListener('click', pausePlay);
-  btnRestart.addEventListener('click', () => {
-    resetAllState();
-    startPlay().catch(console.error);
-  });
-
-  progressBar.addEventListener('click', e => {
-    if (isRecording) return;
-    const rect = progressBar.getBoundingClientRect();
-    const frac = clamp01((e.clientX - rect.left) / rect.width);
-    const targetT = frac * totalDuration;
-    if (hasVoice) voiceEl.currentTime = targetT;
-    else demoTime = targetT;
-    firedCues.clear();
-    musicNextNoteIdx = Math.floor(targetT / 1.25);
-  });
-
-  voiceEl.addEventListener('ended', handlePlaybackEnded);
-
-  // --- Load Voice-Over MP3 + Duration Check (Lite Max 20.5s) ---
-  audioFile.addEventListener('change', () => {
-    const file = audioFile.files && audioFile.files[0];
-    if (!file) return;
-    resetAllState();
-    const url = URL.createObjectURL(file);
-    voiceEl.src = url;
-    voiceEl.load();
-    audioStatus.innerHTML = `Memeriksa audio <strong>${file.name}</strong>...`;
-
-    voiceEl.onloadedmetadata = () => {
-      const d = voiceEl.duration;
-      if (!Number.isFinite(d) || d <= 0) {
-        audioBox.className = 'audio-box error';
-        audioStatus.innerHTML = '<strong>Gagal membaca audio.</strong> Coba file MP3/WAV lain.';
-        hasVoice = false;
-        return;
-      }
-      if (d > 20.5) {
-        audioBox.className = 'audio-box error';
-        audioStatus.innerHTML = `<strong>Durasi ${d.toFixed(1)} detik melebihi batas Lite (maks. 20 detik).</strong><br/>Unggah audio yang lebih pendek (≤ 20 detik).`;
-        hasVoice = false;
-        btnRecord.disabled = true;
-        return;
-      }
-      hasVoice = true;
-      totalDuration = d;
-      btnRecord.disabled = false;
-      audioBox.className = 'audio-box loaded';
-      audioStatus.innerHTML = `<strong>Voice-over siap:</strong> ${file.name} (${d.toFixed(1)} detik).<br/>Master clock tersinkronisasi penuh.`;
-      statusLine.textContent = 'Voice-over dimuat. Tekan Play untuk pratinjau atau Record & Export MP4.';
     };
-  });
 
-  // --- Record & Export MP4 (720x1280, 30 FPS) ---
-  function pickMime() {
-    const candidates = [
-      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-      'video/mp4',
-      'video/webm;codecs=vp9,opus',
-      'video/webm;codecs=vp8,opus',
-      'video/webm'
-    ];
-    return candidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
-  }
+    // --- SUBTITLE & SAFE ZONE OVERLAYS ---
+    function drawConventionalSubtitle(c, text) {
+      if (!text || !state.showSubtitle) return;
+      c.save();
+      c.font = '600 38px "Inter", sans-serif';
+      const lines = wrapTextLines(c, text, 860).slice(0, 2);
+      const lineH = 52;
+      const padX = 40;
+      const padY = 24;
+      let maxW = 0;
+      lines.forEach(l => { maxW = Math.max(maxW, c.measureText(l).width); });
 
-  function finishRecordingWithFade() {
-    if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
-    if (AC && master) {
-      const t = AC.currentTime;
-      master.gain.setValueAtTime(master.gain.value, t);
-      master.gain.linearRampToValueAtTime(0.0001, t + 0.4);
+      const boxW = maxW + padX * 2;
+      const boxH = lines.length * lineH + padY * 2;
+      const centerY = H * 0.775; // 73%–82% safe band
+
+      drawRoundRect(c, W / 2 - boxW / 2, centerY - boxH / 2, boxW, boxH, 24);
+      c.fillStyle = 'rgba(15, 20, 30, 0.82)';
+      c.fill();
+      c.lineWidth = 1.5;
+      c.strokeStyle = 'rgba(241, 245, 249, 0.14)';
+      c.stroke();
+
+      c.fillStyle = PALETTE.textPrimary;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      lines.forEach((ln, idx) => {
+        const ly = centerY + (idx - (lines.length - 1) / 2) * lineH;
+        c.fillText(ln, W / 2, ly);
+      });
+      c.restore();
     }
-    setTimeout(() => {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
+
+    function drawSafeZoneGuide(c) {
+      if (!state.showSafeZone || state.isRecording) return;
+      c.save();
+      c.fillStyle = 'rgba(248, 131, 121, 0.16)';
+      // Top 14%
+      c.fillRect(0, 0, W, H * 0.14);
+      // Bottom 20%
+      c.fillRect(0, H * 0.80, W, H * 0.20);
+      // Right 15% (Like/Comment/Share buttons)
+      c.fillRect(W * 0.85, H * 0.14, W * 0.15, H * 0.66);
+
+      c.strokeStyle = 'rgba(248, 131, 121, 0.6)';
+      c.setLineDash([12, 10]);
+      c.lineWidth = 3;
+      c.strokeRect(0, H * 0.14, W * 0.85, H * 0.66);
+
+      c.font = '700 22px "Inter", sans-serif';
+      c.fillStyle = '#F88379';
+      c.textAlign = 'center';
+      c.fillText('SAFE ZONE GUIDE (OTOMATIS HILANG SAAT RECORD)', W / 2, H * 0.14 - 20);
+      c.restore();
+    }
+
+    // --- 6. WEB AUDIO API ENGINE (SINGLE ROUTING, AUTO-DUCKING, PROCEDURAL SFX) ---
+    let AC = null;
+    let masterGain = null;
+    let compressor = null;
+    let recDest = null;
+    let voSource = null;
+    let voAnalyser = null;
+    let voDataArray = null;
+    let bgmSource = null;
+    let bgmGain = null;
+    let noiseBuffer = null;
+
+    function initAudioEngine() {
+      if (AC) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      AC = new AudioCtx();
+
+      masterGain = AC.createGain();
+      masterGain.gain.value = 1.0;
+
+      compressor = AC.createDynamicsCompressor();
+      compressor.threshold.value = -10;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 6;
+      compressor.attack.value = 0.005;
+      compressor.release.value = 0.15;
+
+      recDest = AC.createMediaStreamDestination();
+
+      // Single Audio Routing: masterGain -> compressor -> destination & recDest
+      masterGain.connect(compressor);
+      compressor.connect(AC.destination);
+      compressor.connect(recDest);
+
+      // Voice-Over Chain + Analyser for Real-Time Auto-Ducking
+      voSource = AC.createMediaElementSource(voiceEl);
+      voAnalyser = AC.createAnalyser();
+      voAnalyser.fftSize = 256;
+      voDataArray = new Uint8Array(voAnalyser.frequencyBinCount);
+      voSource.connect(voAnalyser);
+      voAnalyser.connect(masterGain);
+
+      // BGM Chain
+      bgmSource = AC.createMediaElementSource(bgmEl);
+      bgmGain = AC.createGain();
+      bgmGain.gain.value = state.bgmVolume;
+      bgmSource.connect(bgmGain);
+      bgmGain.connect(masterGain);
+
+      // Pre-generate 1s white noise buffer for clean procedural SFX
+      noiseBuffer = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        data[i] = Math.random() * 2 - 1;
       }
-    }, 500);
-  }
+    }
 
-  btnRecord.addEventListener('click', async () => {
-    if (isRecording) return;
-    resetAllState();
-    initAudioGraph();
-    if (AC.state === 'suspended') await AC.resume();
-    master.gain.cancelScheduledValues(AC.currentTime);
-    master.gain.setValueAtTime(0.92, AC.currentTime);
+    // Procedural SFX 1: Bandpass-filtered noise sweep (Whoosh)
+    function playWhoosh() {
+      if (!AC || AC.state !== 'running') return;
+      const now = AC.currentTime;
+      const src = AC.createBufferSource();
+      src.buffer = noiseBuffer;
 
-    exportBox.classList.remove('active');
-    recPanel.classList.add('active');
-    recCancelled = false;
-    isRecording = true;
-    btnRecord.disabled = true;
-    btnPlay.disabled = true;
-    btnPause.disabled = true;
-    btnRestart.disabled = true;
+      const filter = AC.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(320, now);
+      filter.frequency.exponentialRampToValueAtTime(1600, now + 0.14);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 0.28);
+      filter.Q.value = 1.4;
 
-    const mime = pickMime();
-    const stream = new MediaStream([
-      ...canvas.captureStream(30).getVideoTracks(),
-      ...recDest.stream.getAudioTracks()
-    ]);
+      const gain = AC.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
 
-    recChunks = [];
-    mediaRecorder = new MediaRecorder(stream, {
-      mimeType: mime || undefined,
-      videoBitsPerSecond: 5_000_000
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      src.start(now);
+      src.stop(now + 0.30);
+    }
+
+    // Procedural SFX 2: Short low-pass impulse (Soft Pop)
+    function playSoftPop() {
+      if (!AC || AC.state !== 'running') return;
+      const now = AC.currentTime;
+      const src = AC.createBufferSource();
+      src.buffer = noiseBuffer;
+
+      const filter = AC.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(900, now);
+
+      const gain = AC.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.10, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      src.start(now);
+      src.stop(now + 0.08);
+    }
+
+    // Procedural SFX 3: Damped low-frequency thump
+    function playSoftThump() {
+      if (!AC || AC.state !== 'running') return;
+      const now = AC.currentTime;
+      const src = AC.createBufferSource();
+      src.buffer = noiseBuffer;
+
+      const filter = AC.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(180, now);
+
+      const gain = AC.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      src.start(now);
+      src.stop(now + 0.18);
+    }
+
+    // Real-Time Auto-Ducking (~9 dB reduction when VO RMS detected)
+    function updateAutoDucking() {
+      if (!AC || !bgmGain || !state.hasBGM) return;
+      const now = AC.currentTime;
+      let rms = 0;
+
+      if (state.hasVO && !voiceEl.paused && voAnalyser) {
+        voAnalyser.getByteTimeDomainData(voDataArray);
+        let sum = 0;
+        for (let i = 0; i < voDataArray.length; i++) {
+          const v = (voDataArray[i] - 128) / 128;
+          sum += v * v;
+        }
+        rms = Math.sqrt(sum / voDataArray.length);
+      }
+
+      const isSpeaking = rms > 0.025;
+      const targetGain = isSpeaking ? state.bgmVolume * 0.35 : state.bgmVolume; // ~ -9 dB
+      bgmGain.gain.setTargetAtTime(targetGain, now, isSpeaking ? 0.08 : 0.35);
+
+      if (!state.isRecording) {
+        duckDot.className = isSpeaking
+          ? 'w-2 h-2 rounded-full bg-[#67D5E8] animate-pulse'
+          : 'w-2 h-2 rounded-full bg-[#94A3B8]';
+        duckStatus.textContent = isSpeaking ? 'Auto-Ducking: Aktif (-9 dB)' : 'Auto-Ducking: Standby';
+      }
+    }
+
+    // --- TIMELINE HELPERS ---
+    function getTotalDuration() {
+      return TIMELINE[TIMELINE.length - 1].end;
+    }
+
+    function getCurrentTime() {
+      if (state.hasVO) return voiceEl.currentTime || 0;
+      return state.virtualTime;
+    }
+
+    function findSceneIndex(t) {
+      for (let i = 0; i < TIMELINE.length; i++) {
+        if (t >= TIMELINE[i].start && t < TIMELINE[i].end) return i;
+      }
+      return TIMELINE.length - 1;
+    }
+
+    function findSubtitleText(scene, t) {
+      if (!scene.subs) return '';
+      for (let i = 0; i < scene.subs.length; i++) {
+        if (t >= scene.subs[i].s && t <= scene.subs[i].e) return scene.subs[i].t;
+      }
+      return scene.subs[scene.subs.length - 1]?.t || '';
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      const d = Math.floor((sec % 1) * 10);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${d}`;
+    }
+
+    // --- 7. CORE RENDER FUNCTION (ZERO-FREEZE) ---
+    function renderFrame(t) {
+      // 1. Draw cached background (Zero-Freeze)
+      ctx.drawImage(bgCache, 0, 0);
+
+      const idx = findSceneIndex(t);
+      const scene = TIMELINE[idx];
+      const dur = Math.max(0.1, scene.end - scene.start);
+      const localT = Math.max(0, t - scene.start);
+      const normP = clamp(localT / dur);
+
+      // Trigger SFX on scene change
+      if (state.isPlaying && idx !== state.lastSceneIdx) {
+        if (state.lastSceneIdx !== -1) playWhoosh();
+        if (scene.template === 'StatHighlight') playSoftThump();
+        else playSoftPop();
+        state.lastSceneIdx = idx;
+      }
+
+      // 2. Micro-Camera (Ken Burns 1.00 -> 1.04) + 0.25s Smooth Transition
+      const transDur = 0.25;
+      const transP = clamp(localT / transDur);
+      const slideOffset = (1 - easeOutExpo(transP)) * 90;
+      const zoom = 1.0 + normP * 0.04;
+      const panX = (normP - 0.5) * -18;
+
+      ctx.save();
+      ctx.translate(W / 2 + panX, H / 2 + slideOffset);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-W / 2, -H / 2);
+      ctx.globalAlpha = clamp(transP * 1.4);
+
+      const renderer = TEMPLATES[scene.template];
+      if (renderer) renderer(ctx, scene, localT, dur);
+      ctx.restore();
+
+      // 3. Conventional Subtitle (73%-82% safe band)
+      const subText = findSubtitleText(scene, t);
+      drawConventionalSubtitle(ctx, subText);
+
+      // 4. Safe Zone Guide (auto-hidden when recording)
+      drawSafeZoneGuide(ctx);
+
+      // 5. Export Isolation: throttle DOM updates during recording
+      const now = performance.now();
+      const domInterval = state.isRecording ? 500 : 60;
+      if (now - state.lastDomUpdateTs >= domInterval) {
+        state.lastDomUpdateTs = now;
+        timeCurrent.textContent = formatTime(t);
+        if (!state.isRecording) {
+          seekSlider.value = t;
+          stageSceneBadge.textContent = `Scene ${idx + 1} / ${TIMELINE.length}`;
+        }
+      }
+    }
+
+    // Main Animation Loop
+    function animate(ts) {
+      if (!state.lastFrameTs) state.lastFrameTs = ts;
+      const dt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
+      state.lastFrameTs = ts;
+
+      if (state.isPlaying) {
+        if (!state.hasVO) {
+          state.virtualTime += dt;
+          if (state.virtualTime >= getTotalDuration()) {
+            state.virtualTime = getTotalDuration();
+            handlePlaybackEnded();
+          }
+        }
+        updateAutoDucking();
+      }
+
+      renderFrame(getCurrentTime());
+      requestAnimationFrame(animate);
+    }
+
+    // --- PLAYBACK CONTROLS ---
+    function updatePlayButtonUI() {
+      if (state.isPlaying) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+      }
+    }
+
+    async function playPlayback() {
+      initAudioEngine();
+      if (AC.state === 'suspended') await AC.resume();
+
+      if (getCurrentTime() >= getTotalDuration() - 0.05) {
+        if (state.hasVO) voiceEl.currentTime = 0;
+        state.virtualTime = 0;
+      }
+
+      state.isPlaying = true;
+      updatePlayButtonUI();
+
+      if (state.hasVO) await voiceEl.play().catch(() => {});
+      if (state.hasBGM) {
+        bgmEl.currentTime = getCurrentTime() % (bgmEl.duration || 60);
+        await bgmEl.play().catch(() => {});
+      }
+    }
+
+    function pausePlayback() {
+      state.isPlaying = false;
+      updatePlayButtonUI();
+      if (state.hasVO) voiceEl.pause();
+      if (state.hasBGM) bgmEl.pause();
+    }
+
+    function handlePlaybackEnded() {
+      if (state.isRecording) {
+        finishRecordingGracefully();
+      } else {
+        pausePlayback();
+      }
+    }
+
+    voiceEl.addEventListener('ended', handlePlaybackEnded);
+
+    btnPlayPause.addEventListener('click', () => {
+      if (state.isPlaying) pausePlayback();
+      else playPlayback();
     });
 
-    mediaRecorder.ondataavailable = e => {
-      if (e.data && e.data.size > 0) recChunks.push(e.data);
-    };
+    btnRestart.addEventListener('click', () => {
+      if (state.hasVO) voiceEl.currentTime = 0;
+      state.virtualTime = 0;
+      state.lastSceneIdx = -1;
+      if (state.hasBGM) bgmEl.currentTime = 0;
+      renderFrame(0);
+    });
 
-    mediaRecorder.onstop = () => {
-      isRecording = false;
-      recPanel.classList.remove('active');
-      btnRecord.disabled = false;
-      btnRestart.disabled = false;
-      btnPlay.disabled = false;
-      btnPause.disabled = true;
+    seekSlider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (state.hasVO) voiceEl.currentTime = val;
+      state.virtualTime = val;
+      state.lastSceneIdx = -1;
+      renderFrame(val);
+    });
 
-      if (recCancelled) {
-        statusLine.textContent = 'Rekaman dibatalkan.';
+    // --- AUDIO UPLOAD & AUTO-STRETCH GUARD ---
+    function loadVoiceFile(file) {
+      if (!file || !file.type.startsWith('audio/')) {
+        showToast('Mohon pilih file audio MP3 atau WAV.', 'error');
+        return;
+      }
+      initAudioEngine();
+      const url = URL.createObjectURL(file);
+      voiceEl.src = url;
+      state.hasVO = true;
+      clockModeLabel.textContent = 'Master Clock: VO';
+      clockModeLabel.className = 'text-[#67D5E8] font-semibold';
+      voStatusBadge.textContent = 'Memuat...';
+
+      voiceEl.addEventListener('loadedmetadata', () => {
+        const audioDur = voiceEl.duration;
+        const oldDur = getTotalDuration();
+        const ratio = audioDur / oldDur;
+
+        // Auto-Stretch Guard: scale all scenes & subtitles proportionally
+        TIMELINE.forEach((sc, i) => {
+          sc.start = i === 0 ? 0 : TIMELINE[i - 1].end;
+          sc.end = i === TIMELINE.length - 1 ? audioDur : Number((sc.end * ratio).toFixed(2));
+          if (sc.subs) {
+            sc.subs.forEach((sub, j) => {
+              sub.s = j === 0 ? sc.start : sc.subs[j - 1].e;
+              sub.e = j === sc.subs.length - 1 ? sc.end : Number((sub.e * ratio).toFixed(2));
+            });
+          }
+        });
+
+        seekSlider.max = audioDur;
+        timeTotal.textContent = formatTime(audioDur);
+        voStatusBadge.textContent = `Aktif (${formatTime(audioDur)})`;
+        voStatusBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-[#67D5E8]/15 text-[#67D5E8] border border-[#67D5E8]/30';
+        voFileInfo.textContent = `${file.name} — Timeline otomatis diskalakan ke ${audioDur.toFixed(2)} detik.`;
+        renderQuickSyncList();
+        showToast(`VO dimuat (${audioDur.toFixed(1)}s). Auto-Stretch Guard diterapkan!`, 'success');
+      }, { once: true });
+    }
+
+    voInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadVoiceFile(e.target.files[0]);
+    });
+
+    // Global Drag & Drop for VO
+    const dropOverlay = document.getElementById('dropOverlay');
+    let dragCounter = 0;
+    window.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragCounter++;
+      dropOverlay.classList.remove('hidden');
+      dropOverlay.classList.add('flex');
+    });
+    window.addEventListener('dragleave', () => {
+      dragCounter--;
+      if (dragCounter <= 0) {
+        dropOverlay.classList.add('hidden');
+        dropOverlay.classList.remove('flex');
+      }
+    });
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragCounter = 0;
+      dropOverlay.classList.add('hidden');
+      dropOverlay.classList.remove('flex');
+      if (e.dataTransfer.files[0]) loadVoiceFile(e.dataTransfer.files[0]);
+    });
+
+    // BGM Upload & Volume
+    bgmInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      initAudioEngine();
+      bgmEl.src = URL.createObjectURL(file);
+      state.hasBGM = true;
+      bgmName.textContent = file.name;
+      showToast('BGM dimuat dengan Auto-Ducking aktif.', 'success');
+    });
+
+    bgmVolSlider.addEventListener('input', (e) => {
+      state.bgmVolume = parseFloat(e.target.value);
+      bgmVolLabel.textContent = `${Math.round(state.bgmVolume * 100)}%`;
+      if (bgmGain && AC) bgmGain.gain.setTargetAtTime(state.bgmVolume, AC.currentTime, 0.05);
+    });
+
+    toggleSubtitle.addEventListener('change', (e) => { state.showSubtitle = e.target.checked; });
+    toggleSafeZone.addEventListener('change', (e) => { state.showSafeZone = e.target.checked; });
+
+    // --- TAP-TO-SYNC (SPASI) ---
+    function updateTapSyncUI() {
+      const cur = state.tapSyncIdx;
+      const next = cur + 1;
+      if (next >= TIMELINE.length) {
+        stopTapSync(true);
+        return;
+      }
+      tapSyncCurrent.textContent = `Sedang di Scene ${cur + 1} → Menuju Scene ${next + 1}`;
+      const nextSub = TIMELINE[next].subs?.[0]?.t || TIMELINE[next].title || TIMELINE[next].badge;
+      tapSyncNextText.textContent = `"${nextSub}"`;
+    }
+
+    async function startTapSync() {
+      state.tapSyncActive = true;
+      state.tapSyncIdx = 0;
+      tapSyncBox.classList.remove('hidden');
+      if (state.hasVO) voiceEl.currentTime = 0;
+      state.virtualTime = 0;
+      state.lastSceneIdx = -1;
+      updateTapSyncUI();
+      await playPlayback();
+    }
+
+    function stopTapSync(completed = false) {
+      state.tapSyncActive = false;
+      tapSyncBox.classList.add('hidden');
+      if (completed) {
+        renderQuickSyncList();
+        showToast('Sinkronisasi Tap-to-Sync berhasil disimpan untuk semua scene!', 'success');
+      }
+    }
+
+    function markTapSyncPoint() {
+      if (!state.tapSyncActive) return;
+      const t = Number(getCurrentTime().toFixed(2));
+      const cur = state.tapSyncIdx;
+      const next = cur + 1;
+      if (next >= TIMELINE.length) {
+        stopTapSync(true);
         return;
       }
 
-      const actualMime = mediaRecorder.mimeType || mime || 'video/webm';
-      const isMp4 = actualMime.toLowerCase().includes('mp4');
-      const ext = isMp4 ? 'mp4' : 'webm';
-      const blob = new Blob(recChunks, { type: actualMime });
+      const prevStart = TIMELINE[cur].start;
+      if (t <= prevStart + 0.15) return; // Guard against double-tap
 
-      if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
-      lastObjectUrl = URL.createObjectURL(blob);
+      // Update scene boundary & proportionally scale subtitles of finished scene
+      const oldDur = Math.max(0.1, TIMELINE[cur].end - prevStart);
+      const newDur = t - prevStart;
+      TIMELINE[cur].end = t;
+      TIMELINE[next].start = t;
 
-      downloadLink.href = lastObjectUrl;
-      downloadLink.download = `bbu-lite-rehabilitasi-narkotika.${ext}`;
-      downloadLink.textContent = isMp4 ? '⬇ Download MP4' : '⬇ Download WebM';
-      exportMsg.textContent = isMp4
-        ? `Berhasil! Video MP4 (720×1280, 30 FPS) siap diunduh.`
-        : `Berhasil direkam dalam format WebM (browser ini belum mendukung perekaman MP4 langsung).`;
-
-      if (!isMp4) {
-        convertTip.style.display = 'block';
-        convertTip.innerHTML = '<strong>Cara cepat ubah ke MP4:</strong><br/>1. Buka <b>CapCut</b> atau <b>CloudConvert</b> (gratis).<br/>2. Impor file WebM yang baru diunduh.<br/>3. Ekspor sebagai MP4 (720×1280, 30 FPS).';
-      } else {
-        convertTip.style.display = 'none';
+      if (TIMELINE[cur].subs) {
+        TIMELINE[cur].subs.forEach((sub, j) => {
+          const relS = (sub.s - prevStart) / oldDur;
+          const relE = (sub.e - prevStart) / oldDur;
+          sub.s = j === 0 ? prevStart : Number((prevStart + relS * newDur).toFixed(2));
+          sub.e = j === TIMELINE[cur].subs.length - 1 ? t : Number((prevStart + relE * newDur).toFixed(2));
+        });
       }
 
-      exportBox.classList.add('active');
-      statusLine.textContent = 'Ekspor selesai! Klik tombol Download di atas.';
-    };
-
-    mediaRecorder.start(250);
-    await startPlay();
-    statusLine.textContent = 'Merekam video real-time...';
-  });
-
-  btnCancelRec.addEventListener('click', () => {
-    if (!isRecording) return;
-    recCancelled = true;
-    resetAllState();
-    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-      mediaRecorder.stop();
+      state.tapSyncIdx++;
+      updateTapSyncUI();
     }
-  });
 
-  // Start idle render loop immediately so frame 0 is visible
-  rafId = requestAnimationFrame(renderFrame);
-})();
-</script>
+    btnTapSync.addEventListener('click', startTapSync);
+    btnTapMark.addEventListener('click', markTapSyncPoint);
+    btnCancelSync.addEventListener('click', () => stopTapSync(false));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && state.tapSyncActive) {
+        e.preventDefault();
+        markTapSyncPoint();
+      }
+    });
+
+    // --- QUICK-SYNC COLLAPSIBLE PANEL ---
+    btnToggleQuickSync.addEventListener('click', () => {
+      quickSyncBody.classList.toggle('hidden');
+      quickSyncChevron.classList.toggle('rotate-180');
+    });
+
+    function renderQuickSyncList() {
+      quickSyncList.innerHTML = '';
+      TIMELINE.forEach((sc, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl bg-[#1E2430] border border-white/10 text-xs flex flex-col gap-2';
+        const mainText = sc.title || (sc.lines ? sc.lines.join(' / ') : sc.valueText || '');
+        const subText = sc.subs ? sc.subs.map(s => s.t).join(' ') : '';
+
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[#67D5E8]">Scene ${idx + 1} • ${sc.template}</span>
+            <div class="flex items-center gap-1.5 font-mono">
+              <input data-idx="${idx}" data-field="start" type="number" step="0.1" value="${sc.start.toFixed(2)}" class="w-16 px-1.5 py-1 rounded bg-[#12151C] border border-white/10 text-white text-right" />
+              <span class="text-[#94A3B8]">–</span>
+              <input data-idx="${idx}" data-field="end" type="number" step="0.1" value="${sc.end.toFixed(2)}" class="w-16 px-1.5 py-1 rounded bg-[#12151C] border border-white/10 text-white text-right" />
+            </div>
+          </div>
+          <input data-idx="${idx}" data-field="headline" type="text" value="${mainText.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg bg-[#12151C] border border-white/10 text-white font-semibold" placeholder="Headline" />
+          <input data-idx="${idx}" data-field="sub" type="text" value="${subText.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg bg-[#12151C] border border-white/10 text-[#94A3B8]" placeholder="Subtitle" />
+        `;
+        quickSyncList.appendChild(row);
+      });
+
+      quickSyncList.querySelectorAll('input').forEach((inp) => {
+        inp.addEventListener('change', (e) => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          const f = e.target.dataset.field;
+          const val = e.target.value;
+
+          if (f === 'start') {
+            TIMELINE[i].start = Math.max(0, parseFloat(val) || 0);
+            if (i > 0) TIMELINE[i - 1].end = TIMELINE[i].start;
+          } else if (f === 'end') {
+            TIMELINE[i].end = Math.max(TIMELINE[i].start + 0.2, parseFloat(val) || 0);
+            if (i < TIMELINE.length - 1) TIMELINE[i + 1].start = TIMELINE[i].end;
+          } else if (f === 'headline') {
+            if (TIMELINE[i].lines) TIMELINE[i].lines = val.split('/').map(s => s.trim());
+            else if (TIMELINE[i].valueText) TIMELINE[i].valueText = val;
+            else TIMELINE[i].title = val;
+          } else if (f === 'sub') {
+            TIMELINE[i].subs = [{ s: TIMELINE[i].start, e: TIMELINE[i].end, t: val }];
+          }
+          timeTotal.textContent = formatTime(getTotalDuration());
+          seekSlider.max = getTotalDuration();
+        });
+      });
+    }
+
+    btnResetTiming.addEventListener('click', () => {
+      TIMELINE = createDefaultTimeline();
+      timeTotal.textContent = formatTime(getTotalDuration());
+      seekSlider.max = getTotalDuration();
+      renderQuickSyncList();
+      showToast('Timeline dikembalikan ke timing awal (85.5s).', 'info');
+    });
+
+    // --- ATOMIC SYNC-START RECORD & EXPORT MP4 ---
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    function selectBestMimeType() {
+      const candidates = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm'
+      ];
+      for (const mime of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(mime)) return mime;
+      }
+      return '';
+    }
+
+    btnRecord.addEventListener('click', () => {
+      if (state.isRecording) {
+        finishRecordingGracefully();
+        return;
+      }
+      if (!state.hasVO) {
+        showModal(
+          'Voice-Over Belum Dimuat',
+          'File audio Voice-Over belum diunggah. Apakah Anda ingin mengunggah file VO terlebih dahulu, atau tetap merekam animasi + SFX saja?',
+          [
+            {
+              label: 'Upload VO Dulu',
+              className: 'px-4 py-2 rounded-xl bg-[#67D5E8] text-[#0B0E14] font-bold text-xs',
+              onClick: () => { closeModal(); voInput.click(); }
+            },
+            {
+              label: 'Rekam Tanpa VO',
+              className: 'px-4 py-2 rounded-xl bg-[#141821] border border-white/15 text-white font-semibold text-xs',
+              onClick: () => { closeModal(); startAtomicRecording(); }
+            }
+          ]
+        );
+      } else {
+        startAtomicRecording();
+      }
+    });
+
+    async function startAtomicRecording() {
+      initAudioEngine();
+      await AC.resume();
+
+      // 1. Reset state & hide safe zone
+      pausePlayback();
+      if (state.hasVO) voiceEl.currentTime = 0;
+      if (state.hasBGM) bgmEl.currentTime = 0;
+      state.virtualTime = 0;
+      state.lastSceneIdx = -1;
+      masterGain.gain.cancelScheduledValues(AC.currentTime);
+      masterGain.gain.setValueAtTime(1.0, AC.currentTime);
+
+      state.isRecording = true;
+      recordingBanner.classList.remove('hidden');
+      exportResult.classList.add('hidden');
+      btnRecordLabel.textContent = 'Stop Recording...';
+
+      // 2. Combine Canvas 30 FPS stream + Web Audio recDest stream
+      const videoStream = canvas.captureStream(30);
+      const combinedStream = new MediaStream([
+        ...videoStream.getVideoTracks(),
+        ...recDest.stream.getAudioTracks()
+      ]);
+
+      const mimeType = selectBestMimeType();
+      recordedChunks = [];
+      mediaRecorder = new MediaRecorder(combinedStream, {
+        mimeType: mimeType || undefined,
+        videoBitsPerSecond: 8_000_000
+      });
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const finalMime = mediaRecorder.mimeType || mimeType || 'video/webm';
+        const isMp4 = finalMime.includes('mp4');
+        const ext = isMp4 ? 'mp4' : 'webm';
+        const blob = new Blob(recordedChunks, { type: finalMime });
+        const url = URL.createObjectURL(blob);
+
+        btnDownload.href = url;
+        btnDownload.download = `edu-motion-narkotika-1080x1920.${ext}`;
+        exportMeta.textContent = `Format: ${finalMime} • Ukuran: ${(blob.size / (1024 * 1024)).toFixed(2)} MB`;
+        exportResult.classList.remove('hidden');
+
+        if (!isMp4) {
+          ffmpegCmd.textContent = `ffmpeg -i edu-motion-narkotika-1080x1920.webm -c:v libx264 -c:a aac output.mp4`;
+          ffmpegBox.classList.remove('hidden');
+        } else {
+          ffmpegBox.classList.add('hidden');
+        }
+
+        state.isRecording = false;
+        recordingBanner.classList.add('hidden');
+        btnRecordLabel.textContent = 'Record & Export MP4';
+        showToast('Video Full HD 1080×1920 siap diunduh!', 'success');
+      };
+
+      // 3. Atomic Sync-Start: start recorder strictly on 'playing' event
+      state.isPlaying = true;
+      updatePlayButtonUI();
+
+      if (state.hasVO) {
+        voiceEl.addEventListener('playing', () => {
+          if (mediaRecorder && mediaRecorder.state === 'inactive') {
+            mediaRecorder.start(100);
+          }
+        }, { once: true });
+        await voiceEl.play();
+        if (state.hasBGM) await bgmEl.play().catch(() => {});
+      } else {
+        mediaRecorder.start(100);
+        if (state.hasBGM) await bgmEl.play().catch(() => {});
+      }
+    }
+
+    function finishRecordingGracefully() {
+      if (!state.isRecording) return;
+      if (AC && masterGain) {
+        const now = AC.currentTime;
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(0.001, now + 0.4);
+      }
+      setTimeout(() => {
+        pausePlayback();
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+      }, 500);
+    }
+
+    // Copy FFmpeg command (execCommand fallback for iframe compatibility)
+    btnCopyFfmpeg.addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = ffmpegCmd.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Perintah FFmpeg disalin ke clipboard!', 'success');
+    });
+
+    // --- CUSTOM MODAL & TOAST HELPERS ---
+    const customModal = document.getElementById('customModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalActions = document.getElementById('modalActions');
+
+    function showModal(title, message, actions) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalActions.innerHTML = '';
+      actions.forEach((act) => {
+        const btn = document.createElement('button');
+        btn.textContent = act.label;
+        btn.className = act.className;
+        btn.addEventListener('click', act.onClick);
+        modalActions.appendChild(btn);
+      });
+      customModal.classList.remove('hidden');
+      customModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      customModal.classList.add('hidden');
+      customModal.classList.remove('flex');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const border = type === 'success' ? 'border-[#67D5E8]' : type === 'error' ? 'border-[#F88379]' : 'border-white/20';
+      el.className = `px-4 py-2.5 rounded-xl bg-[#1E2430] border ${border} text-xs font-medium text-white shadow-xl pointer-events-auto`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    // --- INITIALIZATION ---
+    window.addEventListener('load', () => {
+      renderQuickSyncList();
+      timeTotal.textContent = formatTime(getTotalDuration());
+      seekSlider.max = getTotalDuration();
+      requestAnimationFrame(animate);
+    });
+  </script>
 </body>
 </html>
