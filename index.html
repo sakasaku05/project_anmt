@@ -3,1936 +3,2898 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Editorial Motion Graphics Studio — Rehabilitasi Narkoba</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <title>Edu-Motion Studio — Rehabilitasi vs Penjara (UU Narkotika)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #0f131a;
+      --panel: #171d27;
+      --panel-2: #1f2735;
+      --border: #2c3648;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #4e8774;
+      --accent-hover: #5ea08a;
+      --danger: #c86d51;
+      --navy: #3b6e8c;
+      --warn: #d9a05b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #161513;
-      color: #EAE6DF;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .font-display {
-      font-family: 'Space Grotesk', sans-serif;
+
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(23, 29, 39, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    /* Custom scrollbar for studio sidebar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
     }
-    ::-webkit-scrollbar-track {
-      background: #1D1B18;
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(78, 135, 116, 0.7);
     }
-    ::-webkit-scrollbar-thumb {
-      background: #3A3630;
-      border-radius: 9999px;
+
+    .spec-pill {
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #524C44;
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 440px) minmax(360px, 1fr);
+      gap: 22px;
+      padding: 20px 24px 28px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      align-items: start;
     }
-    /* Range slider styling */
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+    }
+
+    /* Left Column: 9:16 Stage */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .canvas-shell {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    canvas#stage {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #f7f5f0;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(200, 109, 81, 0.94);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-badge.active { display: inline-flex; }
+
+    .live-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .stage-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Right Column: Controls */
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.ready {
+      background: rgba(78, 135, 116, 0.2);
+      color: #86efac;
+      border-color: rgba(78, 135, 116, 0.45);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px dashed #3d4b63;
+      border-radius: 11px;
+      padding: 16px 12px;
+      background: rgba(31, 39, 53, 0.55);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-align: center;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(78, 135, 116, 0.1);
+    }
+
+    .dropzone input { display: none; }
+    .dropzone strong { font-size: 0.88rem; color: var(--text); }
+    .dropzone span { font-size: 0.76rem; color: var(--muted); }
+
+    /* Buttons & Inputs */
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s, background 0.18s, border-color 0.18s, opacity 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    button:hover:not(:disabled) { background: #293345; border-color: #46556f; }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover:not(:disabled) {
+      background: #4880a1;
+      border-color: #4880a1;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #d87c5f;
+      border-color: #d87c5f;
+    }
+
+    .btn-export {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #4e8774, #3b6e8c);
+      border: none;
+      color: #fff;
+    }
+    .btn-export:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    /* Timeline Scrubber */
+    .scrubber-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     input[type="range"] {
-      accent-color: #C86452;
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .time-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tap-to-Sync box */
+    .sync-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(59, 110, 140, 0.14);
+      border: 1px solid rgba(59, 110, 140, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sync-box.active { display: flex; }
+
+    .sync-next-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .sync-next-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    /* Quick-Sync Collapsible */
+    details.quick-sync {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #121720;
+    }
+
+    details.quick-sync summary {
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      user-select: none;
+    }
+
+    .qs-body {
+      padding: 0 10px 10px;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .qs-row {
+      display: grid;
+      grid-template-columns: 34px 66px 66px 1fr;
+      gap: 6px;
+      align-items: center;
+      background: var(--panel);
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .qs-idx {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .qs-row input {
+      width: 100%;
+      background: #0d1118;
+      border: 1px solid #2d3748;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-family: inherit;
+      font-size: 0.76rem;
+    }
+
+    /* Toggles */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Progress & Export */
+    .warn-note {
+      margin-top: 10px;
+      font-size: 0.77rem;
+      color: #fde68a;
+      background: rgba(217, 160, 91, 0.12);
+      border: 1px solid rgba(217, 160, 91, 0.35);
+      border-radius: 9px;
+      padding: 9px 11px;
+      line-height: 1.45;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-wrap.active { display: flex; }
+
+    .pbar-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #0c1017;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .pbar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4e8774, #63a4c7);
+      transition: width 0.2s ease;
+    }
+
+    .pbar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-box {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .status-box.show { display: block; }
+    .status-box.error {
+      background: rgba(200, 109, 81, 0.16);
+      border-color: rgba(200, 109, 81, 0.55);
+      color: #fecaca;
+    }
+    .status-box.success {
+      background: rgba(78, 135, 116, 0.16);
+      border-color: rgba(78, 135, 116, 0.55);
+      color: #bbf7d0;
+    }
+
+    .export-result {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .export-result.show { display: flex; }
+
+    .ffmpeg-box {
+      background: #0b0f16;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ffmpeg-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: #93c5fd;
+      word-break: break-all;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden selection:bg-[#3B6E8C] selection:text-white">
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Edu-Motion Studio — Hukum & Forensik Rehabilitasi</span>
+    </div>
+    <div class="spec-pill">1080×1920 • 9:16 • 30 FPS • Zero-Freeze</div>
+  </header>
 
-  <!-- =====================================================================
-       LEFT / CENTER: 9:16 CANVAS STAGE (NO UI / WATERMARK INSIDE CANVAS)
-       ===================================================================== -->
-  <main class="flex-1 flex flex-col items-center justify-center p-3 sm:p-5 lg:p-6 bg-[#141311] relative min-h-[60vh] lg:h-screen lg:sticky lg:top-0">
-    <!-- Top Studio Header Pill (Outside Canvas) -->
-    <div class="w-full max-w-[440px] flex items-center justify-between mb-3 px-1">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#4F8A6E] inline-block" id="studioStatusDot"></span>
-        <span class="text-xs font-semibold tracking-wider uppercase text-[#A8A298]">Studio 9:16 · 1080×1920 · 30 FPS</span>
+  <main class="workspace">
+    <!-- KOLOM KIRI: PREVIEW 9:16 -->
+    <section class="stage-col">
+      <div class="canvas-shell">
+        <canvas id="stage" width="1080" height="1920"></canvas>
+        <div id="recBadge" class="live-badge">REC • 30 FPS</div>
       </div>
-      <span id="activeSceneBadge" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#24221E] border border-[#35312B] text-[#D6D0C4]">
-        Scene 1 / 15
-      </span>
-    </div>
+      <div class="stage-caption" id="sceneIndicator">Scene 1 / 15 • Siap menerima audio VO</div>
+    </section>
 
-    <!-- Responsive 9:16 Canvas Frame -->
-    <div class="relative w-full max-w-[420px] lg:max-w-none lg:w-auto lg:h-[84vh] aspect-[9/16] rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)] ring-1 ring-[#332F29] bg-[#F7F5F0] flex items-center justify-center">
-      <canvas id="stageCanvas" width="1080" height="1920" class="w-full h-full block"></canvas>
-    </div>
+    <!-- KOLOM KANAN: PANEL KONTROL BERNOMOR -->
+    <section class="controls-col">
+      <!-- 1. Audio Voice-Over -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-title"><span class="step-num">1</span> Audio Voice-Over (VO)</div>
+          <span class="badge" id="voBadge">Belum dimuat</span>
+        </div>
+        <label class="dropzone" id="voDropzone">
+          <input type="file" id="voInput" accept="audio/*,.mp3,.wav,.m4a" />
+          <strong id="voFileName">Klik atau tarik file VO (MP3 / WAV / M4A) ke sini</strong>
+          <span>Durasi & timeline akan otomatis terskalakan mengikuti audio asli</span>
+        </label>
+      </div>
 
-    <!-- Toast Notification (Replaces alert) -->
-    <div id="studioToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#26231F] border border-[#453F37] text-[#F7F5F0] text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
-      Notifikasi studio
-    </div>
+      <!-- 2. Pemutaran -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-title"><span class="step-num">2</span> Pemutaran</div>
+          <span class="badge" id="clockBadge">00:00.0 / 01:27.5</span>
+        </div>
+        <div class="row">
+          <button id="btnPlay" class="btn-primary" disabled>▶ Play</button>
+          <button id="btnPause" disabled>⏸ Pause</button>
+          <button id="btnRestart" disabled>↺ Restart</button>
+        </div>
+        <div class="scrubber-wrap">
+          <input type="range" id="scrubber" min="0" max="87.5" step="0.05" value="0" disabled />
+          <div class="time-meta">
+            <span id="timeNow">0.0s</span>
+            <span id="timeTotal">87.5s</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Kalibrasi Real-Time -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-title"><span class="step-num">3</span> Kalibrasi Real-Time</div>
+          <span class="badge" id="syncBadge">Auto-Scaled</span>
+        </div>
+        <div class="row">
+          <button id="btnTapSync" class="btn-navy" disabled>🎯 Tap-to-Sync (Spasi)</button>
+          <button id="btnMarkScene" class="btn-primary" style="display:none;">Tandai Pindah Scene [Spasi]</button>
+          <button id="btnStopSync" style="display:none;">Selesai Kalibrasi</button>
+          <button id="btnResetSync" disabled>Reset Timestamp</button>
+        </div>
+        <div class="sync-box" id="syncBox">
+          <div class="sync-next-label" id="syncLabel">Scene berikutnya (#2):</div>
+          <div class="sync-next-text" id="syncPreview">—</div>
+        </div>
+
+        <details class="quick-sync" id="quickSyncDetails">
+          <summary>Panel Quick-Sync (Edit Teks & Geser Start/End Manual)</summary>
+          <div class="qs-body" id="quickSyncList"></div>
+        </details>
+      </div>
+
+      <!-- 4. Tampilan Kanvas -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-title"><span class="step-num">4</span> Tampilan Kanvas</div>
+        </div>
+        <div class="toggle-grid">
+          <label class="toggle-item">
+            <span>Subtitle Konvensional</span>
+            <input type="checkbox" id="toggleSub" checked />
+          </label>
+          <label class="toggle-item">
+            <span>Safe Zone 9:16</span>
+            <input type="checkbox" id="toggleSafe" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 5. BGM & Auto-Ducking -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-title"><span class="step-num">5</span> BGM & Auto-Ducking (Opsional)</div>
+          <span class="badge" id="bgmBadge">Tanpa BGM</span>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <label style="cursor:pointer;">
+            <input type="file" id="bgmInput" accept="audio/*,.mp3,.wav,.m4a" style="display:none;" />
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;background:#1f2735;border:1px solid #2c3648;font-size:0.82rem;font-weight:700;">🎵 Upload BGM</span>
+          </label>
+          <button id="btnClearBgm" style="display:none;">Hapus BGM</button>
+        </div>
+        <div class="row" style="justify-content:space-between;">
+          <span style="font-size:0.78rem;color:var(--muted);">Volume BGM (Auto-duck -9 dB saat VO bicara)</span>
+          <span id="bgmVolLabel" style="font-size:0.78rem;font-weight:700;">22%</span>
+        </div>
+        <input type="range" id="bgmVol" min="0" max="0.6" step="0.01" value="0.22" />
+      </div>
+
+      <!-- 6. Render & Ekspor Video -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-title"><span class="step-num">6</span> Render & Ekspor Video</div>
+          <span class="badge" id="codecBadge">WebM VP9/VP8</span>
+        </div>
+        <button id="btnRecord" class="btn-export" disabled>⏺ Record & Export Video (1080×1920)</button>
+
+        <div class="warn-note">
+          <strong>Penting:</strong> Biarkan tab browser ini tetap terbuka dan aktif di depan selama proses rekam berlangsung agar frame 30 FPS tetap mulus dan tidak melambat.
+        </div>
+
+        <div class="progress-wrap" id="progressWrap">
+          <div class="pbar-meta">
+            <span id="progressText">Rendering Video... 0% (0.0s / 0.0s)</span>
+            <button id="btnCancelRec" class="btn-danger" style="padding:5px 10px;font-size:0.75rem;">Cancel</button>
+          </div>
+          <div class="pbar-track">
+            <div class="pbar-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="status-box" id="statusBox"></div>
+
+        <div class="export-result" id="exportResult">
+          <a id="downloadLink" download="edu-motion-rehabilitasi.webm" style="text-decoration:none;">
+            <button class="btn-primary" style="width:100%;">⬇ Download Video Hasil Render</button>
+          </a>
+          <div class="ffmpeg-box" id="ffmpegBox" style="display:none;">
+            <div class="row" style="justify-content:space-between;">
+              <span style="font-size:0.75rem;color:var(--muted);font-weight:700;">Konversi Instan WebM → MP4 (FFmpeg):</span>
+              <button id="btnCopyFfmpeg" style="padding:4px 9px;font-size:0.72rem;">Copy Command</button>
+            </div>
+            <code id="ffmpegCmd">ffmpeg -i video.webm -c:v libx264 -c:a aac output.mp4</code>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- =====================================================================
-       RIGHT SIDEBAR: ALL STUDIO CONTROLS (OUTSIDE 9:16 FRAME)
-       ===================================================================== -->
-  <aside class="w-full lg:w-[420px] xl:w-[450px] bg-[#1C1A17] border-t lg:border-t-0 lg:border-l border-[#2D2A25] p-4 sm:p-5 flex flex-col gap-4 lg:h-screen lg:overflow-y-auto">
-
-    <!-- Brand Title -->
-    <div class="border-b border-[#2D2A25] pb-3">
-      <div class="flex items-center justify-between">
-        <h1 class="font-display text-lg font-bold text-[#F5F2EB] tracking-tight">Editorial Motion Studio</h1>
-        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#2A2621] text-[#C86452] border border-[#3D352E]">Hukum & Forensik</span>
-      </div>
-      <p class="text-xs text-[#9C958B] mt-1">Rehabilitasi Narkoba: Jalan Pintas atau Amanat Hukum?</p>
-    </div>
-
-    <!-- 1. KARTU MUAT AUDIO VO -->
-    <section class="bg-[#23201C] border border-[#332F29] rounded-2xl p-3.5 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-[#D6D0C4]">1. Audio Voice-Over (VO)</h2>
-        <span id="voDurationBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#1A1815] text-[#A8A298] border border-[#332F29]">Simulasi: 86.2s</span>
-      </div>
-
-      <label id="voDropZone" class="flex flex-col items-center justify-center gap-1.5 border border-dashed border-[#4A443B] hover:border-[#3B6E8C] bg-[#1B1916] hover:bg-[#1E2226] transition-colors rounded-xl p-3 cursor-pointer text-center">
-        <span class="text-xs font-semibold text-[#EAE6DF]" id="voFileLabel">Unggah File VO (MP3 / WAV)</span>
-        <span class="text-[11px] text-[#8E877D]">Klik atau seret file audio ke sini</span>
-        <input type="file" id="voFileInput" accept="audio/*" class="hidden" />
-      </label>
-
-      <p class="text-[11px] leading-relaxed text-[#9C958B]">
-        Preview animasi tetap berjalan dengan timer simulasi 86.2 detik sebelum VO dimuat. Begitu file VO dimuat, timeline otomatis disesuaikan (<span class="text-[#EAE6DF] font-medium">Auto-Stretch Guard</span>) mengikuti durasi asli audio.
-      </p>
-    </section>
-
-    <!-- 2. KONTROL PEMUTARAN -->
-    <section class="bg-[#23201C] border border-[#332F29] rounded-2xl p-3.5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-[#D6D0C4]">2. Pemutaran</h2>
-        <span id="timeDisplay" class="text-xs font-mono text-[#EAE6DF]">00:00.0 / 01:26.2</span>
-      </div>
-
-      <!-- Interactive Progress Bar -->
-      <div class="relative w-full h-3 bg-[#171512] rounded-full overflow-hidden cursor-pointer border border-[#332F29]" id="seekBarContainer">
-        <div id="seekBarFill" class="h-full bg-[#3B6E8C] w-0 pointer-events-none transition-[width] duration-75"></div>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2">
-        <button id="btnPlay" class="py-2.5 px-3 rounded-xl bg-[#3B6E8C] hover:bg-[#467FA1] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
-          <span>▶</span> Play
-        </button>
-        <button id="btnPause" class="py-2.5 px-3 rounded-xl bg-[#2E2B26] hover:bg-[#3A3630] text-[#EAE6DF] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-          <span>⏸</span> Pause
-        </button>
-        <button id="btnRestart" class="py-2.5 px-3 rounded-xl bg-[#2E2B26] hover:bg-[#3A3630] text-[#EAE6DF] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
-          <span>↺</span> Restart
-        </button>
-      </div>
-    </section>
-
-    <!-- 3. MODE TAP-TO-SYNC (SPASI) -->
-    <section class="bg-[#23201C] border border-[#332F29] rounded-2xl p-3.5 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-[#D6D0C4]">3. Kalibrasi Real-Time</h2>
-        <button id="btnStartTapSync" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#C86452]/20 hover:bg-[#C86452]/30 text-[#E58C7C] border border-[#C86452]/40 transition-colors">
-          🎯 Tap-to-Sync (Spasi)
-        </button>
-      </div>
-
-      <!-- Active Tap-to-Sync Box (Hidden by default) -->
-      <div id="tapSyncPanel" class="hidden bg-[#181613] border border-[#C86452]/60 rounded-xl p-3 space-y-2.5">
-        <div class="text-xs text-[#E58C7C] font-semibold" id="tapSyncIndicator">
-          Scene aktif (#1) → Tekan SPASI saat masuk Scene #2
-        </div>
-        <div class="text-xs text-[#EAE6DF] bg-[#23201C] p-2.5 rounded-lg border border-[#332F29] italic" id="tapSyncNextCue">
-          "..."
-        </div>
-        <div class="flex gap-2">
-          <button id="btnTapMark" class="flex-1 py-2.5 px-3 rounded-xl bg-[#C86452] hover:bg-[#D47361] text-white text-xs font-bold transition-colors">
-            Tandai Pindah Scene (Spasi)
-          </button>
-          <button id="btnTapCancel" class="py-2.5 px-3 rounded-xl bg-[#2E2B26] hover:bg-[#3A3630] text-[#D6D0C4] text-xs font-semibold transition-colors">
-            Selesai / Batal
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. TOGGLE TAMPILAN -->
-    <section class="bg-[#23201C] border border-[#332F29] rounded-2xl p-3.5 space-y-2.5">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-[#D6D0C4]">4. Tampilan Kanvas</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <label class="flex items-center justify-between bg-[#1A1815] border border-[#332F29] rounded-xl px-3 py-2.5 cursor-pointer">
-          <span class="text-xs font-medium text-[#EAE6DF]">Subtitle Konvensional</span>
-          <input type="checkbox" id="toggleSubtitle" checked class="w-4 h-4 accent-[#4F8A6E] rounded" />
-        </label>
-        <label class="flex items-center justify-between bg-[#1A1815] border border-[#332F29] rounded-xl px-3 py-2.5 cursor-pointer">
-          <span class="text-xs font-medium text-[#EAE6DF]">Safe Zone 9:16</span>
-          <input type="checkbox" id="toggleSafeZone" class="w-4 h-4 accent-[#3B6E8C] rounded" />
-        </label>
-      </div>
-    </section>
-
-    <!-- 5. SLOT BGM + AUTO-DUCKING -->
-    <section class="bg-[#23201C] border border-[#332F29] rounded-2xl p-3.5 space-y-2.5">
-      <div class="flex items-center justify-between">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-[#D6D0C4]">5. BGM & Auto-Ducking</h2>
-        <span id="duckingBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#4F8A6E]/20 text-[#7CC09F] border border-[#4F8A6E]/40">
-          Auto-Ducking Aktif
-        </span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <label class="flex-1 py-2 px-3 rounded-xl bg-[#1A1815] hover:bg-[#2A2621] border border-[#332F29] text-xs font-semibold text-[#EAE6DF] text-center cursor-pointer transition-colors truncate" id="bgmFileLabel">
-          Upload BGM (MP3/WAV)
-          <input type="file" id="bgmFileInput" accept="audio/*" class="hidden" />
-        </label>
-        <button id="btnRemoveBgm" class="hidden py-2 px-3 rounded-xl bg-[#3A2421] hover:bg-[#4D2E2A] text-[#E58C7C] text-xs font-semibold transition-colors">
-          Hapus
-        </button>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <span class="text-[11px] text-[#9C958B] whitespace-nowrap">Volume BGM</span>
-        <input type="range" id="bgmVolumeSlider" min="0" max="100" value="22" class="w-full h-1.5 bg-[#171512] rounded-lg cursor-pointer" />
-        <span id="bgmVolumeVal" class="text-xs font-mono text-[#EAE6DF] w-9 text-right">22%</span>
-      </div>
-    </section>
-
-    <!-- 6. PANEL QUICK-SYNC (COLLAPSIBLE / ACCORDION) -->
-    <section class="bg-[#23201C] border border-[#332F29] rounded-2xl overflow-hidden">
-      <button id="btnToggleQuickSync" class="w-full flex items-center justify-between p-3.5 text-left hover:bg-[#2A2621] transition-colors">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-[#D6D0C4]">6. Quick-Sync Timeline (15 Scene)</h2>
-        <span id="quickSyncChevron" class="text-xs text-[#9C958B] transition-transform">▼</span>
-      </button>
-      <div id="quickSyncBody" class="hidden border-t border-[#332F29] p-3 space-y-2.5 max-h-[340px] overflow-y-auto bg-[#191714]">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </section>
-
-    <!-- 7. TOMBOL UTAMA RECORD & EXPORT MP4 -->
-    <section class="bg-[#23201C] border border-[#332F29] rounded-2xl p-3.5 space-y-3">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-[#D6D0C4]">7. Render & Ekspor Video</h2>
-
-      <button id="btnExport" class="w-full py-3 px-4 rounded-xl bg-[#4F8A6E] hover:bg-[#5B9D7E] text-white text-sm font-bold shadow-lg transition-all flex items-center justify-center gap-2">
-        <span>●</span> Record & Export MP4
-      </button>
-
-      <!-- Export Progress Area -->
-      <div id="exportProgressArea" class="hidden bg-[#181613] border border-[#332F29] rounded-xl p-3 space-y-2.5">
-        <div class="text-[11px] text-[#E8B87D] bg-[#2D2418] border border-[#4D3B22] rounded-lg px-2.5 py-2 leading-snug">
-          ⚠️ Pastikan <strong>tab browser tetap terbuka dan aktif di depan</strong> selama proses rendering berlangsung agar 30 FPS tetap stabil.
-        </div>
-
-        <div class="w-full h-2.5 bg-[#26231E] rounded-full overflow-hidden">
-          <div id="exportProgressBar" class="h-full bg-[#4F8A6E] w-0 transition-[width] duration-200"></div>
-        </div>
-
-        <div class="flex items-center justify-between gap-2">
-          <span id="exportStatusText" class="text-xs font-mono text-[#EAE6DF]">Menyiapkan...</span>
-          <button id="btnCancelExport" class="text-xs px-2.5 py-1 rounded-lg bg-[#3A2421] hover:bg-[#4D2E2A] text-[#E58C7C] font-semibold">
-            Cancel
-          </button>
-        </div>
-
-        <!-- Download Ready Area -->
-        <div id="exportDownloadArea" class="hidden pt-2 border-t border-[#332F29] space-y-2">
-          <a id="btnDownloadVideo" download="rehabilitasi-narkoba-9x16.mp4" class="w-full py-2.5 px-4 rounded-xl bg-[#3B6E8C] hover:bg-[#467FA1] text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
-            ⬇ Download Video
-          </a>
-          <!-- FFmpeg Fallback Helper (Shown only if WebM) -->
-          <div id="ffmpegBox" class="hidden space-y-1.5">
-            <div class="text-[11px] text-[#9C958B]">Browser mengekspor format <code class="text-[#EAE6DF]">.webm</code>. Konversi cepat ke MP4:</div>
-            <div class="flex items-center gap-1.5 bg-[#12110F] border border-[#332F29] rounded-lg p-1.5">
-              <input id="ffmpegCmdInput" type="text" readonly value="ffmpeg -i video.webm -c:v libx264 -c:a aac output.mp4" class="flex-1 bg-transparent text-[11px] font-mono text-[#D6D0C4] outline-none px-1" />
-              <button id="btnCopyFfmpeg" class="px-2 py-1 rounded bg-[#2E2B26] hover:bg-[#3A3630] text-[11px] font-semibold text-[#EAE6DF]">Copy</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </aside>
-
-  <!-- Hidden Audio Elements -->
-  <audio id="voiceEl" crossorigin="anonymous" preload="auto"></audio>
-  <audio id="bgmEl" crossorigin="anonymous" loop preload="auto"></audio>
+  <!-- Hidden Audio Elements (Single-Init Target) -->
+  <audio id="voiceEl" preload="auto" crossorigin="anonymous"></audio>
+  <audio id="bgmEl" preload="auto" loop crossorigin="anonymous"></audio>
 
   <script>
-    /* =========================================================================
-       1. CONSTANTS, PALETTE & EASING FUNCTIONS
-       ========================================================================= */
-    const W = 1080;
-    const H = 1920;
-    const FPS = 30;
-    const TRANSITION_DUR = 0.25;
+    (() => {
+      'use strict';
 
-    const PALETTE = {
-      bgTop: '#F7F5F0',
-      bgBottom: '#EDE9DF',
-      card: '#FFFFFF',
-      border: '#E2DDD5',
-      textPrimary: '#1E293B',
-      textSecondary: '#475569',
-      blue: '#3B6E8C',
-      blueTint: '#E3EEF4',
-      terracotta: '#C86452',
-      terracottaTint: '#F8E7E3',
-      sage: '#4F8A6E',
-      sageTint: '#E4F0EA',
-    };
+      /* =========================================================================
+       * 1. KONSTANTA VISUAL & PALET PASTEL EDITORIAL TERKUNCI
+       * ========================================================================= */
+      const W = 1080;
+      const H = 1920;
 
-    function getAccent(name) {
-      if (name === 'terracotta') return { main: PALETTE.terracotta, tint: PALETTE.terracottaTint };
-      if (name === 'sage') return { main: PALETTE.sage, tint: PALETTE.sageTint };
-      return { main: PALETTE.blue, tint: PALETTE.blueTint };
-    }
-
-    // Easing utilities
-    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
-    const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
-    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
-    const easeOutBack = (x) => {
-      const t = clamp(x);
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-    };
-
-    /* =========================================================================
-       2. TIMELINE ARRAY (15 SCENES, TOTAL 86.20s, ZERO GAPS)
-       ========================================================================= */
-    const BASE_DURATION = 86.20;
-    const TIMELINE = [
-      {
-        id: 1, start: 0.00, end: 6.80, template: 'FlatHumanScene', variant: 'publicFigure', accent: 'terracotta',
-        eyebrow: 'FENOMENA PUBLIK', headline: 'DIREHAB LAGI?', sublabel: 'Artis / Tokoh Publik Tertangkap Narkoba',
-        sub: 'Tiap kali ada artis atau tokoh publik ketangkap narkoba lalu cuma direhabilitasi, publik langsung marah.'
-      },
-      {
-        id: 2, start: 6.80, end: 10.60, template: 'KineticTypo', accent: 'terracotta',
-        eyebrow: 'PERTANYAAN PUBLIK', headline: 'KOK NGGAK DIPENJARA?', sublabel: 'Apakah hukum cuma tajam ke bawah?',
-        sub: 'Kok nggak dipenjara? Apakah hukum cuman tajam ke bawah?'
-      },
-      {
-        id: 3, start: 10.60, end: 16.40, template: 'IconFocus', icon: 'scalesForensic', accent: 'blue',
-        eyebrow: 'HUKUM & FORENSIK', headline: 'BUKAN JALAN PINTAS', sublabel: 'Rehabilitasi bukan cara kabur dari hukuman',
-        sub: 'Secara hukum dan forensik, rehabilitasi itu bukan jalan pintas buat kabur dari hukuman.'
-      },
-      {
-        id: 4, start: 16.40, end: 23.00, template: 'ComparisonSplit', accent: 'blue',
-        eyebrow: 'UU NO. 35 TAHUN 2009', headline: 'DUA PERAN BERBEDA',
-        topCard: { title: 'PENGEDAR', desc: 'Pelaku distribusi & jaringan gelap', color: 'terracotta' },
-        bottomCard: { title: 'PENYALAHGUNA', desc: 'Pecandu & korban penyalahgunaan', color: 'sage' },
-        sub: 'UU Nomor 35 Tahun 2009 tentang Narkotika memisahkan tegas dua peran: pengedar dan penyalahguna.'
-      },
-      {
-        id: 5, start: 23.00, end: 27.60, template: 'StatHighlight', accent: 'terracotta',
-        eyebrow: 'SANKSI PENGEDAR', headline: '4 THN — MATI', targetNum: 4, gaugeLabel: 'PIDANA BERAT',
-        sublabel: 'Jeratan hukum bagi pengedar narkotika',
-        sub: 'Pengedar dijerat pidana berat, mulai dari 4 tahun hingga hukuman mati.'
-      },
-      {
-        id: 6, start: 27.60, end: 35.80, template: 'DiagramFlow', accent: 'sage',
-        eyebrow: 'PASAL 54 & PASAL 127 (3)', headline: 'WAJIB REHABILITASI',
-        steps: ['Pecandu & Korban Penyalahguna', 'Rehabilitasi Medis (Pemulihan Fisik)', 'Rehabilitasi Sosial (Pemulihan Mental)'],
-        sub: 'Sebaliknya, Pasal 54 dan Pasal 127 ayat 3 menegaskan, pecandu wajib menjalani rehabilitasi medis dan sosial.'
-      },
-      {
-        id: 7, start: 35.80, end: 42.20, template: 'IconFocus', icon: 'calendarGavel', accent: 'blue',
-        eyebrow: 'PASAL 103 AYAT (2)', headline: 'DIHITUNG MASA HUKUMAN', sublabel: 'Masa rehabilitasi = masa menjalani pidana',
-        sub: 'Bahkan menurut Pasal 103 ayat 2, masa rehabilitasi itu sendiri dihitung sebagai masa menjalani hukuman.'
-      },
-      {
-        id: 8, start: 42.20, end: 45.40, template: 'KineticTypo', accent: 'terracotta',
-        eyebrow: 'CATATAN PENTING', headline: 'TIDAK ASAL MINTA REHAB', sublabel: 'Ada filter ketat di balik keputusan hakim',
-        sub: 'Tapi, tidak semua orang bisa asal minta rehab.'
-      },
-      {
-        id: 9, start: 45.40, end: 50.00, template: 'IconFocus', icon: 'semaShield', accent: 'blue',
-        eyebrow: 'SEMA NO. 4 TAHUN 2010', headline: 'SYARAT FORENSIK KETAT', sublabel: 'Standar resmi Mahkamah Agung RI',
-        sub: 'Berdasarkan SEMA Nomor 4 Tahun 2010, ada syarat forensik yang ketat.'
-      },
-      {
-        id: 10, start: 50.00, end: 59.00, template: 'StatHighlight', accent: 'blue',
-        eyebrow: 'BATAS PEMAKAIAN 1 HARI', headline: 'MAX 1.0 GRAM', targetNum: 1.0, gaugeLabel: 'METAMFETAMIN / SABU-SABU',
-        sublabel: 'Barang bukti tidak boleh melebihi batas harian',
-        sub: 'Barang bukti tidak boleh melebihi batas pakai satu hari. Misalnya sabu-sabu, maksimal satu gram.'
-      },
-      {
-        id: 11, start: 59.00, end: 67.40, template: 'DiagramFlow', accent: 'sage',
-        eyebrow: 'VERIFIKASI WAJIB', headline: '3 SYARAT KUNCI',
-        steps: ['Uji Lab Forensik Wajib Positif', 'Ada Asesmen Dokter Jiwa', 'Tidak Terlibat Jaringan Peredaran Gelap'],
-        sub: 'Hasil uji lab forensik wajib positif, ada asesmen dokter jiwa, dan tidak terlibat jaringan peredaran gelap.'
-      },
-      {
-        id: 12, start: 67.40, end: 72.20, template: 'IconFocus', icon: 'brainNeural', accent: 'sage',
-        eyebrow: 'PERSPEKTIF MEDIS', headline: 'GANGGUAN OTAK KRONIS', sublabel: 'Adiksi membutuhkan intervensi medis',
-        sub: 'Kenapa harus direhab? Karena secara medis, adiksi adalah gangguan otak kronis.'
-      },
-      {
-        id: 13, start: 72.20, end: 78.20, template: 'FlatHumanScene', variant: 'cycle', accent: 'terracotta',
-        eyebrow: 'DAMPAK TANPA PEMULIHAN', headline: 'RANTAI TIDAK PUTUS', sublabel: 'Penjara tanpa pemulihan memicu pengulangan kasus',
-        sub: 'Memenjarakan pengguna murni tanpa pemulihan tidak memutus rantai permintaan, malah memicu pengulangan kasus.'
-      },
-      {
-        id: 14, start: 78.20, end: 82.80, template: 'ComparisonSplit', accent: 'blue',
-        eyebrow: 'KESIMPULAN HUKUM', headline: 'BEDAKAN PERANNYA',
-        topCard: { title: 'PENJAHAT JARINGAN', desc: 'Hukuman pidana berat', color: 'terracotta' },
-        bottomCard: { title: 'PASIEN ADIKSI', desc: 'Rehabilitasi & pemulihan', color: 'sage' },
-        sub: 'Jadi, hukum membedakan mana penjahat jaringan dan mana pasien adiksi.'
-      },
-      {
-        id: 15, start: 82.80, end: 86.20, template: 'CTASlide', accent: 'sage',
-        eyebrow: 'EDUKASI HUKUM', headline: 'Like dan share video ini ke teman-teman kalian.',
-        sub: 'Like dan share video ini ke teman-teman kalian.'
-      }
-    ];
-
-    /* =========================================================================
-       3. APPLICATION STATE & DOM REFERENCES
-       ========================================================================= */
-    const canvas = document.getElementById('stageCanvas');
-    const ctx = canvas.getContext('2d', { alpha: false });
-    const voiceEl = document.getElementById('voiceEl');
-    const bgmEl = document.getElementById('bgmEl');
-
-    const state = {
-      isPlaying: false,
-      isRecording: false,
-      hasVoFile: false,
-      hasBgmFile: false,
-      totalDuration: BASE_DURATION,
-      currentTime: 0,
-      lastFrameTs: 0,
-      lastSceneIdx: -1,
-      showSubtitle: true,
-      showSafeZone: false,
-      bgmVolume: 0.22,
-      // Tap-to-Sync state
-      tapSyncActive: false,
-      tapSyncSceneIdx: 0,
-      // Export state
-      mediaRecorder: null,
-      recordedChunks: [],
-      exportInterval: null,
-      exportCancelled: false,
-      lastExportDomUpdate: 0,
-      // Pop SFX tracker per scene
-      popTriggeredKey: ''
-    };
-
-    /* =========================================================================
-       4. OFFSCREEN BACKGROUND CACHE (RENDERED ONCE FOR ZERO-FREEZE 30 FPS)
-       ========================================================================= */
-    const bgCache = document.createElement('canvas');
-    bgCache.width = W;
-    bgCache.height = H;
-    const bgCtx = bgCache.getContext('2d');
-
-    function initBackgroundCache() {
-      // Soft radial pastel cream gradient
-      const grad = bgCtx.createRadialGradient(W * 0.5, H * 0.38, 120, W * 0.5, H * 0.5, H * 0.72);
-      grad.addColorStop(0, PALETTE.bgTop);
-      grad.addColorStop(1, PALETTE.bgBottom);
-      bgCtx.fillStyle = grad;
-      bgCtx.fillRect(0, 0, W, H);
-
-      // Subtle architectural grid lines
-      bgCtx.strokeStyle = 'rgba(30, 41, 59, 0.032)';
-      bgCtx.lineWidth = 1.5;
-      for (let x = 90; x < W; x += 180) {
-        bgCtx.beginPath();
-        bgCtx.moveTo(x, 0);
-        bgCtx.lineTo(x, H);
-        bgCtx.stroke();
-      }
-      for (let y = 120; y < H; y += 180) {
-        bgCtx.beginPath();
-        bgCtx.moveTo(0, y);
-        bgCtx.lineTo(W, y);
-        bgCtx.stroke();
-      }
-
-      // Subtle paper grain dots (fast deterministic scatter)
-      bgCtx.fillStyle = 'rgba(30, 41, 59, 0.028)';
-      let seed = 1337;
-      const rand = () => {
-        seed = (seed * 16807) % 2147483647;
-        return (seed - 1) / 2147483646;
+      const PALETTE = {
+        bgTop: '#F8F6F1',
+        bgBottom: '#EFECE3',
+        card: '#FFFFFF',
+        cardBorder: '#E2DDD2',
+        ink: '#1E293B',
+        inkSoft: '#475569',
+        navy: '#3B6E8C',
+        navyLight: '#DCEAF2',
+        sage: '#4E8774',
+        sageLight: '#DCEEE7',
+        terra: '#C86D51',
+        terraLight: '#F7E2DB',
+        amber: '#D99B4E',
+        amberLight: '#FBF0DC',
+        subBg: 'rgba(24, 33, 47, 0.88)',
+        subText: '#F8FAFC'
       };
-      for (let i = 0; i < 4500; i++) {
-        const gx = rand() * W;
-        const gy = rand() * H;
-        const gs = rand() * 2.2 + 0.6;
-        bgCtx.fillRect(gx, gy, gs, gs);
-      }
 
-      // Thin warm vignette
-      const vig = bgCtx.createRadialGradient(W / 2, H / 2, W * 0.35, W / 2, H / 2, H * 0.68);
-      vig.addColorStop(0, 'rgba(0,0,0,0)');
-      vig.addColorStop(1, 'rgba(30, 26, 20, 0.075)');
-      bgCtx.fillStyle = vig;
-      bgCtx.fillRect(0, 0, W, H);
-    }
-
-    /* =========================================================================
-       5. SINGLE WEB AUDIO API GRAPH (VO + BGM AUTO-DUCKING + PROCEDURAL SFX)
-       ========================================================================= */
-    let AC = null;
-    let voiceSource = null;
-    let voiceAnalyser = null;
-    let voiceDataArray = null;
-    let bgmSource = null;
-    let bgmGain = null;
-    let sfxGain = null;
-    let masterGain = null;
-    let limiter = null;
-    let recDest = null;
-
-    function initAudioGraph() {
-      if (AC) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      AC = new AudioCtx();
-
-      masterGain = AC.createGain();
-      masterGain.gain.value = 1.0;
-
-      limiter = AC.createDynamicsCompressor();
-      limiter.threshold.value = -3;
-      limiter.knee.value = 12;
-      limiter.ratio.value = 12;
-      limiter.attack.value = 0.003;
-      limiter.release.value = 0.15;
-
-      recDest = AC.createMediaStreamDestination();
-
-      // Voice chain
-      voiceSource = AC.createMediaElementSource(voiceEl);
-      voiceAnalyser = AC.createAnalyser();
-      voiceAnalyser.fftSize = 256;
-      voiceDataArray = new Uint8Array(voiceAnalyser.frequencyBinCount);
-      voiceSource.connect(voiceAnalyser);
-      voiceAnalyser.connect(masterGain);
-
-      // BGM chain
-      bgmSource = AC.createMediaElementSource(bgmEl);
-      bgmGain = AC.createGain();
-      bgmGain.gain.value = state.bgmVolume;
-      bgmSource.connect(bgmGain);
-      bgmGain.connect(masterGain);
-
-      // SFX chain
-      sfxGain = AC.createGain();
-      sfxGain.gain.value = 0.32;
-      sfxGain.connect(masterGain);
-
-      // Master out to speakers & MediaRecorder destination
-      masterGain.connect(limiter);
-      limiter.connect(AC.destination);
-      limiter.connect(recDest);
-    }
-
-    // Procedural filtered white-noise whoosh on scene transition
-    function playWhooshSFX() {
-      if (!AC || AC.state !== 'running') return;
-      try {
-        const now = AC.currentTime;
-        const dur = 0.22;
-        const bufferSize = Math.floor(AC.sampleRate * dur);
-        const buffer = AC.createBuffer(1, bufferSize, AC.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+      /* =========================================================================
+       * 2. TIMELINE ARRAY (PEMETAAN TIMESTAMP AKTUAL NARASI AUDIO)
+       *    Catatan: Auto-Stretch Guard akan otomatis menyesuaikan total durasi
+       *    dengan durasi file audio asli saat file VO diunggah.
+       * ========================================================================= */
+      const BASE_TIMELINE = [
+        {
+          id: 1,
+          start: 0.0,
+          end: 6.8,
+          template: 'FlatHumanScene',
+          transition: 'zoom',
+          sfx: 'pop',
+          tag: 'FENOMENA PUBLIK',
+          headline: 'ARTIS DIREHAB?',
+          subhead: 'Publik sering langsung marah saat tokoh publik ketangkap narkoba',
+          mood: 'angry',
+          accent: 'terra',
+          subtitle: 'Tiap kali ada artis atau tokoh publik yang ketangkap narkoba lalu cuman direhabilitasi, biasanya publik langsung marah.'
+        },
+        {
+          id: 2,
+          start: 6.8,
+          end: 10.6,
+          template: 'KineticTypo',
+          transition: 'slide',
+          sfx: 'whoosh',
+          tag: 'PERTANYAAN KRITIS',
+          lines: ['KOK NGGAK', 'DIPENJARA?', 'TAJAM KE BAWAH?'],
+          accent: 'terra',
+          subtitle: 'Kok nggak dipenjara? Apakah hukum cuman tajam ke bawah?'
+        },
+        {
+          id: 3,
+          start: 10.6,
+          end: 16.4,
+          template: 'IconFocus',
+          transition: 'wipe',
+          sfx: 'whoosh',
+          tag: 'HUKUM & FORENSIK',
+          icon: 'scales',
+          headline: 'BUKAN JALAN PINTAS',
+          desc: 'Rehabilitasi bukan celah untuk kabur dari hukuman',
+          accent: 'navy',
+          subtitle: 'Nah, secara hukum dan forensik, rehabilitasi itu bukan jalan pintas buat kabur dari hukuman.'
+        },
+        {
+          id: 4,
+          start: 16.4,
+          end: 23.0,
+          template: 'ComparisonSplit',
+          transition: 'slide',
+          sfx: 'whoosh',
+          tag: 'UU NO. 35 TAHUN 2009',
+          title: 'MEMISAHKAN 2 PERAN',
+          leftTitle: 'PENGEDAR',
+          leftDesc: 'Bagian dari jaringan & peredaran gelap narkotika',
+          leftColor: 'terra',
+          rightTitle: 'PENYALAHGUNA',
+          rightDesc: 'Pecandu atau korban penyalahgunaan narkotika',
+          rightColor: 'sage',
+          subtitle: 'Undang-Undang Nomor 35 Tahun 2009 tentang Narkotika memisahkan tegas dua peran: pengedar dan penyalahguna.'
+        },
+        {
+          id: 5,
+          start: 23.0,
+          end: 27.8,
+          template: 'StatHighlight',
+          transition: 'zoom',
+          sfx: 'thump',
+          tag: 'SANKSI PENGEDAR',
+          statMode: 'range',
+          valueStart: 4,
+          valueUnit: 'TAHUN',
+          valueMaxLabel: 'HINGGA HUKUMAN MATI',
+          headline: 'PIDANA BERAT',
+          desc: 'Tidak ada kompromi rehabilitasi bagi pelaku peredaran',
+          accent: 'terra',
+          subtitle: 'Pengedar dijerat pidana berat, mulai dari 4 tahun hingga hukuman mati.'
+        },
+        {
+          id: 6,
+          start: 27.8,
+          end: 36.2,
+          template: 'DiagramFlow',
+          transition: 'slide',
+          sfx: 'whoosh',
+          tag: 'PASAL 54 & PASAL 127 (3)',
+          headline: 'WAJIB REHABILITASI',
+          nodes: [
+            { title: 'Pecandu & Korban', sub: 'Terbukti sebagai penyalahguna' },
+            { title: 'Rehabilitasi Medis', sub: 'Detoksifikasi & terapi dokter' },
+            { title: 'Rehabilitasi Sosial', sub: 'Pemulihan perilaku & reintegrasi' }
+          ],
+          accent: 'sage',
+          subtitle: 'Sebaliknya, Pasal 54 dan Pasal 127 ayat 3 menegaskan, pecandu dan korban penyalahguna wajib menjalani rehabilitasi medis dan sosial.'
+        },
+        {
+          id: 7,
+          start: 36.2,
+          end: 42.4,
+          template: 'IconFocus',
+          transition: 'wipe',
+          sfx: 'pop',
+          tag: 'PASAL 103 AYAT (2)',
+          icon: 'calendarLaw',
+          headline: 'DIHITUNG HUKUMAN',
+          desc: 'Masa rehabilitasi dihitung sah sebagai masa menjalani hukuman',
+          accent: 'navy',
+          subtitle: 'Bahkan menurut Pasal 103 ayat 2, masa rehabilitasi itu sendiri dihitung sebagai masa menjalani hukuman.'
+        },
+        {
+          id: 8,
+          start: 42.4,
+          end: 45.8,
+          template: 'KineticTypo',
+          transition: 'zoom',
+          sfx: 'thump',
+          tag: 'BATASAN TEGAS',
+          lines: ['TAPI...', 'TIDAK BISA', 'ASAL REHAB!'],
+          accent: 'terra',
+          subtitle: 'Tapi, tidak semua orang bisa asal minta rehab.'
+        },
+        {
+          id: 9,
+          start: 45.8,
+          end: 50.6,
+          template: 'StatHighlight',
+          transition: 'slide',
+          sfx: 'whoosh',
+          tag: 'ATURAN MAHKAMAH AGUNG',
+          statMode: 'sema',
+          valueStart: 4,
+          valueUnit: 'TAHUN 2010',
+          valueMaxLabel: 'SYARAT FORENSIK KETAT',
+          headline: 'SEMA NOMOR 4',
+          desc: 'Standar pembuktian objektif sebelum rehabilitasi dikabulkan',
+          accent: 'navy',
+          subtitle: 'Berdasarkan SEMA Nomor 4 Tahun 2010, ada syarat forensik yang ketat.'
+        },
+        {
+          id: 10,
+          start: 50.6,
+          end: 59.5,
+          template: 'StatHighlight',
+          transition: 'wipe',
+          sfx: 'pop',
+          tag: 'BATAS PEMAKAIAN 1 HARI',
+          statMode: 'gram',
+          valueStart: 1,
+          valueUnit: 'GRAM',
+          valueMaxLabel: 'METAMFETAMIN / SABU-SABU',
+          headline: 'MAKSIMAL 1 GRAM',
+          desc: 'Barang bukti tertangkap tidak boleh melebihi batas pakai 1 hari',
+          accent: 'amber',
+          subtitle: 'Barang bukti saat tertangkap tidak boleh melebihi batas masa pakai satu hari. Misalnya untuk metamfetamin atau sabu-sabu, itu maksimal 1 gram.'
+        },
+        {
+          id: 11,
+          start: 59.5,
+          end: 68.0,
+          template: 'DiagramFlow',
+          transition: 'slide',
+          sfx: 'whoosh',
+          tag: 'VERIFIKASI FORENSIK',
+          headline: '3 SYARAT WAJIB',
+          nodes: [
+            { title: 'Uji Lab Forensik Positif', sub: 'Bukti ilmiah pemakaian aktif' },
+            { title: 'Asesmen Dokter Jiwa', sub: 'Evaluasi tingkat ketergantungan' },
+            { title: 'Bukan Jaringan Gelap', sub: 'Tidak terlibat peredaran narkotika' }
+          ],
+          accent: 'navy',
+          subtitle: 'Hasil uji laboratorium forensik wajib positif, ada asesmen dokter jiwa, dan yang terpenting, tidak terbukti terlibat jaringan peredaran gelap.'
+        },
+        {
+          id: 12,
+          start: 68.0,
+          end: 73.2,
+          template: 'IconFocus',
+          transition: 'zoom',
+          sfx: 'pop',
+          tag: 'PERSPEKTIF MEDIS',
+          icon: 'brain',
+          headline: 'GANGGUAN OTAK KRONIS',
+          desc: 'Secara medis, adiksi adalah kondisi kronis yang butuh terapi',
+          accent: 'sage',
+          subtitle: 'Kenapa harus direhab? Karena secara medis, adiksi adalah gangguan otak kronis.'
+        },
+        {
+          id: 13,
+          start: 73.2,
+          end: 79.4,
+          template: 'DiagramFlow',
+          transition: 'slide',
+          sfx: 'whoosh',
+          tag: 'DAMPAK TANPA PEMULIHAN',
+          headline: 'RANTAI PERMINTAAN',
+          nodes: [
+            { title: 'Dipenjara Tanpa Rehab', sub: 'Adiksi tidak ditangani medis' },
+            { title: 'Permintaan Tak Putus', sub: 'Ketergantungan tetap tinggi' },
+            { title: 'Pengulangan Kasus', sub: 'Risiko kambuh & tertangkap lagi' }
+          ],
+          accent: 'terra',
+          subtitle: 'Memenjarakan pengguna murni tanpa pemulihan tidak memutus rantai permintaan, malah memicu pengulangan kasus.'
+        },
+        {
+          id: 14,
+          start: 79.4,
+          end: 84.2,
+          template: 'ComparisonSplit',
+          transition: 'wipe',
+          sfx: 'whoosh',
+          tag: 'KESIMPULAN HUKUM',
+          title: 'MEMBEDAKAN SECARA ADIL',
+          leftTitle: 'PENJAHAT JARINGAN',
+          leftDesc: 'Hukuman pidana berat di penjara',
+          leftColor: 'terra',
+          rightTitle: 'PASIEN ADIKSI',
+          rightDesc: 'Pemulihan medis & sosial terukur',
+          rightColor: 'sage',
+          subtitle: 'Jadi, hukum membedakan mana penjahat jaringan dan mana pasien adiksi.'
+        },
+        {
+          id: 15,
+          start: 84.2,
+          end: 87.5,
+          template: 'CTASlide',
+          transition: 'zoom',
+          sfx: 'pop',
+          tag: 'BAGIKAN EDUKASI INI',
+          headline: 'Like dan share video ini ke teman-teman kalian.',
+          accent: 'sage',
+          subtitle: 'Like dan share video ini ke teman-teman kalian.'
         }
-        const noise = AC.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = AC.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(320, now);
-        filter.frequency.exponentialRampToValueAtTime(1400, now + dur * 0.6);
-        filter.Q.value = 1.6;
-
-        const gain = AC.createGain();
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.18, now + 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(sfxGain);
-        noise.start(now);
-        noise.stop(now + dur + 0.02);
-      } catch (_) {}
-    }
-
-    // Procedural soft pop/tick for key visual reveals
-    function playSoftPopSFX(freq = 520) {
-      if (!AC || AC.state !== 'running') return;
-      try {
-        const now = AC.currentTime;
-        const osc = AC.createOscillator();
-        const gain = AC.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.06);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.12, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-
-        osc.connect(gain);
-        gain.connect(sfxGain);
-        osc.start(now);
-        osc.stop(now + 0.09);
-      } catch (_) {}
-    }
-
-    // Real-time Auto-Ducking (~9 dB drop when VO RMS > threshold)
-    function updateAutoDucking() {
-      if (!AC || !bgmGain || !voiceAnalyser || !state.hasBgmFile) return;
-      let rms = 0;
-      if (state.hasVoFile && state.isPlaying) {
-        voiceAnalyser.getByteTimeDomainData(voiceDataArray);
-        let sum = 0;
-        for (let i = 0; i < voiceDataArray.length; i++) {
-          const v = (voiceDataArray[i] - 128) / 128;
-          sum += v * v;
-        }
-        rms = Math.sqrt(sum / voiceDataArray.length);
-      }
-      const threshold = 0.025;
-      const targetVol = rms > threshold ? state.bgmVolume * 0.35 : state.bgmVolume; // ~ -9dB
-      bgmGain.gain.setTargetAtTime(targetVol, AC.currentTime, 0.08);
-    }
-
-    /* =========================================================================
-       6. CANVAS DRAWING HELPERS (ROUNDED RECT, MASKED TEXT, WRAP)
-       ========================================================================= */
-    function roundRectPath(c, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      c.beginPath();
-      c.moveTo(x + radius, y);
-      c.arcTo(x + w, y, x + w, y + h, radius);
-      c.arcTo(x + w, y + h, x, y + h, radius);
-      c.arcTo(x, y + h, x, y, radius);
-      c.arcTo(x, y, x + w, y, radius);
-      c.closePath();
-    }
-
-    function drawCard(c, x, y, w, h, r = 28, fill = PALETTE.card, stroke = PALETTE.border) {
-      c.save();
-      c.shadowColor = 'rgba(30, 41, 59, 0.07)';
-      c.shadowBlur = 10;
-      c.shadowOffsetY = 6;
-      roundRectPath(c, x, y, w, h, r);
-      c.fillStyle = fill;
-      c.fill();
-      c.shadowColor = 'transparent';
-      c.lineWidth = 2;
-      c.strokeStyle = stroke;
-      c.stroke();
-      c.restore();
-    }
-
-    function wrapTextLines(c, text, maxWidth) {
-      const words = String(text || '').split(' ');
-      const lines = [];
-      let current = '';
-      for (const word of words) {
-        const test = current ? current + ' ' + word : word;
-        if (c.measureText(test).width > maxWidth && current) {
-          lines.push(current);
-          current = word;
-        } else {
-          current = test;
-        }
-      }
-      if (current) lines.push(current);
-      return lines;
-    }
-
-    function drawEyebrowPill(c, text, cx, y, accentObj, progress) {
-      if (!text) return;
-      const p = easeOutExpo(clamp(progress));
-      c.save();
-      c.globalAlpha = p;
-      c.translate(0, (1 - p) * 20);
-      c.font = '700 26px "Space Grotesk", sans-serif';
-      const tw = c.measureText(text).width;
-      const pw = tw + 56;
-      const ph = 54;
-      roundRectPath(c, cx - pw / 2, y - ph / 2, pw, ph, 27);
-      c.fillStyle = accentObj.tint;
-      c.fill();
-      c.strokeStyle = accentObj.main;
-      c.lineWidth = 2;
-      c.stroke();
-      c.fillStyle = accentObj.main;
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(text, cx, y + 1);
-      c.restore();
-    }
-
-    // Masked Reveal Typography (slides up from invisible clipping box)
-    function drawMaskedHeadline(c, text, cx, y, maxWidth, fontSize, color, progress, lineHeight = 1.15) {
-      c.save();
-      c.font = `800 ${fontSize}px "Space Grotesk", sans-serif`;
-      const lines = wrapTextLines(c, text, maxWidth);
-      const step = fontSize * lineHeight;
-      const totalH = lines.length * step;
-      const startY = y - totalH / 2 + step / 2;
-
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillStyle = color;
-
-      lines.forEach((line, idx) => {
-        const lp = easeOutExpo(clamp((progress - idx * 0.12) / 0.65));
-        const ly = startY + idx * step;
-        c.save();
-        c.beginPath();
-        c.rect(cx - maxWidth / 2 - 20, ly - step * 0.62, maxWidth + 40, step * 1.24);
-        c.clip();
-        c.globalAlpha = clamp(lp * 1.3);
-        c.fillText(line, cx, ly + (1 - lp) * (step * 0.9));
-        c.restore();
-      });
-      c.restore();
-      return totalH;
-    }
-
-    function drawEditorialHeader(c, scene, tLocal, accentObj) {
-      drawEyebrowPill(c, scene.eyebrow, W / 2, 235, accentObj, tLocal / 0.45);
-      // Thin editorial accent line
-      const lineP = easeOutExpo(clamp((tLocal - 0.12) / 0.4));
-      c.save();
-      c.strokeStyle = accentObj.main;
-      c.lineWidth = 4;
-      c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(W / 2 - 48 * lineP, 290);
-      c.lineTo(W / 2 + 48 * lineP, 290);
-      c.stroke();
-      c.restore();
-    }
-
-    /* =========================================================================
-       7. CORE ENGINE: 7 MODULAR TEMPLATES
-       ========================================================================= */
-
-    // TEMPLATE 1: KineticTypo
-    function renderKineticTypo(c, scene, tLocal, dur) {
-      const accent = getAccent(scene.accent);
-      drawEditorialHeader(c, scene, tLocal, accent);
-
-      // Decorative subtle quotation / editorial frame
-      const cardP = easeOutBack(clamp((tLocal - 0.1) / 0.55));
-      c.save();
-      c.translate(W / 2, 760);
-      c.scale(0.92 + 0.08 * cardP, 0.92 + 0.08 * cardP);
-      c.globalAlpha = clamp(cardP);
-      drawCard(c, -440, -260, 880, 520, 36, PALETTE.card, PALETTE.border);
-
-      // Top accent bar inside card
-      roundRectPath(c, -440, -260, 880, 14, 7);
-      c.fillStyle = accent.main;
-      c.fill();
-      c.restore();
-
-      drawMaskedHeadline(c, scene.headline, W / 2, 710, 780, 84, PALETTE.textPrimary, (tLocal - 0.12) / 0.8);
-
-      // Sublabel
-      const subP = easeOutExpo(clamp((tLocal - 0.55) / 0.55));
-      c.save();
-      c.globalAlpha = subP;
-      c.font = '600 36px "Plus Jakarta Sans", sans-serif';
-      c.fillStyle = PALETTE.textSecondary;
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      const subLines = wrapTextLines(c, scene.sublabel || '', 760);
-      subLines.forEach((l, i) => {
-        c.fillText(l, W / 2, 900 + i * 48 + (1 - subP) * 18);
-      });
-      c.restore();
-    }
-
-    // TEMPLATE 2: DiagramFlow
-    function renderDiagramFlow(c, scene, tLocal, dur) {
-      const accent = getAccent(scene.accent);
-      drawEditorialHeader(c, scene, tLocal, accent);
-      drawMaskedHeadline(c, scene.headline, W / 2, 385, 880, 68, PALETTE.textPrimary, tLocal / 0.7);
-
-      const steps = scene.steps || [];
-      const startY = 560;
-      const gapY = 235;
-      const cardW = 860;
-      const cardH = 160;
-
-      steps.forEach((stepText, idx) => {
-        const delay = 0.35 + idx * 0.55;
-        const sp = easeOutBack(clamp((tLocal - delay) / 0.5));
-        const cy = startY + idx * gapY;
-
-        // Progressive connecting arrow from previous node
-        if (idx > 0) {
-          const arrowP = easeOutExpo(clamp((tLocal - (delay - 0.25)) / 0.35));
-          const prevBottom = startY + (idx - 1) * gapY + cardH / 2 + 6;
-          const currTop = cy - cardH / 2 - 12;
-          const curY = prevBottom + (currTop - prevBottom) * arrowP;
-          c.save();
-          c.strokeStyle = accent.main;
-          c.lineWidth = 5;
-          c.lineCap = 'round';
-          c.beginPath();
-          c.moveTo(W / 2, prevBottom);
-          c.lineTo(W / 2, curY);
-          c.stroke();
-          if (arrowP > 0.7) {
-            c.beginPath();
-            c.moveTo(W / 2 - 14, curY - 14);
-            c.lineTo(W / 2, curY);
-            c.lineTo(W / 2 + 14, curY - 14);
-            c.stroke();
-          }
-          c.restore();
-        }
-
-        // Node Card
-        c.save();
-        c.globalAlpha = clamp(sp);
-        c.translate(W / 2, cy + (1 - sp) * 28);
-        c.scale(0.95 + 0.05 * sp, 0.95 + 0.05 * sp);
-        drawCard(c, -cardW / 2, -cardH / 2, cardW, cardH, 28, PALETTE.card, PALETTE.border);
-
-        // Number / Check badge
-        c.beginPath();
-        c.arc(-cardW / 2 + 76, 0, 38, 0, Math.PI * 2);
-        c.fillStyle = accent.tint;
-        c.fill();
-        c.lineWidth = 3;
-        c.strokeStyle = accent.main;
-        c.stroke();
-
-        // Checkmark icon
-        c.strokeStyle = accent.main;
-        c.lineWidth = 5;
-        c.lineCap = 'round';
-        c.lineJoin = 'round';
-        c.beginPath();
-        c.moveTo(-cardW / 2 + 62, 0);
-        c.lineTo(-cardW / 2 + 72, 11);
-        c.lineTo(-cardW / 2 + 92, -11);
-        c.stroke();
-
-        // Step text
-        c.fillStyle = PALETTE.textPrimary;
-        c.font = '700 34px "Plus Jakarta Sans", sans-serif';
-        c.textAlign = 'left';
-        c.textBaseline = 'middle';
-        const lines = wrapTextLines(c, stepText, cardW - 180);
-        const lh = 44;
-        const ty = -((lines.length - 1) * lh) / 2;
-        lines.forEach((l, li) => c.fillText(l, -cardW / 2 + 142, ty + li * lh));
-        c.restore();
-      });
-    }
-
-    // TEMPLATE 3: ComparisonSplit
-    function renderComparisonSplit(c, scene, tLocal, dur) {
-      const accent = getAccent(scene.accent);
-      drawEditorialHeader(c, scene, tLocal, accent);
-      drawMaskedHeadline(c, scene.headline, W / 2, 380, 880, 68, PALETTE.textPrimary, tLocal / 0.65);
-
-      const topC = scene.topCard || { title: 'A', desc: '', color: 'terracotta' };
-      const botC = scene.bottomCard || { title: 'B', desc: '', color: 'sage' };
-      const topAcc = getAccent(topC.color);
-      const botAcc = getAccent(botC.color);
-
-      const p1 = easeOutBack(clamp((tLocal - 0.3) / 0.55));
-      const p2 = easeOutBack(clamp((tLocal - 0.7) / 0.55));
-      const divP = easeOutExpo(clamp((tLocal - 0.55) / 0.4));
-
-      // Top Card
-      c.save();
-      c.globalAlpha = clamp(p1);
-      c.translate(W / 2, 650 - (1 - p1) * 40);
-      drawCard(c, -430, -145, 860, 290, 32, PALETTE.card, topAcc.main);
-      roundRectPath(c, -430, -145, 22, 290, 11);
-      c.fillStyle = topAcc.main;
-      c.fill();
-
-      // Badge
-      roundRectPath(c, -370, -100, 175, 44, 22);
-      c.fillStyle = topAcc.tint;
-      c.fill();
-      c.fillStyle = topAcc.main;
-      c.font = '700 22px "Space Grotesk", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('PERAN 01', -282, -78);
-
-      c.fillStyle = PALETTE.textPrimary;
-      c.font = '800 54px "Space Grotesk", sans-serif';
-      c.textAlign = 'left';
-      c.fillText(topC.title, -370, -5);
-
-      c.fillStyle = PALETTE.textSecondary;
-      c.font = '500 32px "Plus Jakarta Sans", sans-serif';
-      c.fillText(topC.desc, -370, 68);
-      c.restore();
-
-      // Animated VS Divider
-      c.save();
-      c.strokeStyle = PALETTE.border;
-      c.lineWidth = 3;
-      c.beginPath();
-      c.moveTo(W / 2 - 380 * divP, 855);
-      c.lineTo(W / 2 + 380 * divP, 855);
-      c.stroke();
-
-      c.globalAlpha = divP;
-      c.beginPath();
-      c.arc(W / 2, 855, 36, 0, Math.PI * 2);
-      c.fillStyle = PALETTE.textPrimary;
-      c.fill();
-      c.fillStyle = '#FFFFFF';
-      c.font = '700 24px "Space Grotesk", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('VS', W / 2, 856);
-      c.restore();
-
-      // Bottom Card
-      c.save();
-      c.globalAlpha = clamp(p2);
-      c.translate(W / 2, 1060 + (1 - p2) * 40);
-      drawCard(c, -430, -145, 860, 290, 32, PALETTE.card, botAcc.main);
-      roundRectPath(c, -430, -145, 22, 290, 11);
-      c.fillStyle = botAcc.main;
-      c.fill();
-
-      roundRectPath(c, -370, -100, 175, 44, 22);
-      c.fillStyle = botAcc.tint;
-      c.fill();
-      c.fillStyle = botAcc.main;
-      c.font = '700 22px "Space Grotesk", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('PERAN 02', -282, -78);
-
-      c.fillStyle = PALETTE.textPrimary;
-      c.font = '800 54px "Space Grotesk", sans-serif';
-      c.textAlign = 'left';
-      c.fillText(botC.title, -370, -5);
-
-      c.fillStyle = PALETTE.textSecondary;
-      c.font = '500 32px "Plus Jakarta Sans", sans-serif';
-      c.fillText(botC.desc, -370, 68);
-      c.restore();
-    }
-
-    // TEMPLATE 4: StatHighlight
-    function renderStatHighlight(c, scene, tLocal, dur) {
-      const accent = getAccent(scene.accent);
-      drawEditorialHeader(c, scene, tLocal, accent);
-
-      const cardP = easeOutBack(clamp((tLocal - 0.15) / 0.55));
-      c.save();
-      c.translate(W / 2, 780);
-      c.scale(0.93 + 0.07 * cardP, 0.93 + 0.07 * cardP);
-      c.globalAlpha = clamp(cardP);
-      drawCard(c, -435, -310, 870, 620, 36, PALETTE.card, PALETTE.border);
-      c.restore();
-
-      // Animated progress gauge arc
-      const gaugeP = easeOutExpo(clamp((tLocal - 0.25) / 0.9));
-      c.save();
-      c.translate(W / 2, 700);
-      c.lineWidth = 22;
-      c.lineCap = 'round';
-      // Background track
-      c.strokeStyle = accent.tint;
-      c.beginPath();
-      c.arc(0, 0, 195, Math.PI * 0.8, Math.PI * 2.2);
-      c.stroke();
-      // Active arc
-      c.strokeStyle = accent.main;
-      c.beginPath();
-      c.arc(0, 0, 195, Math.PI * 0.8, Math.PI * 0.8 + (Math.PI * 1.4) * gaugeP);
-      c.stroke();
-
-      // Gauge label
-      c.fillStyle = accent.main;
-      c.font = '700 24px "Space Grotesk", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(scene.gaugeLabel || 'DATA HUKUM', 0, -68);
-      c.restore();
-
-      // Main Stat Headline
-      drawMaskedHeadline(c, scene.headline, W / 2, 715, 760, 76, PALETTE.textPrimary, (tLocal - 0.2) / 0.75);
-
-      // Proportional scale bar
-      const barP = easeOutExpo(clamp((tLocal - 0.5) / 0.7));
-      c.save();
-      roundRectPath(c, W / 2 - 320, 930, 640, 20, 10);
-      c.fillStyle = accent.tint;
-      c.fill();
-      roundRectPath(c, W / 2 - 320, 930, 640 * barP, 20, 10);
-      c.fillStyle = accent.main;
-      c.fill();
-      c.restore();
-
-      // Sublabel
-      const subP = easeOutExpo(clamp((tLocal - 0.6) / 0.5));
-      c.save();
-      c.globalAlpha = subP;
-      c.fillStyle = PALETTE.textSecondary;
-      c.font = '600 32px "Plus Jakarta Sans", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      const lines = wrapTextLines(c, scene.sublabel || '', 760);
-      lines.forEach((l, i) => c.fillText(l, W / 2, 1005 + i * 44));
-      c.restore();
-    }
-
-    // TEMPLATE 5: FlatHumanScene (Proportional Flat-Vector Character)
-    function drawFlatHuman(c, cx, cy, scale, accentObj, tLocal, variant) {
-      const breathe = Math.sin(tLocal * 2.6) * 4;
-      const headNod = Math.sin(tLocal * 2.0) * 0.03;
-
-      c.save();
-      c.translate(cx, cy);
-      c.scale(scale, scale);
-
-      // Soft circular backdrop
-      c.beginPath();
-      c.arc(0, 20, 185, 0, Math.PI * 2);
-      c.fillStyle = accentObj.tint;
-      c.fill();
-
-      // Shoulders & Torso (Clean tailored jacket silhouette)
-      c.save();
-      c.translate(0, breathe * 0.6);
-      roundRectPath(c, -96, 48, 192, 145, 58);
-      c.fillStyle = PALETTE.textPrimary;
-      c.fill();
-
-      // Shirt collar V-neck
-      c.beginPath();
-      c.moveTo(-26, 48);
-      c.lineTo(0, 102);
-      c.lineTo(26, 48);
-      c.closePath();
-      c.fillStyle = '#FFFFFF';
-      c.fill();
-
-      // Articulated Arms
-      c.strokeStyle = PALETTE.textPrimary;
-      c.lineWidth = 34;
-      c.lineCap = 'round';
-      // Left arm
-      c.beginPath();
-      c.moveTo(-82, 85);
-      c.quadraticCurveTo(-115, 130, -88, 165);
-      c.stroke();
-      // Right arm
-      c.beginPath();
-      c.moveTo(82, 85);
-      c.quadraticCurveTo(115, 130, 88, 165);
-      c.stroke();
-      c.restore();
-
-      // Neck
-      roundRectPath(c, -20, 14, 40, 46, 14);
-      c.fillStyle = '#E8C5A8';
-      c.fill();
-
-      // Head with subtle nod
-      c.save();
-      c.translate(0, -32 + breathe);
-      c.rotate(headNod);
-      // Hair back
-      c.beginPath();
-      c.arc(0, -10, 62, Math.PI, Math.PI * 2);
-      c.fillStyle = '#2B2D42';
-      c.fill();
-      // Face
-      c.beginPath();
-      c.arc(0, 0, 56, 0, Math.PI * 2);
-      c.fillStyle = '#F2D2B6';
-      c.fill();
-      // Minimalist Eyes
-      c.fillStyle = PALETTE.textPrimary;
-      c.beginPath();
-      c.arc(-18, -4, 4.5, 0, Math.PI * 2);
-      c.arc(18, -4, 4.5, 0, Math.PI * 2);
-      c.fill();
-      // Neutral/concerned mouth
-      c.strokeStyle = PALETTE.textPrimary;
-      c.lineWidth = 3.5;
-      c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(-12, 20);
-      c.quadraticCurveTo(0, 16, 12, 20);
-      c.stroke();
-      c.restore();
-
-      // Variant-specific visual storytelling
-      if (variant === 'publicFigure') {
-        // Camera flashes & public reaction bubbles
-        const flash1 = Math.max(0, Math.sin(tLocal * 5.2));
-        const flash2 = Math.max(0, Math.sin(tLocal * 4.1 + 1.8));
-        [
-          { x: -165, y: -90, f: flash1 },
-          { x: 170, y: -65, f: flash2 },
-          { x: -150, y: 80, f: flash2 * 0.8 }
-        ].forEach((fl) => {
-          c.save();
-          c.translate(fl.x, fl.y);
-          c.globalAlpha = 0.25 + fl.f * 0.75;
-          c.fillStyle = accentObj.main;
-          const r = 14 + fl.f * 16;
-          c.beginPath();
-          for (let i = 0; i < 8; i++) {
-            const ang = (i * Math.PI) / 4;
-            const rad = i % 2 === 0 ? r : r * 0.35;
-            if (i === 0) c.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-            else c.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-          }
-          c.closePath();
-          c.fill();
-          c.restore();
-        });
-      } else if (variant === 'cycle') {
-        // Repeating cycle ring (Penjara -> Kambuh -> Penjara)
-        c.save();
-        c.rotate(tLocal * 0.55);
-        c.strokeStyle = accentObj.main;
-        c.lineWidth = 7;
-        c.setLineDash([28, 18]);
-        c.beginPath();
-        c.arc(0, 20, 215, 0, Math.PI * 2);
-        c.stroke();
-        c.restore();
-      }
-
-      c.restore();
-    }
-
-    function renderFlatHumanScene(c, scene, tLocal, dur) {
-      const accent = getAccent(scene.accent);
-      drawEditorialHeader(c, scene, tLocal, accent);
-
-      const illusP = easeOutBack(clamp((tLocal - 0.1) / 0.6));
-      drawFlatHuman(c, W / 2, 600, 0.92 + 0.16 * illusP, accent, tLocal, scene.variant);
-
-      if (scene.variant === 'cycle') {
-        // Cycle pills around character
-        const pCycle = easeOutExpo(clamp((tLocal - 0.4) / 0.5));
-        c.save();
-        c.globalAlpha = pCycle;
-        drawCard(c, W / 2 - 360, 845, 720, 76, 38, PALETTE.card, accent.main);
-        c.fillStyle = accent.main;
-        c.font = '700 28px "Space Grotesk", sans-serif';
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.fillText('PENJARA  ↻  KAMBUH  ↻  PENGULANGAN', W / 2, 883);
-        c.restore();
-      }
-
-      const headY = scene.variant === 'cycle' ? 1025 : 960;
-      drawMaskedHeadline(c, scene.headline, W / 2, headY, 880, 74, PALETTE.textPrimary, (tLocal - 0.25) / 0.7);
-
-      const subP = easeOutExpo(clamp((tLocal - 0.55) / 0.5));
-      c.save();
-      c.globalAlpha = subP;
-      c.fillStyle = PALETTE.textSecondary;
-      c.font = '600 32px "Plus Jakarta Sans", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      const lines = wrapTextLines(c, scene.sublabel || '', 800);
-      lines.forEach((l, i) => c.fillText(l, W / 2, headY + 115 + i * 44));
-      c.restore();
-    }
-
-    // TEMPLATE 6: IconFocus (High-Precision Geometric Outlined Vector Icons)
-    function drawPrecisionIcon(c, type, cx, cy, accentObj, tLocal) {
-      const pulse = 1 + Math.sin(tLocal * 3.0) * 0.025;
-      c.save();
-      c.translate(cx, cy);
-      c.scale(pulse, pulse);
-
-      // Soft halo card
-      c.shadowColor = 'rgba(30, 41, 59, 0.08)';
-      c.shadowBlur = 10;
-      c.beginPath();
-      c.arc(0, 0, 175, 0, Math.PI * 2);
-      c.fillStyle = PALETTE.card;
-      c.fill();
-      c.shadowColor = 'transparent';
-      c.lineWidth = 3;
-      c.strokeStyle = accentObj.main;
-      c.stroke();
-
-      c.beginPath();
-      c.arc(0, 0, 145, 0, Math.PI * 2);
-      c.fillStyle = accentObj.tint;
-      c.fill();
-
-      c.strokeStyle = accentObj.main;
-      c.fillStyle = accentObj.main;
-      c.lineWidth = 7;
-      c.lineCap = 'round';
-      c.lineJoin = 'round';
-
-      if (type === 'scalesForensic') {
-        // Legal Balance Scales
-        const tilt = Math.sin(tLocal * 2.2) * 0.08;
-        c.beginPath();
-        c.moveTo(0, -75);
-        c.lineTo(0, 75);
-        c.moveTo(-48, 75);
-        c.lineTo(48, 75);
-        c.stroke();
-        c.save();
-        c.translate(0, -55);
-        c.rotate(tilt);
-        c.beginPath();
-        c.moveTo(-80, 0);
-        c.lineTo(80, 0);
-        c.stroke();
-        // Left pan
-        c.beginPath();
-        c.moveTo(-80, 0);
-        c.lineTo(-102, 55);
-        c.lineTo(-58, 55);
-        c.closePath();
-        c.stroke();
-        // Right pan
-        c.beginPath();
-        c.moveTo(80, 0);
-        c.lineTo(58, 55);
-        c.lineTo(102, 55);
-        c.closePath();
-        c.stroke();
-        c.restore();
-      } else if (type === 'calendarGavel') {
-        // Calendar + Gavel
-        roundRectPath(c, -75, -62, 150, 130, 18);
-        c.stroke();
-        c.beginPath();
-        c.moveTo(-75, -22);
-        c.lineTo(75, -22);
-        c.moveTo(-36, -80);
-        c.lineTo(-36, -48);
-        c.moveTo(36, -80);
-        c.lineTo(36, -48);
-        c.stroke();
-        // Checkmark inside calendar
-        c.beginPath();
-        c.moveTo(-26, 20);
-        c.lineTo(-6, 40);
-        c.lineTo(32, -2);
-        c.stroke();
-      } else if (type === 'semaShield') {
-        // Shield Document
-        c.beginPath();
-        c.moveTo(0, -85);
-        c.lineTo(72, -55);
-        c.lineTo(72, 10);
-        c.quadraticCurveTo(72, 68, 0, 92);
-        c.quadraticCurveTo(-72, 68, -72, 10);
-        c.lineTo(-72, -55);
-        c.closePath();
-        c.stroke();
-        // Document lines inside
-        c.beginPath();
-        c.moveTo(-30, -18);
-        c.lineTo(30, -18);
-        c.moveTo(-30, 8);
-        c.lineTo(22, 8);
-        c.moveTo(-30, 34);
-        c.lineTo(10, 34);
-        c.stroke();
-      } else if (type === 'brainNeural') {
-        // Brain outline with pulsing neural nodes
-        c.beginPath();
-        c.arc(-28, -22, 38, Math.PI * 0.5, Math.PI * 1.85);
-        c.arc(28, -22, 38, Math.PI * 1.15, Math.PI * 0.5);
-        c.stroke();
-        c.beginPath();
-        c.arc(-28, 22, 34, Math.PI * 0.2, Math.PI * 1.4);
-        c.arc(28, 22, 34, Math.PI * 1.6, Math.PI * 0.8);
-        c.stroke();
-        // Neural pulse dots
-        const nodes = [[-22, -20], [22, -20], [0, 2], [-20, 26], [20, 26]];
-        nodes.forEach(([nx, ny], idx) => {
-          const glow = 0.5 + 0.5 * Math.sin(tLocal * 4 + idx);
-          c.beginPath();
-          c.arc(nx, ny, 6 + glow * 3, 0, Math.PI * 2);
-          c.fill();
-        });
-      }
-      c.restore();
-    }
-
-    function renderIconFocus(c, scene, tLocal, dur) {
-      const accent = getAccent(scene.accent);
-      drawEditorialHeader(c, scene, tLocal, accent);
-
-      const iconP = easeOutBack(clamp((tLocal - 0.1) / 0.55));
-      c.save();
-      c.globalAlpha = clamp(iconP);
-      c.translate(W / 2, 610);
-      c.scale(0.85 + 0.15 * iconP, 0.85 + 0.15 * iconP);
-      drawPrecisionIcon(c, scene.icon, 0, 0, accent, tLocal);
-      c.restore();
-
-      drawMaskedHeadline(c, scene.headline, W / 2, 930, 880, 74, PALETTE.textPrimary, (tLocal - 0.22) / 0.7);
-
-      const subP = easeOutExpo(clamp((tLocal - 0.5) / 0.5));
-      c.save();
-      c.globalAlpha = subP;
-      c.fillStyle = PALETTE.textSecondary;
-      c.font = '600 32px "Plus Jakarta Sans", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      const lines = wrapTextLines(c, scene.sublabel || '', 780);
-      lines.forEach((l, i) => c.fillText(l, W / 2, 1055 + i * 44));
-      c.restore();
-    }
-
-    // TEMPLATE 7: CTASlide
-    function renderCTASlide(c, scene, tLocal, dur) {
-      const accent = getAccent(scene.accent);
-      drawEditorialHeader(c, scene, tLocal, accent);
-
-      // Main CTA Card
-      const cardP = easeOutBack(clamp((tLocal - 0.1) / 0.55));
-      c.save();
-      c.translate(W / 2, 760);
-      c.scale(0.92 + 0.08 * cardP, 0.92 + 0.08 * cardP);
-      c.globalAlpha = clamp(cardP);
-      drawCard(c, -430, -290, 860, 580, 38, PALETTE.card, PALETTE.border);
-      c.restore();
-
-      drawMaskedHeadline(c, scene.headline, W / 2, 670, 760, 58, PALETTE.textPrimary, (tLocal - 0.15) / 0.7);
-
-      // Animated Like & Share Pills
-      const btnP1 = easeOutBack(clamp((tLocal - 0.45) / 0.45));
-      const btnP2 = easeOutBack(clamp((tLocal - 0.62) / 0.45));
-
-      // Like Button
-      c.save();
-      c.translate(W / 2 - 170, 910);
-      c.scale(btnP1, btnP1);
-      roundRectPath(c, -140, -48, 280, 96, 48);
-      c.fillStyle = PALETTE.terracottaTint;
-      c.fill();
-      c.strokeStyle = PALETTE.terracotta;
-      c.lineWidth = 3;
-      c.stroke();
-      c.fillStyle = PALETTE.terracotta;
-      c.font = '700 34px "Space Grotesk", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('♥  LIKE', 0, 2);
-      c.restore();
-
-      // Share Button
-      c.save();
-      c.translate(W / 2 + 170, 910);
-      c.scale(btnP2, btnP2);
-      roundRectPath(c, -140, -48, 280, 96, 48);
-      c.fillStyle = PALETTE.sageTint;
-      c.fill();
-      c.strokeStyle = PALETTE.sage;
-      c.lineWidth = 3;
-      c.stroke();
-      c.fillStyle = PALETTE.sage;
-      c.font = '700 34px "Space Grotesk", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('↗  SHARE', 0, 2);
-      c.restore();
-    }
-
-    function renderTemplate(c, scene, tLocal, dur) {
-      switch (scene.template) {
-        case 'KineticTypo': renderKineticTypo(c, scene, tLocal, dur); break;
-        case 'DiagramFlow': renderDiagramFlow(c, scene, tLocal, dur); break;
-        case 'ComparisonSplit': renderComparisonSplit(c, scene, tLocal, dur); break;
-        case 'StatHighlight': renderStatHighlight(c, scene, tLocal, dur); break;
-        case 'FlatHumanScene': renderFlatHumanScene(c, scene, tLocal, dur); break;
-        case 'IconFocus': renderIconFocus(c, scene, tLocal, dur); break;
-        case 'CTASlide': renderCTASlide(c, scene, tLocal, dur); break;
-        default: renderKineticTypo(c, scene, tLocal, dur);
-      }
-    }
-
-    /* =========================================================================
-       8. HYBRID SUBTITLE & SAFE ZONE OVERLAY
-       ========================================================================= */
-    function drawConventionalSubtitle(c, text) {
-      if (!state.showSubtitle || !text) return;
-      c.save();
-      c.font = '600 34px "Plus Jakarta Sans", sans-serif';
-      const maxW = 860;
-      const lines = wrapTextLines(c, text, maxW).slice(0, 3);
-      const lh = 46;
-      const padX = 36;
-      const padY = 22;
-      let widest = 0;
-      lines.forEach((l) => { widest = Math.max(widest, c.measureText(l).width); });
-
-      const boxW = Math.min(maxW + padX * 2, widest + padX * 2);
-      const boxH = lines.length * lh + padY * 2 - 8;
-      const boxY = 1470 - boxH / 2;
-
-      roundRectPath(c, W / 2 - boxW / 2, boxY, boxW, boxH, 24);
-      c.fillStyle = 'rgba(30, 41, 59, 0.88)';
-      c.fill();
-
-      c.fillStyle = '#FFFFFF';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      lines.forEach((l, i) => {
-        c.fillText(l, W / 2, boxY + padY + lh * 0.45 + i * lh);
-      });
-      c.restore();
-    }
-
-    function drawSafeZoneOverlay(c) {
-      if (!state.showSafeZone || state.isRecording) return;
-      c.save();
-      c.fillStyle = 'rgba(200, 100, 82, 0.14)';
-      // Top unsafe area
-      c.fillRect(0, 0, W, 160);
-      // Bottom unsafe area
-      c.fillRect(0, 1580, W, H - 1580);
-      // Right interaction icons column
-      c.fillRect(W - 150, 1050, 150, 530);
-
-      c.strokeStyle = 'rgba(200, 100, 82, 0.7)';
-      c.lineWidth = 3;
-      c.setLineDash([14, 10]);
-      c.strokeRect(48, 160, W - 96, 1420);
-      c.restore();
-    }
-
-    /* =========================================================================
-       9. MAIN RENDER LOOP (MICRO-CAMERA KEN BURNS + 0.25s TRANSITIONS)
-       ========================================================================= */
-    function getSceneIndexAt(t) {
-      for (let i = 0; i < TIMELINE.length; i++) {
-        if (t >= TIMELINE[i].start && t < TIMELINE[i].end) return i;
-      }
-      return TIMELINE.length - 1;
-    }
-
-    function renderFrame(t) {
-      // 1. Draw cached pastel background (zero-freeze)
-      ctx.drawImage(bgCache, 0, 0);
-
-      const idx = getSceneIndexAt(t);
-      const scene = TIMELINE[idx];
-      const dur = Math.max(0.1, scene.end - scene.start);
-      const tLocal = Math.max(0, t - scene.start);
-
-      // Trigger transition whoosh SFX when scene changes during playback
-      if (idx !== state.lastSceneIdx) {
-        if (state.isPlaying && state.lastSceneIdx !== -1) {
-          playWhooshSFX();
-        }
-        state.lastSceneIdx = idx;
-        if (!state.isRecording) {
-          document.getElementById('activeSceneBadge').textContent = `Scene ${idx + 1} / ${TIMELINE.length}`;
-        }
-      }
-
-      // Soft pop SFX once per scene when key element arrives
-      if (state.isPlaying && tLocal >= 0.22 && tLocal < 0.35) {
-        const key = `${idx}-pop`;
-        if (state.popTriggeredKey !== key) {
-          state.popTriggeredKey = key;
-          playSoftPopSFX(540);
-        }
-      }
-
-      // Micro-Camera Ken Burns (1.00 -> 1.04) + 0.25s slide-push transition
-      const camZoom = 1.0 + 0.04 * clamp(tLocal / dur);
-      let transOffsetY = 0;
-      let transAlpha = 1;
-      if (tLocal < TRANSITION_DUR && idx > 0) {
-        const tp = easeOutExpo(tLocal / TRANSITION_DUR);
-        transOffsetY = (1 - tp) * 70;
-        transAlpha = tp;
-      }
-
-      ctx.save();
-      ctx.globalAlpha = transAlpha;
-      ctx.translate(W / 2, H / 2 + transOffsetY);
-      ctx.scale(camZoom, camZoom);
-      ctx.translate(-W / 2, -H / 2);
-      renderTemplate(ctx, scene, tLocal, dur);
-      ctx.restore();
-
-      // Conventional Subtitle (outside camera zoom for crisp readability)
-      drawConventionalSubtitle(ctx, scene.sub);
-
-      // Safe Zone Overlay (automatically hidden when isRecording === true)
-      drawSafeZoneOverlay(ctx);
-    }
-
-    function formatTime(sec) {
-      const s = Math.max(0, sec);
-      const m = Math.floor(s / 60);
-      const rem = (s % 60).toFixed(1).padStart(4, '0');
-      return `${String(m).padStart(2, '0')}:${rem}`;
-    }
-
-    function tick(ts) {
-      if (!state.lastFrameTs) state.lastFrameTs = ts;
-      const dt = Math.min(0.1, (ts - state.lastFrameTs) / 1000);
-      state.lastFrameTs = ts;
-
-      if (state.isPlaying) {
-        if (state.hasVoFile && !voiceEl.paused) {
-          state.currentTime = voiceEl.currentTime;
-        } else {
-          state.currentTime += dt;
-          if (state.currentTime >= state.totalDuration) {
-            state.currentTime = state.totalDuration;
-            handlePlaybackEnded();
-          }
-        }
-        updateAutoDucking();
-      }
-
-      renderFrame(state.currentTime);
-
-      // Export isolation: skip regular playback DOM updates while recording
-      if (!state.isRecording) {
-        const pct = clamp(state.currentTime / state.totalDuration) * 100;
-        document.getElementById('seekBarFill').style.width = `${pct}%`;
-        document.getElementById('timeDisplay').textContent = `${formatTime(state.currentTime)} / ${formatTime(state.totalDuration)}`;
-      } else {
-        // Lightweight export progress update every 300ms
-        if (ts - state.lastExportDomUpdate >= 300) {
-          state.lastExportDomUpdate = ts;
-          const pct = Math.min(99, Math.round((state.currentTime / state.totalDuration) * 100));
-          document.getElementById('exportProgressBar').style.width = `${pct}%`;
-          document.getElementById('exportStatusText').textContent = `Rendering Video... ${pct}% (${state.currentTime.toFixed(1)}s / ${state.totalDuration.toFixed(1)}s)`;
-        }
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    /* =========================================================================
-       10. PLAYBACK, AUTO-STRETCH GUARD & UI CONTROLS
-       ========================================================================= */
-    function showToast(msg) {
-      const el = document.getElementById('studioToast');
-      el.textContent = msg;
-      el.style.opacity = '1';
-      clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.opacity = '0'; }, 2600);
-    }
-
-    function autoStretchTimeline(newTotal) {
-      if (!newTotal || newTotal <= 1) return;
-      const ratio = newTotal / state.totalDuration;
-      let cursor = 0;
-      for (let i = 0; i < TIMELINE.length; i++) {
-        const origDur = TIMELINE[i].end - TIMELINE[i].start;
-        TIMELINE[i].start = Number(cursor.toFixed(2));
-        cursor += origDur * ratio;
-        TIMELINE[i].end = i === TIMELINE.length - 1 ? Number(newTotal.toFixed(2)) : Number(cursor.toFixed(2));
-      }
-      state.totalDuration = newTotal;
-      document.getElementById('voDurationBadge').textContent = `VO Asli: ${newTotal.toFixed(1)}s`;
-      renderQuickSyncList();
-    }
-
-    async function startPlayback() {
-      initAudioGraph();
-      if (AC.state === 'suspended') await AC.resume();
-      if (state.currentTime >= state.totalDuration - 0.05) {
-        state.currentTime = 0;
-        if (state.hasVoFile) voiceEl.currentTime = 0;
-      }
-      state.isPlaying = true;
-      if (state.hasVoFile) {
-        voiceEl.currentTime = state.currentTime;
-        await voiceEl.play().catch(() => {});
-      }
-      if (state.hasBgmFile) {
-        await bgmEl.play().catch(() => {});
-      }
-    }
-
-    function pausePlayback() {
-      state.isPlaying = false;
-      if (state.hasVoFile) voiceEl.pause();
-      if (state.hasBgmFile) bgmEl.pause();
-    }
-
-    function restartPlayback() {
-      state.currentTime = 0;
-      state.lastSceneIdx = -1;
-      state.popTriggeredKey = '';
-      if (state.hasVoFile) voiceEl.currentTime = 0;
-      if (state.hasBgmFile) bgmEl.currentTime = 0;
-      startPlayback();
-    }
-
-    function handlePlaybackEnded() {
-      state.isPlaying = false;
-      if (state.hasBgmFile) bgmEl.pause();
-      if (state.tapSyncActive) stopTapSync(true);
-      if (state.isRecording) finalizeExport();
-    }
-
-    voiceEl.addEventListener('ended', handlePlaybackEnded);
-
-    // VO File Upload
-    const voFileInput = document.getElementById('voFileInput');
-    function loadVoFile(file) {
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      voiceEl.src = url;
-      state.hasVoFile = true;
-      document.getElementById('voFileLabel').textContent = file.name;
-      voiceEl.onloadedmetadata = () => {
-        autoStretchTimeline(voiceEl.duration);
-        showToast(`VO dimuat (${voiceEl.duration.toFixed(1)}s). Timeline otomatis disesuaikan!`);
-      };
-    }
-    voFileInput.addEventListener('change', (e) => loadVoFile(e.target.files[0]));
-
-    const voDropZone = document.getElementById('voDropZone');
-    voDropZone.addEventListener('dragover', (e) => { e.preventDefault(); voDropZone.classList.add('border-[#3B6E8C]'); });
-    voDropZone.addEventListener('dragleave', () => voDropZone.classList.remove('border-[#3B6E8C]'));
-    voDropZone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      voDropZone.classList.remove('border-[#3B6E8C]');
-      if (e.dataTransfer.files[0]) loadVoFile(e.dataTransfer.files[0]);
-    });
-
-    // BGM Upload & Controls
-    document.getElementById('bgmFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      bgmEl.src = URL.createObjectURL(file);
-      state.hasBgmFile = true;
-      document.getElementById('bgmFileLabel').childNodes[0].textContent = file.name;
-      document.getElementById('btnRemoveBgm').classList.remove('hidden');
-      showToast('BGM berhasil dimuat dengan Auto-Ducking.');
-    });
-
-    document.getElementById('btnRemoveBgm').addEventListener('click', () => {
-      bgmEl.pause();
-      bgmEl.removeAttribute('src');
-      state.hasBgmFile = false;
-      document.getElementById('bgmFileLabel').childNodes[0].textContent = 'Upload BGM (MP3/WAV)';
-      document.getElementById('btnRemoveBgm').classList.add('hidden');
-      showToast('BGM dihapus.');
-    });
-
-    document.getElementById('bgmVolumeSlider').addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      state.bgmVolume = val / 100;
-      document.getElementById('bgmVolumeVal').textContent = `${val}%`;
-      if (bgmGain && AC) bgmGain.gain.setTargetAtTime(state.bgmVolume, AC.currentTime, 0.05);
-    });
-
-    // Playback buttons & seek bar
-    document.getElementById('btnPlay').addEventListener('click', startPlayback);
-    document.getElementById('btnPause').addEventListener('click', pausePlayback);
-    document.getElementById('btnRestart').addEventListener('click', restartPlayback);
-
-    const seekBar = document.getElementById('seekBarContainer');
-    function seekFromEvent(e) {
-      if (state.isRecording) return;
-      const rect = seekBar.getBoundingClientRect();
-      const ratio = clamp((e.clientX - rect.left) / rect.width);
-      state.currentTime = ratio * state.totalDuration;
-      if (state.hasVoFile) voiceEl.currentTime = state.currentTime;
-      renderFrame(state.currentTime);
-    }
-    let isSeeking = false;
-    seekBar.addEventListener('pointerdown', (e) => { isSeeking = true; seekFromEvent(e); });
-    window.addEventListener('pointermove', (e) => { if (isSeeking) seekFromEvent(e); });
-    window.addEventListener('pointerup', () => { isSeeking = false; });
-
-    // Toggles
-    document.getElementById('toggleSubtitle').addEventListener('change', (e) => {
-      state.showSubtitle = e.target.checked;
-    });
-    document.getElementById('toggleSafeZone').addEventListener('change', (e) => {
-      state.showSafeZone = e.target.checked;
-    });
-
-    /* =========================================================================
-       11. MODE TAP-TO-SYNC (SPASI)
-       ========================================================================= */
-    function updateTapSyncUI() {
-      const i = state.tapSyncSceneIdx;
-      const next = TIMELINE[i + 1];
-      if (!next) {
-        stopTapSync(true);
-        return;
-      }
-      document.getElementById('tapSyncIndicator').textContent = `Scene aktif (#${i + 1}) → Tekan SPASI saat masuk Scene #${i + 2}`;
-      document.getElementById('tapSyncNextCue').textContent = `"${next.sub}"`;
-    }
-
-    function startTapSync() {
-      state.tapSyncActive = true;
-      state.tapSyncSceneIdx = 0;
-      document.getElementById('tapSyncPanel').classList.remove('hidden');
-      updateTapSyncUI();
-      restartPlayback();
-    }
-
-    function markTapSync() {
-      if (!state.tapSyncActive) return;
-      const i = state.tapSyncSceneIdx;
-      if (i >= TIMELINE.length - 1) {
-        stopTapSync(true);
-        return;
-      }
-      const t = Number(state.currentTime.toFixed(2));
-      TIMELINE[i].end = t;
-      TIMELINE[i + 1].start = t;
-      state.tapSyncSceneIdx++;
-      playSoftPopSFX(720);
-      renderQuickSyncList();
-      if (state.tapSyncSceneIdx >= TIMELINE.length - 1) {
-        stopTapSync(true);
-      } else {
-        updateTapSyncUI();
-      }
-    }
-
-    function stopTapSync(completed = false) {
-      state.tapSyncActive = false;
-      document.getElementById('tapSyncPanel').classList.add('hidden');
-      if (completed) {
-        showToast('Kalibrasi Tap-to-Sync selesai & tersimpan!');
-      }
-    }
-
-    document.getElementById('btnStartTapSync').addEventListener('click', startTapSync);
-    document.getElementById('btnTapMark').addEventListener('click', markTapSync);
-    document.getElementById('btnTapCancel').addEventListener('click', () => stopTapSync(false));
-
-    window.addEventListener('keydown', (e) => {
-      if (state.tapSyncActive && e.code === 'Space') {
-        e.preventDefault();
-        markTapSync();
-      }
-    });
-
-    /* =========================================================================
-       12. PANEL QUICK-SYNC (ACCORDION)
-       ========================================================================= */
-    document.getElementById('btnToggleQuickSync').addEventListener('click', () => {
-      const body = document.getElementById('quickSyncBody');
-      const chev = document.getElementById('quickSyncChevron');
-      body.classList.toggle('hidden');
-      chev.style.transform = body.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
-
-    function renderQuickSyncList() {
-      const container = document.getElementById('quickSyncBody');
-      container.innerHTML = '';
-      TIMELINE.forEach((sc, idx) => {
-        const item = document.createElement('div');
-        item.className = 'bg-[#23201C] border border-[#332F29] rounded-xl p-2.5 space-y-2 text-xs';
-        item.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-[#EAE6DF]">#${sc.id} · ${sc.template}</span>
-            <div class="flex items-center gap-1">
-              <input type="number" step="0.1" value="${sc.start.toFixed(2)}" data-field="start" class="w-16 bg-[#171512] border border-[#3A352E] rounded px-1.5 py-0.5 text-[11px] font-mono text-[#EAE6DF]" />
-              <span class="text-[#8E877D]">–</span>
-              <input type="number" step="0.1" value="${sc.end.toFixed(2)}" data-field="end" class="w-16 bg-[#171512] border border-[#3A352E] rounded px-1.5 py-0.5 text-[11px] font-mono text-[#EAE6DF]" />
-            </div>
-          </div>
-          <input type="text" value="${sc.headline.replace(/"/g, '&quot;')}" data-field="headline" class="w-full bg-[#171512] border border-[#3A352E] rounded px-2 py-1 text-[11px] text-[#EAE6DF]" placeholder="Headline" />
-          <textarea rows="2" data-field="sub" class="w-full bg-[#171512] border border-[#3A352E] rounded px-2 py-1 text-[11px] text-[#C8C2B8]" placeholder="Subtitle">${sc.sub}</textarea>
-          <div class="flex justify-end">
-            <button class="btnApplyScene px-2.5 py-1 rounded-lg bg-[#3B6E8C] hover:bg-[#467FA1] text-white text-[11px] font-semibold">Terapkan</button>
-          </div>
-        `;
-        item.querySelector('.btnApplyScene').addEventListener('click', () => {
-          const sVal = parseFloat(item.querySelector('[data-field="start"]').value);
-          const eVal = parseFloat(item.querySelector('[data-field="end"]').value);
-          const hVal = item.querySelector('[data-field="headline"]').value;
-          const subVal = item.querySelector('[data-field="sub"]').value;
-          if (!isNaN(sVal)) sc.start = sVal;
-          if (!isNaN(eVal)) sc.end = eVal;
-          sc.headline = hVal;
-          sc.sub = subVal;
-          showToast(`Scene #${sc.id} diperbarui.`);
-        });
-        container.appendChild(item);
-      });
-    }
-
-    /* =========================================================================
-       13. ATOMIC SYNC-START EXPORT PIPELINE (MP4 / WEBM FALLBACK)
-       ========================================================================= */
-    function getBestMimeType() {
-      const candidates = [
-        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-        'video/mp4',
-        'video/webm;codecs=vp9,opus',
-        'video/webm'
       ];
-      for (const mime of candidates) {
-        if (window.MediaRecorder && MediaRecorder.isTypeSupported(mime)) return mime;
-      }
-      return '';
-    }
 
-    async function startAtomicExport() {
-      if (state.isRecording) return;
-      pausePlayback();
-      initAudioGraph();
-      if (AC.state === 'suspended') await AC.resume();
+      let timeline = cloneTimeline(BASE_TIMELINE);
+      let baseDuration = BASE_TIMELINE[BASE_TIMELINE.length - 1].end;
+      let audioDuration = baseDuration;
 
-      // Reset states
-      state.currentTime = 0;
-      state.lastSceneIdx = -1;
-      state.popTriggeredKey = '';
-      state.exportCancelled = false;
-      state.recordedChunks = [];
-      masterGain.gain.cancelScheduledValues(AC.currentTime);
-      masterGain.gain.setValueAtTime(1.0, AC.currentTime);
-
-      if (state.hasVoFile) voiceEl.currentTime = 0;
-      if (state.hasBgmFile) bgmEl.currentTime = 0;
-
-      // UI Setup
-      state.isRecording = true; // Auto-hides Safe Zone
-      document.getElementById('exportProgressArea').classList.remove('hidden');
-      document.getElementById('exportDownloadArea').classList.add('hidden');
-      document.getElementById('ffmpegBox').classList.add('hidden');
-      document.getElementById('exportProgressBar').style.width = '0%';
-      document.getElementById('exportStatusText').textContent = `Rendering Video... 0% (0.0s / ${state.totalDuration.toFixed(1)}s)`;
-
-      const videoStream = canvas.captureStream(FPS);
-      const combinedStream = new MediaStream([
-        ...videoStream.getVideoTracks(),
-        ...recDest.stream.getAudioTracks()
-      ]);
-
-      const mimeType = getBestMimeType();
-      const options = { videoBitsPerSecond: 8_000_000 };
-      if (mimeType) options.mimeType = mimeType;
-
-      try {
-        state.mediaRecorder = new MediaRecorder(combinedStream, options);
-      } catch (err) {
-        state.isRecording = false;
-        showToast('MediaRecorder tidak didukung di browser ini.');
-        return;
+      function cloneTimeline(src) {
+        return JSON.parse(JSON.stringify(src));
       }
 
-      state.mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) state.recordedChunks.push(e.data);
-      };
+      /* =========================================================================
+       * 3. DOM & STATE
+       * ========================================================================= */
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const voiceEl = document.getElementById('voiceEl');
+      const bgmEl = document.getElementById('bgmEl');
 
-      state.mediaRecorder.onstop = () => {
-        state.isRecording = false;
-        if (state.exportCancelled) {
-          document.getElementById('exportStatusText').textContent = 'Ekspor dibatalkan.';
+      const voInput = document.getElementById('voInput');
+      const voDropzone = document.getElementById('voDropzone');
+      const voFileName = document.getElementById('voFileName');
+      const voBadge = document.getElementById('voBadge');
+      const clockBadge = document.getElementById('clockBadge');
+      const sceneIndicator = document.getElementById('sceneIndicator');
+
+      const btnPlay = document.getElementById('btnPlay');
+      const btnPause = document.getElementById('btnPause');
+      const btnRestart = document.getElementById('btnRestart');
+      const scrubber = document.getElementById('scrubber');
+      const timeNowEl = document.getElementById('timeNow');
+      const timeTotalEl = document.getElementById('timeTotal');
+
+      const btnTapSync = document.getElementById('btnTapSync');
+      const btnMarkScene = document.getElementById('btnMarkScene');
+      const btnStopSync = document.getElementById('btnStopSync');
+      const btnResetSync = document.getElementById('btnResetSync');
+      const syncBadge = document.getElementById('syncBadge');
+      const syncBox = document.getElementById('syncBox');
+      const syncLabel = document.getElementById('syncLabel');
+      const syncPreview = document.getElementById('syncPreview');
+      const quickSyncList = document.getElementById('quickSyncList');
+
+      const toggleSub = document.getElementById('toggleSub');
+      const toggleSafe = document.getElementById('toggleSafe');
+
+      const bgmInput = document.getElementById('bgmInput');
+      const btnClearBgm = document.getElementById('btnClearBgm');
+      const bgmBadge = document.getElementById('bgmBadge');
+      const bgmVol = document.getElementById('bgmVol');
+      const bgmVolLabel = document.getElementById('bgmVolLabel');
+
+      const btnRecord = document.getElementById('btnRecord');
+      const btnCancelRec = document.getElementById('btnCancelRec');
+      const recBadge = document.getElementById('recBadge');
+      const codecBadge = document.getElementById('codecBadge');
+      const progressWrap = document.getElementById('progressWrap');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      const statusBox = document.getElementById('statusBox');
+      const exportResult = document.getElementById('exportResult');
+      const downloadLink = document.getElementById('downloadLink');
+      const ffmpegBox = document.getElementById('ffmpegBox');
+      const ffmpegCmd = document.getElementById('ffmpegCmd');
+      const btnCopyFfmpeg = document.getElementById('btnCopyFfmpeg');
+
+      let voLoaded = false;
+      let bgmLoaded = false;
+      let voUrl = null;
+      let bgmUrl = null;
+      let exportUrl = null;
+
+      let showSubtitle = true;
+      let showSafeZone = false;
+      let isRecording = false;
+      let isTapSync = false;
+      let tapSyncIndex = 0;
+
+      let lastRenderedSceneId = -1;
+      let lastSfxSceneId = -1;
+      let lastUiDomUpdate = 0;
+
+      /* =========================================================================
+       * 4. OFFSCREEN CANVAS CACHING (ZERO-FREEZE BACKGROUND)
+       *    Dirender SATU KALI SAJA saat inisialisasi — tanpa operasi berat di loop.
+       * ========================================================================= */
+      const bgCache = document.createElement('canvas');
+      bgCache.width = W;
+      bgCache.height = H;
+      (function initBgCache() {
+        const bctx = bgCache.getContext('2d', { alpha: false });
+        // Gradasi lembut off-white krem pastel
+        const grad = bctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, PALETTE.bgTop);
+        grad.addColorStop(1, PALETTE.bgBottom);
+        bctx.fillStyle = grad;
+        bctx.fillRect(0, 0, W, H);
+
+        // Editorial subtle dot grid
+        bctx.fillStyle = 'rgba(30, 41, 59, 0.045)';
+        for (let y = 72; y < H; y += 56) {
+          for (let x = 56; x < W; x += 56) {
+            bctx.fillRect(x, y, 2.2, 2.2);
+          }
+        }
+
+        // Paper grain halus (deterministic pseudo-random)
+        let seed = 1337;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+        for (let i = 0; i < 6500; i++) {
+          const gx = rand() * W;
+          const gy = rand() * H;
+          const alpha = 0.015 + rand() * 0.02;
+          bctx.fillStyle = rand() > 0.5 ? `rgba(30,41,59,${alpha})` : `rgba(255,255,255,${alpha})`;
+          bctx.fillRect(gx, gy, 2, 2);
+        }
+
+        // Radial vignette lembut
+        const vig = bctx.createRadialGradient(W / 2, H / 2, W * 0.35, W / 2, H / 2, H * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(30, 41, 59, 0.08)');
+        bctx.fillStyle = vig;
+        bctx.fillRect(0, 0, W, H);
+
+        // Frame editorial tipis atas & bawah
+        bctx.strokeStyle = 'rgba(30, 41, 59, 0.08)';
+        bctx.lineWidth = 2;
+        bctx.strokeRect(42, 42, W - 84, H - 84);
+      })();
+
+      /* =========================================================================
+       * 5. SINGLE-INIT WEB AUDIO GRAPH + SFX FILTERED NOISE + AUTO-DUCKING
+       * ========================================================================= */
+      let AC = null;
+      let audioGraphReady = false;
+      let voiceSource = null;
+      let bgmSource = null;
+      let voiceGain = null;
+      let bgmGain = null;
+      let sfxGain = null;
+      let masterGain = null;
+      let compressor = null;
+      let voiceAnalyser = null;
+      let analyserData = null;
+      let recDest = null;
+      let noiseBuffer = null;
+
+      function ensureAudioGraph() {
+        if (audioGraphReady) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        AC = new AudioCtx();
+
+        voiceSource = AC.createMediaElementSource(voiceEl);
+        bgmSource = AC.createMediaElementSource(bgmEl);
+
+        voiceGain = AC.createGain();
+        voiceGain.gain.value = 1.0;
+
+        bgmGain = AC.createGain();
+        bgmGain.gain.value = parseFloat(bgmVol.value) || 0.22;
+
+        sfxGain = AC.createGain();
+        sfxGain.gain.value = 0.34;
+
+        voiceAnalyser = AC.createAnalyser();
+        voiceAnalyser.fftSize = 256;
+        analyserData = new Uint8Array(voiceAnalyser.frequencyBinCount);
+
+        masterGain = AC.createGain();
+        masterGain.gain.value = 1.0;
+
+        compressor = AC.createDynamicsCompressor();
+        compressor.threshold.value = -10;
+        compressor.knee.value = 12;
+        compressor.ratio.value = 4;
+        compressor.attack.value = 0.005;
+        compressor.release.value = 0.12;
+
+        recDest = AC.createMediaStreamDestination();
+
+        voiceSource.connect(voiceAnalyser);
+        voiceAnalyser.connect(voiceGain);
+        voiceGain.connect(masterGain);
+
+        bgmSource.connect(bgmGain);
+        bgmGain.connect(masterGain);
+
+        sfxGain.connect(masterGain);
+
+        masterGain.connect(compressor);
+        compressor.connect(AC.destination);
+        compressor.connect(recDest);
+
+        // Buat buffer white noise satu kali untuk SFX filtered noise
+        const len = AC.sampleRate * 0.6;
+        noiseBuffer = AC.createBuffer(1, len, AC.sampleRate);
+        const ch = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+
+        audioGraphReady = true;
+      }
+
+      function playSfx(type) {
+        if (!audioGraphReady || !AC || AC.state !== 'running') return;
+        const now = AC.currentTime;
+
+        if (type === 'whoosh') {
+          const src = AC.createBufferSource();
+          src.buffer = noiseBuffer;
+          const filter = AC.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.value = 2.4;
+          filter.frequency.setValueAtTime(280, now);
+          filter.frequency.exponentialRampToValueAtTime(1400, now + 0.13);
+          filter.frequency.exponentialRampToValueAtTime(340, now + 0.28);
+
+          const env = AC.createGain();
+          env.gain.setValueAtTime(0.001, now);
+          env.gain.linearRampToValueAtTime(0.28, now + 0.09);
+          env.gain.exponentialRampToValueAtTime(0.001, now + 0.29);
+
+          src.connect(filter);
+          filter.connect(env);
+          env.connect(sfxGain);
+          src.start(now);
+          src.stop(now + 0.31);
+        } else if (type === 'pop') {
+          const src = AC.createBufferSource();
+          src.buffer = noiseBuffer;
+          const filter = AC.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(950, now);
+          filter.frequency.exponentialRampToValueAtTime(2200, now + 0.05);
+          filter.Q.value = 4.5;
+
+          const env = AC.createGain();
+          env.gain.setValueAtTime(0.001, now);
+          env.gain.linearRampToValueAtTime(0.24, now + 0.012);
+          env.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+          src.connect(filter);
+          filter.connect(env);
+          env.connect(sfxGain);
+          src.start(now);
+          src.stop(now + 0.095);
+        } else if (type === 'thump') {
+          const src = AC.createBufferSource();
+          src.buffer = noiseBuffer;
+          const filter = AC.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(260, now);
+          filter.frequency.exponentialRampToValueAtTime(75, now + 0.18);
+          filter.Q.value = 3.0;
+
+          const env = AC.createGain();
+          env.gain.setValueAtTime(0.001, now);
+          env.gain.linearRampToValueAtTime(0.45, now + 0.018);
+          env.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+          src.connect(filter);
+          filter.connect(env);
+          env.connect(sfxGain);
+          src.start(now);
+          src.stop(now + 0.24);
+        }
+      }
+
+      function updateAutoDucking() {
+        if (!audioGraphReady || !bgmLoaded || !bgmGain || !voiceAnalyser) return;
+        const baseVol = parseFloat(bgmVol.value) || 0.22;
+        if (voiceEl.paused) {
+          bgmGain.gain.setTargetAtTime(baseVol, AC.currentTime, 0.12);
           return;
         }
-        const isMp4 = mimeType.includes('mp4');
-        const ext = isMp4 ? 'mp4' : 'webm';
-        const blob = new Blob(state.recordedChunks, { type: mimeType || 'video/webm' });
-        const url = URL.createObjectURL(blob);
-
-        const dlBtn = document.getElementById('btnDownloadVideo');
-        dlBtn.href = url;
-        dlBtn.download = `rehabilitasi-narkoba-9x16.${ext}`;
-
-        document.getElementById('exportProgressBar').style.width = '100%';
-        document.getElementById('exportStatusText').textContent = '100% — Selesai! Siap diunduh.';
-        document.getElementById('exportDownloadArea').classList.remove('hidden');
-        if (!isMp4) {
-          document.getElementById('ffmpegBox').classList.remove('hidden');
+        voiceAnalyser.getByteTimeDomainData(analyserData);
+        let sum = 0;
+        for (let i = 0; i < analyserData.length; i++) {
+          const v = (analyserData[i] - 128) / 128;
+          sum += v * v;
         }
-        showToast('Video selesai dirender dan siap diunduh!');
-      };
+        const rms = Math.sqrt(sum / analyserData.length);
+        // Turun ~9-10 dB (sekitar 0.32x) saat narator berbicara
+        const target = rms > 0.022 ? baseVol * 0.32 : baseVol;
+        bgmGain.gain.setTargetAtTime(target, AC.currentTime, 0.12);
+      }
 
-      // Atomic Sync-Start: start recorder inside 'playing' event of VO
-      if (state.hasVoFile) {
-        voiceEl.addEventListener('playing', () => {
-          if (!state.exportCancelled && state.mediaRecorder && state.mediaRecorder.state === 'inactive') {
-            state.mediaRecorder.start(100);
+      /* =========================================================================
+       * 6. EASING & GEOMETRY HELPERS (SPRING PHYSICS + MASKED TYPO)
+       * ========================================================================= */
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+      function easeOutExpo(t) {
+        t = clamp01(t);
+        return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      }
+
+      function easeOutBack(t, s = 1.45) {
+        t = clamp01(t);
+        const u = t - 1;
+        return 1 + (s + 1) * u * u * u + s * u * u;
+      }
+
+      function easeInOutCubic(t) {
+        t = clamp01(t);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function getAccent(name) {
+        if (name === 'terra') return { main: PALETTE.terra, soft: PALETTE.terraLight };
+        if (name === 'sage') return { main: PALETTE.sage, soft: PALETTE.sageLight };
+        if (name === 'amber') return { main: PALETTE.amber, soft: PALETTE.amberLight };
+        return { main: PALETTE.navy, soft: PALETTE.navyLight };
+      }
+
+      function drawRoundRect(c, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + radius, y);
+        c.arcTo(x + w, y, x + w, y + h, radius);
+        c.arcTo(x + w, y + h, x, y + h, radius);
+        c.arcTo(x, y + h, x, y, radius);
+        c.arcTo(x, y, x + w, y, radius);
+        c.closePath();
+      }
+
+      function wrapLines(c, text, maxWidth) {
+        const words = (text || '').trim().split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (c.measureText(test).width > maxWidth && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
           }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      // Masked Typography Reveal (ctx.clip)
+      function drawMaskedText(c, text, x, y, font, color, progress, align = 'center', maxWidth = 900) {
+        c.save();
+        c.font = font;
+        c.textAlign = align;
+        c.textBaseline = 'middle';
+        const lines = wrapLines(c, text, maxWidth);
+        const sizeMatch = font.match(/(\d+)px/);
+        const fontSize = sizeMatch ? parseInt(sizeMatch[1], 10) : 64;
+        const lineH = fontSize * 1.18;
+        const totalH = lines.length * lineH;
+        const startY = y - totalH / 2 + lineH / 2;
+
+        lines.forEach((line, idx) => {
+          const p = easeOutExpo(clamp01((progress - idx * 0.12) / 0.72));
+          const ly = startY + idx * lineH;
+          c.save();
+          c.beginPath();
+          c.rect(0, ly - lineH * 0.62, W, lineH * 1.24);
+          c.clip();
+          c.fillStyle = color;
+          c.globalAlpha = Math.min(1, p * 1.3);
+          const offsetY = (1 - p) * (lineH * 0.95);
+          c.fillText(line, x, ly + offsetY);
+          c.restore();
+        });
+        c.restore();
+      }
+
+      function drawTagPill(c, label, accentObj, progress) {
+        const p = easeOutBack(clamp01(progress / 0.45), 1.2);
+        c.save();
+        c.translate(W / 2, 260);
+        c.scale(0.85 + 0.15 * p, 0.85 + 0.15 * p);
+        c.globalAlpha = clamp01(progress * 3);
+        c.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        const tw = c.measureText(label).width;
+        const pw = tw + 64;
+        const ph = 58;
+        drawRoundRect(c, -pw / 2, -ph / 2, pw, ph, 29);
+        c.fillStyle = accentObj.soft;
+        c.fill();
+        c.lineWidth = 2.5;
+        c.strokeStyle = accentObj.main;
+        c.stroke();
+
+        c.fillStyle = accentObj.main;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(label, 0, 1);
+        c.restore();
+      }
+
+      /* =========================================================================
+       * 7. CORE ENGINE: 7 TEMPLATE MODULAR (EDITORIAL DKV)
+       * ========================================================================= */
+
+      // TEMPLATE 1: KineticTypo
+      function renderKineticTypo(c, s, lt, dur) {
+        const ac = getAccent(s.accent);
+        const p = clamp01(lt / Math.min(1.4, dur * 0.6));
+        drawTagPill(c, s.tag, ac, lt / 0.6);
+
+        // Dekorasi garis editorial vertikal & horizontal
+        const lineP = easeOutExpo(clamp01(lt / 0.7));
+        c.save();
+        c.strokeStyle = ac.main;
+        c.lineWidth = 6;
+        c.beginPath();
+        c.moveTo(W / 2 - 220 * lineP, 430);
+        c.lineTo(W / 2 + 220 * lineP, 430);
+        c.stroke();
+        c.restore();
+
+        const lines = s.lines || [s.headline];
+        const baseY = 670;
+        const gap = 152;
+        lines.forEach((txt, i) => {
+          const itemP = clamp01((lt - i * 0.28) / 0.55);
+          const ep = easeOutExpo(itemP);
+          const isHighlight = i === lines.length - 1;
+          const cy = baseY + i * gap;
+
+          if (isHighlight) {
+            const boxP = easeOutBack(clamp01((lt - i * 0.28) / 0.55), 1.25);
+            c.save();
+            c.font = '700 84px "Space Grotesk", "Plus Jakarta Sans", sans-serif';
+            const tw = Math.min(860, c.measureText(txt).width + 90);
+            c.translate(W / 2, cy);
+            c.scale(0.9 + 0.1 * boxP, 0.9 + 0.1 * boxP);
+            drawRoundRect(c, -tw / 2, -68, tw, 136, 26);
+            c.fillStyle = ac.main;
+            c.fill();
+            c.restore();
+          }
+
+          drawMaskedText(
+            c,
+            txt,
+            W / 2,
+            cy,
+            '700 84px "Space Grotesk", "Plus Jakarta Sans", sans-serif',
+            isHighlight ? '#FFFFFF' : PALETTE.ink,
+            ep,
+            'center',
+            880
+          );
+        });
+
+        // Micro pulse indicator di bawah
+        const dotP = easeOutBack(clamp01((lt - 0.7) / 0.5));
+        c.save();
+        c.globalAlpha = dotP;
+        c.fillStyle = ac.soft;
+        drawRoundRect(c, W / 2 - 260, 1140, 520, 74, 37);
+        c.fill();
+        c.fillStyle = PALETTE.inkSoft;
+        c.font = '700 30px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('FAKTA HUKUM INDONESIA', W / 2, 1178);
+        c.restore();
+      }
+
+      // TEMPLATE 2: DiagramFlow
+      function renderDiagramFlow(c, s, lt, dur) {
+        const ac = getAccent(s.accent);
+        drawTagPill(c, s.tag, ac, lt / 0.6);
+
+        drawMaskedText(
+          c,
+          s.headline,
+          W / 2,
+          395,
+          '700 72px "Space Grotesk", "Plus Jakarta Sans", sans-serif',
+          PALETTE.ink,
+          clamp01(lt / 0.65),
+          'center',
+          900
+        );
+
+        const nodes = s.nodes || [];
+        const startY = 560;
+        const stepY = 250;
+
+        nodes.forEach((node, idx) => {
+          const delay = 0.25 + idx * 0.45;
+          const p = easeOutBack(clamp01((lt - delay) / 0.55), 1.25);
+          const cy = startY + idx * stepY;
+
+          // Panah penghubung ke node berikutnya
+          if (idx < nodes.length - 1) {
+            const arrowP = easeOutExpo(clamp01((lt - (delay + 0.25)) / 0.35));
+            const ay1 = cy + 88;
+            const ay2 = cy + stepY - 94;
+            c.save();
+            c.strokeStyle = ac.main;
+            c.lineWidth = 6;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(W / 2, ay1);
+            c.lineTo(W / 2, ay1 + (ay2 - ay1) * arrowP);
+            c.stroke();
+
+            if (arrowP > 0.7) {
+              const tipY = ay1 + (ay2 - ay1) * arrowP;
+              c.fillStyle = ac.main;
+              c.beginPath();
+              c.moveTo(W / 2, tipY + 12);
+              c.lineTo(W / 2 - 14, tipY - 8);
+              c.lineTo(W / 2 + 14, tipY - 8);
+              c.closePath();
+              c.fill();
+            }
+            c.restore();
+          }
+
+          // Kartu node
+          c.save();
+          c.globalAlpha = clamp01((lt - delay) * 3.2);
+          c.translate(W / 2, cy + (1 - p) * 36);
+          c.scale(0.92 + 0.08 * p, 0.92 + 0.08 * p);
+
+          drawRoundRect(c, -410, -82, 820, 164, 26);
+          c.fillStyle = PALETTE.card;
+          c.shadowColor = 'rgba(30, 41, 59, 0.08)';
+          c.shadowBlur = 10;
+          c.shadowOffsetY = 6;
+          c.fill();
+          c.shadowBlur = 0;
+          c.lineWidth = 3;
+          c.strokeStyle = idx === nodes.length - 1 ? ac.main : PALETTE.cardBorder;
+          c.stroke();
+
+          // Nomor / ikon lingkaran kiri
+          c.beginPath();
+          c.arc(-325, 0, 44, 0, Math.PI * 2);
+          c.fillStyle = ac.soft;
+          c.fill();
+          c.fillStyle = ac.main;
+          c.font = '800 38px "Space Grotesk", sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(String(idx + 1), -325, 2);
+
+          // Teks node
+          c.textAlign = 'left';
+          c.fillStyle = PALETTE.ink;
+          c.font = '800 38px "Plus Jakarta Sans", sans-serif';
+          c.fillText(node.title, -252, -18);
+
+          c.fillStyle = PALETTE.inkSoft;
+          c.font = '500 28px "Plus Jakarta Sans", sans-serif';
+          c.fillText(node.sub, -252, 28);
+          c.restore();
+        });
+      }
+
+      // TEMPLATE 3: ComparisonSplit
+      function renderComparisonSplit(c, s, lt, dur) {
+        const acL = getAccent(s.leftColor || 'terra');
+        const acR = getAccent(s.rightColor || 'sage');
+
+        drawTagPill(c, s.tag, getAccent('navy'), lt / 0.55);
+        drawMaskedText(
+          c,
+          s.title,
+          W / 2,
+          390,
+          '700 64px "Space Grotesk", "Plus Jakarta Sans", sans-serif',
+          PALETTE.ink,
+          clamp01(lt / 0.6),
+          'center',
+          900
+        );
+
+        const pLeft = easeOutBack(clamp01((lt - 0.25) / 0.6), 1.2);
+        const pRight = easeOutBack(clamp01((lt - 0.6) / 0.6), 1.2);
+        const pVs = easeOutBack(clamp01((lt - 0.45) / 0.5), 1.6);
+
+        // Kartu Atas (Kiri / Pihak 1)
+        c.save();
+        c.globalAlpha = clamp01((lt - 0.2) * 3);
+        c.translate(W / 2 - (1 - pLeft) * 120, 680);
+        drawRoundRect(c, -420, -155, 840, 310, 30);
+        c.fillStyle = PALETTE.card;
+        c.shadowColor = 'rgba(30, 41, 59, 0.08)';
+        c.shadowBlur = 10;
+        c.shadowOffsetY = 6;
+        c.fill();
+        c.shadowBlur = 0;
+        c.lineWidth = 4;
+        c.strokeStyle = acL.main;
+        c.stroke();
+
+        // Strip warna kiri
+        drawRoundRect(c, -420, -155, 28, 310, 14);
+        c.fillStyle = acL.main;
+        c.fill();
+
+        // Badge label
+        drawRoundRect(c, -355, -110, 290, 52, 26);
+        c.fillStyle = acL.soft;
+        c.fill();
+        c.fillStyle = acL.main;
+        c.font = '800 26px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('KATEGORI A', -210, -83);
+
+        c.textAlign = 'left';
+        c.fillStyle = PALETTE.ink;
+        c.font = '800 50px "Space Grotesk", sans-serif';
+        c.fillText(s.leftTitle, -355, -10);
+
+        c.fillStyle = PALETTE.inkSoft;
+        c.font = '600 32px "Plus Jakarta Sans", sans-serif';
+        const lLines = wrapLines(c, s.leftDesc, 700);
+        lLines.forEach((ln, i) => c.fillText(ln, -355, 58 + i * 42));
+        c.restore();
+
+        // Kartu Bawah (Kanan / Pihak 2)
+        c.save();
+        c.globalAlpha = clamp01((lt - 0.55) * 3);
+        c.translate(W / 2 + (1 - pRight) * 120, 1110);
+        drawRoundRect(c, -420, -155, 840, 310, 30);
+        c.fillStyle = PALETTE.card;
+        c.shadowColor = 'rgba(30, 41, 59, 0.08)';
+        c.shadowBlur = 10;
+        c.shadowOffsetY = 6;
+        c.fill();
+        c.shadowBlur = 0;
+        c.lineWidth = 4;
+        c.strokeStyle = acR.main;
+        c.stroke();
+
+        drawRoundRect(c, -420, -155, 28, 310, 14);
+        c.fillStyle = acR.main;
+        c.fill();
+
+        drawRoundRect(c, -355, -110, 290, 52, 26);
+        c.fillStyle = acR.soft;
+        c.fill();
+        c.fillStyle = acR.main;
+        c.font = '800 26px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('KATEGORI B', -210, -83);
+
+        c.textAlign = 'left';
+        c.fillStyle = PALETTE.ink;
+        c.font = '800 50px "Space Grotesk", sans-serif';
+        c.fillText(s.rightTitle, -355, -10);
+
+        c.fillStyle = PALETTE.inkSoft;
+        c.font = '600 32px "Plus Jakarta Sans", sans-serif';
+        const rLines = wrapLines(c, s.rightDesc, 700);
+        rLines.forEach((ln, i) => c.fillText(ln, -355, 58 + i * 42));
+        c.restore();
+
+        // Badge VS di tengah
+        c.save();
+        c.translate(W / 2, 895);
+        c.scale(pVs, pVs);
+        c.beginPath();
+        c.arc(0, 0, 54, 0, Math.PI * 2);
+        c.fillStyle = PALETTE.ink;
+        c.fill();
+        c.lineWidth = 6;
+        c.strokeStyle = PALETTE.bgTop;
+        c.stroke();
+        c.fillStyle = '#FFFFFF';
+        c.font = '800 34px "Space Grotesk", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('VS', 0, 2);
+        c.restore();
+      }
+
+      // TEMPLATE 4: StatHighlight
+      function renderStatHighlight(c, s, lt, dur) {
+        const ac = getAccent(s.accent);
+        drawTagPill(c, s.tag, ac, lt / 0.55);
+
+        const cardP = easeOutBack(clamp01((lt - 0.15) / 0.6), 1.25);
+        const countP = easeOutExpo(clamp01((lt - 0.25) / 0.95));
+
+        // Kartu utama metrik
+        c.save();
+        c.translate(W / 2, 740);
+        c.scale(0.88 + 0.12 * cardP, 0.88 + 0.12 * cardP);
+        c.globalAlpha = clamp01(lt * 3);
+
+        drawRoundRect(c, -415, -280, 830, 560, 36);
+        c.fillStyle = PALETTE.card;
+        c.shadowColor = 'rgba(30, 41, 59, 0.09)';
+        c.shadowBlur = 10;
+        c.shadowOffsetY = 8;
+        c.fill();
+        c.shadowBlur = 0;
+        c.lineWidth = 3;
+        c.strokeStyle = PALETTE.cardBorder;
+        c.stroke();
+
+        // Cincin progres atau bar grafik
+        if (s.statMode === 'gram') {
+          // Circular gauge presisi 1.0 gram
+          c.beginPath();
+          c.arc(0, -60, 155, 0, Math.PI * 2);
+          c.strokeStyle = ac.soft;
+          c.lineWidth = 22;
+          c.stroke();
+
+          c.beginPath();
+          c.arc(0, -60, 155, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.78 * countP);
+          c.strokeStyle = ac.main;
+          c.lineWidth = 22;
+          c.lineCap = 'round';
+          c.stroke();
+
+          const val = (1.0 * countP).toFixed(1);
+          c.fillStyle = PALETTE.ink;
+          c.font = '700 102px "Space Grotesk", sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(`${val}g`, 0, -72);
+
+          c.fillStyle = ac.main;
+          c.font = '800 30px "Plus Jakarta Sans", sans-serif';
+          c.fillText('MAKSIMUM', 0, 8);
+        } else if (s.statMode === 'range') {
+          // Bar eskalasi hukuman 4 Tahun -> Hukuman Mati
+          const numVal = Math.max(1, Math.round(4 * countP));
+          c.fillStyle = ac.main;
+          c.font = '700 132px "Space Grotesk", sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(`${numVal} THN`, 0, -105);
+
+          // Bar chart 4 tingkat hukuman
+          const bars = [0.28, 0.52, 0.76, 1.0];
+          bars.forEach((hFrac, bi) => {
+            const bp = easeOutExpo(clamp01((lt - 0.35 - bi * 0.12) / 0.5));
+            const bw = 110;
+            const bx = -255 + bi * 135;
+            const maxH = 120;
+            const bh = maxH * hFrac * bp;
+            drawRoundRect(c, bx, 125 - bh, bw, bh, 12);
+            c.fillStyle = bi === 3 ? ac.main : ac.soft;
+            c.fill();
+          });
+        } else {
+          // SEMA No 4 Tahun 2010
+          const numVal = Math.max(1, Math.round(4 * countP));
+          c.fillStyle = ac.main;
+          c.font = '700 128px "Space Grotesk", sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(`NO. ${numVal}`, 0, -90);
+
+          drawRoundRect(c, -210, 12, 420, 64, 32);
+          c.fillStyle = ac.soft;
+          c.fill();
+          c.fillStyle = ac.main;
+          c.font = '800 32px "Space Grotesk", sans-serif';
+          c.fillText('TAHUN 2010', 0, 45);
+        }
+
+        // Sub-label di bagian bawah kartu
+        c.fillStyle = PALETTE.ink;
+        c.font = '800 34px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        c.fillText(s.valueMaxLabel, 0, 210);
+        c.restore();
+
+        // Headline & deskripsi di bawah kartu
+        drawMaskedText(
+          c,
+          s.headline,
+          W / 2,
+          1125,
+          '700 66px "Space Grotesk", sans-serif',
+          PALETTE.ink,
+          clamp01((lt - 0.3) / 0.6),
+          'center',
+          880
+        );
+
+        c.save();
+        c.globalAlpha = easeOutExpo(clamp01((lt - 0.5) / 0.6));
+        c.fillStyle = PALETTE.inkSoft;
+        c.font = '600 34px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        const dLines = wrapLines(c, s.desc, 840);
+        dLines.forEach((ln, i) => c.fillText(ln, W / 2, 1215 + i * 46));
+        c.restore();
+      }
+
+      // TEMPLATE 5: FlatHumanScene (Karakter manusia flat-vector proporsional, bukan stickman)
+      function renderFlatHumanScene(c, s, lt, dur) {
+        const ac = getAccent(s.accent);
+        drawTagPill(c, s.tag, ac, lt / 0.55);
+
+        drawMaskedText(
+          c,
+          s.headline,
+          W / 2,
+          395,
+          '700 78px "Space Grotesk", sans-serif',
+          PALETTE.ink,
+          clamp01(lt / 0.65),
+          'center',
+          900
+        );
+
+        // Ilustrasi panggung lingkaran pastel
+        const stageP = easeOutBack(clamp01((lt - 0.15) / 0.65), 1.2);
+        const breathe = Math.sin(lt * 3.2) * 5;
+        const armWave = Math.sin(lt * 5.0) * 0.14;
+
+        c.save();
+        c.translate(W / 2, 845);
+        c.scale(stageP, stageP);
+
+        // Lingkaran latar ilustrasi
+        c.beginPath();
+        c.arc(0, 0, 315, 0, Math.PI * 2);
+        c.fillStyle = ac.soft;
+        c.fill();
+
+        // Garis lantai
+        c.strokeStyle = 'rgba(30, 41, 59, 0.18)';
+        c.lineWidth = 4;
+        c.beginPath();
+        c.moveTo(-250, 215);
+        c.lineTo(250, 215);
+        c.stroke();
+
+        // Karakter 1 (Kiri — Warga/Publik bereaksi)
+        drawFlatPerson(c, -110, 55 + breathe * 0.6, {
+          shirt: PALETTE.navy,
+          skin: '#E6B89C',
+          hair: '#1E293B',
+          armAngle: -0.55 + armWave,
+          expression: 'frown',
+          scale: 1.0
+        });
+
+        // Karakter 2 (Kanan — Warga/Publik bereaksi)
+        drawFlatPerson(c, 115, 65 - breathe * 0.5, {
+          shirt: PALETTE.terra,
+          skin: '#D9A182',
+          hair: '#292524',
+          armAngle: 0.48 - armWave,
+          expression: 'shock',
+          scale: 0.96
+        });
+
+        // Gelembung emosi "?!" mengambang dengan secondary motion
+        const bubP = easeOutBack(clamp01((lt - 0.65) / 0.5), 1.5);
+        c.save();
+        c.translate(0, -185 + Math.sin(lt * 4) * 7);
+        c.scale(bubP, bubP);
+        drawRoundRect(c, -125, -52, 250, 96, 28);
+        c.fillStyle = PALETTE.card;
+        c.shadowColor = 'rgba(30, 41, 59, 0.12)';
+        c.shadowBlur = 10;
+        c.fill();
+        c.shadowBlur = 0;
+        c.strokeStyle = ac.main;
+        c.lineWidth = 4;
+        c.stroke();
+
+        // Ekor gelembung
+        c.beginPath();
+        c.moveTo(-18, 44);
+        c.lineTo(0, 68);
+        c.lineTo(18, 44);
+        c.fillStyle = PALETTE.card;
+        c.fill();
+
+        c.fillStyle = ac.main;
+        c.font = '800 44px "Space Grotesk", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('KOK BISA?!', 0, -2);
+        c.restore();
+
+        c.restore();
+
+        // Sub-caption bawah
+        c.save();
+        c.globalAlpha = easeOutExpo(clamp01((lt - 0.55) / 0.6));
+        c.fillStyle = PALETTE.inkSoft;
+        c.font = '600 34px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        const lines = wrapLines(c, s.subhead, 840);
+        lines.forEach((ln, i) => c.fillText(ln, W / 2, 1245 + i * 46));
+        c.restore();
+      }
+
+      // Helper Karakter Manusia Flat-Vector Proporsional (Kepala, Leher, Torso, Lengan Bersendi, Wajah)
+      function drawFlatPerson(c, x, y, opts) {
+        c.save();
+        c.translate(x, y);
+        c.scale(opts.scale, opts.scale);
+
+        // Kaki/Celana bawah
+        drawRoundRect(c, -42, 75, 34, 82, 14);
+        c.fillStyle = '#334155';
+        c.fill();
+        drawRoundRect(c, 8, 75, 34, 82, 14);
+        c.fill();
+
+        // Torso proporsional
+        drawRoundRect(c, -56, -42, 112, 132, 34);
+        c.fillStyle = opts.shirt;
+        c.fill();
+
+        // Kerah baju
+        c.beginPath();
+        c.moveTo(-18, -42);
+        c.lineTo(0, -22);
+        c.lineTo(18, -42);
+        c.fillStyle = 'rgba(255,255,255,0.28)';
+        c.fill();
+
+        // Lengan kiri bersendi
+        c.save();
+        c.translate(-52, -24);
+        c.rotate(opts.armAngle);
+        drawRoundRect(c, -16, 0, 28, 78, 14);
+        c.fillStyle = opts.shirt;
+        c.fill();
+        // Lengan bawah + tangan
+        c.translate(-2, 68);
+        c.rotate(-0.45);
+        drawRoundRect(c, -12, 0, 24, 52, 12);
+        c.fillStyle = opts.skin;
+        c.fill();
+        c.beginPath();
+        c.arc(0, 52, 14, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        // Lengan kanan bersendi
+        c.save();
+        c.translate(52, -24);
+        c.rotate(-opts.armAngle * 0.7);
+        drawRoundRect(c, -12, 0, 28, 78, 14);
+        c.fillStyle = opts.shirt;
+        c.fill();
+        c.translate(2, 68);
+        c.rotate(0.35);
+        drawRoundRect(c, -12, 0, 24, 52, 12);
+        c.fillStyle = opts.skin;
+        c.fill();
+        c.beginPath();
+        c.arc(0, 52, 14, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        // Leher
+        drawRoundRect(c, -14, -64, 28, 28, 8);
+        c.fillStyle = opts.skin;
+        c.fill();
+
+        // Kepala
+        c.beginPath();
+        c.arc(0, -104, 48, 0, Math.PI * 2);
+        c.fillStyle = opts.skin;
+        c.fill();
+
+        // Rambut rapi
+        c.beginPath();
+        c.arc(0, -112, 50, Math.PI * 1.05, Math.PI * 1.95);
+        c.quadraticCurveTo(32, -135, 0, -130);
+        c.quadraticCurveTo(-32, -135, -48, -112);
+        c.fillStyle = opts.hair;
+        c.fill();
+
+        // Alis & Mata
+        c.fillStyle = '#1E293B';
+        c.beginPath();
+        c.arc(-16, -102, 4.5, 0, Math.PI * 2);
+        c.arc(16, -102, 4.5, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 3.5;
+        c.lineCap = 'round';
+        if (opts.expression === 'frown') {
+          // Alis menukik tegas
+          c.beginPath();
+          c.moveTo(-26, -118); c.lineTo(-8, -112);
+          c.moveTo(26, -118); c.lineTo(8, -112);
+          c.stroke();
+          // Mulut kecewa
+          c.beginPath();
+          c.arc(0, -76, 12, Math.PI * 1.15, Math.PI * 1.85);
+          c.stroke();
+        } else {
+          // Alis terangkat heran
+          c.beginPath();
+          c.moveTo(-25, -118); c.lineTo(-9, -120);
+          c.moveTo(9, -120); c.lineTo(25, -118);
+          c.stroke();
+          // Mulut kaget kecil
+          c.beginPath();
+          c.arc(0, -82, 8, 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        c.restore();
+      }
+
+      // TEMPLATE 6: IconFocus
+      function renderIconFocus(c, s, lt, dur) {
+        const ac = getAccent(s.accent);
+        drawTagPill(c, s.tag, ac, lt / 0.55);
+
+        const iconP = easeOutBack(clamp01((lt - 0.12) / 0.65), 1.35);
+        const floatY = Math.sin(lt * 2.8) * 7;
+
+        c.save();
+        c.translate(W / 2, 680 + floatY);
+        c.scale(iconP, iconP);
+
+        // Soft halo tanpa blur berat
+        c.beginPath();
+        c.arc(0, 0, 235, 0, Math.PI * 2);
+        c.fillStyle = ac.soft;
+        c.fill();
+
+        c.beginPath();
+        c.arc(0, 0, 185, 0, Math.PI * 2);
+        c.fillStyle = PALETTE.card;
+        c.shadowColor = 'rgba(30, 41, 59, 0.08)';
+        c.shadowBlur = 10;
+        c.fill();
+        c.shadowBlur = 0;
+        c.lineWidth = 4;
+        c.strokeStyle = ac.main;
+        c.stroke();
+
+        // Gambar Ikon Vektor Minimalis
+        c.strokeStyle = ac.main;
+        c.fillStyle = ac.main;
+        c.lineWidth = 8;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+
+        if (s.icon === 'scales') {
+          const tilt = Math.sin(lt * 2.4) * 0.08;
+          // Tiang
+          c.beginPath();
+          c.moveTo(0, -95); c.lineTo(0, 95);
+          c.moveTo(-62, 95); c.lineTo(62, 95);
+          c.stroke();
+          // Palang miring halus
+          c.save();
+          c.translate(0, -68);
+          c.rotate(tilt);
+          c.beginPath();
+          c.moveTo(-105, 0); c.lineTo(105, 0);
+          c.stroke();
+          // Kiri
+          c.beginPath();
+          c.moveTo(-92, 0); c.lineTo(-118, 66);
+          c.moveTo(-92, 0); c.lineTo(-66, 66);
+          c.stroke();
+          c.beginPath();
+          c.arc(-92, 66, 28, 0, Math.PI);
+          c.fill();
+          // Kanan
+          c.beginPath();
+          c.moveTo(92, 0); c.lineTo(66, 66);
+          c.moveTo(92, 0); c.lineTo(118, 66);
+          c.stroke();
+          c.beginPath();
+          c.arc(92, 66, 28, 0, Math.PI);
+          c.fill();
+          c.restore();
+        } else if (s.icon === 'calendarLaw') {
+          drawRoundRect(c, -86, -74, 172, 162, 22);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(-86, -24); c.lineTo(86, -24);
+          c.moveTo(-42, -96); c.lineTo(-42, -56);
+          c.moveTo(42, -96); c.lineTo(42, -56);
+          c.stroke();
+          // Tanda centang besar
+          c.beginPath();
+          c.moveTo(-36, 24);
+          c.lineTo(-8, 52);
+          c.lineTo(46, -4);
+          c.lineWidth = 12;
+          c.stroke();
+        } else if (s.icon === 'brain') {
+          // Ikon otak minimalis + pulsa neural
+          const pulse = 1 + Math.sin(lt * 5) * 0.04;
+          c.scale(pulse, pulse);
+          // Belahan kiri
+          c.beginPath();
+          c.arc(-34, -36, 42, Math.PI * 0.65, Math.PI * 1.9);
+          c.arc(-44, 18, 44, Math.PI * 0.5, Math.PI * 1.65);
+          c.arc(-18, 52, 34, 0, Math.PI * 1.1);
+          c.stroke();
+          // Belahan kanan
+          c.beginPath();
+          c.arc(34, -36, 42, Math.PI * 1.1, Math.PI * 0.35);
+          c.arc(44, 18, 44, Math.PI * 1.35, Math.PI * 0.5);
+          c.arc(18, 52, 34, Math.PI * 1.9, Math.PI);
+          c.stroke();
+          // Garis tengah
+          c.beginPath();
+          c.moveTo(0, -70); c.lineTo(0, 74);
+          c.stroke();
+          // Titik sinapsis menyala
+          [[-32, -24], [32, -24], [-34, 24], [34, 24]].forEach(([nx, ny], idx) => {
+            c.beginPath();
+            c.arc(nx, ny, 7 + Math.sin(lt * 6 + idx) * 2.5, 0, Math.PI * 2);
+            c.fill();
+          });
+        }
+        c.restore();
+
+        drawMaskedText(
+          c,
+          s.headline,
+          W / 2,
+          1040,
+          '700 72px "Space Grotesk", sans-serif',
+          PALETTE.ink,
+          clamp01((lt - 0.25) / 0.6),
+          'center',
+          900
+        );
+
+        c.save();
+        c.globalAlpha = easeOutExpo(clamp01((lt - 0.45) / 0.6));
+        c.fillStyle = PALETTE.inkSoft;
+        c.font = '600 36px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        const dLines = wrapLines(c, s.desc, 840);
+        dLines.forEach((ln, i) => c.fillText(ln, W / 2, 1145 + i * 48));
+        c.restore();
+      }
+
+      // TEMPLATE 7: CTASlide
+      function renderCTASlide(c, s, lt, dur) {
+        const ac = getAccent(s.accent || 'sage');
+        drawTagPill(c, s.tag, ac, lt / 0.45);
+
+        const cardP = easeOutBack(clamp01((lt - 0.1) / 0.55), 1.3);
+        c.save();
+        c.translate(W / 2, 760);
+        c.scale(0.88 + 0.12 * cardP, 0.88 + 0.12 * cardP);
+
+        drawRoundRect(c, -420, -240, 840, 480, 38);
+        c.fillStyle = PALETTE.card;
+        c.shadowColor = 'rgba(30, 41, 59, 0.09)';
+        c.shadowBlur = 10;
+        c.shadowOffsetY = 8;
+        c.fill();
+        c.shadowBlur = 0;
+        c.lineWidth = 4;
+        c.strokeStyle = ac.main;
+        c.stroke();
+
+        // Ikon Like & Share membal (spring)
+        const likeBounce = easeOutBack(clamp01((lt - 0.25) / 0.5), 1.7) * (1 + Math.sin(lt * 6) * 0.04);
+        const shareBounce = easeOutBack(clamp01((lt - 0.42) / 0.5), 1.7) * (1 + Math.sin(lt * 6 + 1.5) * 0.04);
+
+        // Tombol Like (Hati)
+        c.save();
+        c.translate(-140, -68);
+        c.scale(likeBounce, likeBounce);
+        c.beginPath();
+        c.arc(0, 0, 74, 0, Math.PI * 2);
+        c.fillStyle = PALETTE.terraLight;
+        c.fill();
+        // Bentuk hati vektor
+        c.fillStyle = PALETTE.terra;
+        c.beginPath();
+        c.moveTo(0, 26);
+        c.bezierCurveTo(-46, -4, -44, -44, -18, -44);
+        c.bezierCurveTo(-4, -44, 0, -28, 0, -22);
+        c.bezierCurveTo(0, -28, 4, -44, 18, -44);
+        c.bezierCurveTo(44, -44, 46, -4, 0, 26);
+        c.fill();
+        c.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        c.fillText('LIKE', 0, 104);
+        c.restore();
+
+        // Tombol Share (Panah bagikan)
+        c.save();
+        c.translate(140, -68);
+        c.scale(shareBounce, shareBounce);
+        c.beginPath();
+        c.arc(0, 0, 74, 0, Math.PI * 2);
+        c.fillStyle = PALETTE.sageLight;
+        c.fill();
+        c.strokeStyle = PALETTE.sage;
+        c.lineWidth = 8;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        // Ikon share nodes
+        c.beginPath();
+        c.moveTo(-22, 0); c.lineTo(20, -22);
+        c.moveTo(-22, 0); c.lineTo(20, 22);
+        c.stroke();
+        c.fillStyle = PALETTE.sage;
+        [[-22, 0], [22, -22], [22, 22]].forEach(([px, py]) => {
+          c.beginPath();
+          c.arc(px, py, 10, 0, Math.PI * 2);
+          c.fill();
+        });
+        c.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'center';
+        c.fillText('SHARE', 0, 104);
+        c.restore();
+
+        c.restore();
+
+        // Teks CTA Utama
+        drawMaskedText(
+          c,
+          s.headline,
+          W / 2,
+          1120,
+          '800 54px "Plus Jakarta Sans", sans-serif',
+          PALETTE.ink,
+          clamp01((lt - 0.2) / 0.55),
+          'center',
+          860
+        );
+      }
+
+      function renderSceneByTemplate(c, s, lt, dur) {
+        switch (s.template) {
+          case 'KineticTypo': renderKineticTypo(c, s, lt, dur); break;
+          case 'DiagramFlow': renderDiagramFlow(c, s, lt, dur); break;
+          case 'ComparisonSplit': renderComparisonSplit(c, s, lt, dur); break;
+          case 'StatHighlight': renderStatHighlight(c, s, lt, dur); break;
+          case 'FlatHumanScene': renderFlatHumanScene(c, s, lt, dur); break;
+          case 'IconFocus': renderIconFocus(c, s, lt, dur); break;
+          case 'CTASlide': renderCTASlide(c, s, lt, dur); break;
+          default: renderKineticTypo(c, s, lt, dur);
+        }
+      }
+
+      /* =========================================================================
+       * 8. SUBTITLE KONVENSIONAL (HYBRID) + SAFE ZONE OVERLAY
+       * ========================================================================= */
+      function getPhraseChunk(text, frac) {
+        const words = (text || '').trim().split(/\s+/);
+        if (words.length <= 9) return text;
+        // Pecah jadi 2-3 potongan frasa proporsional agar maksimal 2 baris rapi
+        const chunkCount = words.length > 17 ? 3 : 2;
+        const idx = Math.min(chunkCount - 1, Math.floor(clamp01(frac) * chunkCount));
+        const perChunk = Math.ceil(words.length / chunkCount);
+        return words.slice(idx * perChunk, (idx + 1) * perChunk).join(' ');
+      }
+
+      function drawConventionalSubtitle(c, s, lt, dur) {
+        if (!showSubtitle || !s.subtitle) return;
+        const phrase = getPhraseChunk(s.subtitle, lt / Math.max(0.2, dur));
+        c.save();
+        c.font = '700 38px "Plus Jakarta Sans", sans-serif';
+        const lines = wrapLines(c, phrase, 840).slice(0, 2);
+        const lineH = 50;
+        let maxW = 0;
+        lines.forEach((l) => { maxW = Math.max(maxW, c.measureText(l).width); });
+
+        const boxW = maxW + 64;
+        const boxH = lines.length * lineH + 34;
+        const centerY = H * 0.775; // Safe Zone bawah 72%-82%
+        const boxX = (W - boxW) / 2;
+        const boxY = centerY - boxH / 2;
+
+        drawRoundRect(c, boxX, boxY, boxW, boxH, 24);
+        c.fillStyle = PALETTE.subBg;
+        c.fill();
+
+        c.fillStyle = PALETTE.subText;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        lines.forEach((ln, idx) => {
+          const ly = boxY + 17 + lineH * idx + lineH / 2;
+          c.fillText(ln, W / 2, ly);
+        });
+        c.restore();
+      }
+
+      function drawSafeZoneOverlay(c) {
+        if (!showSafeZone || isRecording) return;
+        c.save();
+        c.strokeStyle = 'rgba(239, 68, 68, 0.75)';
+        c.fillStyle = 'rgba(239, 68, 68, 0.12)';
+        c.lineWidth = 3;
+        c.setLineDash([14, 10]);
+
+        // Top unsafe (TikTok/Reels header)
+        c.fillRect(0, 0, W, 210);
+        // Bottom unsafe (caption/audio)
+        c.fillRect(0, H - 360, W, 360);
+        // Right unsafe (like/comment/share buttons)
+        c.fillRect(W - 150, 700, 150, H - 1060);
+
+        // Safe box outline
+        c.strokeRect(60, 210, W - 210, H - 570);
+
+        c.setLineDash([]);
+        c.fillStyle = 'rgba(239, 68, 68, 0.9)';
+        c.font = '800 26px "Plus Jakarta Sans", sans-serif';
+        c.textAlign = 'left';
+        c.fillText('SAFE ZONE 9:16 (Otomatis sembunyi saat Record)', 78, 250);
+        c.restore();
+      }
+
+      /* =========================================================================
+       * 9. MAIN RENDER ENGINE (MICRO-CAMERA KEN BURNS + SMOOTH TRANSITION 0.25s)
+       * ========================================================================= */
+      function findSceneAt(t) {
+        for (let i = 0; i < timeline.length; i++) {
+          const s = timeline[i];
+          if (t >= s.start && t < s.end) return { scene: s, index: i };
+        }
+        const lastIdx = timeline.length - 1;
+        return { scene: timeline[lastIdx], index: lastIdx };
+      }
+
+      function renderFrame(t) {
+        // 1. Draw cached background (Zero-Freeze)
+        ctx.drawImage(bgCache, 0, 0);
+
+        const { scene, index } = findSceneAt(t);
+        const dur = Math.max(0.2, scene.end - scene.start);
+        const lt = Math.max(0, t - scene.start);
+        const progress = clamp01(lt / dur);
+
+        // Trigger SFX tepat saat pindah scene saat audio aktif
+        if (!voiceEl.paused && scene.id !== lastSfxSceneId) {
+          lastSfxSceneId = scene.id;
+          if (index > 0 || t < 0.35) {
+            playSfx(scene.sfx || 'whoosh');
+          }
+        }
+
+        // 2. Smooth Transition (0.25s) + Micro-Camera Ken Burns (1.00 -> 1.04)
+        const transDur = 0.25;
+        const transP = clamp01(lt / transDur);
+        const transE = easeOutExpo(transP);
+
+        const kbScale = 1.0 + progress * 0.038;
+        const kbPanX = (index % 2 === 0 ? 1 : -1) * (progress - 0.5) * 14;
+
+        ctx.save();
+        ctx.translate(W / 2 + kbPanX, H / 2);
+        ctx.scale(kbScale, kbScale);
+
+        if (lt < transDur && index > 0) {
+          if (scene.transition === 'slide') {
+            ctx.translate((1 - transE) * 140, 0);
+            ctx.globalAlpha = 0.2 + 0.8 * transE;
+          } else if (scene.transition === 'zoom') {
+            const zs = 0.94 + 0.06 * transE;
+            ctx.scale(zs, zs);
+            ctx.globalAlpha = 0.15 + 0.85 * transE;
+          } else {
+            // Wipe reveal
+            ctx.globalAlpha = 0.25 + 0.75 * transE;
+          }
+        }
+
+        ctx.translate(-W / 2, -H / 2);
+        renderSceneByTemplate(ctx, scene, lt, dur);
+        ctx.restore();
+
+        // 3. Progress bar tipis editorial di paling atas
+        const totalFrac = clamp01(t / Math.max(0.1, audioDuration));
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.1)';
+        ctx.fillRect(60, 62, W - 120, 8);
+        ctx.fillStyle = getAccent(scene.accent).main;
+        ctx.fillRect(60, 62, (W - 120) * totalFrac, 8);
+
+        // 4. Subtitle konvensional (Hybrid)
+        drawConventionalSubtitle(ctx, scene, lt, dur);
+
+        // 5. Safe Zone Guide (hanya saat preview)
+        drawSafeZoneOverlay(ctx);
+
+        // 6. Export Isolation: matikan update DOM berat saat merekam
+        if (!isRecording) {
+          const now = performance.now();
+          if (now - lastUiDomUpdate > 80 || scene.id !== lastRenderedSceneId) {
+            lastUiDomUpdate = now;
+            lastRenderedSceneId = scene.id;
+            scrubber.value = t.toFixed(2);
+            timeNowEl.textContent = `${t.toFixed(1)}s`;
+            clockBadge.textContent = `${fmtClock(t)} / ${fmtClock(audioDuration)}`;
+            sceneIndicator.textContent = `Scene ${index + 1} / ${timeline.length} • ${scene.template} (${scene.tag})`;
+          }
+        }
+      }
+
+      function fmtClock(sec) {
+        const m = Math.floor(sec / 60);
+        const s = (sec % 60).toFixed(1).padStart(4, '0');
+        return `${String(m).padStart(2, '0')}:${s}`;
+      }
+
+      function animationLoop() {
+        const t = voLoaded ? (voiceEl.currentTime || 0) : 0;
+        if (!voiceEl.paused) updateAutoDucking();
+        renderFrame(t);
+        requestAnimationFrame(animationLoop);
+      }
+
+      /* =========================================================================
+       * 10. AUTO-STRETCH GUARD & QUICK-SYNC PANEL
+       * ========================================================================= */
+      function applyAutoStretch(realDur) {
+        if (!Number.isFinite(realDur) || realDur <= 1) return;
+        audioDuration = realDur;
+        const ratio = realDur / baseDuration;
+        timeline = cloneTimeline(BASE_TIMELINE).map((s, idx, arr) => {
+          const start = idx === 0 ? 0 : Number((s.start * ratio).toFixed(2));
+          const end = idx === arr.length - 1 ? Number(realDur.toFixed(2)) : Number((s.end * ratio).toFixed(2));
+          return { ...s, start, end };
+        });
+        // Pastikan nol celah antar scene
+        for (let i = 0; i < timeline.length - 1; i++) {
+          timeline[i].end = timeline[i + 1].start;
+        }
+        timeline[timeline.length - 1].end = Number(realDur.toFixed(2));
+
+        scrubber.max = realDur.toFixed(2);
+        timeTotalEl.textContent = `${realDur.toFixed(1)}s`;
+        clockBadge.textContent = `00:00.0 / ${fmtClock(realDur)}`;
+        syncBadge.textContent = 'Auto-Scaled';
+        buildQuickSyncUI();
+      }
+
+      function buildQuickSyncUI() {
+        quickSyncList.innerHTML = '';
+        timeline.forEach((s, idx) => {
+          const row = document.createElement('div');
+          row.className = 'qs-row';
+          row.innerHTML = `
+            <span class="qs-idx">#${idx + 1}</span>
+            <input type="number" step="0.1" value="${s.start.toFixed(2)}" data-idx="${idx}" data-field="start" title="Start (detik)" />
+            <input type="number" step="0.1" value="${s.end.toFixed(2)}" data-idx="${idx}" data-field="end" title="End (detik)" />
+            <input type="text" value="${(s.subtitle || '').replace(/"/g, '&quot;')}" data-idx="${idx}" data-field="subtitle" title="Teks Subtitle" />
+          `;
+          quickSyncList.appendChild(row);
+        });
+      }
+
+      quickSyncList.addEventListener('change', (e) => {
+        const el = e.target;
+        const idx = parseInt(el.dataset.idx, 10);
+        const field = el.dataset.field;
+        if (Number.isNaN(idx) || !field) return;
+        if (field === 'subtitle') {
+          timeline[idx].subtitle = el.value;
+        } else {
+          const v = Math.max(0, Math.min(audioDuration, parseFloat(el.value) || 0));
+          timeline[idx][field] = Number(v.toFixed(2));
+          if (field === 'end' && idx < timeline.length - 1) {
+            timeline[idx + 1].start = timeline[idx].end;
+          } else if (field === 'start' && idx > 0) {
+            timeline[idx - 1].end = timeline[idx].start;
+          }
+          buildQuickSyncUI();
+          syncBadge.textContent = 'Manual Edited';
+        }
+      });
+
+      /* =========================================================================
+       * 11. UPLOAD AUDIO VO & BGM
+       * ========================================================================= */
+      function handleVoFile(file) {
+        if (!file) return;
+        ensureAudioGraph();
+        if (voUrl) URL.revokeObjectURL(voUrl);
+        voUrl = URL.createObjectURL(file);
+        voiceEl.src = voUrl;
+        voiceEl.load();
+        voFileName.textContent = file.name;
+        voBadge.textContent = 'Memuat...';
+        voBadge.classList.remove('ready');
+      }
+
+      voiceEl.addEventListener('loadedmetadata', () => {
+        if (!Number.isFinite(voiceEl.duration)) return;
+        voLoaded = true;
+        applyAutoStretch(voiceEl.duration);
+        voBadge.textContent = `Siap • ${voiceEl.duration.toFixed(1)}s`;
+        voBadge.classList.add('ready');
+
+        btnPlay.disabled = false;
+        btnPause.disabled = false;
+        btnRestart.disabled = false;
+        scrubber.disabled = false;
+        btnTapSync.disabled = false;
+        btnResetSync.disabled = false;
+        btnRecord.disabled = false;
+        setStatus('', '');
+      });
+
+      voInput.addEventListener('change', (e) => handleVoFile(e.target.files[0]));
+      voDropzone.addEventListener('dragover', (e) => { e.preventDefault(); voDropzone.classList.add('dragover'); });
+      voDropzone.addEventListener('dragleave', () => voDropzone.classList.remove('dragover'));
+      voDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        voDropzone.classList.remove('dragover');
+        if (e.dataTransfer.files[0]) handleVoFile(e.dataTransfer.files[0]);
+      });
+
+      bgmInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        ensureAudioGraph();
+        if (bgmUrl) URL.revokeObjectURL(bgmUrl);
+        bgmUrl = URL.createObjectURL(file);
+        bgmEl.src = bgmUrl;
+        bgmEl.load();
+        bgmLoaded = true;
+        bgmBadge.textContent = file.name.slice(0, 22);
+        bgmBadge.classList.add('ready');
+        btnClearBgm.style.display = 'inline-flex';
+      });
+
+      btnClearBgm.addEventListener('click', () => {
+        bgmEl.pause();
+        bgmEl.removeAttribute('src');
+        bgmLoaded = false;
+        bgmBadge.textContent = 'Tanpa BGM';
+        bgmBadge.classList.remove('ready');
+        btnClearBgm.style.display = 'none';
+      });
+
+      bgmVol.addEventListener('input', () => {
+        const v = parseFloat(bgmVol.value);
+        bgmVolLabel.textContent = `${Math.round(v * 100)}%`;
+        if (bgmGain && AC) bgmGain.gain.setTargetAtTime(v, AC.currentTime, 0.05);
+      });
+
+      /* =========================================================================
+       * 12. KONTROL PEMUTARAN & TAP-TO-SYNC (SPASI)
+       * ========================================================================= */
+      async function playAudioAll() {
+        if (!voLoaded) return;
+        ensureAudioGraph();
+        if (AC.state === 'suspended') await AC.resume();
+        if (masterGain) {
+          masterGain.gain.cancelScheduledValues(AC.currentTime);
+          masterGain.gain.setValueAtTime(1.0, AC.currentTime);
+        }
+        await voiceEl.play();
+        if (bgmLoaded) {
+          bgmEl.currentTime = voiceEl.currentTime % (bgmEl.duration || 1);
+          bgmEl.play().catch(() => {});
+        }
+      }
+
+      function pauseAudioAll() {
+        voiceEl.pause();
+        if (bgmLoaded) bgmEl.pause();
+      }
+
+      btnPlay.addEventListener('click', () => playAudioAll());
+      btnPause.addEventListener('click', () => pauseAudioAll());
+      btnRestart.addEventListener('click', async () => {
+        voiceEl.currentTime = 0;
+        lastSfxSceneId = -1;
+        await playAudioAll();
+      });
+
+      scrubber.addEventListener('input', () => {
+        if (!voLoaded || isRecording) return;
+        voiceEl.currentTime = parseFloat(scrubber.value) || 0;
+        lastSfxSceneId = -1;
+      });
+
+      voiceEl.addEventListener('ended', () => {
+        if (bgmLoaded && !isRecording) bgmEl.pause();
+        if (isTapSync) finishTapSync();
+      });
+
+      // Tap-to-Sync Mode
+      function updateSyncPrompt() {
+        const nextIdx = tapSyncIndex + 1;
+        if (nextIdx >= timeline.length) {
+          syncLabel.textContent = 'Scene terakhir sedang berjalan...';
+          syncPreview.textContent = 'Tunggu audio selesai atau klik "Selesai Kalibrasi".';
+          btnMarkScene.disabled = true;
+          return;
+        }
+        syncLabel.textContent = `Tekan SPASI saat masuk Scene #${nextIdx + 1} (${timeline[nextIdx].tag}):`;
+        syncPreview.textContent = `"${timeline[nextIdx].subtitle}"`;
+        btnMarkScene.disabled = false;
+      }
+
+      function markNextSceneBoundary() {
+        if (!isTapSync || !voLoaded) return;
+        const nextIdx = tapSyncIndex + 1;
+        if (nextIdx >= timeline.length) return;
+        const nowT = Number(voiceEl.currentTime.toFixed(2));
+        if (nowT <= timeline[tapSyncIndex].start + 0.15) return;
+
+        timeline[tapSyncIndex].end = nowT;
+        timeline[nextIdx].start = nowT;
+        // Dorong sisa scene jika start melebihi end lama
+        for (let k = nextIdx; k < timeline.length - 1; k++) {
+          if (timeline[k].end <= timeline[k].start + 0.3) {
+            timeline[k].end = Number(Math.min(audioDuration - 0.3, timeline[k].start + 1.5).toFixed(2));
+            timeline[k + 1].start = timeline[k].end;
+          }
+        }
+        timeline[timeline.length - 1].end = Number(audioDuration.toFixed(2));
+
+        tapSyncIndex = nextIdx;
+        buildQuickSyncUI();
+        updateSyncPrompt();
+      }
+
+      function finishTapSync() {
+        isTapSync = false;
+        syncBox.classList.remove('active');
+        btnMarkScene.style.display = 'none';
+        btnStopSync.style.display = 'none';
+        btnTapSync.disabled = false;
+        syncBadge.textContent = 'Tap-Synced ✓';
+        syncBadge.classList.add('ready');
+        buildQuickSyncUI();
+      }
+
+      btnTapSync.addEventListener('click', async () => {
+        if (!voLoaded || isRecording) return;
+        isTapSync = true;
+        tapSyncIndex = 0;
+        timeline[0].start = 0;
+        voiceEl.currentTime = 0;
+        lastSfxSceneId = -1;
+        syncBox.classList.add('active');
+        btnMarkScene.style.display = 'inline-flex';
+        btnStopSync.style.display = 'inline-flex';
+        btnTapSync.disabled = true;
+        updateSyncPrompt();
+        await playAudioAll();
+      });
+
+      btnMarkScene.addEventListener('click', markNextSceneBoundary);
+      btnStopSync.addEventListener('click', () => {
+        pauseAudioAll();
+        finishTapSync();
+      });
+
+      btnResetSync.addEventListener('click', () => {
+        if (!voLoaded) return;
+        applyAutoStretch(voiceEl.duration);
+        syncBadge.classList.remove('ready');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (isTapSync && e.code === 'Space') {
+          e.preventDefault();
+          markNextSceneBoundary();
+        }
+      });
+
+      toggleSub.addEventListener('change', () => { showSubtitle = toggleSub.checked; });
+      toggleSafe.addEventListener('change', () => { showSafeZone = toggleSafe.checked; });
+
+      /* =========================================================================
+       * 13. PIPELINE RECORD & EXPORT (ATOMIC SYNC-START + ANTI-STALL WATCHDOG)
+       * ========================================================================= */
+      let recorder = null;
+      let recChunks = [];
+      let recTimer = null;
+      let recCancelled = false;
+      let recErrorOccurred = false;
+      let lastAudioTime = 0;
+      let lastWallTime = 0;
+      let activeMime = 'video/webm';
+
+      function pickStableCodec() {
+        const list = [
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm',
+          'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+          'video/mp4'
+        ];
+        for (const m of list) {
+          if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+        }
+        return '';
+      }
+
+      (function detectCodecLabel() {
+        const c = pickStableCodec();
+        codecBadge.textContent = c ? c.split(';')[0].toUpperCase() : 'Unsupported';
+      })();
+
+      function setStatus(msg, type = '') {
+        if (!msg) {
+          statusBox.className = 'status-box';
+          statusBox.textContent = '';
+          return;
+        }
+        statusBox.className = `status-box show ${type}`;
+        statusBox.textContent = msg;
+      }
+
+      function setControlsLocked(locked) {
+        btnRecord.disabled = locked || !voLoaded;
+        btnPlay.disabled = locked || !voLoaded;
+        btnPause.disabled = locked || !voLoaded;
+        btnRestart.disabled = locked || !voLoaded;
+        scrubber.disabled = locked || !voLoaded;
+        btnTapSync.disabled = locked || !voLoaded;
+        btnResetSync.disabled = locked || !voLoaded;
+      }
+
+      function cleanupRecordingState() {
+        isRecording = false;
+        if (recTimer) { clearInterval(recTimer); recTimer = null; }
+        recBadge.classList.remove('active');
+        setControlsLocked(false);
+        pauseAudioAll();
+      }
+
+      btnRecord.addEventListener('click', async () => {
+        // 1. Validasi Pra-Rekam
+        if (!voLoaded || voiceEl.readyState < 2 || !Number.isFinite(voiceEl.duration)) {
+          setStatus('Unggah file audio Voice-Over terlebih dahulu hingga siap diputar.', 'error');
+          return;
+        }
+        if (isTapSync) finishTapSync();
+
+        ensureAudioGraph();
+        pauseAudioAll();
+        voiceEl.currentTime = 0;
+        if (bgmLoaded) bgmEl.currentTime = 0;
+        lastSfxSceneId = -1;
+        lastRenderedSceneId = -1;
+        showSafeZone = false;
+        toggleSafe.checked = false;
+
+        if (AC.state === 'suspended') await AC.resume();
+        masterGain.gain.cancelScheduledValues(AC.currentTime);
+        masterGain.gain.setValueAtTime(1.0, AC.currentTime);
+
+        // 2. Pilih Codec Paling Stabil
+        activeMime = pickStableCodec();
+        if (!activeMime) {
+          setStatus('Browser ini tidak mendukung MediaRecorder untuk ekspor video. Gunakan Chrome/Edge desktop terbaru.', 'error');
+          return;
+        }
+
+        const canvasStream = canvas.captureStream(30);
+        const audioTracks = recDest.stream.getAudioTracks();
+        const combinedStream = new MediaStream([
+          ...canvasStream.getVideoTracks(),
+          ...audioTracks
+        ]);
+
+        recChunks = [];
+        recCancelled = false;
+        recErrorOccurred = false;
+
+        try {
+          recorder = new MediaRecorder(combinedStream, {
+            mimeType: activeMime,
+            videoBitsPerSecond: 6_000_000
+          });
+        } catch (err) {
+          setStatus(`Gagal menginisialisasi encoder (${err.message}). Coba muat ulang halaman.`, 'error');
+          return;
+        }
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+        };
+
+        recorder.onerror = (ev) => {
+          recErrorOccurred = true;
+          const msg = ev.error ? ev.error.message : 'Encoder error tidak diketahui';
+          cleanupRecordingState();
+          progressWrap.classList.remove('active');
+          setStatus(`Proses ekspor gagal: ${msg}. Coba gunakan browser Chrome/Edge desktop atau konversi audio ke MP3/WAV standar.`, 'error');
+        };
+
+        recorder.onstop = () => {
+          cleanupRecordingState();
+          if (recCancelled || recErrorOccurred) return;
+
+          const blob = new Blob(recChunks, { type: activeMime });
+          if (exportUrl) URL.revokeObjectURL(exportUrl);
+          exportUrl = URL.createObjectURL(blob);
+
+          const isWebm = activeMime.includes('webm');
+          const ext = isWebm ? 'webm' : 'mp4';
+          const outName = `edu-motion-rehabilitasi.${ext}`;
+          downloadLink.href = exportUrl;
+          downloadLink.download = outName;
+
+          ffmpegCmd.textContent = `ffmpeg -i ${outName} -c:v libx264 -c:a aac output.mp4`;
+          ffmpegBox.style.display = isWebm ? 'flex' : 'none';
+          exportResult.classList.add('show');
+
+          progressFill.style.width = '100%';
+          progressText.textContent = '100% — Selesai! Siap diunduh.';
+          setStatus(`Render selesai (${(blob.size / (1024 * 1024)).toFixed(1)} MB, format .${ext}). Klik tombol Download di bawah.`, 'success');
+        };
+
+        // Persiapan UI Ekspor
+        isRecording = true;
+        setControlsLocked(true);
+        recBadge.classList.add('active');
+        exportResult.classList.remove('show');
+        progressWrap.classList.add('active');
+        progressFill.style.width = '0%';
+        progressText.textContent = `Rendering Video... 0% (0.0s / ${voiceEl.duration.toFixed(1)}s)`;
+        setStatus('Merekam video secara real-time... Jangan pindah tab atau minimize browser.', '');
+
+        // 3. Atomic Sync-Start: mulai recorder TEPAT saat event 'playing' VO
+        const onEndedRec = () => {
+          if (!isRecording || recCancelled || recErrorOccurred) return;
+          // Fade-out audio 0.4s lalu stop bersih 0.5s kemudian
+          if (masterGain && AC) {
+            masterGain.gain.cancelScheduledValues(AC.currentTime);
+            masterGain.gain.setValueAtTime(masterGain.gain.value, AC.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0.001, AC.currentTime + 0.4);
+          }
+          setTimeout(() => {
+            if (recorder && recorder.state === 'recording') {
+              recorder.stop();
+            }
+          }, 500);
+        };
+        voiceEl.addEventListener('ended', onEndedRec, { once: true });
+
+        voiceEl.addEventListener('playing', () => {
+          if (!isRecording || recCancelled) return;
+          try {
+            recorder.start(250);
+          } catch (err) {
+            recErrorOccurred = true;
+            voiceEl.removeEventListener('ended', onEndedRec);
+            cleanupRecordingState();
+            setStatus(`Tidak bisa memulai MediaRecorder: ${err.message}`, 'error');
+            return;
+          }
+
+          lastAudioTime = voiceEl.currentTime;
+          lastWallTime = performance.now();
+
+          // 4 & 5. Update progres 250ms + Stall Watchdog (>3 detik macet)
+          recTimer = setInterval(() => {
+            if (!isRecording || !recorder || recorder.state !== 'recording') return;
+            const cur = voiceEl.currentTime;
+            const dur = Math.max(0.1, voiceEl.duration);
+            const pct = Math.min(100, Math.round((cur / dur) * 100));
+
+            progressFill.style.width = `${pct}%`;
+            progressText.textContent = `Rendering Video... ${pct}% (${cur.toFixed(1)}s / ${dur.toFixed(1)}s)`;
+
+            if (!voiceEl.ended) {
+              if (Math.abs(cur - lastAudioTime) > 0.01) {
+                lastAudioTime = cur;
+                lastWallTime = performance.now();
+              } else if (performance.now() - lastWallTime > 3200) {
+                recErrorOccurred = true;
+                voiceEl.removeEventListener('ended', onEndedRec);
+                try { recorder.stop(); } catch (_) {}
+                cleanupRecordingState();
+                progressWrap.classList.remove('active');
+                setStatus(`Proses rekam terhenti di ${cur.toFixed(1)}s. Coba konversi audio ke MP3/WAV standar atau muat ulang halaman.`, 'error');
+              }
+            }
+          }, 250);
         }, { once: true });
-        state.isPlaying = true;
-        await voiceEl.play().catch(() => {});
-        if (state.hasBgmFile) await bgmEl.play().catch(() => {});
-      } else {
-        state.isPlaying = true;
-        if (state.hasBgmFile) await bgmEl.play().catch(() => {});
-        state.mediaRecorder.start(100);
-      }
-    }
 
-    function finalizeExport() {
-      if (!state.isRecording || !state.mediaRecorder) return;
-      // 0.4s audio fade-out, stop recorder 0.5s later
-      if (AC && masterGain) {
-        masterGain.gain.setTargetAtTime(0.0001, AC.currentTime, 0.12);
-      }
-      setTimeout(() => {
-        if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-          state.mediaRecorder.stop();
+        // Mulai putar VO (dan BGM jika ada)
+        try {
+          await voiceEl.play();
+          if (bgmLoaded) bgmEl.play().catch(() => {});
+        } catch (err) {
+          recErrorOccurred = true;
+          voiceEl.removeEventListener('ended', onEndedRec);
+          cleanupRecordingState();
+          setStatus(`Gagal memutar audio untuk direkam: ${err.message}`, 'error');
         }
-        if (AC && masterGain) {
-          masterGain.gain.setValueAtTime(1.0, AC.currentTime + 0.1);
+      });
+
+      btnCancelRec.addEventListener('click', () => {
+        if (!isRecording) return;
+        recCancelled = true;
+        if (recorder && recorder.state === 'recording') {
+          try { recorder.stop(); } catch (_) {}
         }
-      }, 500);
-    }
+        cleanupRecordingState();
+        progressWrap.classList.remove('active');
+        setStatus('Proses ekspor dibatalkan oleh pengguna.', '');
+      });
 
-    document.getElementById('btnExport').addEventListener('click', startAtomicExport);
-    document.getElementById('btnCancelExport').addEventListener('click', () => {
-      state.exportCancelled = true;
-      pausePlayback();
-      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-        state.mediaRecorder.stop();
-      }
-      state.isRecording = false;
-    });
+      btnCopyFfmpeg.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(ffmpegCmd.textContent);
+          btnCopyFfmpeg.textContent = 'Tersalin ✓';
+          setTimeout(() => { btnCopyFfmpeg.textContent = 'Copy Command'; }, 1800);
+        } catch (_) {}
+      });
 
-    // Copy FFmpeg command using execCommand for iframe compatibility
-    document.getElementById('btnCopyFfmpeg').addEventListener('click', () => {
-      const inp = document.getElementById('ffmpegCmdInput');
-      inp.select();
-      inp.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showToast('Perintah FFmpeg disalin!');
-      } catch (_) {
-        showToast('Gagal menyalin perintah.');
-      }
-    });
-
-    /* =========================================================================
-       14. BOOTSTRAP
-       ========================================================================= */
-    window.addEventListener('load', () => {
-      initBackgroundCache();
-      renderQuickSyncList();
-      renderFrame(0);
-      requestAnimationFrame(tick);
-    });
+      /* =========================================================================
+       * 14. STARTUP
+       * ========================================================================= */
+      buildQuickSyncUI();
+      requestAnimationFrame(animationLoop);
+    })();
   </script>
 </body>
 </html>
