@@ -1,1728 +1,3896 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Edu-Motion Studio — Tes Urin vs Tes Rambut (Forensik)</title>
-<style>
-  :root {
-    --bg: #0E1015;
-    --card: #161922;
-    --card-2: #1C202B;
-    --border: #252A38;
-    --text: #F1F5F9;
-    --muted: #94A3B8;
-    --accent: #14B8A6;
-    --accent-dim: rgba(20, 184, 166, 0.16);
-    --danger: #EF4444;
-    --warn: #F59E0B;
-    --ok: #22C55E;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 16px;
-    line-height: 1.45;
-  }
-  .studio-grid {
-    max-width: 1320px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(320px, 460px) 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-  @media (max-width: 960px) {
-    .studio-grid { grid-template-columns: 1fr; }
-  }
-  .panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-  }
-  .stage-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    position: sticky;
-    top: 16px;
-  }
-  .canvas-frame {
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    max-height: 70vh;
-    margin: 0 auto;
-    background: #07090D;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #stage {
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    display: block;
-    background: #F7F5F0;
-  }
-  .wave-wrap {
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
-  }
-  #waveform {
-    width: 100%;
-    height: 64px;
-    display: block;
-    cursor: pointer;
-    border-radius: 6px;
-  }
-  .transport {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  button {
-    background: var(--card-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-  }
-  button:hover:not(:disabled) { background: #242A38; border-color: #364054; }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: var(--accent); color: #062825; border-color: var(--accent); }
-  .btn-primary:hover:not(:disabled) { background: #2DD4BF; border-color: #2DD4BF; }
-  .btn-danger { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.45); }
-  .btn-danger:hover:not(:disabled) { background: rgba(239,68,68,0.28); }
-  .btn-active { background: var(--accent-dim); color: #5EEAD4; border-color: var(--accent); }
-  .timer { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); font-weight: 600; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu-Motion Studio — Tes Urin vs Tes Rambut (Toksikologi Forensik)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0E1015;
+      --card: #161922;
+      --card-2: #1C202C;
+      --border: #252A38;
+      --text: #EEF2F7;
+      --muted: #8E98AB;
+      --accent: #38BDF8;
+      --teal: #2DD4BF;
+      --coral: #F97316;
+      --danger: #EF4444;
+      --success: #22C55E;
+    }
 
-  .controls-col { display: flex; flex-direction: column; gap: 14px; }
-  .sec-title {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .badge {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-  .dropzone {
-    border: 1.5px dashed #334155;
-    border-radius: 10px;
-    padding: 14px;
-    text-align: center;
-    cursor: pointer;
-    background: rgba(255,255,255,0.015);
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--accent-dim); }
-  .dropzone p { font-size: 13px; color: var(--muted); }
-  .dropzone strong { color: var(--text); }
-  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill {
-    padding: 7px 11px;
-    border-radius: 999px;
-    font-size: 12.5px;
-  }
-  .toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 0;
-    border-top: 1px solid rgba(255,255,255,0.05);
-  }
-  .toggle-row:first-of-type { border-top: none; padding-top: 0; }
-  .toggle-label { font-size: 13px; color: var(--text); }
-  .toggle-sub { font-size: 11.5px; color: var(--muted); }
-  input[type="range"] { accent-color: var(--accent); width: 130px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-  .cue-box {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-  .cue-box strong { color: #5EEAD4; }
-  details { margin-top: 10px; }
-  summary {
-    cursor: pointer;
-    font-size: 12.5px;
-    color: var(--muted);
-    font-weight: 600;
-    user-select: none;
-  }
-  .qs-list {
-    margin-top: 8px;
-    max-height: 220px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-right: 4px;
-  }
-  .qs-item {
-    display: grid;
-    grid-template-columns: 28px 66px 66px 1fr;
-    gap: 6px;
-    align-items: center;
-    font-size: 12px;
-    background: var(--card-2);
-    padding: 6px 8px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-  }
-  .qs-item input {
-    width: 100%;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 3px 5px;
-    font-size: 11.5px;
-    font-variant-numeric: tabular-nums;
-  }
-  .qs-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+    .app {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+      display: grid;
+      grid-template-columns: minmax(340px, 470px) minmax(420px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
 
-  .progress-wrap {
-    margin-top: 10px;
-    background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    height: 10px;
-  }
-  .progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #0D9488, #2DD4BF);
-    transition: width 0.2s linear;
-  }
-  .status-box {
-    margin-top: 8px;
-    font-size: 12.5px;
-    color: var(--muted);
-    min-height: 18px;
-  }
-  .status-box.ok { color: var(--ok); }
-  .status-box.err { color: #FCA5A5; }
-  .note-export {
-    margin-top: 8px;
-    font-size: 11.5px;
-    color: var(--muted);
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.25);
-    padding: 8px 10px;
-    border-radius: 8px;
-  }
-  .hidden { display: none !important; }
-</style>
+    @media (max-width: 960px) {
+      .app { grid-template-columns: 1fr; }
+    }
+
+    /* LEFT COLUMN: STAGE */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .canvas-shell {
+      background: #080A0E;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    #stage {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      background: #F6F3EC;
+      display: block;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+
+    .waveform-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wave-wrap {
+      position: relative;
+      height: 68px;
+      background: #0B0D12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #waveformCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wave-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-pill {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      background: #0B0D12;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    /* RIGHT COLUMN: STUDIO CONTROLS */
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px;
+    }
+
+    .studio-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .studio-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .res-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #1B2333;
+      color: var(--accent);
+      border: 1px solid #2A3852;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #A5B1C5;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge.ok {
+      color: #4ADE80;
+      border-color: #1F4E34;
+      background: #10241A;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed #334155;
+      border-radius: 11px;
+      background: #10131B;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: #131A26;
+    }
+
+    .dropzone input { display: none; }
+    .drop-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .drop-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    /* Buttons & Pills */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover:not(:disabled) { background: #242A3A; border-color: #3A4359; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: #2563EB;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) { background: #1D4ED8; border-color: #60A5FA; }
+
+    .btn-accent {
+      background: #0F766E;
+      border-color: #14B8A6;
+      color: #FFFFFF;
+    }
+    .btn-accent:hover:not(:disabled) { background: #115E59; }
+
+    .btn-danger {
+      background: #7F1D1D;
+      border-color: #DC2626;
+      color: #FEE2E2;
+    }
+    .btn-danger:hover:not(:disabled) { background: #991B1B; }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    @media (max-width: 600px) {
+      .pill-group { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #11141C;
+      color: #B4C0D3;
+      padding: 8px 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pill small {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .pill.active {
+      background: #17253B;
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .pill.active small { color: #93C5FD; }
+
+    /* Switches */
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #CBD5E1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: #272E3F;
+      position: relative;
+      transition: background 0.18s;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    input[type="checkbox"].toggle-in { display: none; }
+    input[type="checkbox"].toggle-in:checked + .switch { background: #14B8A6; }
+    input[type="checkbox"].toggle-in:checked + .switch::after { transform: translateX(16px); background: #FFFFFF; }
+
+    /* Tap-to-Sync Banner */
+    .tap-box {
+      background: #0E1525;
+      border: 1px solid #243B63;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tap-box.show { display: flex; }
+    .tap-next-label { font-size: 11px; color: #7DD3FC; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tap-next-text { font-size: 13.5px; font-weight: 600; color: #FFFFFF; line-height: 1.4; }
+    .tap-meta { font-size: 11.5px; color: var(--muted); }
+
+    /* Quick-Sync Collapsible */
+    details.quicksync {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #11141C;
+      overflow: hidden;
+    }
+
+    details.quicksync summary {
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #CBD5E1;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.quicksync summary::after { content: '▾'; color: var(--muted); }
+    details.quicksync[open] summary::after { content: '▴'; }
+
+    .qs-list {
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .qs-row {
+      display: grid;
+      grid-template-columns: 28px 66px 66px 1fr;
+      gap: 6px;
+      align-items: center;
+      font-size: 11.5px;
+    }
+
+    .qs-idx {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .qs-row input {
+      width: 100%;
+      background: #0B0D12;
+      border: 1px solid #262C3C;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11.5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .qs-row input.qs-txt {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* BGM Row */
+    .bgm-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid #1F2432;
+    }
+
+    input[type="range"] {
+      accent-color: #38BDF8;
+      cursor: pointer;
+    }
+
+    /* Export Progress */
+    .progress-track {
+      height: 10px;
+      background: #0B0D12;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0EA5E9, #2DD4BF);
+      transition: width 0.2s linear;
+    }
+
+    .status-box {
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: #10131B;
+      border: 1px solid var(--border);
+      color: #B4C0D3;
+    }
+
+    .status-box.err {
+      background: #231115;
+      border-color: #7F1D1D;
+      color: #FCA5A5;
+    }
+
+    .status-box.done {
+      background: #0E2219;
+      border-color: #166534;
+      color: #86EFAC;
+    }
+
+    .ffmpeg-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0B0D12;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .ffmpeg-row.show { display: flex; }
+    .ffmpeg-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #93C5FD;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .note-tiny {
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
+  <div class="app">
+    <!-- LEFT COLUMN: STAGE -->
+    <div class="stage-col">
+      <div class="canvas-shell">
+        <canvas id="stage" width="1080" height="1920"></canvas>
+      </div>
 
-<div class="studio-grid">
-  <!-- KOLOM KIRI: STAGE -->
-  <div class="panel stage-wrap">
-    <div class="canvas-frame">
-      <canvas id="stage" width="1080" height="1920"></canvas>
-    </div>
-    <div class="wave-wrap">
-      <canvas id="waveform" width="600" height="80"></canvas>
-      <div class="transport">
-        <div class="btn-row">
-          <button id="btnPlay" class="btn-primary" disabled>▶ Play</button>
-          <button id="btnRestart" disabled>↺ 0:00</button>
+      <div class="waveform-card">
+        <div class="wave-wrap" id="waveWrap" title="Klik atau geser untuk scrub posisi audio">
+          <canvas id="waveformCanvas"></canvas>
+          <div class="wave-hint" id="waveHint">Unggah file VO untuk menampilkan Waveform Scrubber</div>
         </div>
-        <div class="timer" id="timeDisplay">00:00.0 / 00:00.0</div>
+
+        <div class="transport">
+          <button class="btn btn-primary" id="btnPlay">▶ Play</button>
+          <button class="btn" id="btnRestart">↺ 00:00</button>
+          <div class="timer-pill" id="timerDisplay">00:00.0 / 01:18.0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: CONTROLS -->
+    <div class="controls-col">
+      <div class="studio-header">
+        <div>
+          <div class="studio-title">Edu-Motion Studio</div>
+          <div class="studio-sub">Tes Urin vs Tes Rambut — Toksikologi Forensik</div>
+        </div>
+        <div class="res-badge">1080×1920 · 30 FPS</div>
+      </div>
+
+      <!-- 1. AUDIO VO & CLEAN BOOST -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">1. Audio VO & Clean Boost</span>
+          <span class="badge" id="voBadge">Belum ada VO</span>
+        </div>
+
+        <label class="dropzone" id="voDropzone">
+          <input type="file" id="voFile" accept="audio/*,.mp3,.wav,.m4a" />
+          <div class="drop-title" id="voDropTitle">Klik atau seret file VO ke sini (MP3 / WAV / M4A)</div>
+          <div class="drop-sub">AudioBuffer anti-glitch · Auto-Stretch Guard aktif otomatis</div>
+        </label>
+
+        <div class="row-between">
+          <label class="switch-label">
+            <input type="checkbox" class="toggle-in" id="chkCleanBoost" checked />
+            <span class="switch"></span>
+            <span>VO Clean Boost (HPF 80Hz · +2.5dB 3kHz · Compressor)</span>
+          </label>
+          <label class="switch-label">
+            <input type="checkbox" class="toggle-in" id="chkSfx" checked />
+            <span class="switch"></span>
+            <span>Editorial SFX</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. PLATFORM SOSMED -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">2. Platform Sosmed (Header Kanvas)</span>
+          <span class="badge" id="exportNameBadge">edu-video-clean.webm</span>
+        </div>
+
+        <div class="pill-group" id="platformGroup">
+          <button class="pill active" data-platform="off">
+            <span>Off</span>
+            <small>100% Clean</small>
+          </button>
+          <button class="pill" data-platform="ig">
+            <span>Instagram</span>
+            <small>@bram_adjie</small>
+          </button>
+          <button class="pill" data-platform="tiktok">
+            <span>TikTok</span>
+            <small>sakasaku05</small>
+          </button>
+          <button class="pill" data-platform="yt">
+            <span>YouTube</span>
+            <small>Brahmanti Adjiesaka</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. SINKRONISASI -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">3. Sinkronisasi Timeline</span>
+          <span class="badge" id="sceneCountBadge">14 Scenes</span>
+        </div>
+
+        <div class="row-between">
+          <button class="btn btn-accent" id="btnTapSync">🎯 Tap-to-Sync (Spasi)</button>
+          <div style="display:flex; gap:7px;">
+            <button class="btn btn-sm" id="btnSaveJson">Save JSON</button>
+            <button class="btn btn-sm" id="btnLoadJson">Load JSON</button>
+            <input type="file" id="jsonFile" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+
+        <div class="tap-box" id="tapBox">
+          <div class="tap-next-label" id="tapNextLabel">TEKAN SPASI SAAT KALIMAT BERIKUTNYA MULAI:</div>
+          <div class="tap-next-text" id="tapNextText">—</div>
+          <div class="tap-meta" id="tapMeta">Scene 1/14 sedang direkam · Tekan ESC untuk keluar mode Tap-to-Sync</div>
+        </div>
+
+        <details class="quicksync" id="quickSyncDetails">
+          <summary>Panel Quick-Sync (Koreksi Manual Timestamp & Teks)</summary>
+          <div class="qs-list" id="qsList"></div>
+        </details>
+      </div>
+
+      <!-- 4. TAMPILAN & BGM -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">4. Tampilan & BGM (Auto-Ducking)</span>
+          <span class="badge" id="bgmBadge">Tanpa BGM</span>
+        </div>
+
+        <div class="row-between">
+          <label class="switch-label">
+            <input type="checkbox" class="toggle-in" id="chkSubtitle" checked />
+            <span class="switch"></span>
+            <span>Subtitle Konvensional</span>
+          </label>
+          <label class="switch-label">
+            <input type="checkbox" class="toggle-in" id="chkSafeZone" />
+            <span class="switch"></span>
+            <span>Safe Zone Guide</span>
+          </label>
+        </div>
+
+        <div class="bgm-row">
+          <button class="btn btn-sm" id="btnBgmUpload">+ Upload BGM (Opsional)</button>
+          <button class="btn btn-sm" id="btnBgmClear" style="display:none;">Hapus BGM</button>
+          <input type="file" id="bgmFile" accept="audio/*,.mp3,.wav,.m4a" style="display:none;" />
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+            <span class="note-tiny">Vol BGM</span>
+            <input type="range" id="bgmVol" min="0" max="0.6" step="0.02" value="0.22" style="width:96px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. RENDER & EKSPOR -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">5. Render & Ekspor Video</span>
+          <span class="badge" id="exportPctBadge">0%</span>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" id="btnRecord" style="flex:1;">● Record & Export Video</button>
+          <button class="btn btn-danger" id="btnCancel" disabled>Cancel</button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="status-box" id="statusBox">
+          Siap. Unggah file VO untuk mengaktifkan ekspor Full HD 1080×1920. Pastikan tab browser tetap terbuka & aktif di depan saat merekam.
+        </div>
+
+        <div class="ffmpeg-row" id="ffmpegRow">
+          <div class="ffmpeg-code" id="ffmpegCode">ffmpeg -i edu-video-clean.webm -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k output.mp4</div>
+          <button class="btn btn-sm" id="btnCopyFfmpeg">Copy ffmpeg</button>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- KOLOM KANAN: STUDIO CONTROLS -->
-  <div class="controls-col">
-    <!-- 1. Audio VO & Clean Boost -->
-    <div class="panel">
-      <div class="sec-title">
-        <span>1. Audio VO & Clean Boost</span>
-        <span class="badge" id="voDurationBadge">Belum ada audio</span>
-      </div>
-      <div class="dropzone" id="voDrop">
-        <p><strong>Klik atau tarik file VO ke sini</strong> (MP3 / WAV / M4A)</p>
-        <input type="file" id="voInput" accept="audio/*" class="hidden" />
-      </div>
-      <div class="toggle-row" style="margin-top:10px;">
-        <div>
-          <div class="toggle-label">VO Clean Boost</div>
-          <div class="toggle-sub">Highpass 80Hz + Vocal Clarity 3kHz + Soft Compressor</div>
-        </div>
-        <button id="btnCleanBoost" class="btn-active">ON</button>
-      </div>
-    </div>
-
-    <!-- 2. Platform Sosmed -->
-    <div class="panel">
-      <div class="sec-title">
-        <span>2. Platform Sosmed (Header Kanvas)</span>
-        <span class="badge" id="exportNameBadge">edu-video-clean.webm</span>
-      </div>
-      <div class="pill-group" id="platformGroup">
-        <button class="pill btn-active" data-platform="clean">Off</button>
-        <button class="pill" data-platform="ig">IG (@bram_adjie)</button>
-        <button class="pill" data-platform="tiktok">TikTok (sakasaku05)</button>
-        <button class="pill" data-platform="yt">YT (Brahmanti Adjiesaka)</button>
-      </div>
-    </div>
-
-    <!-- 3. Sinkronisasi -->
-    <div class="panel">
-      <div class="sec-title">
-        <span>3. Sinkronisasi Timeline</span>
-        <span class="badge" id="sceneCounterBadge">12 Scenes</span>
-      </div>
-      <div class="btn-row">
-        <button id="btnTapSync" disabled>🎯 Tap-to-Sync (Spasi)</button>
-        <button id="btnSaveJson">Save JSON</button>
-        <button id="btnLoadJson">Load JSON</button>
-        <input type="file" id="jsonInput" accept="application/json" class="hidden" />
-      </div>
-      <div class="cue-box" id="syncCueBox">
-        Unggah VO dulu. Tekan <strong>Tap-to-Sync</strong> lalu tekan <strong>SPASI</strong> tepat saat kalimat scene berikutnya mulai diucapkan.
-      </div>
-      <details>
-        <summary>Quick-Sync (Edit Manual Timestamp)</summary>
-        <div class="qs-list" id="quickSyncList"></div>
-      </details>
-    </div>
-
-    <!-- 4. Tampilan & BGM -->
-    <div class="panel">
-      <div class="sec-title"><span>4. Tampilan & BGM Opsional</span></div>
-      <div class="toggle-row">
-        <div class="toggle-label">Subtitle Konvensional</div>
-        <button id="btnSubToggle" class="btn-active">ON</button>
-      </div>
-      <div class="toggle-row">
-        <div class="toggle-label">Safe Zone Guide (TikTok/Reels/Shorts)</div>
-        <button id="btnSafeToggle">OFF</button>
-      </div>
-      <div class="toggle-row">
-        <div>
-          <div class="toggle-label">BGM Auto-Ducking (Opsional)</div>
-          <div class="toggle-sub" id="bgmName">Belum ada BGM</div>
-        </div>
-        <div class="btn-row">
-          <button id="btnBgmUpload">Upload BGM</button>
-          <input type="file" id="bgmInput" accept="audio/*" class="hidden" />
-          <input type="range" id="bgmVol" min="0" max="0.5" step="0.01" value="0.16" title="Volume BGM" />
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. Render & Ekspor -->
-    <div class="panel">
-      <div class="sec-title"><span>5. Render & Ekspor (1080×1920 · 30 FPS)</span></div>
-      <div class="btn-row">
-        <button id="btnRecord" class="btn-primary" disabled>● Record & Export Video</button>
-        <button id="btnCancelRec" class="btn-danger hidden">✕ Cancel</button>
-        <button id="btnCopyFfmpeg" class="hidden">Copy Command ffmpeg</button>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="recProgressBar"></div>
-      </div>
-      <div class="status-box" id="recStatus">Siap. Unggah file VO untuk memulai.</div>
-      <div class="note-export">
-        ⚠️ Pastikan tab browser ini tetap terbuka dan aktif di depan selama proses ekspor agar frame rate tetap stabil 30 FPS.
-      </div>
-    </div>
-  </div>
-</div>
 
 <script>
-/* ============================================================================
-   1. TIMELINE ARRAY — STRICT VO FIDELITY (TES URIN VS TES RAMBUT FORENSIK)
-   Tanpa CTA karena VO berakhir natural pada kesimpulan perbandingan fungsi.
-   ============================================================================ */
+/* ==========================================================================
+   PART 1: TIMELINE ARRAY (100% STRICT VO FIDELITY — NO FORCED CTA)
+   ========================================================================== */
+const BASE_DURATION = 78.0;
+
 let TIMELINE = [
   {
-    id: 1, start: 0.0, end: 5.5,
-    type: 'ComparisonSplit',
-    mode: 'hook_urine',
-    kicker: '1 MINGGU BERHENTI',
-    headline: 'Tes Urin Bisa\nSudah Negatif',
-    subtext: 'Kalau seseorang berhenti pakai narkoba seminggu lalu, hasil tes urinnya bisa aja sudah negatif.',
-    accent: '#0F766E'
+    id: 's1_urin_negatif',
+    start: 0.0,
+    end: 4.8,
+    template: 'LayeredVectorScene',
+    keyword: 'TES URIN BISA NEGATIF',
+    subKeyword: 'Seminggu setelah berhenti',
+    accent: 'teal',
+    voPrompt: 'Kalau seseorang berhenti pakai narkoba seminggu lalu, hasil tes urinnya bisa aja sudah negatif.',
+    subs: [
+      { r: 0.0, text: 'Kalau seseorang berhenti pakai narkoba seminggu lalu,' },
+      { r: 0.52, text: 'hasil tes urinnya bisa aja sudah negatif.' }
+    ]
   },
   {
-    id: 2, start: 5.5, end: 11.2,
-    type: 'LayeredVectorScene',
-    mode: 'hair_months',
-    kicker: 'SEHELAI RAMBUT',
-    headline: 'Terdeteksi Hingga\nBerbulan-bulan',
-    subtext: 'Tapi dari sehelai rambutnya, jejak zat itu masih bisa terdeteksi sampai berbulan-bulan kemudian.',
-    accent: '#B45309'
+    id: 's2_rambut_positif',
+    start: 4.8,
+    end: 10.0,
+    template: 'LayeredVectorScene',
+    keyword: 'SEHELAI RAMBUT',
+    subKeyword: 'Terdeteksi berbulan-bulan kemudian',
+    accent: 'coral',
+    voPrompt: 'Tapi, dari sehelai rambutnya, jejak zat itu masih bisa terdeteksi sampai berbulan-bulan kemudian.',
+    subs: [
+      { r: 0.0, text: 'Tapi, dari sehelai rambutnya,' },
+      { r: 0.35, text: 'jejak zat itu masih bisa terdeteksi sampai berbulan-bulan kemudian.' }
+    ]
   },
   {
-    id: 3, start: 11.2, end: 15.6,
-    type: 'KineticTypo',
-    mode: 'question',
-    headline: '1 Orang.\n2 Sampel.\nHasil Beda Banget.',
-    subtext: 'Kenapa dua sampel dari orang yang sama bisa ngasilin hasil yang beda banget?',
-    accent: '#0F766E'
+    id: 's3_dua_sampel',
+    start: 10.0,
+    end: 14.3,
+    template: 'ComparisonSplit',
+    keyword: 'ORANG YANG SAMA',
+    subKeyword: 'Kenapa hasilnya bisa beda banget?',
+    accent: 'indigo',
+    voPrompt: 'Kenapa dua sampel dari orang yang sama bisa ngasilin hasil yang beda banget?',
+    subs: [
+      { r: 0.0, text: 'Kenapa dua sampel dari orang yang sama' },
+      { r: 0.48, text: 'bisa ngasilin hasil yang beda banget?' }
+    ]
   },
   {
-    id: 4, start: 15.6, end: 20.5,
-    type: 'IconFocus',
-    mode: 'forensic_key',
-    headline: 'Cara Tubuh Memproses\nZat Asing',
-    subtext: 'Di toksikologi forensik, kuncinya ada di cara tubuh memproses zat asing.',
-    accent: '#0F766E'
+    id: 's4_toksikologi',
+    start: 14.3,
+    end: 18.6,
+    template: 'KineticTypo',
+    keyword: 'TOKSIKOLOGI FORENSIK',
+    subKeyword: 'Cara tubuh memproses zat asing',
+    accent: 'indigo',
+    voPrompt: 'Di toksikologi forensik, kuncinya ada di cara tubuh memproses zat asing.',
+    subs: [
+      { r: 0.0, text: 'Di toksikologi forensik, kuncinya ada di' },
+      { r: 0.50, text: 'cara tubuh memproses zat asing.' }
+    ]
   },
   {
-    id: 5, start: 20.5, end: 26.2,
-    type: 'DiagramFlow',
-    mode: 'kidney_flow',
-    headline: 'Ginjal Memecah &\nMembuang Lewat Urin',
-    steps: ['Zat Masuk', 'Ginjal Memecah', 'Dibuang via Urin'],
-    subtext: 'Saat masuk ke tubuh, ginjal langsung bekerja memecah dan membuang sisa zat itu lewat urin.',
-    accent: '#0F766E'
+    id: 's5_ginjal_kerja',
+    start: 18.6,
+    end: 23.6,
+    template: 'DiagramFlow',
+    keyword: 'GINJAL MEMECAH & MEMBUANG',
+    subKeyword: 'Sisa zat keluar lewat urin',
+    accent: 'teal',
+    voPrompt: 'Saat masuk ke tubuh, ginjal langsung bekerja memecah dan membuang sisa zat itu lewat urin.',
+    subs: [
+      { r: 0.0, text: 'Saat masuk ke tubuh, ginjal langsung bekerja' },
+      { r: 0.48, text: 'memecah dan membuang sisa zat itu lewat urin.' }
+    ]
   },
   {
-    id: 6, start: 26.2, end: 33.5,
-    type: 'StatHighlight',
-    mode: 'urine_fast',
-    bigStat: 'HITUNGAN HARI',
-    headline: 'Pembuangan Cepat,\nJejak Cepat Hilang',
-    subtext: 'Karena proses pembuangannya cepat, jejak di urin cuman bertahan sebentar. Biasanya hitungan hari, habis itu menghilang.',
-    accent: '#0F766E'
+    id: 's6_urin_cepat',
+    start: 23.6,
+    end: 29.6,
+    template: 'StatHighlight',
+    keyword: 'HITUNGAN HARI',
+    subKeyword: 'Pembuangan cepat → jejak cepat hilang',
+    accent: 'teal',
+    voPrompt: 'Karena proses pembuangannya cepat, jejak di urin cuman bertahan sebentar. Biasanya hitungan hari, habis itu menghilang.',
+    subs: [
+      { r: 0.0, text: 'Karena proses pembuangannya cepat, jejak di urin cuman bertahan sebentar.' },
+      { r: 0.54, text: 'Biasanya hitungan hari, habis itu menghilang.' }
+    ]
   },
   {
-    id: 7, start: 33.5, end: 43.2,
-    type: 'LayeredVectorScene',
-    mode: 'hair_follicle',
-    headline: 'Terkunci di Dalam\nBatang Rambut',
-    subtext: 'Beda sama rambut. Waktu zat beredar di aliran darah, sebagian molekulnya ikut masuk ke akar rambut dan terkunci di dalam batang rambut yang terus tumbuh.',
-    accent: '#B45309'
+    id: 's7_akar_rambut',
+    start: 29.6,
+    end: 38.4,
+    template: 'LayeredVectorScene',
+    keyword: 'TERKUNCI DI BATANG RAMBUT',
+    subKeyword: 'Aliran darah → akar → ikut tumbuh',
+    accent: 'coral',
+    voPrompt: 'Beda sama rambut. Waktu zat beredar di aliran darah, sebagian molekulnya ikut masuk ke akar rambut dan terkunci di dalam batang rambut yang terus tumbuh.',
+    subs: [
+      { r: 0.0, text: 'Beda sama rambut. Waktu zat beredar di aliran darah,' },
+      { r: 0.38, text: 'sebagian molekulnya ikut masuk ke akar rambut' },
+      { r: 0.70, text: 'dan terkunci di dalam batang rambut yang terus tumbuh.' }
+    ]
   },
   {
-    id: 8, start: 43.2, end: 52.8,
-    type: 'StatHighlight',
-    mode: 'hair_growth',
-    bigStat: '±1 CM / BULAN',
-    headline: 'Makin Panjang Rambut,\nMakin Panjang Riwayatnya',
-    subtext: 'Rata-rata rambut manusia tumbuh sekitar 1 sentimeter per bulan. Jadi makin panjang rambutnya, makin panjang juga rentang waktu yang bisa dilacak di laboratorium.',
-    accent: '#B45309'
+    id: 's8_tumbuh_1cm',
+    start: 38.4,
+    end: 42.1,
+    template: 'StatHighlight',
+    keyword: '1 cm / BULAN',
+    subKeyword: 'Rata-rata pertumbuhan rambut manusia',
+    accent: 'coral',
+    voPrompt: 'Rata-rata rambut manusia tumbuh sekitar satu sentimeter per bulan.',
+    subs: [
+      { r: 0.0, text: 'Rata-rata rambut manusia tumbuh' },
+      { r: 0.48, text: 'sekitar 1 sentimeter per bulan.' }
+    ]
   },
   {
-    id: 9, start: 52.8, end: 58.2,
-    type: 'KineticTypo',
-    mode: 'not_simple',
-    headline: 'Tidak Sesimpel\nPotong Rambut\nLalu Keluar Hasil',
-    subtext: 'Tapi di kimia forensik, prosesnya enggak sesimpel potong rambut lalu langsung keluar hasil.',
-    accent: '#334155'
+    id: 's9_rentang_waktu',
+    start: 42.1,
+    end: 47.0,
+    template: 'DiagramFlow',
+    keyword: 'MAKIN PANJANG RAMBUT',
+    subKeyword: 'Makin panjang rentang waktu yang dilacak',
+    accent: 'coral',
+    voPrompt: 'Jadi makin panjang rambutnya, makin panjang juga rentang waktu yang bisa dilacak di laboratorium.',
+    subs: [
+      { r: 0.0, text: 'Jadi makin panjang rambutnya,' },
+      { r: 0.42, text: 'makin panjang juga rentang waktu yang bisa dilacak di laboratorium.' }
+    ]
   },
   {
-    id: 10, start: 58.2, end: 69.0,
-    type: 'ComparisonSplit',
-    mode: 'consumed_vs_smoke',
-    headline: 'Dikonsumsi atau\nCuma Nempel?',
-    leftTitle: 'Dikonsumsi',
-    leftDesc: 'Masuk lewat darah ke dalam batang rambut',
-    rightTitle: 'Paparan Luar',
-    rightDesc: 'Menempel di permukaan (mis. asap sekitar)',
-    subtext: 'Ilmuwan harus memastikan satu hal yang krusial: zat yang terdeteksi itu beneran masuk karena dikonsumsi, atau cuma nempel di luar—misalnya dari paparan asap di sekitar.',
-    accent: '#C2410C'
+    id: 's10_tidak_simpel',
+    start: 47.0,
+    end: 51.8,
+    template: 'IconFocus',
+    keyword: 'TIDAK SESIMPEL POTONG RAMBUT',
+    subKeyword: 'Bukan langsung keluar hasil',
+    accent: 'indigo',
+    voPrompt: 'Tapi di kimia forensik, prosesnya nggak sesimpel potong rambut lalu langsung keluar hasil.',
+    subs: [
+      { r: 0.0, text: 'Tapi di kimia forensik, prosesnya nggak sesimpel' },
+      { r: 0.50, text: 'potong rambut lalu langsung keluar hasil.' }
+    ]
   },
   {
-    id: 11, start: 69.0, end: 79.2,
-    type: 'DiagramFlow',
-    mode: 'lab_validation',
-    headline: 'Akurat & Cegah\nSalah Tuduh',
-    steps: ['Pencucian Khusus', 'Analisis Molekuler', 'Hasil Tervalidasi'],
-    subtext: 'Makanya sampel rambut harus melalui tahap pencucian khusus dan analisis molekuler yang ketat, supaya hasilnya akurat dan enggak sampai bikin orang salah tuduh.',
-    accent: '#0F766E'
+    id: 's11_konsumsi_vs_asap',
+    start: 51.8,
+    end: 61.0,
+    template: 'ComparisonSplit',
+    keyword: 'DIKONSUMSI vs PAPARAN LUAR',
+    subKeyword: 'Satu hal krusial yang wajib dipastikan ilmuwan',
+    accent: 'coral',
+    voPrompt: 'Ilmuwan harus memastikan satu hal yang krusial: zat yang terdeteksi itu beneran masuk karena dikonsumsi, atau cuma nempel di luar, misalnya dari paparan asap di sekitar.',
+    subs: [
+      { r: 0.0, text: 'Ilmuwan harus memastikan satu hal yang krusial:' },
+      { r: 0.34, text: 'zat yang terdeteksi itu beneran masuk karena dikonsumsi,' },
+      { r: 0.68, text: 'atau cuma nempel di luar, misalnya dari paparan asap di sekitar.' }
+    ]
   },
   {
-    id: 12, start: 79.2, end: 90.0,
-    type: 'ComparisonSplit',
-    mode: 'final_summary',
-    headline: 'Bukan Soal Mana\nYang Lebih Unggul',
-    leftTitle: 'Tes Urin',
-    leftDesc: 'Melihat pemakaian terbaru',
-    rightTitle: 'Tes Rambut',
-    rightDesc: 'Melacak riwayat jangka panjang',
-    subtext: 'Jadi tes urin dan tes rambut bukan soal mana yang lebih unggul. Urin dipakai buat melihat pemakaian terbaru, sementara rambut dipakai buat melacak riwayat jangka panjangnya.',
-    accent: '#0F766E'
+    id: 's12_cuci_analisis',
+    start: 61.0,
+    end: 69.0,
+    template: 'DiagramFlow',
+    keyword: 'PENCUCIAN & ANALISIS KETAT',
+    subKeyword: 'Akurat, tidak bikin orang salah tuduh',
+    accent: 'indigo',
+    voPrompt: 'Makanya sampel rambut harus melalui tahap pencucian khusus dan analisis molekuler yang ketat, supaya hasilnya akurat dan nggak sampai bikin orang salah tuduh.',
+    subs: [
+      { r: 0.0, text: 'Makanya sampel rambut harus melalui tahap pencucian khusus' },
+      { r: 0.44, text: 'dan analisis molekuler yang ketat,' },
+      { r: 0.70, text: 'supaya hasilnya akurat dan nggak sampai bikin orang salah tuduh.' }
+    ]
+  },
+  {
+    id: 's13_bukan_unggul',
+    start: 69.0,
+    end: 73.0,
+    template: 'IconFocus',
+    keyword: 'BUKAN SOAL LEBIH UNGGUL',
+    subKeyword: 'Masing-masing punya fungsi berbeda',
+    accent: 'indigo',
+    voPrompt: 'Jadi, tes urin dan tes rambut bukan soal mana yang lebih unggul.',
+    subs: [
+      { r: 0.0, text: 'Jadi, tes urin dan tes rambut' },
+      { r: 0.48, text: 'bukan soal mana yang lebih unggul.' }
+    ]
+  },
+  {
+    id: 's14_kesimpulan_final',
+    start: 73.0,
+    end: 78.0,
+    template: 'ComparisonSplit',
+    keyword: 'FUNGSI MASING-MASING',
+    subKeyword: 'Pemakaian terbaru vs Riwayat jangka panjang',
+    accent: 'teal',
+    voPrompt: 'Urin dipakai buat melihat pemakaian terbaru, sementara rambut dipakai buat melacak riwayat jangka panjangnya.',
+    subs: [
+      { r: 0.0, text: 'Urin dipakai buat melihat pemakaian terbaru,' },
+      { r: 0.48, text: 'sementara rambut dipakai buat melacak riwayat jangka panjangnya.' }
+    ]
   }
 ];
 
-/* ============================================================================
-   2. CORE ENGINE — PALETTE, STATE, OFFSCREEN CACHE & AUDIOBUFFER GRAPH
-   ============================================================================ */
-const W = 1080, H = 1920;
+/* ==========================================================================
+   PART 2: CORE ENGINE — PALETTE, STATE, OFFSCREEN CACHE & EASING
+   ========================================================================== */
+const W = 1080;
+const H = 1920;
+const FPS = 30;
+
 const PALETTE = {
-  bg: '#F7F5F0',
-  bgWarm: '#EFECE3',
+  bg: '#F6F3EC',
+  bgEdge: '#EAE4D7',
   card: '#FFFFFF',
-  cardBorder: '#E2DED4',
-  ink: '#1E293B',
-  muted: '#5B677A',
-  teal: '#0F766E',
-  tealSoft: '#E6F4F1',
-  amber: '#B45309',
-  amberSoft: '#FEF3E2',
-  coral: '#C2410C',
-  coralSoft: '#FDECE6'
+  cardSoft: '#FBF9F5',
+  border: '#DFD8C8',
+  ink: '#17212E',
+  inkSoft: '#4E5D70',
+  inkMuted: '#7C899A',
+  teal: '#257572',
+  tealSoft: '#E2F1EF',
+  coral: '#C6563B',
+  coralSoft: '#FAEAE5',
+  indigo: '#355086',
+  indigoSoft: '#E6ECF7',
+  gold: '#B8842A',
+  goldSoft: '#F8EFE0'
 };
 
 const PLATFORMS = {
-  clean: { label: '', fileSuffix: 'clean' },
-  ig:    { label: '@bram_adjie', fileSuffix: 'ig' },
-  tiktok:{ label: 'sakasaku05', fileSuffix: 'tiktok' },
-  yt:    { label: 'Brahmanti Adjiesaka', fileSuffix: 'yt' }
+  off:    { label: '', fileSuffix: 'clean' },
+  ig:     { label: '@bram_adjie', fileSuffix: 'ig' },
+  tiktok: { label: 'sakasaku05', fileSuffix: 'tiktok' },
+  yt:     { label: 'Brahmanti Adjiesaka', fileSuffix: 'yt' }
 };
 
+const state = {
+  platform: 'off',
+  showSubtitle: true,
+  showSafeZone: false,
+  cleanBoost: true,
+  sfxEnabled: true,
+  bgmVolume: 0.22,
+
+  // Playback
+  isPlaying: false,
+  isRecording: false,
+  isTapSync: false,
+  tapIndex: 0,
+  currentTime: 0,
+  duration: BASE_DURATION,
+  lastSceneIdx: -1,
+
+  // Audio
+  ac: null,
+  voBuffer: null,
+  bgmBuffer: null,
+  voSource: null,
+  bgmSource: null,
+  masterGain: null,
+  recDest: null,
+  voAnalyser: null,
+  bgmGainNode: null,
+  voDryGain: null,
+  voBoostGain: null,
+  playbackOffset: 0,
+  startContextTime: 0,
+  demoStartPerf: 0,
+
+  // Export
+  mediaRecorder: null,
+  recordedChunks: [],
+  cancelRequested: false,
+  lastExportUiTick: 0,
+  watchdogLastTime: 0,
+  watchdogLastChange: 0
+};
+
+// DOM References
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d', { alpha: false });
-const waveCanvas = document.getElementById('waveform');
-const wctx = waveCanvas.getContext('2d');
+const waveCanvas = document.getElementById('waveformCanvas');
+const wCtx = waveCanvas.getContext('2d');
 
-// Offscreen background cache (Zero-Freeze)
-const bgCache = document.createElement('canvas');
-bgCache.width = W; bgCache.height = H;
-(function buildBgCache() {
-  const b = bgCache.getContext('2d');
-  const g = b.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#F9F7F2');
-  g.addColorStop(0.55, '#F5F2EA');
-  g.addColorStop(1, '#EFECE2');
-  b.fillStyle = g;
-  b.fillRect(0, 0, W, H);
+const el = {
+  btnPlay: document.getElementById('btnPlay'),
+  btnRestart: document.getElementById('btnRestart'),
+  timerDisplay: document.getElementById('timerDisplay'),
+  waveWrap: document.getElementById('waveWrap'),
+  waveHint: document.getElementById('waveHint'),
+  voFile: document.getElementById('voFile'),
+  voDropzone: document.getElementById('voDropzone'),
+  voDropTitle: document.getElementById('voDropTitle'),
+  voBadge: document.getElementById('voBadge'),
+  chkCleanBoost: document.getElementById('chkCleanBoost'),
+  chkSfx: document.getElementById('chkSfx'),
+  platformGroup: document.getElementById('platformGroup'),
+  exportNameBadge: document.getElementById('exportNameBadge'),
+  btnTapSync: document.getElementById('btnTapSync'),
+  tapBox: document.getElementById('tapBox'),
+  tapNextLabel: document.getElementById('tapNextLabel'),
+  tapNextText: document.getElementById('tapNextText'),
+  tapMeta: document.getElementById('tapMeta'),
+  btnSaveJson: document.getElementById('btnSaveJson'),
+  btnLoadJson: document.getElementById('btnLoadJson'),
+  jsonFile: document.getElementById('jsonFile'),
+  qsList: document.getElementById('qsList'),
+  sceneCountBadge: document.getElementById('sceneCountBadge'),
+  chkSubtitle: document.getElementById('chkSubtitle'),
+  chkSafeZone: document.getElementById('chkSafeZone'),
+  btnBgmUpload: document.getElementById('btnBgmUpload'),
+  btnBgmClear: document.getElementById('btnBgmClear'),
+  bgmFile: document.getElementById('bgmFile'),
+  bgmVol: document.getElementById('bgmVol'),
+  bgmBadge: document.getElementById('bgmBadge'),
+  btnRecord: document.getElementById('btnRecord'),
+  btnCancel: document.getElementById('btnCancel'),
+  progressFill: document.getElementById('progressFill'),
+  exportPctBadge: document.getElementById('exportPctBadge'),
+  statusBox: document.getElementById('statusBox'),
+  ffmpegRow: document.getElementById('ffmpegRow'),
+  ffmpegCode: document.getElementById('ffmpegCode'),
+  btnCopyFfmpeg: document.getElementById('btnCopyFfmpeg')
+};
 
-  // Subtle editorial grid lines
-  b.strokeStyle = 'rgba(30, 41, 59, 0.032)';
-  b.lineWidth = 1;
-  for (let x = 90; x < W; x += 90) {
-    b.beginPath(); b.moveTo(x, 0); b.lineTo(x, H); b.stroke();
-  }
-  for (let y = 120; y < H; y += 120) {
-    b.beginPath(); b.moveTo(0, y); b.lineTo(W, y); b.stroke();
-  }
-
-  // Subtle warm vignette
-  const rg = b.createRadialGradient(W/2, H*0.46, 300, W/2, H*0.5, 1180);
-  rg.addColorStop(0, 'rgba(255,255,255,0)');
-  rg.addColorStop(1, 'rgba(30,41,59,0.055)');
-  b.fillStyle = rg;
-  b.fillRect(0, 0, W, H);
-})();
-
-// State
-let AC = null;
-let audioBuffer = null;
-let bgmBuffer = null;
-let voSource = null;
-let bgmSource = null;
-let masterGain = null, voGain = null, bgmGain = null, recDest = null;
-let voAnalyser = null, voBoostNodes = null;
-
-let isPlaying = false;
-let isRecording = false;
-let isTapSync = false;
-let tapIndex = 1;
-
-let playbackOffset = 0;
-let startContextTime = 0;
-let currentTime = 0;
-let totalDuration = 90.0;
-
-let activePlatform = 'clean';
-let showSubtitles = true;
-let showSafeZone = false;
-let cleanBoostOn = true;
-let bgmVolume = 0.16;
-
-let lastSceneIdx = -1;
-let wavePeaks = [];
-let mediaRecorder = null;
-let recChunks = [];
-let lastExportFilename = 'edu-video-clean.webm';
-let lastRecUpdateDom = 0;
-let stallTimer = null;
-let lastStallTime = -1;
-
-// Easing (Editorial Smooth — Anti-Pusing)
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
-const easeOutQuart = t => 1 - Math.pow(1 - clamp(t, 0, 1), 4);
+// Easing Helpers (Smooth Editorial Motion — No dizzy bounce)
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeOutQuart = t => 1 - Math.pow(1 - clamp(t), 4);
+const easeInOutCubic = t => {
+  const x = clamp(t);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+};
+const segProg = (elapsed, delay, dur) => clamp((elapsed - delay) / dur);
 
-/* ============================================================================
-   3. WEB AUDIO API GRAPH (ANTI-GLITCH + CLEAN BOOST + AUTO-DUCKING + SFX)
-   ============================================================================ */
-function ensureAudioContext() {
-  if (AC) return;
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  AC = new AudioCtx();
+// Offscreen Background Cache (Rendered ONCE at init — Zero-Freeze!)
+const bgCache = document.createElement('canvas');
+bgCache.width = W;
+bgCache.height = H;
+function buildBackgroundCache() {
+  const b = bgCache.getContext('2d');
+  // Subtle warm radial gradient
+  const grad = b.createRadialGradient(W * 0.5, H * 0.42, 120, W * 0.5, H * 0.5, H * 0.72);
+  grad.addColorStop(0, '#FAF8F3');
+  grad.addColorStop(0.68, PALETTE.bg);
+  grad.addColorStop(1, PALETTE.bgEdge);
+  b.fillStyle = grad;
+  b.fillRect(0, 0, W, H);
 
-  masterGain = AC.createGain();
-  masterGain.gain.value = 1.0;
+  // Ultra-subtle architectural dot grid (editorial science feel)
+  b.fillStyle = 'rgba(23, 33, 46, 0.035)';
+  const step = 48;
+  for (let y = 160; y < H - 180; y += step) {
+    for (let x = 72; x < W - 72; x += step) {
+      b.fillRect(x, y, 2, 2);
+    }
+  }
 
-  const limiter = AC.createDynamicsCompressor();
+  // Subtle paper grain (computed ONCE, never in render loop)
+  const img = b.getImageData(0, 0, W, H);
+  const d = img.data;
+  let seed = 1337;
+  for (let i = 0; i < d.length; i += 4) {
+    seed = (seed * 16807) % 2147483647;
+    const n = ((seed & 255) / 255 - 0.5) * 6;
+    d[i] = clamp(d[i] + n, 0, 255);
+    d[i + 1] = clamp(d[i + 1] + n, 0, 255);
+    d[i + 2] = clamp(d[i + 2] + n, 0, 255);
+  }
+  b.putImageData(img, 0, 0);
+}
+buildBackgroundCache();
+
+// Waveform peaks cache
+let wavePeaks = null;
+function computeWavePeaks(audioBuffer, bars = 260) {
+  const ch = audioBuffer.getChannelData(0);
+  const blockSize = Math.max(1, Math.floor(ch.length / bars));
+  const peaks = new Float32Array(bars);
+  let maxP = 0.01;
+  for (let i = 0; i < bars; i++) {
+    let sum = 0;
+    const start = i * blockSize;
+    const end = Math.min(ch.length, start + blockSize);
+    for (let j = start; j < end; j += 8) {
+      const a = Math.abs(ch[j]);
+      if (a > sum) sum = a;
+    }
+    peaks[i] = sum;
+    if (sum > maxP) maxP = sum;
+  }
+  for (let i = 0; i < bars; i++) peaks[i] /= maxP;
+  wavePeaks = peaks;
+}
+
+/* ==========================================================================
+   PART 3: WEB AUDIO ENGINE (AudioBuffer Anti-Glitch + Clean Boost + Ducking)
+   ========================================================================== */
+function ensureAudioGraph() {
+  if (state.ac) return state.ac;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ac = new AC();
+
+  // Master chain -> limiter -> destination & MediaStreamDestination
+  const masterGain = ac.createGain();
+  masterGain.gain.value = 0.96;
+
+  const limiter = ac.createDynamicsCompressor();
   limiter.threshold.value = -1.5;
   limiter.knee.value = 6;
   limiter.ratio.value = 12;
   limiter.attack.value = 0.003;
-  limiter.release.value = 0.12;
+  limiter.release.value = 0.08;
 
-  recDest = AC.createMediaStreamDestination();
+  const recDest = ac.createMediaStreamDestination();
   masterGain.connect(limiter);
-  limiter.connect(AC.destination);
+  limiter.connect(ac.destination);
   limiter.connect(recDest);
 
-  // VO Chain
-  voGain = AC.createGain();
-  voGain.gain.value = 1.0;
+  // VO Analyser (for BGM auto-ducking)
+  const voAnalyser = ac.createAnalyser();
+  voAnalyser.fftSize = 256;
+  voAnalyser.smoothingTimeConstant = 0.8;
 
-  const hp = AC.createBiquadFilter();
-  hp.type = 'highpass';
-  hp.frequency.value = 80;
+  // VO Parallel Paths (Dry vs Clean Boost) for instant seamless toggle
+  const voInput = ac.createGain();
+  const voDryGain = ac.createGain();
+  const voBoostGain = ac.createGain();
 
-  const eq = AC.createBiquadFilter();
-  eq.type = 'peaking';
-  eq.frequency.value = 3000;
-  eq.Q.value = 1.0;
-  eq.gain.value = 2.5;
+  // Clean Boost Processing Chain
+  const hpf = ac.createBiquadFilter();
+  hpf.type = 'highpass';
+  hpf.frequency.value = 80;
+  hpf.Q.value = 0.707;
 
-  const comp = AC.createDynamicsCompressor();
+  const presence = ac.createBiquadFilter();
+  presence.type = 'peaking';
+  presence.frequency.value = 3000;
+  presence.Q.value = 1.2;
+  presence.gain.value = 2.5;
+
+  const comp = ac.createDynamicsCompressor();
   comp.threshold.value = -18;
   comp.knee.value = 14;
   comp.ratio.value = 3.2;
   comp.attack.value = 0.008;
-  comp.release.value = 0.16;
+  comp.release.value = 0.14;
 
-  voAnalyser = AC.createAnalyser();
-  voAnalyser.fftSize = 256;
+  const makeup = ac.createGain();
+  makeup.gain.value = 1.18;
 
-  voBoostNodes = { hp, eq, comp };
-  reconnectVoChain();
+  voInput.connect(voDryGain);
+  voDryGain.connect(voAnalyser);
 
-  // BGM Chain
-  bgmGain = AC.createGain();
-  bgmGain.gain.value = bgmVolume;
-  bgmGain.connect(masterGain);
-}
+  voInput.connect(hpf);
+  hpf.connect(presence);
+  presence.connect(comp);
+  comp.connect(makeup);
+  makeup.connect(voBoostGain);
+  voBoostGain.connect(voAnalyser);
 
-function reconnectVoChain() {
-  if (!AC || !voGain) return;
-  try { voGain.disconnect(); } catch(e){}
-  try { voBoostNodes.hp.disconnect(); } catch(e){}
-  try { voBoostNodes.eq.disconnect(); } catch(e){}
-  try { voBoostNodes.comp.disconnect(); } catch(e){}
-  try { voAnalyser.disconnect(); } catch(e){}
-
-  if (cleanBoostOn) {
-    voGain.connect(voBoostNodes.hp);
-    voBoostNodes.hp.connect(voBoostNodes.eq);
-    voBoostNodes.eq.connect(voBoostNodes.comp);
-    voBoostNodes.comp.connect(voAnalyser);
-  } else {
-    voGain.connect(voAnalyser);
-  }
   voAnalyser.connect(masterGain);
+
+  // BGM Gain Node
+  const bgmGainNode = ac.createGain();
+  bgmGainNode.gain.value = state.bgmVolume;
+  bgmGainNode.connect(masterGain);
+
+  state.ac = ac;
+  state.masterGain = masterGain;
+  state.recDest = recDest;
+  state.voInput = voInput;
+  state.voDryGain = voDryGain;
+  state.voBoostGain = voBoostGain;
+  state.voAnalyser = voAnalyser;
+  state.bgmGainNode = bgmGainNode;
+
+  applyCleanBoostSetting();
+  return ac;
 }
 
-// Soft filtered-noise editorial transition tick
-function playSubtleSfx() {
-  if (!AC || AC.state !== 'running') return;
-  const dur = 0.09;
-  const buf = AC.createBuffer(1, Math.floor(AC.sampleRate * dur), AC.sampleRate);
-  const data = buf.getChannelData(0);
-  for (let i = 0; i < data.length; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (data.length * 0.25));
+function applyCleanBoostSetting() {
+  if (!state.ac) return;
+  const now = state.ac.currentTime;
+  const on = state.cleanBoost;
+  state.voDryGain.gain.setTargetAtTime(on ? 0 : 1, now, 0.02);
+  state.voBoostGain.gain.setTargetAtTime(on ? 1 : 0, now, 0.02);
+}
+
+// Subtle Editorial SFX (Filtered Noise + Envelope — zero harsh oscillator!)
+let sfxNoiseBuffer = null;
+function playEditorialSfx(type = 'transition') {
+  if (!state.sfxEnabled || !state.ac || (!state.isPlaying && !state.isRecording)) return;
+  const ac = state.ac;
+  if (!sfxNoiseBuffer) {
+    const len = Math.floor(ac.sampleRate * 0.16);
+    sfxNoiseBuffer = ac.createBuffer(1, len, ac.sampleRate);
+    const data = sfxNoiseBuffer.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+    }
   }
-  const src = AC.createBufferSource();
-  src.buffer = buf;
-  const filt = AC.createBiquadFilter();
-  filt.type = 'bandpass';
-  filt.frequency.value = 1100;
-  filt.Q.value = 1.4;
-  const g = AC.createGain();
-  g.gain.setValueAtTime(0.0001, AC.currentTime);
-  g.gain.linearRampToValueAtTime(0.035, AC.currentTime + 0.015);
-  g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
-  src.connect(filt); filt.connect(g); g.connect(masterGain);
-  src.start();
+  const src = ac.createBufferSource();
+  src.buffer = sfxNoiseBuffer;
+
+  const filter = ac.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = type === 'accent' ? 1600 : 1050;
+  filter.Q.value = 1.6;
+
+  const gain = ac.createGain();
+  const t = ac.currentTime;
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.linearRampToValueAtTime(0.045, t + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+
+  src.connect(filter);
+  filter.connect(gain);
+  gain.connect(state.masterGain);
+  src.start(t);
 }
 
 const duckData = new Uint8Array(128);
-function updateBgmDucking() {
-  if (!AC || !bgmGain || !voAnalyser || !bgmBuffer || !isPlaying) return;
-  voAnalyser.getByteTimeDomainData(duckData);
-  let sum = 0;
+function updateBgmAutoDucking() {
+  if (!state.ac || !state.bgmSource || !state.voAnalyser || !state.bgmGainNode) return;
+  state.voAnalyser.getByteTimeDomainData(duckData);
+  let sumSq = 0;
   for (let i = 0; i < duckData.length; i++) {
     const v = (duckData[i] - 128) / 128;
-    sum += v * v;
+    sumSq += v * v;
   }
-  const rms = Math.sqrt(sum / duckData.length);
-  const target = rms > 0.025 ? bgmVolume * 0.35 : bgmVolume;
-  bgmGain.gain.setTargetAtTime(target, AC.currentTime, 0.12);
+  const rms = Math.sqrt(sumSq / duckData.length);
+  // Duck ~9dB (~0.35x) smoothly when narrator speaks
+  const isSpeaking = rms > 0.022;
+  const target = state.bgmVolume * (isSpeaking ? 0.34 : 1.0);
+  state.bgmGainNode.gain.setTargetAtTime(target, state.ac.currentTime, isSpeaking ? 0.08 : 0.32);
 }
 
 function stopAudioNodes() {
-  if (voSource) {
-    try { voSource.onended = null; voSource.stop(); voSource.disconnect(); } catch(e){}
-    voSource = null;
+  if (state.voSource) {
+    try { state.voSource.onended = null; state.voSource.stop(); } catch (_) {}
+    try { state.voSource.disconnect(); } catch (_) {}
+    state.voSource = null;
   }
-  if (bgmSource) {
-    try { bgmSource.stop(); bgmSource.disconnect(); } catch(e){}
-    bgmSource = null;
+  if (state.bgmSource) {
+    try { state.bgmSource.stop(); } catch (_) {}
+    try { state.bgmSource.disconnect(); } catch (_) {}
+    state.bgmSource = null;
   }
 }
 
-async function startPlayback(fromTime = playbackOffset) {
-  if (!audioBuffer) return;
-  ensureAudioContext();
-  if (AC.state === 'suspended') await AC.resume();
+async function startPlayback(fromTime = state.currentTime, forRecording = false) {
   stopAudioNodes();
+  const offset = clamp(fromTime, 0, Math.max(0, state.duration - 0.02));
+  state.playbackOffset = offset;
+  state.currentTime = offset;
+  state.lastSceneIdx = getSceneIndex(offset);
 
-  playbackOffset = clamp(fromTime, 0, audioBuffer.duration);
-  voSource = AC.createBufferSource();
-  voSource.buffer = audioBuffer;
-  voSource.connect(voGain);
+  if (state.voBuffer) {
+    const ac = ensureAudioGraph();
+    if (ac.state === 'suspended') await ac.resume();
 
-  if (bgmBuffer) {
-    bgmSource = AC.createBufferSource();
-    bgmSource.buffer = bgmBuffer;
-    bgmSource.loop = true;
-    bgmSource.connect(bgmGain);
+    const voSrc = ac.createBufferSource();
+    voSrc.buffer = state.voBuffer;
+    voSrc.connect(state.voInput);
+    state.voSource = voSrc;
+
+    if (state.bgmBuffer) {
+      const bgmSrc = ac.createBufferSource();
+      bgmSrc.buffer = state.bgmBuffer;
+      bgmSrc.loop = true;
+      bgmSrc.connect(state.bgmGainNode);
+      state.bgmSource = bgmSrc;
+    }
+
+    const startAt = ac.currentTime;
+    state.startContextTime = startAt;
+
+    if (!forRecording) {
+      voSrc.start(startAt, offset);
+      if (state.bgmSource) state.bgmSource.start(startAt, offset % state.bgmBuffer.duration);
+    }
+  } else {
+    state.demoStartPerf = performance.now() - offset * 1000;
   }
 
-  startContextTime = AC.currentTime;
-  voSource.start(0, playbackOffset);
-  if (bgmSource) bgmSource.start(0, playbackOffset % bgmBuffer.duration);
-
-  isPlaying = true;
-  document.getElementById('btnPlay').textContent = '⏸ Pause';
-
-  voSource.onended = () => {
-    if (!isPlaying) return;
-    const elapsed = playbackOffset + (AC.currentTime - startContextTime);
-    if (elapsed >= audioBuffer.duration - 0.15) {
-      pausePlayback(true);
-    }
-  };
+  state.isPlaying = true;
+  if (!forRecording) el.btnPlay.textContent = '⏸ Pause';
 }
 
-function pausePlayback(ended = false) {
-  if (isPlaying && AC) {
-    playbackOffset = ended ? 0 : clamp(playbackOffset + (AC.currentTime - startContextTime), 0, totalDuration);
+function pausePlayback() {
+  if (state.isPlaying) {
+    state.currentTime = computeLiveTime();
+    state.playbackOffset = state.currentTime;
   }
   stopAudioNodes();
-  isPlaying = false;
-  if (ended) currentTime = 0;
-  document.getElementById('btnPlay').textContent = '▶ Play';
-  if (isTapSync && ended) finishTapSync();
+  state.isPlaying = false;
+  el.btnPlay.textContent = '▶ Play';
 }
 
-/* ============================================================================
-   4. CANVAS RENDERING HELPERS & EDITORIAL VECTOR ILLUSTRATIONS
-   ============================================================================ */
-function roundRect(c, x, y, w, h, r) {
-  c.beginPath();
-  c.moveTo(x + r, y);
-  c.arcTo(x + w, y, x + w, y + h, r);
-  c.arcTo(x + w, y + h, x, y + h, r);
-  c.arcTo(x, y + h, x, y, r);
-  c.arcTo(x, y, x + w, y, r);
-  c.closePath();
+function computeLiveTime() {
+  if (!state.isPlaying && !state.isRecording) return state.currentTime;
+  if (state.voBuffer && state.ac) {
+    return state.playbackOffset + (state.ac.currentTime - state.startContextTime);
+  }
+  return (performance.now() - state.demoStartPerf) / 1000;
 }
 
-function drawWrappedText(c, text, x, y, maxW, lineH, align = 'center') {
-  c.textAlign = align;
-  const paragraphs = text.split('\n');
-  let cy = y;
-  for (const para of paragraphs) {
-    const words = para.split(' ');
-    let line = '';
-    for (let i = 0; i < words.length; i++) {
-      const test = line ? line + ' ' + words[i] : words[i];
-      if (c.measureText(test).width > maxW && line) {
-        c.fillText(line, x, cy);
-        line = words[i];
-        cy += lineH;
-      } else {
-        line = test;
-      }
-    }
-    if (line) { c.fillText(line, x, cy); cy += lineH; }
-  }
-  return cy;
+function seekTo(t) {
+  const target = clamp(t, 0, state.duration);
+  const wasPlaying = state.isPlaying;
+  if (wasPlaying) pausePlayback();
+  state.currentTime = target;
+  state.playbackOffset = target;
+  state.lastSceneIdx = getSceneIndex(target);
+  renderFrame(target);
+  drawWaveform();
+  updateTimerUI(target);
+  if (wasPlaying) startPlayback(target, false);
 }
 
-// Masked Reveal Headline
-function drawMaskedHeadline(text, x, y, maxW, fontSize, lineH, p, color = PALETTE.ink) {
-  const ease = easeOutQuart(p);
-  ctx.save();
-  ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "Inter", sans-serif`;
-  const lines = text.split('\n');
-  const totalH = lines.length * lineH + 24;
-  ctx.beginPath();
-  ctx.rect(x - maxW/2 - 20, y - fontSize, maxW + 40, totalH);
-  ctx.clip();
-  ctx.fillStyle = color;
-  ctx.globalAlpha = clamp(p * 1.4, 0, 1);
-  drawWrappedText(ctx, text, x, y + (1 - ease) * 34, maxW, lineH, 'center');
-  ctx.restore();
-}
-
-// Clean Top Social Header (Minimalist, 0.7 opacity, NO category badges)
-function drawTopSocialHeader() {
-  // Subtle top progress hairline
-  const prog = clamp(currentTime / Math.max(totalDuration, 0.1), 0, 1);
-  ctx.fillStyle = 'rgba(30, 41, 59, 0.08)';
-  ctx.fillRect(96, 86, W - 192, 5);
-  ctx.fillStyle = PALETTE.teal;
-  ctx.fillRect(96, 86, (W - 192) * prog, 5);
-
-  if (activePlatform === 'clean') return;
-  const label = PLATFORMS[activePlatform].label;
-  ctx.save();
-  ctx.globalAlpha = 0.72;
-  ctx.font = '600 28px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-  const tw = ctx.measureText(label).width;
-  const iconSize = 26;
-  const gap = 12;
-  const totalW = iconSize + gap + tw;
-  const startX = (W - totalW) / 2;
-  const cy = 144;
-
-  ctx.strokeStyle = PALETTE.ink;
-  ctx.fillStyle = PALETTE.ink;
-  ctx.lineWidth = 2.4;
-
-  // Minimalist 1-color platform icon
-  if (activePlatform === 'ig') {
-    roundRect(ctx, startX, cy - 13, 26, 26, 7);
-    ctx.stroke();
-    ctx.beginPath(); ctx.arc(startX + 13, cy, 6, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(startX + 20, cy - 7, 1.6, 0, Math.PI * 2); ctx.fill();
-  } else if (activePlatform === 'tiktok') {
-    ctx.beginPath();
-    ctx.moveTo(startX + 15, cy - 11);
-    ctx.lineTo(startX + 15, cy + 5);
-    ctx.arc(startX + 10, cy + 5, 5, 0, Math.PI * 1.5, false);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(startX + 21, cy - 11, 6, Math.PI * 0.5, Math.PI, false);
-    ctx.stroke();
-  } else if (activePlatform === 'yt') {
-    roundRect(ctx, startX, cy - 10, 28, 20, 5);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(startX + 11, cy - 5);
-    ctx.lineTo(startX + 19, cy);
-    ctx.lineTo(startX + 11, cy + 5);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(label, startX + iconSize + gap, cy + 1);
-  ctx.restore();
-}
-
-// Editorial Illustrations
-function drawUrineCupCard(x, y, w, h, p, negative = true) {
-  const e = easeOutCubic(p);
-  ctx.save();
-  ctx.translate(x, y + (1 - e) * 24);
-  ctx.globalAlpha = e;
-  roundRect(ctx, -w/2, -h/2, w, h, 28);
-  ctx.fillStyle = PALETTE.card;
-  ctx.fill();
-  ctx.strokeStyle = PALETTE.cardBorder;
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  // Sample cup vector
-  ctx.fillStyle = PALETTE.tealSoft;
-  roundRect(ctx, -70, -85, 140, 155, 18);
-  ctx.fill();
-  // Liquid
-  ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
-  roundRect(ctx, -60, -10, 120, 72, 12);
-  ctx.fill();
-  // Cap
-  ctx.fillStyle = PALETTE.teal;
-  roundRect(ctx, -78, -105, 156, 26, 10);
-  ctx.fill();
-  // Measurement ticks
-  ctx.strokeStyle = 'rgba(30,41,59,0.25)';
-  ctx.lineWidth = 2.5;
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath();
-    ctx.moveTo(-48, -50 + i * 26);
-    ctx.lineTo(-26, -50 + i * 26);
-    ctx.stroke();
-  }
-  // Status pill
-  if (negative) {
-    roundRect(ctx, -105, 95, 210, 48, 24);
-    ctx.fillStyle = '#DCFCE7';
-    ctx.fill();
-    ctx.fillStyle = '#166534';
-    ctx.font = '700 26px -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('HASIL: NEGATIF', 0, 119);
-  }
-  ctx.restore();
-}
-
-function drawHairStrandCard(x, y, w, h, p) {
-  const e = easeOutCubic(p);
-  ctx.save();
-  ctx.translate(x, y + (1 - e) * 24);
-  ctx.globalAlpha = e;
-  roundRect(ctx, -w/2, -h/2, w, h, 28);
-  ctx.fillStyle = PALETTE.card;
-  ctx.fill();
-  ctx.strokeStyle = PALETTE.cardBorder;
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  // Magnified hair strand layered vector
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 18;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(-260, 20);
-  ctx.bezierCurveTo(-90, -70, 90, 80, 260, -20);
-  ctx.stroke();
-
-  ctx.strokeStyle = '#64748B';
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(-250, 17);
-  ctx.bezierCurveTo(-90, -73, 90, 77, 250, -23);
-  ctx.stroke();
-
-  // Trapped molecules along strand
-  const pts = [[-170, -14], [-60, -20], [50, 24], [155, 16]];
-  pts.forEach(([px, py], idx) => {
-    const mp = clamp((p - 0.2 - idx * 0.1) * 3, 0, 1);
-    ctx.save();
-    ctx.globalAlpha = easeOutCubic(mp);
-    ctx.fillStyle = PALETTE.amber;
-    ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.restore();
-  });
-
-  // Month scale
-  roundRect(ctx, -180, 100, 360, 50, 25);
-  ctx.fillStyle = PALETTE.amberSoft;
-  ctx.fill();
-  ctx.fillStyle = PALETTE.amber;
-  ctx.font = '700 26px -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('JEJAK TERDETEKSI · BERBULAN-BULAN', 0, 125);
-  ctx.restore();
-}
-
-function drawFollicleDiagram(x, y, p) {
-  const e = easeOutCubic(p);
-  ctx.save();
-  ctx.translate(x, y + (1 - e) * 20);
-  ctx.globalAlpha = e;
-  roundRect(ctx, -410, -220, 820, 440, 28);
-  ctx.fillStyle = PALETTE.card;
-  ctx.fill();
-  ctx.strokeStyle = PALETTE.cardBorder;
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  // Skin layer
-  ctx.fillStyle = '#F3E8D7';
-  roundRect(ctx, -370, 20, 740, 160, 18);
-  ctx.fill();
-
-  // Bloodstream capillary
-  ctx.strokeStyle = '#DC2626';
-  ctx.lineWidth = 14;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(-330, 130);
-  ctx.quadraticCurveTo(0, 160, 330, 120);
-  ctx.stroke();
-
-  // Hair follicle bulb & growing shaft
-  ctx.fillStyle = '#334155';
-  ctx.beginPath();
-  ctx.ellipse(0, 92, 34, 44, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillRect(-16, -175, 32, 260);
-
-  // Moving molecules from blood into shaft
-  const mPts = [[-130, 140], [-35, 115], [0, 25], [0, -55], [0, -125]];
-  mPts.forEach(([mx, my], i) => {
-    const mp = clamp((p - 0.15 - i * 0.1) * 2.8, 0, 1);
-    ctx.fillStyle = PALETTE.amber;
-    ctx.globalAlpha = easeOutCubic(mp);
-    ctx.beginPath(); ctx.arc(mx, my, 11, 0, Math.PI * 2); ctx.fill();
-  });
-
-  // Labels
-  ctx.globalAlpha = e;
-  ctx.fillStyle = PALETTE.ink;
-  ctx.font = '700 24px -apple-system, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('Batang Rambut', 48, -110);
-  ctx.fillStyle = PALETTE.muted;
-  ctx.font = '500 22px -apple-system, sans-serif';
-  ctx.fillText('Molekul terkunci saat tumbuh', 48, -76);
-
-  ctx.fillStyle = '#B91C1C';
-  ctx.font = '700 24px -apple-system, sans-serif';
-  ctx.fillText('Aliran Darah → Akar Rambut', -330, 95);
-  ctx.restore();
-}
-
-function drawGrowthRuler(x, y, p) {
-  const e = easeOutCubic(p);
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.globalAlpha = e;
-  roundRect(ctx, -410, -110, 820, 220, 26);
-  ctx.fillStyle = PALETTE.card;
-  ctx.fill();
-  ctx.strokeStyle = PALETTE.cardBorder;
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  const barW = 660 * easeOutQuart(clamp(p * 1.1, 0, 1));
-  ctx.fillStyle = '#334155';
-  roundRect(ctx, -330, -35, barW, 28, 14);
-  ctx.fill();
-
-  // Month ticks
-  ctx.strokeStyle = PALETTE.amber;
-  ctx.fillStyle = PALETTE.muted;
-  ctx.lineWidth = 3;
-  ctx.font = '700 24px -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  for (let m = 0; m <= 3; m++) {
-    const tx = -330 + m * 220;
-    ctx.beginPath(); ctx.moveTo(tx, 10); ctx.lineTo(tx, 34); ctx.stroke();
-    ctx.fillText(`${m} cm (${m} bln)`, tx, 66);
-  }
-  ctx.restore();
-}
-
-/* ============================================================================
-   5. SCENE RENDERER
-   ============================================================================ */
-function renderScene(scene, localT, dur, alpha) {
-  const p = clamp(localT / Math.min(dur, 1.4), 0, 1);
-  ctx.save();
-  ctx.globalAlpha = alpha;
-
-  if (scene.type === 'ComparisonSplit' && scene.mode === 'hook_urine') {
-    drawMaskedHeadline(scene.headline, W/2, 430, 860, 74, 90, p, PALETTE.ink);
-    drawUrineCupCard(W/2, 920, 620, 390, clamp((localT - 0.15) / 0.8, 0, 1), true);
-  }
-  else if (scene.type === 'LayeredVectorScene' && scene.mode === 'hair_months') {
-    drawMaskedHeadline(scene.headline, W/2, 430, 860, 74, 90, p, PALETTE.ink);
-    drawHairStrandCard(W/2, 920, 760, 380, clamp((localT - 0.15) / 0.8, 0, 1));
-  }
-  else if (scene.type === 'KineticTypo') {
-    const accentColor = scene.mode === 'question' ? PALETTE.teal : PALETTE.ink;
-    drawMaskedHeadline(scene.headline, W/2, 740, 880, 84, 106, p, accentColor);
-    // Clean editorial divider line
-    const lw = 240 * easeOutQuart(clamp((localT - 0.2) / 0.7, 0, 1));
-    ctx.fillStyle = scene.accent;
-    roundRect(ctx, W/2 - lw/2, 610, lw, 8, 4);
-    ctx.fill();
-  }
-  else if (scene.type === 'IconFocus') {
-    // Editorial balance/lens motif
-    const e = easeOutCubic(p);
-    ctx.save();
-    ctx.translate(W/2, 650);
-    ctx.globalAlpha = alpha * e;
-    ctx.fillStyle = PALETTE.tealSoft;
-    ctx.beginPath(); ctx.arc(0, 0, 130, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = PALETTE.teal;
-    ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.arc(-14, -14, 52, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(26, 26); ctx.lineTo(66, 66); ctx.stroke();
-    ctx.restore();
-    drawMaskedHeadline(scene.headline, W/2, 900, 860, 74, 92, clamp((localT - 0.12) / 0.9, 0, 1));
-  }
-  else if (scene.type === 'DiagramFlow') {
-    drawMaskedHeadline(scene.headline, W/2, 410, 860, 68, 84, p);
-    const steps = scene.steps || [];
-    steps.forEach((label, idx) => {
-      const sp = easeOutCubic(clamp((localT - 0.2 - idx * 0.25) / 0.65, 0, 1));
-      const cy = 670 + idx * 205;
-      ctx.save();
-      ctx.globalAlpha = alpha * sp;
-      ctx.translate(0, (1 - sp) * 22);
-      roundRect(ctx, 140, cy - 62, 800, 124, 24);
-      ctx.fillStyle = PALETTE.card;
-      ctx.fill();
-      ctx.strokeStyle = idx === steps.length - 1 ? scene.accent : PALETTE.cardBorder;
-      ctx.lineWidth = idx === steps.length - 1 ? 4 : 3;
-      ctx.stroke();
-
-      // Step number circle
-      ctx.fillStyle = scene.accent;
-      ctx.beginPath(); ctx.arc(215, cy, 30, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 28px -apple-system, sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(idx + 1), 215, cy + 1);
-
-      ctx.fillStyle = PALETTE.ink;
-      ctx.font = '700 38px -apple-system, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(label, 275, cy + 2);
-
-      // Connector arrow
-      if (idx < steps.length - 1) {
-        ctx.strokeStyle = PALETTE.muted;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(W/2, cy + 68); ctx.lineTo(W/2, cy + 132);
-        ctx.stroke();
-      }
-      ctx.restore();
-    });
-  }
-  else if (scene.type === 'StatHighlight') {
-    const e = easeOutQuart(p);
-    ctx.save();
-    ctx.globalAlpha = alpha * e;
-    ctx.fillStyle = scene.accent;
-    ctx.font = '900 92px -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(scene.bigStat, W/2, 560 + (1 - e) * 24);
-    ctx.restore();
-    drawMaskedHeadline(scene.headline, W/2, 690, 860, 66, 82, clamp((localT - 0.15) / 0.8, 0, 1));
-    if (scene.mode === 'hair_growth') {
-      drawGrowthRuler(W/2, 1020, clamp((localT - 0.25) / 0.9, 0, 1));
-    } else {
-      // Fast clearance bar
-      const bp = easeOutCubic(clamp((localT - 0.25) / 1.0, 0, 1));
-      roundRect(ctx, 180, 950, 720, 34, 17);
-      ctx.fillStyle = PALETTE.cardBorder;
-      ctx.fill();
-      roundRect(ctx, 180, 950, Math.max(34, 720 * (1 - bp * 0.82)), 34, 17);
-      ctx.fillStyle = PALETTE.teal;
-      ctx.fill();
-      ctx.fillStyle = PALETTE.muted;
-      ctx.font = '600 28px -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Konsentrasi di urin turun cepat', W/2, 1030);
-    }
-  }
-  else if (scene.type === 'LayeredVectorScene' && scene.mode === 'hair_follicle') {
-    drawMaskedHeadline(scene.headline, W/2, 410, 860, 70, 86, p);
-    drawFollicleDiagram(W/2, 910, clamp((localT - 0.15) / 0.9, 0, 1));
-  }
-  else if (scene.type === 'ComparisonSplit') {
-    drawMaskedHeadline(scene.headline, W/2, 420, 860, 70, 86, p);
-    const cards = [
-      { title: scene.leftTitle, desc: scene.leftDesc, color: PALETTE.teal, bg: PALETTE.tealSoft, y: 760 },
-      { title: scene.rightTitle, desc: scene.rightDesc, color: PALETTE.amber, bg: PALETTE.amberSoft, y: 1050 }
-    ];
-    cards.forEach((c, idx) => {
-      const cp = easeOutCubic(clamp((localT - 0.18 - idx * 0.22) / 0.7, 0, 1));
-      ctx.save();
-      ctx.globalAlpha = alpha * cp;
-      ctx.translate(0, (1 - cp) * 24);
-      roundRect(ctx, 120, c.y - 115, 840, 230, 28);
-      ctx.fillStyle = PALETTE.card;
-      ctx.fill();
-      ctx.strokeStyle = c.color;
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      roundRect(ctx, 160, c.y - 78, 280, 52, 26);
-      ctx.fillStyle = c.bg;
-      ctx.fill();
-      ctx.fillStyle = c.color;
-      ctx.font = '800 30px -apple-system, sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(c.title, 300, c.y - 52);
-
-      ctx.fillStyle = PALETTE.ink;
-      ctx.font = '600 36px -apple-system, sans-serif';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      drawWrappedText(ctx, c.desc, 165, c.y + 32, 740, 48, 'left');
-      ctx.restore();
-    });
-  }
-
-  ctx.restore();
-}
-
-function drawSubtitle(text) {
-  if (!showSubtitles || !text) return;
-  ctx.save();
-  ctx.font = '600 34px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-  const maxW = 860;
-  const words = text.split(' ');
-  const lines = [];
-  let cur = '';
-  for (const w of words) {
-    const t = cur ? cur + ' ' + w : w;
-    if (ctx.measureText(t).width > maxW && cur) {
-      lines.push(cur);
-      cur = w;
-    } else cur = t;
-  }
-  if (cur) lines.push(cur);
-  // Keep compact 2-3 lines max
-  const showLines = lines.slice(0, 3);
-  const lineH = 46;
-  const padX = 32, padY = 20;
-  let boxW = 0;
-  showLines.forEach(l => boxW = Math.max(boxW, ctx.measureText(l).width));
-  boxW += padX * 2;
-  const boxH = showLines.length * lineH + padY * 2 - 8;
-  const bx = (W - boxW) / 2;
-  const by = H * 0.77 - boxH / 2;
-
-  roundRect(ctx, bx, by, boxW, boxH, 20);
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-  ctx.fill();
-
-  ctx.fillStyle = '#F8FAFC';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  showLines.forEach((l, i) => ctx.fillText(l, W / 2, by + padY + i * lineH));
-  ctx.restore();
-}
-
-function drawSafeZoneOverlay() {
-  if (!showSafeZone || isRecording) return;
-  ctx.save();
-  ctx.strokeStyle = 'rgba(239, 68, 68, 0.7)';
-  ctx.lineWidth = 3;
-  ctx.setLineDash([14, 10]);
-  ctx.strokeRect(80, 220, W - 240, H - 640);
-  ctx.fillStyle = 'rgba(239, 68, 68, 0.8)';
-  ctx.font = '700 24px -apple-system, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('SAFE ZONE (TikTok / Reels / Shorts)', 96, 256);
-  ctx.restore();
-}
-
-function getSceneIndexAt(t) {
+/* ==========================================================================
+   PART 4: TIMELINE HELPERS & AUTO-STRETCH GUARD
+   ========================================================================== */
+function getSceneIndex(t) {
   for (let i = 0; i < TIMELINE.length; i++) {
     if (t >= TIMELINE[i].start && t < TIMELINE[i].end) return i;
   }
   return TIMELINE.length - 1;
 }
 
-function renderFrame() {
-  if (isPlaying && AC) {
-    currentTime = clamp(playbackOffset + (AC.currentTime - startContextTime), 0, totalDuration);
-    updateBgmDucking();
+function autoStretchTimeline(newDuration) {
+  if (!newDuration || newDuration <= 0.5) return;
+  const oldTotal = TIMELINE[TIMELINE.length - 1].end;
+  if (!oldTotal || oldTotal <= 0) return;
+  const ratio = newDuration / oldTotal;
+  for (let i = 0; i < TIMELINE.length; i++) {
+    TIMELINE[i].start = Number((TIMELINE[i].start * ratio).toFixed(3));
+    TIMELINE[i].end = Number((TIMELINE[i].end * ratio).toFixed(3));
+  }
+  // Ensure contiguous with zero gaps and exact ending
+  TIMELINE[0].start = 0;
+  for (let i = 1; i < TIMELINE.length; i++) {
+    TIMELINE[i].start = TIMELINE[i - 1].end;
+  }
+  TIMELINE[TIMELINE.length - 1].end = Number(newDuration.toFixed(3));
+  state.duration = newDuration;
+  renderQuickSyncPanel();
+}
+
+function getAccentColors(key) {
+  if (key === 'coral') return { main: PALETTE.coral, soft: PALETTE.coralSoft };
+  if (key === 'indigo') return { main: PALETTE.indigo, soft: PALETTE.indigoSoft };
+  return { main: PALETTE.teal, soft: PALETTE.tealSoft };
+}
+
+/* ==========================================================================
+   PART 5: DRAWING PRIMITIVES & LAYERED VECTOR EDITORIAL ILLUSTRATIONS
+   ========================================================================== */
+function roundRectPath(c, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + rad, y);
+  c.arcTo(x + w, y, x + w, y + h, rad);
+  c.arcTo(x + w, y + h, x, y + h, rad);
+  c.arcTo(x, y + h, x, y, rad);
+  c.arcTo(x, y, x + w, y, rad);
+  c.closePath();
+}
+
+function drawCard(x, y, w, h, r = 28, fill = PALETTE.card, stroke = PALETTE.border) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(23, 33, 46, 0.06)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 5;
+  roundRectPath(ctx, x, y, w, h, r);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.restore();
+
+  if (stroke) {
+    roundRectPath(ctx, x, y, w, h, r);
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}
+
+function drawMaskedText(text, x, y, prog, font, color, align = 'center') {
+  const p = easeOutQuart(prog);
+  if (p <= 0.001) return;
+  ctx.save();
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  const metrics = ctx.measureText(text);
+  const h = (metrics.actualBoundingBoxAscent || 44) + (metrics.actualBoundingBoxDescent || 16) + 20;
+  ctx.beginPath();
+  ctx.rect(0, y - h / 2, W, h);
+  ctx.clip();
+  ctx.globalAlpha = clamp(p * 1.25);
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y + (1 - p) * 34);
+  ctx.restore();
+}
+
+function wrapLines(text, maxWidth, font) {
+  ctx.save();
+  ctx.font = font;
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  ctx.restore();
+  return lines;
+}
+
+// Editorial Specimen Bottle (Urine Sample) — Layered Vector
+function drawUrineCup(cx, cy, scale = 1, liquidLevel = 0.56, status = 'neg', prog = 1) {
+  const p = easeOutCubic(prog);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // Back glass body
+  roundRectPath(ctx, -84, -95, 168, 210, 22);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = '#C9D2DC';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Clipped liquid inside
+  ctx.save();
+  roundRectPath(ctx, -78, -88, 156, 196, 18);
+  ctx.clip();
+  const liqH = 196 * liquidLevel * p;
+  ctx.fillStyle = '#EBD38B';
+  ctx.fillRect(-80, 108 - liqH, 160, liqH);
+  // Meniscus highlight
+  ctx.fillStyle = '#F5E4AF';
+  ctx.beginPath();
+  ctx.ellipse(0, 108 - liqH, 78, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Graduated measurement ticks
+  ctx.strokeStyle = 'rgba(23, 33, 46, 0.25)';
+  ctx.lineWidth = 2.5;
+  for (let i = 0; i < 5; i++) {
+    const ty = -40 + i * 32;
+    ctx.beginPath();
+    ctx.moveTo(42, ty);
+    ctx.lineTo(i % 2 === 0 ? 68 : 58, ty);
+    ctx.stroke();
   }
 
-  // 1. Background from Offscreen Cache
+  // Sterile screw cap
+  roundRectPath(ctx, -96, -134, 192, 44, 10);
+  ctx.fillStyle = PALETTE.teal;
+  ctx.fill();
+  ctx.strokeStyle = '#1B5A58';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  // Cap ridges
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  ctx.lineWidth = 3;
+  for (let rx = -76; rx <= 76; rx += 19) {
+    ctx.beginPath();
+    ctx.moveTo(rx, -126);
+    ctx.lineTo(rx, -98);
+    ctx.stroke();
+  }
+
+  // Front paper label
+  roundRectPath(ctx, -64, -22, 128, 72, 10);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = '#DCE3EA';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Label content
+  ctx.fillStyle = PALETTE.inkMuted;
+  ctx.font = '700 15px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SAMPLE: URN', 0, -2);
+
+  if (status === 'neg') {
+    roundRectPath(ctx, -48, 12, 96, 28, 14);
+    ctx.fillStyle = PALETTE.tealSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 16px "Inter", sans-serif';
+    ctx.fillText('NEGATIF −', 0, 26);
+  } else if (status === 'short') {
+    roundRectPath(ctx, -50, 12, 100, 28, 14);
+    ctx.fillStyle = PALETTE.tealSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 15px "Inter", sans-serif';
+    ctx.fillText('1–4 HARI', 0, 26);
+  }
+
+  // Specular glass highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  roundRectPath(ctx, -66, -78, 14, 165, 7);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+// Editorial Molecule Cluster (Hexagonal Benzene/Alkaloid style)
+function drawMolecule(cx, cy, r = 18, color = PALETTE.coral, alpha = 1) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (Math.PI / 3) * i - Math.PI / 6;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.fillStyle = color;
+  for (let i = 0; i < 6; i += 2) {
+    const a = (Math.PI / 3) * i - Math.PI / 6;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * r, Math.sin(a) * r, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+// Editorial Hair Strand + Magnifier (Scene 2)
+function drawHairMagnifier(cx, cy, elapsed) {
+  const p1 = easeOutCubic(segProg(elapsed, 0.08, 0.7));
+  const p2 = easeOutCubic(segProg(elapsed, 0.45, 0.7));
+  const drift = Math.sin(elapsed * 1.4) * 6;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Flowing hair strand across card
+  ctx.save();
+  ctx.strokeStyle = '#2A2523';
+  ctx.lineWidth = 9;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-360, 85);
+  ctx.bezierCurveTo(-160, 95, -80, -35, 0, -15);
+  ctx.bezierCurveTo(100, 10, 210, -85, 360, -65);
+  ctx.stroke();
+
+  // Fine sheen line along hair
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(-350, 82);
+  ctx.bezierCurveTo(-160, 92, -80, -38, 0, -18);
+  ctx.bezierCurveTo(100, 7, 210, -88, 350, -68);
+  ctx.stroke();
+  ctx.restore();
+
+  // Magnifier lens centered on hair
+  const lx = drift;
+  const ly = -12;
+  const R = 148 * p1;
+
+  if (R > 4) {
+    // Handle
+    ctx.save();
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 22;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(lx + R * 0.72, ly + R * 0.72);
+    ctx.lineTo(lx + R * 0.72 + 86, ly + R * 0.72 + 86);
+    ctx.stroke();
+    ctx.strokeStyle = '#3C4A5E';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(lx + R * 0.72 + 16, ly + R * 0.72 + 16);
+    ctx.lineTo(lx + R * 0.72 + 76, ly + R * 0.72 + 76);
+    ctx.stroke();
+    ctx.restore();
+
+    // Lens interior
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(lx, ly, R, 0, Math.PI * 2);
+    ctx.fillStyle = '#FDFBF7';
+    ctx.fill();
+    ctx.clip();
+
+    // Zoomed hair cortex inside lens
+    ctx.fillStyle = '#3A312D';
+    ctx.save();
+    ctx.translate(lx, ly);
+    ctx.rotate(-0.14);
+    ctx.fillRect(-190, -44, 380, 88);
+    // Cuticle scales (subtle diagonal bands)
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 3;
+    for (let sx = -160; sx <= 160; sx += 28) {
+      ctx.beginPath();
+      ctx.moveTo(sx, -44);
+      ctx.lineTo(sx + 16, 44);
+      ctx.stroke();
+    }
+    // Trapped substance molecules glowing gently inside cortex
+    const pts = [[-85, -8], [-32, 12], [22, -14], [76, 8], [116, -6]];
+    pts.forEach(([px, py], idx) => {
+      const mp = easeOutCubic(segProg(elapsed, 0.55 + idx * 0.14, 0.45));
+      if (mp > 0.01) {
+        ctx.fillStyle = 'rgba(198, 86, 59, 0.28)';
+        ctx.beginPath();
+        ctx.arc(px, py, 20 * mp, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = PALETTE.coral;
+        ctx.beginPath();
+        ctx.arc(px, py, 8 * mp, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    ctx.restore();
+    ctx.restore();
+
+    // Lens rim
+    ctx.beginPath();
+    ctx.arc(lx, ly, R, 0, Math.PI * 2);
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 10;
+    ctx.stroke();
+
+    // Subtle rim inner ring
+    ctx.beginPath();
+    ctx.arc(lx, ly, R - 10, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(198, 86, 59, 0.35)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+
+  // Bottom timeline strip ("1 BLN → 3 BLN → 6 BLN")
+  if (p2 > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = p2;
+    const yLine = 205;
+    ctx.strokeStyle = PALETTE.border;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-300, yLine);
+    ctx.lineTo(300, yLine);
+    ctx.stroke();
+
+    ctx.strokeStyle = PALETTE.coral;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-300, yLine);
+    ctx.lineTo(lerp(-300, 300, p2), yLine);
+    ctx.stroke();
+
+    const labels = ['BULAN 1', 'BULAN 2', 'BULAN 3+'];
+    [-260, 0, 260].forEach((tx, idx) => {
+      ctx.fillStyle = PALETTE.coral;
+      ctx.beginPath();
+      ctx.arc(tx, yLine, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = PALETTE.inkSoft;
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(labels[idx], tx, yLine + 36);
+    });
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+// Editorial Kidney Anatomy Diagram (Scene 5)
+function drawKidneyProcess(cx, cy, elapsed) {
+  const p = easeOutCubic(segProg(elapsed, 0.08, 0.65));
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = p;
+
+  // Incoming blood vessel (top-left)
+  ctx.strokeStyle = '#B84A4A';
+  ctx.lineWidth = 16;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-260, -140);
+  ctx.quadraticCurveTo(-130, -140, -78, -50);
+  ctx.stroke();
+
+  // Editorial Kidney Bean Silhouette (layered)
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(-45, -140);
+  ctx.bezierCurveTo(95, -195, 195, -95, 185, 15);
+  ctx.bezierCurveTo(175, 130, 80, 195, -45, 140);
+  ctx.bezierCurveTo(-105, 112, -108, 52, -72, 18);
+  ctx.bezierCurveTo(-50, -2, -50, -30, -72, -52);
+  ctx.bezierCurveTo(-108, -86, -102, -118, -45, -140);
+  ctx.closePath();
+  ctx.fillStyle = '#E8D5CF';
+  ctx.fill();
+  ctx.strokeStyle = '#9D5345';
+  ctx.lineWidth = 6;
+  ctx.stroke();
+
+  // Inner renal medulla layers
+  ctx.fillStyle = '#D5A79B';
+  for (let a = -1.0; a <= 1.05; a += 0.5) {
+    ctx.save();
+    ctx.translate(45, 0);
+    ctx.rotate(a);
+    ctx.beginPath();
+    ctx.moveTo(22, 0);
+    ctx.lineTo(86, -24);
+    ctx.arc(86, 0, 24, -Math.PI / 2, Math.PI / 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Renal pelvis funnel -> ureter
+  ctx.fillStyle = '#F2E5C6';
+  ctx.strokeStyle = PALETTE.teal;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(-60, -18);
+  ctx.quadraticCurveTo(15, -28, 35, 0);
+  ctx.quadraticCurveTo(15, 28, -60, 18);
+  ctx.quadraticCurveTo(-110, 48, -115, 175);
+  ctx.lineTo(-142, 175);
+  ctx.quadraticCurveTo(-138, 36, -60, -18);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Animated molecules breaking down & exiting via ureter
+  for (let i = 0; i < 4; i++) {
+    const cycle = ((elapsed * 0.42 + i * 0.25) % 1);
+    let mx, my, mr, col;
+    if (cycle < 0.35) {
+      const k = cycle / 0.35;
+      mx = lerp(-240, -70, k);
+      my = lerp(-140, -52, k);
+      mr = 11;
+      col = PALETTE.coral;
+    } else if (cycle < 0.65) {
+      const k = (cycle - 0.35) / 0.3;
+      mx = lerp(-70, -10, k);
+      my = lerp(-52, 0, k);
+      mr = lerp(11, 7, k);
+      col = '#9A6D4A';
+    } else {
+      const k = (cycle - 0.65) / 0.35;
+      mx = lerp(-55, -128, k);
+      my = lerp(12, 235, k);
+      mr = 6.5;
+      col = PALETTE.teal;
+    }
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(mx, my, mr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Output indicator chip at bottom
+  roundRectPath(ctx, -238, 222, 220, 56, 28);
+  ctx.fillStyle = PALETTE.tealSoft;
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.teal;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.teal;
+  ctx.font = '800 22px "Inter", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('KELUAR VIA URIN', -128, 250);
+
+  // Input chip top-left
+  roundRectPath(ctx, -355, -198, 195, 48, 24);
+  ctx.fillStyle = PALETTE.coralSoft;
+  ctx.fill();
+  ctx.fillStyle = PALETTE.coral;
+  ctx.font = '800 20px "Inter", sans-serif';
+  ctx.fillText('ZAT MASUK', -258, -174);
+
+  ctx.restore();
+}
+
+// Editorial Hair Follicle Cross-Section (Scene 7)
+function drawHairFollicle(cx, cy, elapsed) {
+  const p = easeOutCubic(segProg(elapsed, 0.08, 0.7));
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = p;
+
+  // Skin epidermis layer (soft editorial beige)
+  roundRectPath(ctx, -370, -30, 740, 290, 28);
+  ctx.fillStyle = '#F2E7D9';
+  ctx.fill();
+  ctx.strokeStyle = '#DFCBB5';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Top epidermis strip
+  roundRectPath(ctx, -370, -30, 740, 48, 16);
+  ctx.fillStyle = '#E6D4BF';
+  ctx.fill();
+
+  // Follicle pocket cutout
+  ctx.beginPath();
+  ctx.moveTo(-48, -32);
+  ctx.lineTo(-48, 142);
+  ctx.arc(0, 142, 48, Math.PI, 0, true);
+  ctx.lineTo(48, -32);
+  ctx.closePath();
+  ctx.fillStyle = '#FAF6EF';
+  ctx.fill();
+  ctx.strokeStyle = '#CFAF92';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Blood capillary vessel wrapping base of hair root
+  ctx.strokeStyle = '#C44536';
+  ctx.lineWidth = 14;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-340, 192);
+  ctx.bezierCurveTo(-170, 192, -95, 180, 0, 178);
+  ctx.bezierCurveTo(95, 180, 170, 192, 340, 192);
+  ctx.stroke();
+
+  // Capillary label
+  ctx.fillStyle = '#9E3225';
+  ctx.font = '700 21px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('ALIRAN DARAH', -340, 232);
+
+  // Hair shaft growing upward from bulb
+  const growthOffset = Math.min(elapsed * 16, 55);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(-120, -290, 240, 470);
+  ctx.clip();
+
+  // Bulb + shaft
+  ctx.fillStyle = '#2B2421';
+  ctx.beginPath();
+  ctx.moveTo(-26, -270);
+  ctx.lineTo(-26, 118);
+  ctx.bezierCurveTo(-40, 134, -36, 168, 0, 170);
+  ctx.bezierCurveTo(36, 168, 40, 134, 26, 118);
+  ctx.lineTo(26, -270);
+  ctx.closePath();
+  ctx.fill();
+
+  // Subtle vertical fiber lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-9, -260); ctx.lineTo(-9, 130);
+  ctx.moveTo(9, -260); ctx.lineTo(9, 130);
+  ctx.stroke();
+
+  // Molecules entering from blood -> locking inside rising shaft
+  const lockedYs = [132, 68, 4, -62, -128, -194];
+  lockedYs.forEach((baseY, idx) => {
+    const yy = baseY - growthOffset;
+    const appear = clamp((elapsed - 0.5 - idx * 0.25) / 0.5);
+    if (appear > 0.01 && yy > -255) {
+      const lx = (idx % 2 === 0 ? -9 : 9);
+      ctx.fillStyle = 'rgba(198, 86, 59, 0.35)';
+      ctx.beginPath();
+      ctx.arc(lx, yy, 13 * appear, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#F28063';
+      ctx.beginPath();
+      ctx.arc(lx, yy, 6 * appear, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  ctx.restore();
+
+  // Moving molecules along blood stream into bulb
+  for (let i = 0; i < 3; i++) {
+    const k = (elapsed * 0.35 + i * 0.33) % 1;
+    const bx = lerp(-320, 0, k);
+    const by = lerp(192, 176, k);
+    ctx.fillStyle = '#FFD7C9';
+    ctx.beginPath();
+    ctx.arc(bx, by, 6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Clean editorial callout pointer to locked shaft
+  const cp = easeOutCubic(segProg(elapsed, 1.4, 0.6));
+  if (cp > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = cp;
+    ctx.strokeStyle = PALETTE.coral;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(36, -120);
+    ctx.lineTo(120, -155);
+    ctx.lineTo(148, -155);
+    ctx.stroke();
+
+    roundRectPath(ctx, 148, -196, 224, 82, 16);
+    ctx.fillStyle = PALETTE.card;
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.coral;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '800 22px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('TERKUNCI', 260, -166);
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '600 18px "Inter", sans-serif';
+    ctx.fillText('di batang rambut', 260, -138);
+    ctx.restore();
+  }
+
+  // Upward growth arrow on left
+  ctx.strokeStyle = PALETTE.inkMuted;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-110, -70);
+  ctx.lineTo(-110, -210);
+  ctx.moveTo(-124, -192);
+  ctx.lineTo(-110, -210);
+  ctx.lineTo(-96, -192);
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.inkSoft;
+  ctx.font = '700 20px "JetBrains Mono", monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('TUMBUH', -132, -135);
+
+  ctx.restore();
+}
+
+/* ==========================================================================
+   PART 6: SCENE RENDERERS (14 BESPOKE EDITORIAL SCENES)
+   ========================================================================== */
+function drawSceneHeader(scene, elapsed) {
+  const { main } = getAccentColors(scene.accent);
+  // Kinetic headline in upper-middle focal area (no top category pill!)
+  const lines = wrapLines(scene.keyword, 920, '800 62px "Plus Jakarta Sans", sans-serif');
+  const baseY = 308;
+  lines.forEach((ln, idx) => {
+    drawMaskedText(
+      ln,
+      W / 2,
+      baseY + idx * 74,
+      segProg(elapsed, idx * 0.12, 0.55),
+      '800 62px "Plus Jakarta Sans", sans-serif',
+      PALETTE.ink,
+      'center'
+    );
+  });
+
+  // Subtle accent divider bar
+  const barP = easeOutCubic(segProg(elapsed, 0.2, 0.5));
+  const barY = baseY + lines.length * 74 - 16;
+  ctx.fillStyle = main;
+  roundRectPath(ctx, W / 2 - 44 * barP, barY, 88 * barP, 6, 3);
+  ctx.fill();
+
+  // Sub-keyword caption
+  drawMaskedText(
+    scene.subKeyword,
+    W / 2,
+    barY + 46,
+    segProg(elapsed, 0.25, 0.55),
+    '600 30px "Inter", sans-serif',
+    PALETTE.inkSoft,
+    'center'
+  );
+}
+
+function renderSceneVisual(scene, elapsed, dur) {
+  const id = scene.id;
+
+  // SCENE 1: Berhenti seminggu lalu, tes urin bisa negatif
+  if (id === 's1_urin_negatif') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 740, 36);
+
+    // Calendar 7-days card on left
+    const pCal = easeOutCubic(segProg(elapsed, 0.15, 0.6));
+    ctx.save();
+    ctx.globalAlpha = pCal;
+    ctx.translate(310, 860 + (1 - pCal) * 28);
+    roundRectPath(ctx, -150, -145, 300, 290, 24);
+    ctx.fillStyle = PALETTE.cardSoft;
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.border;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Calendar top bar
+    roundRectPath(ctx, -150, -145, 300, 66, 24);
+    ctx.fillStyle = PALETTE.ink;
+    ctx.fill();
+    ctx.fillRect(-150, -105, 300, 26);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 22px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('7 HARI LALU', 0, -110);
+
+    // Big 7
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 108px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('7', 0, 12);
+
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '600 24px "Inter", sans-serif';
+    ctx.fillText('Berhenti pakai', 0, 96);
+    ctx.restore();
+
+    // Connecting arrow
+    const pArr = easeOutCubic(segProg(elapsed, 0.55, 0.45));
+    ctx.save();
+    ctx.globalAlpha = pArr;
+    ctx.strokeStyle = PALETTE.teal;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(492, 860);
+    ctx.lineTo(lerp(492, 588, pArr), 860);
+    ctx.stroke();
+    if (pArr > 0.7) {
+      ctx.beginPath();
+      ctx.moveTo(572, 845); ctx.lineTo(590, 860); ctx.lineTo(572, 875);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Urine sample bottle on right
+    const pCup = easeOutCubic(segProg(elapsed, 0.45, 0.65));
+    ctx.save();
+    ctx.globalAlpha = pCup;
+    drawUrineCup(756, 865 + (1 - pCup) * 24, 1.18, 0.55, 'neg', segProg(elapsed, 0.55, 0.8));
+    ctx.restore();
+
+    // Status pill inside card bottom
+    const pPill = easeOutCubic(segProg(elapsed, 1.0, 0.55));
+    if (pPill > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = pPill;
+      roundRectPath(ctx, 210, 1140, 660, 82, 41);
+      ctx.fillStyle = PALETTE.tealSoft;
+      ctx.fill();
+      ctx.fillStyle = PALETTE.teal;
+      ctx.font = '800 30px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('HASIL TES URIN: SUDAH NEGATIF', W / 2, 1181);
+      ctx.restore();
+    }
+  }
+
+  // SCENE 2: Sehelai rambut masih terdeteksi berbulan-bulan
+  else if (id === 's2_rambut_positif') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 740, 36);
+    drawHairMagnifier(W / 2, 870, elapsed);
+
+    const pPill = easeOutCubic(segProg(elapsed, 0.9, 0.5));
+    if (pPill > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = pPill;
+      roundRectPath(ctx, 200, 1152, 680, 78, 39);
+      ctx.fillStyle = PALETTE.coralSoft;
+      ctx.fill();
+      ctx.fillStyle = PALETTE.coral;
+      ctx.font = '800 28px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('JEJAK MASIH TERDETEKSI BERBULAN-BULAN', W / 2, 1191);
+      ctx.restore();
+    }
+  }
+
+  // SCENE 3: Dua sampel dari orang yang sama — beda banget
+  else if (id === 's3_dua_sampel') {
+    drawSceneHeader(scene, elapsed);
+
+    // Top editorial minimalist silhouette card ("1 ORANG YANG SAMA")
+    const pTop = easeOutCubic(segProg(elapsed, 0.08, 0.5));
+    ctx.save();
+    ctx.globalAlpha = pTop;
+    drawCard(W / 2 - 190, 520, 380, 160, 28);
+    // Minimalist bust icon
+    ctx.fillStyle = PALETTE.indigoSoft;
+    ctx.beginPath();
+    ctx.arc(W / 2 - 105, 600, 44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = PALETTE.indigo;
+    ctx.beginPath();
+    ctx.arc(W / 2 - 105, 588, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(W / 2 - 105, 634, 28, Math.PI, 0);
+    ctx.fill();
+
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 27px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('1 SUBJEK', W / 2 - 42, 584);
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '600 21px "Inter", sans-serif';
+    ctx.fillText('Waktu tes sama', W / 2 - 42, 618);
+    ctx.restore();
+
+    // Branch lines
+    const pBranch = easeOutCubic(segProg(elapsed, 0.35, 0.45));
+    ctx.save();
+    ctx.strokeStyle = PALETTE.border;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 680);
+    ctx.lineTo(W / 2, lerp(680, 745, pBranch));
+    ctx.moveTo(lerp(W / 2, 315, pBranch), 745);
+    ctx.lineTo(lerp(W / 2, 765, pBranch), 745);
+    ctx.moveTo(315, 745);
+    ctx.lineTo(315, lerp(745, 795, pBranch));
+    ctx.moveTo(765, 745);
+    ctx.lineTo(765, lerp(745, 795, pBranch));
+    ctx.stroke();
+    ctx.restore();
+
+    // Left Card: Urin (-)
+    const pL = easeOutCubic(segProg(elapsed, 0.5, 0.55));
+    ctx.save();
+    ctx.globalAlpha = pL;
+    ctx.translate(0, (1 - pL) * 26);
+    drawCard(96, 795, 424, 465, 32);
+    drawUrineCup(308, 965, 0.85, 0.52, 'neg', 1);
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SAMPEL URIN', 308, 1142);
+    roundRectPath(ctx, 188, 1176, 240, 52, 26);
+    ctx.fillStyle = PALETTE.tealSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 25px "Inter", sans-serif';
+    ctx.fillText('NEGATIF (−)', 308, 1203);
+    ctx.restore();
+
+    // Right Card: Rambut (+)
+    const pR = easeOutCubic(segProg(elapsed, 0.68, 0.55));
+    ctx.save();
+    ctx.globalAlpha = pR;
+    ctx.translate(0, (1 - pR) * 26);
+    drawCard(560, 795, 424, 465, 32);
+    // Stylized hair loop graphic
+    ctx.strokeStyle = '#2B2421';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(645, 1020);
+    ctx.bezierCurveTo(705, 860, 820, 875, 898, 995);
+    ctx.stroke();
+    drawMolecule(742, 922, 16, PALETTE.coral, 0.95);
+    drawMolecule(808, 916, 14, PALETTE.coral, 0.95);
+    drawMolecule(854, 956, 13, PALETTE.coral, 0.95);
+
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SAMPEL RAMBUT', 772, 1142);
+    roundRectPath(ctx, 652, 1176, 240, 52, 26);
+    ctx.fillStyle = PALETTE.coralSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '800 25px "Inter", sans-serif';
+    ctx.fillText('POSITIF (+)', 772, 1203);
+    ctx.restore();
+
+    // Center "?" badge
+    const pQ = easeOutCubic(segProg(elapsed, 1.0, 0.45));
+    if (pQ > 0.01) {
+      ctx.save();
+      ctx.translate(W / 2, 1025);
+      ctx.scale(pQ, pQ);
+      ctx.fillStyle = PALETTE.indigo;
+      ctx.beginPath();
+      ctx.arc(0, 0, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 48px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('?', 0, 2);
+      ctx.restore();
+    }
+  }
+
+  // SCENE 4: Toksikologi forensik — cara tubuh memproses zat asing
+  else if (id === 's4_toksikologi') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 720, 36);
+
+    const p = easeOutCubic(segProg(elapsed, 0.12, 0.65));
+    ctx.save();
+    ctx.globalAlpha = p;
+
+    // Abstract layered human metabolism diagram (editorial geometric)
+    const cx = W / 2;
+    const cy = 890;
+
+    // Concentric orbital processing rings
+    [235, 175, 115].forEach((r, idx) => {
+      ctx.strokeStyle = idx === 1 ? 'rgba(53, 80, 134, 0.25)' : 'rgba(23, 33, 46, 0.08)';
+      ctx.lineWidth = idx === 1 ? 3 : 2;
+      ctx.setLineDash(idx === 0 ? [10, 10] : []);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // Core metabolism emblem
+    ctx.fillStyle = PALETTE.indigoSoft;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 92, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.indigo;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Rotating subtle molecular nodes
+    const rot = elapsed * 0.45;
+    for (let i = 0; i < 3; i++) {
+      const a = rot + (i * Math.PI * 2) / 3;
+      drawMolecule(cx + Math.cos(a) * 175, cy + Math.sin(a) * 175, 22, i === 0 ? PALETTE.coral : (i === 1 ? PALETTE.teal : PALETTE.indigo), 0.95);
+    }
+
+    // Center text inside core
+    ctx.fillStyle = PALETTE.indigo;
+    ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('METABOLISME', cx, cy - 12);
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '600 22px "Inter", sans-serif';
+    ctx.fillText('TUBUH', cx, cy + 20);
+
+    // 3 clean stage labels around bottom of card
+    const steps = ['1. MASUK', '2. DIPROSES', '3. TERSISA / DIBUANG'];
+    steps.forEach((st, i) => {
+      const sp = easeOutCubic(segProg(elapsed, 0.55 + i * 0.28, 0.45));
+      ctx.save();
+      ctx.globalAlpha = sp;
+      const sx = 248 + i * 292;
+      roundRectPath(ctx, sx - 128, 1152, 256, 62, 31);
+      ctx.fillStyle = i === 2 ? PALETTE.indigoSoft : PALETTE.cardSoft;
+      ctx.fill();
+      ctx.strokeStyle = i === 2 ? PALETTE.indigo : PALETTE.border;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = i === 2 ? PALETTE.indigo : PALETTE.ink;
+      ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(st, sx, 1183);
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
+  // SCENE 5: Ginjal memecah & membuang sisa zat lewat urin
+  else if (id === 's5_ginjal_kerja') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 740, 36);
+    drawKidneyProcess(W / 2 + 20, 895, elapsed);
+  }
+
+  // SCENE 6: Pembuangan cepat — hitungan hari lalu menghilang (Decay Curve)
+  else if (id === 's6_urin_cepat') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 740, 36);
+
+    // Editorial Concentration Decay Chart
+    const x0 = 185, y0 = 1090, chartW = 700, chartH = 420;
+    const pCurve = easeOutCubic(segProg(elapsed, 0.25, 1.35));
+
+    // Grid lines
+    ctx.strokeStyle = '#ECE6DA';
+    ctx.lineWidth = 2;
+    for (let i = 0; i <= 4; i++) {
+      const gy = y0 - (chartH * i) / 4;
+      ctx.beginPath();
+      ctx.moveTo(x0, gy);
+      ctx.lineTo(x0 + chartW, gy);
+      ctx.stroke();
+    }
+
+    // Axes
+    ctx.strokeStyle = PALETTE.inkSoft;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0 - chartH - 18);
+    ctx.lineTo(x0, y0);
+    ctx.lineTo(x0 + chartW + 15, y0);
+    ctx.stroke();
+
+    // Axis Labels
+    ctx.fillStyle = PALETTE.inkMuted;
+    ctx.font = '700 20px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('KADAR ZAT DI URIN', x0 + 16, y0 - chartH - 2);
+
+    const days = ['HARI 0', 'HARI 1', 'HARI 3', 'HARI 5', 'HARI 7'];
+    days.forEach((d, idx) => {
+      const dx = x0 + (chartW * idx) / 4;
+      ctx.fillStyle = idx === 4 ? PALETTE.teal : PALETTE.inkSoft;
+      ctx.font = idx === 4 ? '800 21px "JetBrains Mono", monospace' : '600 20px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(d, dx, y0 + 38);
+    });
+
+    // Clipped exponential decay curve
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, y0 - chartH - 30, chartW * pCurve, chartH + 40);
+    ctx.clip();
+
+    // Soft area fill
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    for (let i = 0; i <= 100; i++) {
+      const t = i / 100;
+      const px = x0 + t * chartW;
+      const val = Math.exp(-4.6 * t);
+      const py = y0 - val * (chartH - 30);
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(x0 + chartW, y0);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(37, 117, 114, 0.16)';
+    ctx.fill();
+
+    // Crisp stroke
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const t = i / 100;
+      const px = x0 + t * chartW;
+      const val = Math.exp(-4.6 * t);
+      const py = y0 - val * (chartH - 30);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = PALETTE.teal;
+    ctx.lineWidth = 7;
+    ctx.stroke();
+    ctx.restore();
+
+    // Detection threshold dashed line
+    ctx.save();
+    ctx.strokeStyle = PALETTE.coral;
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(x0, y0 - 76);
+    ctx.lineTo(x0 + chartW, y0 - 76);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('BATAS DETEKSI LAB', x0 + chartW - 8, y0 - 90);
+    ctx.restore();
+
+    // End annotation "MENGHILANG"
+    const pEnd = easeOutCubic(segProg(elapsed, 1.5, 0.55));
+    if (pEnd > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = pEnd;
+      roundRectPath(ctx, 560, 1164, 340, 68, 34);
+      ctx.fillStyle = PALETTE.tealSoft;
+      ctx.fill();
+      ctx.fillStyle = PALETTE.teal;
+      ctx.font = '800 26px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('BERTAHAN SEBENTAR', 730, 1198);
+      ctx.restore();
+    }
+  }
+
+  // SCENE 7: Beda sama rambut — darah -> akar -> terkunci di batang rambut
+  else if (id === 's7_akar_rambut') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 740, 36);
+    drawHairFollicle(W / 2, 920, elapsed);
+  }
+
+  // SCENE 8: Rata-rata tumbuh 1 cm per bulan (StatHighlight + Lab Ruler)
+  else if (id === 's8_tumbuh_1cm') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 720, 36);
+
+    // Big editorial typography "1 cm"
+    const pNum = easeOutQuart(segProg(elapsed, 0.1, 0.65));
+    ctx.save();
+    ctx.globalAlpha = pNum;
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '800 185px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('1 cm', W / 2, 748 + (1 - pNum) * 32);
+
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '700 38px "Inter", sans-serif';
+    ctx.fillText('PER BULAN', W / 2, 875);
+    ctx.restore();
+
+    // Precision Lab Ruler + growing hair strand
+    const pGrow = easeInOutCubic(segProg(elapsed, 0.35, 1.5));
+    const rx = 200, ry = 1015, rw = 680;
+
+    // Ruler body
+    roundRectPath(ctx, rx, ry, rw, 94, 14);
+    ctx.fillStyle = PALETTE.cardSoft;
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.border;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Millimeter ticks (0 to 10mm = 1cm)
+    for (let i = 0; i <= 20; i++) {
+      const tx = rx + 40 + (i * (rw - 80)) / 20;
+      const major = i % 10 === 0;
+      const mid = i % 5 === 0 && !major;
+      const hTick = major ? 42 : (mid ? 30 : 18);
+      ctx.strokeStyle = major ? PALETTE.ink : PALETTE.inkMuted;
+      ctx.lineWidth = major ? 3.5 : 2;
+      ctx.beginPath();
+      ctx.moveTo(tx, ry);
+      ctx.lineTo(tx, ry + hTick);
+      ctx.stroke();
+      if (major) {
+        ctx.fillStyle = PALETTE.ink;
+        ctx.font = '700 22px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText((i / 20) + ' cm', tx, ry + 70);
+      }
+    }
+
+    // Growing hair bar right above ruler
+    const hairW = (rw - 80) * pGrow;
+    ctx.fillStyle = '#2B2421';
+    roundRectPath(ctx, rx + 40, ry - 42, Math.max(12, hairW), 22, 11);
+    ctx.fill();
+
+    // Trapped molecule marker inside growing segment
+    if (pGrow > 0.3) {
+      ctx.fillStyle = PALETTE.coral;
+      ctx.beginPath();
+      ctx.arc(rx + 40 + hairW * 0.55, ry - 31, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // SCENE 9: Makin panjang rambut, makin panjang rentang waktu di lab
+  else if (id === 's9_rentang_waktu') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 720, 36);
+
+    const segs = [
+      { cm: '1 cm', mo: '1 Bulan', w: 185 },
+      { cm: '3 cm', mo: '3 Bulan', w: 410 },
+      { cm: '6 cm', mo: '6 Bulan', w: 690 }
+    ];
+
+    segs.forEach((s, idx) => {
+      const p = easeOutCubic(segProg(elapsed, 0.2 + idx * 0.42, 0.7));
+      const y = 655 + idx * 192;
+
+      ctx.save();
+      ctx.globalAlpha = p;
+
+      // Label row
+      ctx.fillStyle = PALETTE.ink;
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(s.cm, 165, y);
+
+      ctx.fillStyle = PALETTE.coral;
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('≈ ' + s.mo, 915, y);
+
+      // Hair shaft bar segmented by cm
+      const curW = s.w * p;
+      roundRectPath(ctx, 165, y + 30, 750, 56, 28);
+      ctx.fillStyle = '#F2EDE4';
+      ctx.fill();
+
+      roundRectPath(ctx, 165, y + 30, Math.max(36, curW), 56, 28);
+      ctx.fillStyle = idx === 2 ? '#2B2421' : '#4A3F3B';
+      ctx.fill();
+
+      // Segment tick marks & trapped trace dots
+      const count = idx === 0 ? 1 : (idx === 1 ? 3 : 6);
+      for (let k = 1; k <= count; k++) {
+        const px = 165 + (curW * k) / count;
+        if (k < count) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(px, y + 36);
+          ctx.lineTo(px, y + 80);
+          ctx.stroke();
+        }
+        ctx.fillStyle = PALETTE.coral;
+        ctx.beginPath();
+        ctx.arc(px - (curW / count) * 0.5, y + 58, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+
+  // SCENE 10: Tidak sesimpel potong rambut lalu langsung keluar hasil
+  else if (id === 's10_tidak_simpel') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 720, 36);
+
+    const p1 = easeOutCubic(segProg(elapsed, 0.12, 0.55));
+    const p2 = easeOutCubic(segProg(elapsed, 0.65, 0.55));
+    const pX = easeOutCubic(segProg(elapsed, 1.15, 0.45));
+
+    // Box 1: Potong Rambut
+    ctx.save();
+    ctx.globalAlpha = p1;
+    drawCard(158, 690, 310, 310, 28, PALETTE.cardSoft);
+    // Minimalist editorial lab scissors
+    ctx.save();
+    ctx.translate(313, 815);
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-42, 48); ctx.lineTo(44, -42);
+    ctx.moveTo(42, 48); ctx.lineTo(-44, -42);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(-48, 56, 18, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(48, 56, 18, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('POTONG RAMBUT', 313, 945);
+    ctx.restore();
+
+    // Box 2: Langsung Hasil
+    ctx.save();
+    ctx.globalAlpha = p2;
+    drawCard(612, 690, 310, 310, 28, PALETTE.cardSoft);
+    // Report sheet icon
+    roundRectPath(ctx, 712, 745, 110, 134, 14);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.indigo;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = i === 0 ? PALETTE.indigo : PALETTE.border;
+      roundRectPath(ctx, 732, 775 + i * 28, 70, 10, 5);
+      ctx.fill();
+    }
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('HASIL INSTAN', 767, 945);
+    ctx.restore();
+
+    // Arrow crossed out cleanly
+    ctx.save();
+    ctx.globalAlpha = p2;
+    ctx.strokeStyle = PALETTE.inkMuted;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(486, 845);
+    ctx.lineTo(592, 845);
+    ctx.stroke();
+    ctx.restore();
+
+    if (pX > 0.01) {
+      ctx.save();
+      ctx.translate(540, 845);
+      ctx.scale(pX, pX);
+      ctx.fillStyle = PALETTE.coral;
+      ctx.beginPath();
+      ctx.arc(0, 0, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-16, -16); ctx.lineTo(16, 16);
+      ctx.moveTo(16, -16); ctx.lineTo(-16, 16);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = pX;
+      roundRectPath(ctx, 210, 1090, 660, 82, 41);
+      ctx.fillStyle = PALETTE.indigoSoft;
+      ctx.fill();
+      ctx.fillStyle = PALETTE.indigo;
+      ctx.font = '800 28px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('BUTUH VERIFIKASI KIMIA FORENSIK', W / 2, 1131);
+      ctx.restore();
+    }
+  }
+
+  // SCENE 11: Dikonsumsi (di dalam) vs Nempel di luar (paparan asap)
+  else if (id === 's11_konsumsi_vs_asap') {
+    drawSceneHeader(scene, elapsed);
+
+    const pL = easeOutCubic(segProg(elapsed, 0.25, 0.65));
+    const pR = easeOutCubic(segProg(elapsed, 1.35, 0.65));
+
+    // TOP PANEL: DIKONSUMSI (Internal)
+    ctx.save();
+    ctx.globalAlpha = pL;
+    ctx.translate(0, (1 - pL) * 24);
+    drawCard(96, 540, 888, 336, 32);
+
+    // Hair cross section circle (left)
+    ctx.save();
+    ctx.translate(265, 708);
+    // Outer cuticle ring
+    ctx.fillStyle = '#4A3F3A';
+    ctx.beginPath(); ctx.arc(0, 0, 106, 0, Math.PI * 2); ctx.fill();
+    // Inner cortex
+    ctx.fillStyle = '#2A221F';
+    ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.fill();
+    // Molecules strictly INSIDE cortex
+    [[-26, -18], [22, -24], [0, 6], [-20, 30], [28, 22]].forEach(([mx, my]) => {
+      ctx.fillStyle = PALETTE.teal;
+      ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+
+    // Right text
+    roundRectPath(ctx, 416, 610, 236, 46, 23);
+    ctx.fillStyle = PALETTE.tealSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 22px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('INTERNAL', 534, 633);
+
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Benar Dikonsumsi', 416, 698);
+
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '500 27px "Inter", sans-serif';
+    ctx.fillText('Zat masuk lewat darah &', 416, 748);
+    ctx.fillText('terkunci di inti rambut', 416, 786);
+    ctx.restore();
+
+    // BOTTOM PANEL: PAPARAN LUAR (Asap menempel di permukaan)
+    ctx.save();
+    ctx.globalAlpha = pR;
+    ctx.translate(0, (1 - pR) * 24);
+    drawCard(96, 916, 888, 344, 32);
+
+    ctx.save();
+    ctx.translate(265, 1088);
+    // Subtle smoke wisps floating around outside
+    const sway = Math.sin(elapsed * 2) * 5;
+    ctx.strokeStyle = 'rgba(124, 137, 154, 0.45)';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-136, 40); ctx.quadraticCurveTo(-152 + sway, -15, -124, -74);
+    ctx.moveTo(126, 60); ctx.quadraticCurveTo(150 - sway, 10, 128, -56);
+    ctx.stroke();
+
+    // Hair cross section circle (clean inside!)
+    ctx.fillStyle = '#4A3F3A';
+    ctx.beginPath(); ctx.arc(0, 0, 106, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#2A221F';
+    ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.fill();
+
+    // Particles ONLY sticking on OUTER surface
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI * 2) / 8 + 0.25;
+      const sx = Math.cos(a) * 112;
+      const sy = Math.sin(a) * 112;
+      ctx.fillStyle = PALETTE.coral;
+      ctx.beginPath(); ctx.arc(sx, sy, 8.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    roundRectPath(ctx, 416, 988, 256, 46, 23);
+    ctx.fillStyle = PALETTE.coralSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '800 22px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('KONTAMINASI LUAR', 544, 1011);
+
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Cuma Nempel di Luar', 416, 1076);
+
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '500 27px "Inter", sans-serif';
+    ctx.fillText('Misalnya dari paparan', 416, 1126);
+    ctx.fillText('asap di lingkungan sekitar', 416, 1164);
+    ctx.restore();
+  }
+
+  // SCENE 12: Pencucian khusus + Analisis molekuler ketat -> akurat
+  else if (id === 's12_cuci_analisis') {
+    drawSceneHeader(scene, elapsed);
+
+    const p1 = easeOutCubic(segProg(elapsed, 0.12, 0.6));
+    const p2 = easeOutCubic(segProg(elapsed, 1.15, 0.65));
+    const p3 = easeOutCubic(segProg(elapsed, 2.35, 0.55));
+
+    // Step 1 Card: Pencucian Khusus
+    ctx.save();
+    ctx.globalAlpha = p1;
+    drawCard(96, 535, 888, 250, 30);
+
+    // Visual: Hair strand being washed clean of outer coral dots
+    ctx.save();
+    ctx.translate(255, 660);
+    roundRectPath(ctx, -110, -76, 220, 152, 22);
+    ctx.fillStyle = '#EBF5F7';
+    ctx.fill();
+    ctx.strokeStyle = '#9BC8D1';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Solvent wave
+    ctx.strokeStyle = PALETTE.teal;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    for (let x = -92; x <= 92; x += 6) {
+      const y = -28 + Math.sin(x * 0.08 + elapsed * 4) * 5;
+      if (x === -92) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Hair bar
+    roundRectPath(ctx, -82, 4, 164, 24, 12);
+    ctx.fillStyle = '#2B2421';
+    ctx.fill();
+
+    // Outer particles washing away upward/fade
+    const wash = clamp((elapsed - 0.5) / 1.4);
+    ctx.globalAlpha = Math.max(0.1, 1 - wash * 0.9);
+    [-46, 0, 48].forEach((ox) => {
+      ctx.fillStyle = PALETTE.coral;
+      ctx.beginPath();
+      ctx.arc(ox, -4 - wash * 36, 7, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 22px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('TAHAP 01', 402, 608);
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Pencucian Khusus', 402, 656);
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '500 25px "Inter", sans-serif';
+    ctx.fillText('Bersihkan kontaminan permukaan luar', 402, 704);
+    ctx.restore();
+
+    // Step 2 Card: Analisis Molekuler Ketat (Chromatogram / Mass Spec Peaks!)
+    ctx.save();
+    ctx.globalAlpha = p2;
+    drawCard(96, 818, 888, 274, 30);
+
+    // Animated LC-MS / GC-MS chromatogram inside left inset
+    ctx.save();
+    ctx.translate(145, 868);
+    roundRectPath(ctx, 0, 0, 220, 174, 20);
+    ctx.fillStyle = '#F5F7FB';
+    ctx.fill();
+    ctx.strokeStyle = '#CFD9EA';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    const specProg = easeOutCubic(segProg(elapsed, 1.35, 1.2));
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(14, 14, 192 * specProg, 146);
+    ctx.clip();
+    ctx.strokeStyle = PALETTE.indigo;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(16, 142);
+    ctx.lineTo(54, 142);
+    ctx.lineTo(66, 98);
+    ctx.lineTo(78, 142);
+    ctx.lineTo(106, 142);
+    ctx.lineTo(122, 34); // Sharp diagnostic peak
+    ctx.lineTo(138, 142);
+    ctx.lineTo(166, 142);
+    ctx.lineTo(176, 114);
+    ctx.lineTo(186, 142);
+    ctx.lineTo(204, 142);
+    ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+
+    ctx.fillStyle = PALETTE.indigo;
+    ctx.font = '800 22px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('TAHAP 02', 402, 898);
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Analisis Molekuler', 402, 948);
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '500 25px "Inter", sans-serif';
+    ctx.fillText('Verifikasi metabolit internal secara presisi', 402, 996);
+    ctx.restore();
+
+    // Bottom Outcome Banner: Akurat & Tidak Salah Tuduh
+    if (p3 > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = p3;
+      roundRectPath(ctx, 130, 1138, 820, 94, 47);
+      ctx.fillStyle = PALETTE.indigo;
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 30px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('AKURAT · MENCEGAH SALAH TUDUH', W / 2, 1185);
+      ctx.restore();
+    }
+  }
+
+  // SCENE 13: Bukan soal mana yang lebih unggul (Editorial Balance Scale)
+  else if (id === 's13_bukan_unggul') {
+    drawSceneHeader(scene, elapsed);
+    drawCard(96, 540, 888, 720, 36);
+
+    const p = easeOutCubic(segProg(elapsed, 0.1, 0.65));
+    // Gentle settle tilt to perfect 0 balance
+    const tilt = Math.sin(clamp(elapsed / 1.4, 0, 1) * Math.PI) * 0.08 * (1 - clamp(elapsed / 1.8));
+
+    ctx.save();
+    ctx.translate(W / 2, 855);
+    ctx.globalAlpha = p;
+
+    // Central pillar
+    ctx.fillStyle = PALETTE.ink;
+    roundRectPath(ctx, -10, -80, 20, 295, 10);
+    ctx.fill();
+    roundRectPath(ctx, -120, 206, 240, 24, 12);
+    ctx.fill();
+
+    // Balance beam (rotates smoothly to level)
+    ctx.save();
+    ctx.translate(0, -68);
+    ctx.rotate(tilt);
+
+    roundRectPath(ctx, -290, -8, 580, 16, 8);
+    ctx.fillStyle = PALETTE.indigo;
+    ctx.fill();
+
+    // Pivot circle
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    // Left tray (URIN)
+    ctx.save();
+    ctx.translate(-250, 0);
+    ctx.rotate(-tilt);
+    ctx.strokeStyle = PALETTE.inkMuted;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(-65, 130);
+    ctx.moveTo(0, 0); ctx.lineTo(65, 130);
+    ctx.stroke();
+    roundRectPath(ctx, -106, 130, 212, 74, 20);
+    ctx.fillStyle = PALETTE.tealSoft;
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.teal;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TES URIN', 0, 168);
+    ctx.restore();
+
+    // Right tray (RAMBUT)
+    ctx.save();
+    ctx.translate(250, 0);
+    ctx.rotate(-tilt);
+    ctx.strokeStyle = PALETTE.inkMuted;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(-65, 130);
+    ctx.moveTo(0, 0); ctx.lineTo(65, 130);
+    ctx.stroke();
+    roundRectPath(ctx, -106, 130, 212, 74, 20);
+    ctx.fillStyle = PALETTE.coralSoft;
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.coral;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TES RAMBUT', 0, 168);
+    ctx.restore();
+
+    ctx.restore();
+
+    // Subtle equals caption below base
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '700 28px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Saling melengkapi di laboratorium forensik', 0, 295);
+    ctx.restore();
+  }
+
+  // SCENE 14 (FINAL NATURAL ENDING — NO CTA!): Urin = Terbaru vs Rambut = Riwayat Jangka Panjang
+  else if (id === 's14_kesimpulan_final') {
+    drawSceneHeader(scene, elapsed);
+
+    const pL = easeOutCubic(segProg(elapsed, 0.1, 0.6));
+    const pR = easeOutCubic(segProg(elapsed, 0.85, 0.65));
+
+    // Left Final Card: TES URIN
+    ctx.save();
+    ctx.globalAlpha = pL;
+    ctx.translate(0, (1 - pL) * 28);
+    drawCard(96, 550, 424, 690, 34);
+
+    // Top color bar
+    roundRectPath(ctx, 96, 550, 424, 20, 10);
+    ctx.fillStyle = PALETTE.teal;
+    ctx.fill();
+
+    drawUrineCup(308, 760, 0.92, 0.56, 'short', 1);
+
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 24px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('JANGKA PENDEK', 308, 955);
+
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('TES URIN', 308, 1012);
+
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '600 27px "Inter", sans-serif';
+    ctx.fillText('Melihat pemakaian', 308, 1082);
+    ctx.fillText('terbaru (hitungan hari)', 308, 1120);
+
+    roundRectPath(ctx, 176, 1156, 264, 52, 26);
+    ctx.fillStyle = PALETTE.tealSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.teal;
+    ctx.font = '800 22px "Inter", sans-serif';
+    ctx.fillText('PEMAKAIAN TERBARU', 308, 1183);
+    ctx.restore();
+
+    // Right Final Card: TES RAMBUT
+    ctx.save();
+    ctx.globalAlpha = pR;
+    ctx.translate(0, (1 - pR) * 28);
+    drawCard(560, 550, 424, 690, 34);
+
+    // Top color bar
+    roundRectPath(ctx, 560, 550, 424, 20, 10);
+    ctx.fillStyle = PALETTE.coral;
+    ctx.fill();
+
+    // Clean segmented timeline hair icon
+    ctx.save();
+    ctx.translate(772, 755);
+    ctx.fillStyle = PALETTE.coralSoft;
+    ctx.beginPath(); ctx.arc(0, 0, 102, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#2B2421';
+    ctx.lineWidth = 11;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-72, 48);
+    ctx.bezierCurveTo(-24, -46, 28, -42, 72, 34);
+    ctx.stroke();
+    drawMolecule(-26, -12, 13, PALETTE.coral, 1);
+    drawMolecule(24, -14, 13, PALETTE.coral, 1);
+    ctx.restore();
+
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '800 24px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('HISTORIS', 772, 955);
+
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('TES RAMBUT', 772, 1012);
+
+    ctx.fillStyle = PALETTE.inkSoft;
+    ctx.font = '600 27px "Inter", sans-serif';
+    ctx.fillText('Melacak riwayat', 772, 1082);
+    ctx.fillText('jangka panjang (bulan)', 772, 1120);
+
+    roundRectPath(ctx, 176 + 464, 1156, 264, 52, 26);
+    ctx.fillStyle = PALETTE.coralSoft;
+    ctx.fill();
+    ctx.fillStyle = PALETTE.coral;
+    ctx.font = '800 22px "Inter", sans-serif';
+    ctx.fillText('RIWAYAT PANJANG', 772, 1183);
+    ctx.restore();
+  }
+}
+
+/* ==========================================================================
+   PART 7: CLEAN TOP HEADER (MULTI-PLATFORM USERNAME), SUBTITLE & SAFE ZONE
+   ========================================================================== */
+function drawPlatformHeader(platformKey) {
+  if (platformKey === 'off') return;
+  const info = PLATFORMS[platformKey];
+  if (!info || !info.label) return;
+
+  ctx.save();
+  const y = 148;
+  ctx.font = '600 28px "Inter", sans-serif';
+  const textW = ctx.measureText(info.label).width;
+  const iconSize = 26;
+  const gap = 12;
+  const totalW = iconSize + gap + textW;
+  const startX = (W - totalW) / 2;
+
+  ctx.globalAlpha = 0.70;
+  ctx.fillStyle = PALETTE.ink;
+  ctx.strokeStyle = PALETTE.ink;
+
+  // Minimalist 1-color vector platform icon
+  const ix = startX + iconSize / 2;
+  const iy = y;
+  ctx.save();
+  ctx.translate(ix, iy);
+  if (platformKey === 'ig') {
+    ctx.lineWidth = 2.6;
+    roundRectPath(ctx, -12, -12, 24, 24, 7);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 5.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(7, -7, 1.6, 0, Math.PI * 2); ctx.fill();
+  } else if (platformKey === 'tiktok') {
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(3, -11);
+    ctx.lineTo(3, 5);
+    ctx.arc(-3, 5, 6, 0, Math.PI * 1.6);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(3, -11);
+    ctx.quadraticCurveTo(5, -4, 11, -4);
+    ctx.stroke();
+  } else if (platformKey === 'yt') {
+    ctx.lineWidth = 2.6;
+    roundRectPath(ctx, -13, -9.5, 26, 19, 5.5);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-3.5, -4.5);
+    ctx.lineTo(5.5, 0);
+    ctx.lineTo(-3.5, 4.5);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(info.label, startX + iconSize + gap, y + 1);
+  ctx.restore();
+}
+
+function drawProgressBar(t) {
+  const frac = clamp(t / Math.max(0.1, state.duration));
+  ctx.fillStyle = 'rgba(23, 33, 46, 0.08)';
+  ctx.fillRect(0, 0, W, 6);
+  ctx.fillStyle = PALETTE.indigo;
+  ctx.fillRect(0, 0, W * frac, 6);
+}
+
+function drawSubtitle(scene, elapsed, dur) {
+  if (!state.showSubtitle || !scene.subs || !scene.subs.length) return;
+  const frac = clamp(elapsed / Math.max(0.1, dur));
+  let activeText = scene.subs[0].text;
+  for (let i = 0; i < scene.subs.length; i++) {
+    if (frac >= scene.subs[i].r) activeText = scene.subs[i].text;
+  }
+
+  const font = '600 34px "Inter", sans-serif';
+  const lines = wrapLines(activeText, 820, font);
+  const lineH = 46;
+  const padX = 34;
+  const padY = 20;
+
+  ctx.save();
+  ctx.font = font;
+  let maxW = 0;
+  lines.forEach(l => { maxW = Math.max(maxW, ctx.measureText(l).width); });
+
+  const boxW = Math.min(910, maxW + padX * 2);
+  const boxH = lines.length * lineH + padY * 2 - 8;
+  const bx = (W - boxW) / 2;
+  const by = H * 0.768 - boxH / 2; // Inside 72%-82% safe zone
+
+  roundRectPath(ctx, bx, by, boxW, boxH, 20);
+  ctx.fillStyle = 'rgba(20, 27, 38, 0.86)';
+  ctx.fill();
+
+  ctx.fillStyle = '#F8FAFC';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  lines.forEach((ln, idx) => {
+    ctx.fillText(ln, W / 2, by + padY + lineH * idx + 18);
+  });
+  ctx.restore();
+}
+
+function drawSafeZoneOverlay() {
+  if (!state.showSafeZone || state.isRecording) return;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([12, 10]);
+  // Top unsafe zone (0..130)
+  ctx.strokeRect(40, 125, W - 80, H - 125 - 320);
+  // Right social icons column
+  ctx.strokeStyle = 'rgba(249, 115, 22, 0.65)';
+  ctx.strokeRect(W - 155, H * 0.44, 130, 560);
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+  ctx.font = '700 22px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('SAFE ZONE GUIDE (AUTO-HIDDEN ON EXPORT)', 56, 104);
+  ctx.restore();
+}
+
+/* ==========================================================================
+   PART 8: MASTER RENDER LOOP (SMOOTH CROSS-FADE + END FADE-OUT)
+   ========================================================================== */
+function renderFrame(t) {
+  // 1. Blit pre-cached editorial background (zero heavy per-frame work)
   ctx.drawImage(bgCache, 0, 0);
 
-  // 2. Scene with clean cross-fade (0.22s)
-  const idx = getSceneIndexAt(currentTime);
-  if (idx !== lastSceneIdx) {
-    if (isPlaying && lastSceneIdx !== -1) playSubtleSfx();
-    lastSceneIdx = idx;
-  }
+  const clampedT = clamp(t, 0, state.duration);
+  const idx = getSceneIndex(clampedT);
+  const scene = TIMELINE[idx];
+  const dur = Math.max(0.1, scene.end - scene.start);
+  const elapsed = Math.max(0, clampedT - scene.start);
 
-  const sc = TIMELINE[idx];
-  const localT = Math.max(0, currentTime - sc.start);
-  const dur = Math.max(0.1, sc.end - sc.start);
-  const fadeDur = 0.22;
-  const alphaIn = clamp(localT / fadeDur, 0, 1);
+  // Clean subtle transition (0.22s cross-fade + slight slide)
+  const transDur = 0.22;
+  const enterAlpha = idx === 0 ? clamp(elapsed / 0.25) : clamp(elapsed / transDur);
 
-  if (idx > 0 && localT < fadeDur) {
-    const prev = TIMELINE[idx - 1];
-    renderScene(prev, prev.end - prev.start, prev.end - prev.start, 1 - alphaIn);
-  }
-  renderScene(sc, localT, dur, alphaIn);
+  // Subtle fade-in of current scene
+  ctx.save();
+  ctx.globalAlpha = enterAlpha;
+  renderSceneVisual(scene, elapsed, dur);
+  ctx.restore();
 
-  // 3. Top social header & subtitles
-  drawTopSocialHeader();
-  drawSubtitle(sc.subtext);
+  // Thin progress bar + Optional Clean Social Username Header
+  drawProgressBar(clampedT);
+  drawPlatformHeader(state.platform);
+
+  // Conventional Subtitle (Toggleable)
+  drawSubtitle(scene, elapsed, dur);
+
+  // Safe Zone Guide (auto-hidden when recording)
   drawSafeZoneOverlay();
 
-  // 4. End fade-out during recording tail
-  if (isRecording && currentTime > totalDuration - 0.4) {
-    const fadeOut = clamp((currentTime - (totalDuration - 0.4)) / 0.4, 0, 1);
-    ctx.fillStyle = `rgba(247, 245, 240, ${fadeOut * 0.95})`;
-    ctx.fillRect(0, 0, W, H);
-  }
-
-  // 5. Export Isolation: minimal DOM update during recording
-  const now = performance.now();
-  if (isRecording) {
-    if (now - lastRecUpdateDom > 250) {
-      lastRecUpdateDom = now;
-      const pct = Math.min(100, Math.round((currentTime / Math.max(totalDuration, 0.1)) * 100));
-      document.getElementById('recProgressBar').style.width = pct + '%';
-      document.getElementById('recStatus').textContent =
-        `Rendering Video... ${pct}% (${currentTime.toFixed(1)}s / ${totalDuration.toFixed(1)}s)`;
+  // Smooth 0.4s ending fade-out at tail of recording / end of audio
+  if (t > state.duration - 0.1 && state.isRecording) {
+    const fadeP = clamp((t - state.duration) / 0.4);
+    if (fadeP > 0) {
+      ctx.fillStyle = `rgba(246, 243, 236, ${fadeP})`;
+      ctx.fillRect(0, 0, W, H);
     }
-  } else {
-    drawWaveform();
-    document.getElementById('timeDisplay').textContent =
-      `${fmtTime(currentTime)} / ${fmtTime(totalDuration)}`;
   }
-
-  requestAnimationFrame(renderFrame);
-}
-
-function fmtTime(s) {
-  const m = Math.floor(s / 60);
-  const sec = (s % 60).toFixed(1).padStart(4, '0');
-  return `${String(m).padStart(2, '0')}:${sec}`;
-}
-
-/* ============================================================================
-   6. INTERACTIVE WAVEFORM SCRUBBER & AUTO-STRETCH GUARD
-   ============================================================================ */
-function computeWavePeaks(buffer, bins = 180) {
-  const ch = buffer.getChannelData(0);
-  const step = Math.floor(ch.length / bins);
-  const peaks = [];
-  for (let i = 0; i < bins; i++) {
-    let max = 0;
-    const start = i * step;
-    for (let j = 0; j < step; j += 16) {
-      const v = Math.abs(ch[start + j] || 0);
-      if (v > max) max = v;
-    }
-    peaks.push(max);
-  }
-  return peaks;
 }
 
 function drawWaveform() {
-  const cw = waveCanvas.width, ch = waveCanvas.height;
-  wctx.clearRect(0, 0, cw, ch);
-  wctx.fillStyle = '#12151E';
-  wctx.fillRect(0, 0, cw, ch);
-
-  if (wavePeaks.length) {
-    const bw = cw / wavePeaks.length;
-    const progX = (currentTime / Math.max(totalDuration, 0.1)) * cw;
-    for (let i = 0; i < wavePeaks.length; i++) {
-      const h = Math.max(4, wavePeaks[i] * (ch - 14));
-      const x = i * bw;
-      wctx.fillStyle = x <= progX ? '#14B8A6' : '#334155';
-      wctx.fillRect(x + 1, (ch - h) / 2, Math.max(1.5, bw - 2), h);
-    }
-  } else {
-    wctx.fillStyle = '#475569';
-    wctx.font = '12px -apple-system, sans-serif';
-    wctx.textAlign = 'center';
-    wctx.fillText('Waveform akan muncul setelah VO diunggah', cw / 2, ch / 2 + 4);
-  }
-
-  // Scene markers
-  wctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
-  wctx.lineWidth = 1;
-  TIMELINE.forEach((sc, i) => {
-    if (i === 0) return;
-    const mx = (sc.start / Math.max(totalDuration, 0.1)) * cw;
-    wctx.beginPath(); wctx.moveTo(mx, 0); wctx.lineTo(mx, ch); wctx.stroke();
-  });
-
-  // Playhead
-  const px = (currentTime / Math.max(totalDuration, 0.1)) * cw;
-  wctx.strokeStyle = '#F8FAFC';
-  wctx.lineWidth = 2;
-  wctx.beginPath(); wctx.moveTo(px, 0); wctx.lineTo(px, ch); wctx.stroke();
-}
-
-function autoStretchTimeline(newDur) {
-  const oldDur = TIMELINE[TIMELINE.length - 1].end || 90;
-  const ratio = newDur / oldDur;
-  TIMELINE.forEach((sc, i) => {
-    sc.start = i === 0 ? 0 : Number((sc.start * ratio).toFixed(2));
-    sc.end = i === TIMELINE.length - 1 ? Number(newDur.toFixed(2)) : Number((sc.end * ratio).toFixed(2));
-  });
-  for (let i = 0; i < TIMELINE.length - 1; i++) {
-    TIMELINE[i].end = TIMELINE[i + 1].start;
-  }
-  renderQuickSyncUI();
-}
-
-/* ============================================================================
-   7. UI EVENTS — UPLOAD, PLATFORM, TAP-TO-SYNC, JSON, QUICK-SYNC & EXPORT
-   ============================================================================ */
-async function handleVoFile(file) {
-  if (!file) return;
-  try {
-    ensureAudioContext();
-    const arr = await file.arrayBuffer();
-    audioBuffer = await AC.decodeAudioData(arr);
-    totalDuration = audioBuffer.duration;
-    wavePeaks = computeWavePeaks(audioBuffer);
-    autoStretchTimeline(totalDuration);
-
-    document.getElementById('voDurationBadge').textContent = `${file.name} (${totalDuration.toFixed(1)}s)`;
-    document.getElementById('btnPlay').disabled = false;
-    document.getElementById('btnRestart').disabled = false;
-    document.getElementById('btnTapSync').disabled = false;
-    document.getElementById('btnRecord').disabled = false;
-    document.getElementById('recStatus').textContent = 'Audio VO siap. Silakan preview, kalibrasi, atau langsung ekspor.';
-    document.getElementById('recStatus').className = 'status-box ok';
-    pausePlayback(true);
-  } catch (err) {
-    document.getElementById('recStatus').textContent = 'Gagal membaca audio: ' + err.message;
-    document.getElementById('recStatus').className = 'status-box err';
-  }
-}
-
-const voDrop = document.getElementById('voDrop');
-const voInput = document.getElementById('voInput');
-voDrop.addEventListener('click', () => voInput.click());
-voDrop.addEventListener('dragover', e => { e.preventDefault(); voDrop.classList.add('drag'); });
-voDrop.addEventListener('dragleave', () => voDrop.classList.remove('drag'));
-voDrop.addEventListener('drop', e => {
-  e.preventDefault(); voDrop.classList.remove('drag');
-  handleVoFile(e.dataTransfer.files[0]);
-});
-voInput.addEventListener('change', e => handleVoFile(e.target.files[0]));
-
-// Clean Boost Toggle
-document.getElementById('btnCleanBoost').addEventListener('click', e => {
-  cleanBoostOn = !cleanBoostOn;
-  e.target.textContent = cleanBoostOn ? 'ON' : 'OFF';
-  e.target.classList.toggle('btn-active', cleanBoostOn);
-  reconnectVoChain();
-});
-
-// Platform Toggle (1 Generate = 3 Konten Sosmed)
-document.getElementById('platformGroup').addEventListener('click', e => {
-  const btn = e.target.closest('[data-platform]');
-  if (!btn) return;
-  activePlatform = btn.dataset.platform;
-  document.querySelectorAll('#platformGroup .pill').forEach(b => b.classList.toggle('btn-active', b === btn));
-  lastExportFilename = `edu-video-${PLATFORMS[activePlatform].fileSuffix}.webm`;
-  document.getElementById('exportNameBadge').textContent = lastExportFilename;
-});
-
-// Transport & Waveform Scrubbing
-document.getElementById('btnPlay').addEventListener('click', () => {
-  if (isPlaying) pausePlayback(false);
-  else startPlayback(currentTime);
-});
-document.getElementById('btnRestart').addEventListener('click', () => {
-  const wasPlaying = isPlaying;
-  pausePlayback(true);
-  if (wasPlaying) startPlayback(0);
-});
-waveCanvas.addEventListener('click', e => {
-  if (!audioBuffer || isRecording) return;
   const rect = waveCanvas.getBoundingClientRect();
-  const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-  const t = ratio * totalDuration;
-  currentTime = t;
-  playbackOffset = t;
-  if (isPlaying) startPlayback(t);
-});
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = Math.max(100, Math.floor(rect.width * dpr));
+  const ch = Math.max(40, Math.floor(rect.height * dpr));
+  if (waveCanvas.width !== cw || waveCanvas.height !== ch) {
+    waveCanvas.width = cw;
+    waveCanvas.height = ch;
+  }
 
-// Tap-to-Sync (Spasi)
-const btnTapSync = document.getElementById('btnTapSync');
-const syncCueBox = document.getElementById('syncCueBox');
+  wCtx.clearRect(0, 0, cw, ch);
+  wCtx.fillStyle = '#0B0D12';
+  wCtx.fillRect(0, 0, cw, ch);
 
-btnTapSync.addEventListener('click', () => {
-  if (!audioBuffer) return;
-  if (isTapSync) { finishTapSync(); return; }
-  isTapSync = true;
-  tapIndex = 1;
-  btnTapSync.classList.add('btn-active');
-  btnTapSync.textContent = '⏹ Stop Tap-to-Sync';
-  updateTapCue();
-  startPlayback(0);
-});
+  // Draw waveform bars
+  if (wavePeaks) {
+    const n = wavePeaks.length;
+    const step = cw / n;
+    const playFrac = clamp(state.currentTime / Math.max(0.1, state.duration));
+    for (let i = 0; i < n; i++) {
+      const h = Math.max(3, wavePeaks[i] * (ch * 0.82));
+      const x = i * step;
+      const played = (i / n) <= playFrac;
+      wCtx.fillStyle = played ? '#38BDF8' : '#2C3649';
+      wCtx.fillRect(x, (ch - h) / 2, Math.max(1.5, step - 1.5), h);
+    }
+  }
 
-function updateTapCue() {
-  if (tapIndex >= TIMELINE.length) {
-    syncCueBox.innerHTML = 'Semua scene sudah ditandai! Menunggu audio selesai...';
+  // Draw scene boundary markers
+  wCtx.strokeStyle = 'rgba(249, 115, 22, 0.55)';
+  wCtx.lineWidth = Math.max(1, dpr);
+  for (let i = 1; i < TIMELINE.length; i++) {
+    const x = (TIMELINE[i].start / Math.max(0.1, state.duration)) * cw;
+    wCtx.beginPath();
+    wCtx.moveTo(x, 0);
+    wCtx.lineTo(x, ch);
+    wCtx.stroke();
+  }
+
+  // Draw Playhead
+  const px = clamp(state.currentTime / Math.max(0.1, state.duration)) * cw;
+  wCtx.strokeStyle = '#FFFFFF';
+  wCtx.lineWidth = 2 * dpr;
+  wCtx.beginPath();
+  wCtx.moveTo(px, 0);
+  wCtx.lineTo(px, ch);
+  wCtx.stroke();
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = (s % 60).toFixed(1).padStart(4, '0');
+  return `${String(m).padStart(2, '0')}:${r}`;
+}
+
+function updateTimerUI(t) {
+  el.timerDisplay.textContent = `${fmtTime(t)} / ${fmtTime(state.duration)}`;
+}
+
+function tick() {
+  requestAnimationFrame(tick);
+
+  if (state.isRecording) {
+    const liveT = computeLiveTime();
+    state.currentTime = liveT;
+    updateBgmAutoDucking();
+
+    const sIdx = getSceneIndex(clamp(liveT, 0, state.duration));
+    if (sIdx !== state.lastSceneIdx) {
+      state.lastSceneIdx = sIdx;
+      playEditorialSfx('transition');
+    }
+
+    renderFrame(liveT);
+
+    // Export Isolation: Lightweight DOM update every 250ms only
+    const now = performance.now();
+    if (now - state.lastExportUiTick >= 250) {
+      state.lastExportUiTick = now;
+      const pct = Math.min(100, Math.round((liveT / Math.max(0.1, state.duration)) * 100));
+      el.progressFill.style.width = `${pct}%`;
+      el.exportPctBadge.textContent = `${pct}%`;
+      el.statusBox.textContent = `Rendering Video... ${pct}% (${Math.min(liveT, state.duration).toFixed(1)}s / ${state.duration.toFixed(1)}s) — Biarkan tab tetap terbuka & aktif di depan.`;
+    }
+
+    // Stall Watchdog (>3s without time progression)
+    if (Math.abs(liveT - state.watchdogLastTime) > 0.02) {
+      state.watchdogLastTime = liveT;
+      state.watchdogLastChange = now;
+    } else if (now - state.watchdogLastChange > 3200) {
+      abortRecording('Stall terdeteksi (>3 detik tanpa pergerakan waktu audio/canvas). Pastikan tab browser aktif di depan lalu coba ekspor ulang.');
+      return;
+    }
+
+    // Auto-stop 0.5s after audio completes (with 0.4s fade-out)
+    if (liveT >= state.duration + 0.5) {
+      finishRecording();
+    }
     return;
   }
-  const next = TIMELINE[tapIndex];
-  syncCueBox.innerHTML = `Tekan <strong>SPASI</strong> saat masuk Scene ${tapIndex + 1}: "<strong>${next.subtext.slice(0, 68)}...</strong>"`;
-}
 
-function finishTapSync() {
-  isTapSync = false;
-  btnTapSync.classList.remove('btn-active');
-  btnTapSync.textContent = '🎯 Tap-to-Sync (Spasi)';
-  TIMELINE[TIMELINE.length - 1].end = Number(totalDuration.toFixed(2));
-  renderQuickSyncUI();
-  syncCueBox.innerHTML = 'Kalibrasi Tap-to-Sync selesai. Kamu bisa simpan lewat <strong>Save JSON</strong>.';
-}
-
-window.addEventListener('keydown', e => {
-  if (e.code === 'Space' && isTapSync && isPlaying) {
-    e.preventDefault();
-    if (tapIndex < TIMELINE.length) {
-      const t = Number(currentTime.toFixed(2));
-      TIMELINE[tapIndex - 1].end = t;
-      TIMELINE[tapIndex].start = t;
-      tapIndex++;
-      updateTapCue();
-      renderQuickSyncUI();
+  if (state.isPlaying) {
+    const liveT = computeLiveTime();
+    if (liveT >= state.duration) {
+      state.currentTime = state.duration;
+      renderFrame(state.duration);
+      pausePlayback();
+      if (state.isTapSync) exitTapSync(true);
+      drawWaveform();
+      updateTimerUI(state.duration);
+      return;
     }
-  }
-});
 
-// Save / Load Sync JSON
-document.getElementById('btnSaveJson').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(TIMELINE, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'edu-motion-sync.json';
-  a.click();
-});
-document.getElementById('btnLoadJson').addEventListener('click', () => document.getElementById('jsonInput').click());
-document.getElementById('jsonInput').addEventListener('change', async e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    const parsed = JSON.parse(await file.text());
-    if (Array.isArray(parsed) && parsed.length) {
-      TIMELINE = parsed;
-      renderQuickSyncUI();
-      document.getElementById('recStatus').textContent = 'Sync JSON berhasil dimuat.';
-      document.getElementById('recStatus').className = 'status-box ok';
+    state.currentTime = liveT;
+    updateBgmAutoDucking();
+
+    const sIdx = getSceneIndex(liveT);
+    if (sIdx !== state.lastSceneIdx) {
+      state.lastSceneIdx = sIdx;
+      playEditorialSfx('transition');
     }
-  } catch (err) {
-    document.getElementById('recStatus').textContent = 'File JSON tidak valid.';
-    document.getElementById('recStatus').className = 'status-box err';
-  }
-});
 
-// Quick-Sync Manual Panel
-function renderQuickSyncUI() {
-  const list = document.getElementById('quickSyncList');
-  list.innerHTML = '';
-  TIMELINE.forEach((sc, i) => {
-    const row = document.createElement('div');
-    row.className = 'qs-item';
-    row.innerHTML = `
-      <span>#${i + 1}</span>
-      <input type="number" step="0.1" value="${sc.start}" data-i="${i}" data-k="start" />
-      <input type="number" step="0.1" value="${sc.end}" data-i="${i}" data-k="end" />
-      <span class="qs-text" title="${sc.subtext}">${sc.subtext}</span>
-    `;
-    list.appendChild(row);
-  });
-  list.querySelectorAll('input').forEach(inp => {
-    inp.addEventListener('change', e => {
-      const i = Number(e.target.dataset.i);
-      const k = e.target.dataset.k;
-      TIMELINE[i][k] = Number(e.target.value);
-    });
-  });
+    renderFrame(liveT);
+    drawWaveform();
+    updateTimerUI(liveT);
+  }
 }
 
-// Subtitle, Safe Zone, BGM
-document.getElementById('btnSubToggle').addEventListener('click', e => {
-  showSubtitles = !showSubtitles;
-  e.target.textContent = showSubtitles ? 'ON' : 'OFF';
-  e.target.classList.toggle('btn-active', showSubtitles);
-});
-document.getElementById('btnSafeToggle').addEventListener('click', e => {
-  showSafeZone = !showSafeZone;
-  e.target.textContent = showSafeZone ? 'ON' : 'OFF';
-  e.target.classList.toggle('btn-active', showSafeZone);
-});
-document.getElementById('btnBgmUpload').addEventListener('click', () => document.getElementById('bgmInput').click());
-document.getElementById('bgmInput').addEventListener('change', async e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  ensureAudioContext();
-  bgmBuffer = await AC.decodeAudioData(await file.arrayBuffer());
-  document.getElementById('bgmName').textContent = file.name;
-});
-document.getElementById('bgmVol').addEventListener('input', e => {
-  bgmVolume = Number(e.target.value);
-  if (bgmGain) bgmGain.gain.value = bgmVolume;
-});
-
-/* ============================================================================
-   8. ATOMIC SYNC-START RECORD & EXPORT (ANTI-STALL WATCHDOG)
-   ============================================================================ */
+/* ==========================================================================
+   PART 9: RECORD & EXPORT ENGINE (ATOMIC SYNC-START & ANTI-STALL)
+   ========================================================================== */
 function pickSupportedMime() {
   const candidates = [
     'video/webm;codecs=vp9,opus',
     'video/webm;codecs=vp8,opus',
+    'video/webm',
     'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-    'video/mp4',
-    'video/webm'
+    'video/mp4'
   ];
-  return candidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+  for (const m of candidates) {
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  }
+  return '';
 }
 
-document.getElementById('btnRecord').addEventListener('click', async () => {
-  if (!audioBuffer || isRecording) return;
-  ensureAudioContext();
-  if (AC.state === 'suspended') await AC.resume();
+function getExportFileName(mime) {
+  const ext = (mime && mime.includes('mp4')) ? 'mp4' : 'webm';
+  const suffix = PLATFORMS[state.platform]?.fileSuffix || 'clean';
+  return `edu-video-${suffix}.${ext}`;
+}
 
-  pausePlayback(true);
-  lastSceneIdx = -1;
-  currentTime = 0;
-  playbackOffset = 0;
-  isRecording = true;
-  recChunks = [];
-
-  document.getElementById('btnRecord').disabled = true;
-  document.getElementById('btnCancelRec').classList.remove('hidden');
-  document.getElementById('btnCopyFfmpeg').classList.add('hidden');
-  document.getElementById('recProgressBar').style.width = '0%';
-  document.getElementById('recStatus').className = 'status-box';
-  document.getElementById('recStatus').textContent = 'Menyiapkan stream 1080×1920 30 FPS...';
+async function startRecordingExport() {
+  if (!state.voBuffer) {
+    setStatus('Unggah file VO (MP3/WAV/M4A) terlebih dahulu sebelum merekam video.', 'err');
+    return;
+  }
+  if (state.isRecording) return;
+  if (state.isTapSync) exitTapSync(false);
 
   const mime = pickSupportedMime();
-  const ext = mime.includes('mp4') ? 'mp4' : 'webm';
-  lastExportFilename = `edu-video-${PLATFORMS[activePlatform].fileSuffix}.${ext}`;
-
-  const canvasStream = canvas.captureStream(30);
-  const combined = new MediaStream([
-    ...canvasStream.getVideoTracks(),
-    ...recDest.stream.getAudioTracks()
-  ]);
-
-  try {
-    mediaRecorder = new MediaRecorder(combined, {
-      mimeType: mime || undefined,
-      videoBitsPerSecond: 6_000_000
-    });
-  } catch (err) {
-    abortRecording('MediaRecorder gagal diinisialisasi: ' + err.message);
+  if (!mime) {
+    setStatus('Browser ini tidak mendukung MediaRecorder untuk ekspor video. Gunakan Chrome/Edge/Brave versi terbaru.', 'err');
     return;
   }
 
-  mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
-  mediaRecorder.onerror = e => abortRecording('Error MediaRecorder: ' + (e.error?.message || 'Unknown'));
-  mediaRecorder.onstop = () => {
-    clearInterval(stallTimer);
-    if (!recChunks.length) return;
-    const blob = new Blob(recChunks, { type: mime || 'video/webm' });
+  // Reset playback & hide safe zone
+  pausePlayback();
+  state.cancelRequested = false;
+  state.recordedChunks = [];
+  state.currentTime = 0;
+  state.playbackOffset = 0;
+  state.lastSceneIdx = 0;
+
+  const ac = ensureAudioGraph();
+  if (ac.state === 'suspended') await ac.resume();
+
+  // Render clean frame 0.00 before capture starts
+  state.isRecording = true;
+  renderFrame(0);
+
+  // Merge Canvas Video Stream + Web Audio Stream
+  const videoStream = canvas.captureStream(FPS);
+  const combined = new MediaStream([
+    ...videoStream.getVideoTracks(),
+    ...state.recDest.stream.getAudioTracks()
+  ]);
+
+  let rec;
+  try {
+    rec = new MediaRecorder(combined, {
+      mimeType: mime,
+      videoBitsPerSecond: 6_000_000,
+      audioBitsPerSecond: 192_000
+    });
+  } catch (err) {
+    state.isRecording = false;
+    setStatus(`Gagal menginisialisasi MediaRecorder: ${err.message}`, 'err');
+    return;
+  }
+
+  state.mediaRecorder = rec;
+  rec.ondataavailable = e => {
+    if (e.data && e.data.size > 0) state.recordedChunks.push(e.data);
+  };
+
+  rec.onerror = e => {
+    abortRecording(`MediaRecorder error: ${e.error?.message || 'terjadi gangguan encoding'}`);
+  };
+
+  rec.onstop = () => {
+    const wasCancelled = state.cancelRequested;
+    state.isRecording = false;
+    stopAudioNodes();
+    setExportControlsBusy(false);
+
+    if (wasCancelled) {
+      el.progressFill.style.width = '0%';
+      el.exportPctBadge.textContent = '0%';
+      renderFrame(state.currentTime);
+      return;
+    }
+
+    const blob = new Blob(state.recordedChunks, { type: mime });
+    const filename = getExportFileName(mime);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = lastExportFilename;
+    a.download = filename;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
 
-    document.getElementById('recProgressBar').style.width = '100%';
-    document.getElementById('recStatus').textContent = `100% — Selesai! File ${lastExportFilename} siap diunduh.`;
-    document.getElementById('recStatus').className = 'status-box ok';
-    if (ext === 'webm') document.getElementById('btnCopyFfmpeg').classList.remove('hidden');
-    resetRecordUI();
+    el.progressFill.style.width = '100%';
+    el.exportPctBadge.textContent = '100%';
+    setStatus(`100% — Selesai! File "${filename}" siap diunduh.`, 'done');
+
+    if (filename.endsWith('.webm')) {
+      const mp4Name = filename.replace(/\.webm$/, '.mp4');
+      el.ffmpegCode.textContent = `ffmpeg -i ${filename} -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k ${mp4Name}`;
+      el.ffmpegRow.classList.add('show');
+    } else {
+      el.ffmpegRow.classList.remove('show');
+    }
+
+    renderFrame(0);
+    state.currentTime = 0;
+    drawWaveform();
+    updateTimerUI(0);
   };
 
-  // Atomic Sync-Start
-  mediaRecorder.start(250);
-  await startPlayback(0);
+  // Prepare AudioBufferSourceNodes for Atomic Sync-Start
+  const voSrc = ac.createBufferSource();
+  voSrc.buffer = state.voBuffer;
+  voSrc.connect(state.voInput);
+  state.voSource = voSrc;
 
-  // Stall Watchdog (>3 detik tanpa pergerakan waktu)
-  lastStallTime = -1;
-  stallTimer = setInterval(() => {
-    if (!isRecording) return;
-    if (Math.abs(currentTime - lastStallTime) < 0.01 && currentTime < totalDuration - 0.2) {
-      abortRecording('Ekspor dibatalkan otomatis: terdeteksi stall >3 detik (pastikan tab tetap aktif di depan).');
+  if (state.bgmBuffer) {
+    const bgmSrc = ac.createBufferSource();
+    bgmSrc.buffer = state.bgmBuffer;
+    bgmSrc.loop = true;
+    bgmSrc.connect(state.bgmGainNode);
+    state.bgmSource = bgmSrc;
+  }
+
+  setExportControlsBusy(true);
+  el.ffmpegRow.classList.remove('show');
+  setStatus('Rendering Video... 0% — Biarkan tab browser tetap terbuka & aktif di depan.', 'info');
+
+  // ATOMIC SYNC-START at exact same AudioContext clock
+  const t0 = ac.currentTime;
+  state.startContextTime = t0;
+  state.watchdogLastTime = 0;
+  state.watchdogLastChange = performance.now();
+  state.lastExportUiTick = 0;
+
+  rec.start(250);
+  voSrc.start(t0, 0);
+  if (state.bgmSource) state.bgmSource.start(t0, 0);
+}
+
+function finishRecording() {
+  if (!state.isRecording) return;
+  if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+    state.mediaRecorder.stop();
+  }
+}
+
+function abortRecording(reason) {
+  state.cancelRequested = true;
+  if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+    try { state.mediaRecorder.stop(); } catch (_) {}
+  } else {
+    state.isRecording = false;
+    stopAudioNodes();
+    setExportControlsBusy(false);
+  }
+  setStatus(reason || 'Ekspor dibatalkan.', 'err');
+}
+
+function setExportControlsBusy(busy) {
+  el.btnRecord.disabled = busy;
+  el.btnCancel.disabled = !busy;
+  el.btnPlay.disabled = busy;
+  el.btnRestart.disabled = busy;
+  el.btnTapSync.disabled = busy;
+}
+
+function setStatus(msg, type = 'info') {
+  el.statusBox.className = 'status-box' + (type === 'err' ? ' err' : type === 'done' ? ' done' : '');
+  el.statusBox.textContent = msg;
+}
+
+/* ==========================================================================
+   PART 10: TAP-TO-SYNC, QUICK-SYNC PANEL & SAVE/LOAD JSON
+   ========================================================================== */
+function updateTapPromptUI() {
+  const nextIdx = state.tapIndex + 1;
+  if (nextIdx < TIMELINE.length) {
+    el.tapNextLabel.textContent = `TEKAN SPASI SAAT SCENE ${nextIdx + 1}/${TIMELINE.length} MULAI:`;
+    el.tapNextText.textContent = `"${TIMELINE[nextIdx].voPrompt}"`;
+    el.tapMeta.textContent = `Aktif: Scene ${state.tapIndex + 1} (${TIMELINE[state.tapIndex].keyword}) · ESC untuk keluar`;
+  } else {
+    el.tapNextLabel.textContent = 'SCENE TERAKHIR SEDANG BERJALAN';
+    el.tapNextText.textContent = 'Biarkan audio selesai atau tekan ESC untuk menyelesaikan kalibrasi.';
+    el.tapMeta.textContent = `Semua ${TIMELINE.length} batas scene sudah ditandai!`;
+  }
+}
+
+async function toggleTapSync() {
+  if (state.isTapSync) {
+    exitTapSync(true);
+    return;
+  }
+  state.isTapSync = true;
+  state.tapIndex = 0;
+  TIMELINE[0].start = 0;
+  el.btnTapSync.textContent = '■ Selesai Tap-to-Sync';
+  el.tapBox.classList.add('show');
+  updateTapPromptUI();
+  await startPlayback(0, false);
+}
+
+function exitTapSync(finalize = true) {
+  state.isTapSync = false;
+  el.btnTapSync.textContent = '🎯 Tap-to-Sync (Spasi)';
+  el.tapBox.classList.remove('show');
+  if (finalize) {
+    // Ensure contiguous timestamps up to total duration
+    for (let i = 0; i < TIMELINE.length - 1; i++) {
+      if (TIMELINE[i].end <= TIMELINE[i].start + 0.15) {
+        TIMELINE[i].end = Number((TIMELINE[i].start + 0.5).toFixed(3));
+      }
+      TIMELINE[i + 1].start = TIMELINE[i].end;
     }
-    lastStallTime = currentTime;
-  }, 3200);
+    TIMELINE[TIMELINE.length - 1].end = Number(state.duration.toFixed(3));
+    renderQuickSyncPanel();
+    drawWaveform();
+    setStatus('Kalibrasi Tap-to-Sync diterapkan! Gunakan "Save JSON" agar tidak perlu kalibrasi ulang.', 'done');
+  }
+}
 
-  // Auto-stop 0.5s after audio ends
-  if (voSource) {
-    voSource.onended = () => {
-      if (!isRecording) return;
-      setTimeout(() => {
-        if (mediaRecorder && mediaRecorder.state === 'recording') {
-          pausePlayback(false);
-          mediaRecorder.stop();
+window.addEventListener('keydown', e => {
+  if (!state.isTapSync) return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    const nowT = Number(clamp(computeLiveTime(), 0.05, state.duration - 0.1).toFixed(3));
+    const nextIdx = state.tapIndex + 1;
+    if (nextIdx < TIMELINE.length) {
+      TIMELINE[state.tapIndex].end = nowT;
+      TIMELINE[nextIdx].start = nowT;
+      state.tapIndex = nextIdx;
+      state.lastSceneIdx = nextIdx;
+      updateTapPromptUI();
+      drawWaveform();
+      renderQuickSyncPanel();
+    }
+  } else if (e.code === 'Escape') {
+    e.preventDefault();
+    pausePlayback();
+    exitTapSync(true);
+  }
+});
+
+function renderQuickSyncPanel() {
+  el.sceneCountBadge.textContent = `${TIMELINE.length} Scenes`;
+  el.qsList.innerHTML = '';
+  TIMELINE.forEach((sc, idx) => {
+    const row = document.createElement('div');
+    row.className = 'qs-row';
+
+    const idxSpan = document.createElement('span');
+    idxSpan.className = 'qs-idx';
+    idxSpan.textContent = String(idx + 1).padStart(2, '0');
+
+    const inStart = document.createElement('input');
+    inStart.type = 'number';
+    inStart.step = '0.1';
+    inStart.value = sc.start.toFixed(2);
+    inStart.title = 'Start (detik)';
+    inStart.addEventListener('change', () => {
+      const v = clamp(parseFloat(inStart.value) || 0, 0, state.duration);
+      sc.start = Number(v.toFixed(3));
+      if (idx > 0) TIMELINE[idx - 1].end = sc.start;
+      drawWaveform();
+      renderFrame(state.currentTime);
+    });
+
+    const inEnd = document.createElement('input');
+    inEnd.type = 'number';
+    inEnd.step = '0.1';
+    inEnd.value = sc.end.toFixed(2);
+    inEnd.title = 'End (detik)';
+    inEnd.addEventListener('change', () => {
+      const v = clamp(parseFloat(inEnd.value) || 0, sc.start + 0.1, state.duration);
+      sc.end = Number(v.toFixed(3));
+      if (idx < TIMELINE.length - 1) TIMELINE[idx + 1].start = sc.end;
+      drawWaveform();
+      renderFrame(state.currentTime);
+    });
+
+    const inTxt = document.createElement('input');
+    inTxt.type = 'text';
+    inTxt.className = 'qs-txt';
+    inTxt.value = sc.keyword;
+    inTxt.addEventListener('input', () => {
+      sc.keyword = inTxt.value;
+      renderFrame(state.currentTime);
+    });
+
+    row.append(idxSpan, inStart, inEnd, inTxt);
+    el.qsList.appendChild(row);
+  });
+}
+
+function saveSyncJson() {
+  const payload = {
+    version: 'edu-motion-v5.2',
+    duration: state.duration,
+    timeline: TIMELINE.map(s => ({
+      id: s.id,
+      start: s.start,
+      end: s.end,
+      keyword: s.keyword,
+      subKeyword: s.subKeyword,
+      subs: s.subs
+    }))
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'edu-motion-sync.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function loadSyncJson(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const arr = Array.isArray(parsed) ? parsed : parsed.timeline;
+      if (!Array.isArray(arr) || !arr.length) throw new Error('Format JSON tidak valid.');
+      arr.forEach((item, idx) => {
+        if (TIMELINE[idx]) {
+          if (typeof item.start === 'number') TIMELINE[idx].start = item.start;
+          if (typeof item.end === 'number') TIMELINE[idx].end = item.end;
+          if (typeof item.keyword === 'string') TIMELINE[idx].keyword = item.keyword;
+          if (typeof item.subKeyword === 'string') TIMELINE[idx].subKeyword = item.subKeyword;
+          if (Array.isArray(item.subs)) TIMELINE[idx].subs = item.subs;
         }
-      }, 500);
-    };
+      });
+      if (state.voBuffer) {
+        TIMELINE[TIMELINE.length - 1].end = Number(state.voBuffer.duration.toFixed(3));
+      }
+      renderQuickSyncPanel();
+      drawWaveform();
+      renderFrame(state.currentTime);
+      setStatus('File Sync JSON berhasil dimuat!', 'done');
+    } catch (err) {
+      setStatus(`Gagal memuat Sync JSON: ${err.message}`, 'err');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ==========================================================================
+   PART 11: FILE UPLOADS & UI EVENT WIRING
+   ========================================================================== */
+async function handleVoFile(file) {
+  if (!file) return;
+  pausePlayback();
+  setStatus(`Mendekode audio VO "${file.name}" ke AudioBuffer...`, 'info');
+  try {
+    const ac = ensureAudioGraph();
+    const arrBuf = await file.arrayBuffer();
+    const decoded = await ac.decodeAudioData(arrBuf);
+
+    state.voBuffer = decoded;
+    autoStretchTimeline(decoded.duration);
+    computeWavePeaks(decoded);
+
+    el.voDropTitle.textContent = `✓ ${file.name}`;
+    el.voBadge.textContent = `${decoded.duration.toFixed(2)}s · Ready`;
+    el.voBadge.className = 'badge ok';
+    el.waveHint.style.display = 'none';
+
+    state.currentTime = 0;
+    state.playbackOffset = 0;
+    renderFrame(0);
+    drawWaveform();
+    updateTimerUI(0);
+    setStatus(`VO siap (${decoded.duration.toFixed(2)}s). Timeline otomatis disesuaikan (Auto-Stretch Guard). Silakan Play, Tap-to-Sync, atau langsung Export.`, 'done');
+  } catch (err) {
+    setStatus(`Gagal mendekode file VO: ${err.message}`, 'err');
+  }
+}
+
+async function handleBgmFile(file) {
+  if (!file) return;
+  try {
+    const ac = ensureAudioGraph();
+    const arrBuf = await file.arrayBuffer();
+    state.bgmBuffer = await ac.decodeAudioData(arrBuf);
+    el.bgmBadge.textContent = file.name.slice(0, 22);
+    el.bgmBadge.className = 'badge ok';
+    el.btnBgmClear.style.display = 'inline-flex';
+  } catch (err) {
+    setStatus(`Gagal memuat BGM: ${err.message}`, 'err');
+  }
+}
+
+// VO Upload & Drag-Drop
+el.voFile.addEventListener('change', e => handleVoFile(e.target.files[0]));
+el.voDropzone.addEventListener('dragover', e => { e.preventDefault(); el.voDropzone.classList.add('drag'); });
+el.voDropzone.addEventListener('dragleave', () => el.voDropzone.classList.remove('drag'));
+el.voDropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  el.voDropzone.classList.remove('drag');
+  if (e.dataTransfer.files[0]) handleVoFile(e.dataTransfer.files[0]);
+});
+
+// Transport
+el.btnPlay.addEventListener('click', () => {
+  if (state.isPlaying) pausePlayback();
+  else startPlayback(state.currentTime >= state.duration - 0.05 ? 0 : state.currentTime, false);
+});
+el.btnRestart.addEventListener('click', () => seekTo(0));
+
+// Interactive Waveform Scrubber (Click + Drag)
+let isScrubbing = false;
+function scrubFromEvent(e) {
+  const rect = el.waveWrap.getBoundingClientRect();
+  const frac = clamp((e.clientX - rect.left) / Math.max(1, rect.width));
+  seekTo(frac * state.duration);
+}
+el.waveWrap.addEventListener('pointerdown', e => {
+  if (state.isRecording) return;
+  isScrubbing = true;
+  el.waveWrap.setPointerCapture(e.pointerId);
+  scrubFromEvent(e);
+});
+el.waveWrap.addEventListener('pointermove', e => {
+  if (!isScrubbing || state.isRecording) return;
+  scrubFromEvent(e);
+});
+el.waveWrap.addEventListener('pointerup', () => { isScrubbing = false; });
+
+// Audio & Display Toggles
+el.chkCleanBoost.addEventListener('change', e => {
+  state.cleanBoost = e.target.checked;
+  applyCleanBoostSetting();
+});
+el.chkSfx.addEventListener('change', e => { state.sfxEnabled = e.target.checked; });
+el.chkSubtitle.addEventListener('change', e => {
+  state.showSubtitle = e.target.checked;
+  renderFrame(state.currentTime);
+});
+el.chkSafeZone.addEventListener('change', e => {
+  state.showSafeZone = e.target.checked;
+  renderFrame(state.currentTime);
+});
+
+// Multi-Platform Social Username Toggle (Real-time Canvas + Filename Update)
+el.platformGroup.addEventListener('click', e => {
+  const btn = e.target.closest('.pill');
+  if (!btn) return;
+  state.platform = btn.dataset.platform;
+  el.platformGroup.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === btn));
+  el.exportNameBadge.textContent = getExportFileName(pickSupportedMime());
+  renderFrame(state.currentTime);
+});
+
+// Sync Controls
+el.btnTapSync.addEventListener('click', toggleTapSync);
+el.btnSaveJson.addEventListener('click', saveSyncJson);
+el.btnLoadJson.addEventListener('click', () => el.jsonFile.click());
+el.jsonFile.addEventListener('change', e => {
+  if (e.target.files[0]) loadSyncJson(e.target.files[0]);
+  e.target.value = '';
+});
+
+// BGM Controls
+el.btnBgmUpload.addEventListener('click', () => el.bgmFile.click());
+el.bgmFile.addEventListener('change', e => {
+  if (e.target.files[0]) handleBgmFile(e.target.files[0]);
+  e.target.value = '';
+});
+el.btnBgmClear.addEventListener('click', () => {
+  state.bgmBuffer = null;
+  if (state.bgmSource) { try { state.bgmSource.stop(); } catch (_) {} state.bgmSource = null; }
+  el.bgmBadge.textContent = 'Tanpa BGM';
+  el.bgmBadge.className = 'badge';
+  el.btnBgmClear.style.display = 'none';
+});
+el.bgmVol.addEventListener('input', e => {
+  state.bgmVolume = parseFloat(e.target.value);
+  if (state.bgmGainNode && state.ac) {
+    state.bgmGainNode.gain.setTargetAtTime(state.bgmVolume, state.ac.currentTime, 0.05);
   }
 });
 
-function abortRecording(msg) {
-  clearInterval(stallTimer);
-  isRecording = false;
-  recChunks = [];
-  if (mediaRecorder && mediaRecorder.state === 'recording') {
-    mediaRecorder.onstop = null;
-    try { mediaRecorder.stop(); } catch(e){}
-  }
-  pausePlayback(true);
-  document.getElementById('recStatus').textContent = msg;
-  document.getElementById('recStatus').className = 'status-box err';
-  resetRecordUI();
-}
-
-function resetRecordUI() {
-  isRecording = false;
-  document.getElementById('btnRecord').disabled = !audioBuffer;
-  document.getElementById('btnCancelRec').classList.add('hidden');
-}
-
-document.getElementById('btnCancelRec').addEventListener('click', () => {
-  abortRecording('Ekspor dibatalkan oleh pengguna.');
+// Export Controls
+el.btnRecord.addEventListener('click', startRecordingExport);
+el.btnCancel.addEventListener('click', () => abortRecording('Ekspor dibatalkan oleh pengguna.'));
+el.btnCopyFfmpeg.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(el.ffmpegCode.textContent);
+    el.btnCopyFfmpeg.textContent = 'Copied!';
+    setTimeout(() => { el.btnCopyFfmpeg.textContent = 'Copy ffmpeg'; }, 1600);
+  } catch (_) {}
 });
 
-document.getElementById('btnCopyFfmpeg').addEventListener('click', () => {
-  const outMp4 = lastExportFilename.replace(/\.webm$/i, '.mp4');
-  const cmd = `ffmpeg -i "${lastExportFilename}" -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -movflags +faststart "${outMp4}"`;
-  navigator.clipboard.writeText(cmd);
-  document.getElementById('recStatus').textContent = 'Command ffmpeg disalin ke clipboard!';
-});
+// Resize waveform cleanly
+window.addEventListener('resize', drawWaveform);
 
 // Init
-renderQuickSyncUI();
-requestAnimationFrame(renderFrame);
+renderQuickSyncPanel();
+el.exportNameBadge.textContent = getExportFileName(pickSupportedMime());
+document.fonts.ready.then(() => {
+  renderFrame(0);
+  drawWaveform();
+  updateTimerUI(0);
+});
+renderFrame(0);
+drawWaveform();
+updateTimerUI(0);
+requestAnimationFrame(tick);
 </script>
 </body>
 </html>
