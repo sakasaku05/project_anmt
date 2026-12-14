@@ -52,7 +52,7 @@
       }
     }
 
-    /* Left Column: Preview Stage */
+    /* Kolom Kiri: Stage Preview Sticky */
     .stage-col {
       display: flex;
       flex-direction: column;
@@ -74,8 +74,8 @@
       max-height: 70vh;
       aspect-ratio: 9 / 16;
       object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
       background: #10131A;
       display: block;
     }
@@ -94,6 +94,7 @@
       cursor: pointer;
       border-radius: 8px;
       background: #0B0E14;
+      touch-action: none;
     }
 
     .transport-bar {
@@ -119,7 +120,7 @@
       white-space: nowrap;
     }
 
-    /* Right Column: Studio Controls */
+    /* Kolom Kanan: Studio Controls */
     .controls-col {
       display: flex;
       flex-direction: column;
@@ -188,7 +189,6 @@
     .badge.warn { color: var(--warning); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.1); }
     .badge.info { color: #60A5FA; border-color: rgba(59, 130, 246, 0.35); background: rgba(59, 130, 246, 0.1); }
 
-    /* Dropzone */
     .dropzone {
       border: 1.5px dashed #364156;
       background: var(--card);
@@ -212,7 +212,6 @@
     .drop-title { font-size: 13px; font-weight: 700; color: var(--text); }
     .drop-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-    /* Buttons & Pills */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -237,6 +236,7 @@
       justify-content: center;
       gap: 6px;
       user-select: none;
+      touch-action: none;
     }
     .btn:hover:not(:disabled) { border-color: #475569; background: #232A3A; }
     .btn:active:not(:disabled) { transform: translateY(1px); }
@@ -329,7 +329,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 6px 0;
+      padding: 4px 0;
     }
     .toggle-label { font-size: 13px; font-weight: 600; color: var(--text); }
     .toggle-sub { font-size: 11.5px; color: var(--muted); }
@@ -364,7 +364,6 @@
     .switch input:checked + .slider-sw { background: var(--accent); }
     .switch input:checked + .slider-sw:before { transform: translateX(18px); }
 
-    /* Sync Cue & Editor */
     .cue-box {
       background: #10141D;
       border: 1px solid var(--border);
@@ -425,7 +424,6 @@
     }
     .txt-input.mono { font-family: var(--font-mono); }
 
-    /* Export Progress & Output */
     .progress-wrap {
       display: none;
       flex-direction: column;
@@ -497,11 +495,11 @@
       <div class="transport-bar">
         <button id="btnPlay" class="btn btn-primary" style="min-width: 108px;">▶ Play</button>
         <button id="btnRestart" class="btn">↺ Restart</button>
-        <div id="timerDisplay" class="timer-mono">00:00.0 / 01:26.5</div>
+        <div id="timerDisplay" class="timer-mono">00:00.0 / 01:16.8</div>
       </div>
     </div>
 
-    <!-- KOLOM KANAN: STUDIO CONTROLS -->
+    <!-- KOLOM KANAN: STUDIO CONTROLS (5 KARTU BERNOMOR) -->
     <div class="controls-col">
       <div class="studio-header">
         <div class="studio-title">Edu-Motion Studio • Forensik</div>
@@ -517,14 +515,14 @@
 
         <div id="voDropzone" class="dropzone">
           <input id="voFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.mp4,.mov" />
-          <div class="drop-title">Klik atau seret file VO ke sini</div>
-          <div class="drop-sub">Mendukung MP3, WAV, M4A (otomatis selaras dengan timeline)</div>
+          <div class="drop-title">Klik atau seret file VO revisi ke sini</div>
+          <div class="drop-sub">MP3, WAV, M4A — durasi & timeline otomatis menyesuaikan</div>
         </div>
 
         <div class="field">
           <div class="field-label">
             <span>Preset Vocal Enhancer</span>
-            <span id="dspStatusBadge" class="val">Natural Clean • RMS -17 dB</span>
+            <span id="dspStatusBadge" class="val">RMS -17 dB • EQ Halus • Soft Limiter</span>
           </div>
           <div id="presetGroup" class="pill-group cols-4">
             <button class="pill" data-preset="off">Off (Asli)</button>
@@ -588,12 +586,12 @@
         </div>
 
         <div class="btn-row">
-          <button id="btnTapSync" class="btn btn-primary" style="flex: 1;">● Mulai Tap-to-Sync (Spasi)</button>
+          <button id="btnTapSync" class="btn btn-primary" style="flex: 1;">● Tap-to-Sync (Spasi)</button>
         </div>
 
         <div class="cue-box">
           <div id="cueHeader" class="cue-label">Cue Scene Berikutnya</div>
-          <div id="cueText">Siap menyinkronkan: tekan tombol lalu ketuk Spasi di tiap perpindahan kalimat utama.</div>
+          <div id="cueText">Tekan tombol lalu ketuk Spasi di tiap pergantian kalimat utama untuk kalibrasi milidetik.</div>
         </div>
 
         <div class="btn-row">
@@ -616,7 +614,7 @@
         <div class="toggle-row">
           <div>
             <div class="toggle-label">Subtitle Konvensional</div>
-            <div class="toggle-sub">Pill 2 baris bersih di zona aman (y: 1410–1585)</div>
+            <div class="toggle-sub">Pill bersih maks 2 baris di zona aman (y: 1410–1585)</div>
           </div>
           <label class="switch">
             <input id="chkSubtitle" type="checkbox" checked />
@@ -627,7 +625,7 @@
         <div class="toggle-row">
           <div>
             <div class="toggle-label">Safe Zone 9:16</div>
-            <div class="toggle-sub">Garis panduan UI TikTok/Reels/Shorts (otomatis sembunyi saat ekspor)</div>
+            <div class="toggle-sub">Panduan batas UI sosmed (otomatis hilang saat render)</div>
           </div>
           <label class="switch">
             <input id="chkSafeZone" type="checkbox" />
@@ -672,13 +670,13 @@
           </div>
           <div class="progress-text">
             <span id="exportProgressLabel">Rendering... 0%</span>
-            <span id="exportProgressTime">0.0s / 86.5s</span>
+            <span id="exportProgressTime">0.0s / 76.8s</span>
           </div>
         </div>
 
-        <div class="note-tiny">⚠ Pastikan tab ini tetap terbuka dan aktif di depan selama proses render agar frame rate konstan 30 FPS.</div>
+        <div class="note-tiny">⚠ Pastikan tab tetap terbuka dan aktif di layar depan selama proses render agar 30 FPS stabil.</div>
 
-        <div id="exportStatus" class="status-box">Siap. Unggah file VO, cek preview, lalu klik Record & Export.</div>
+        <div id="exportStatus" class="status-box">Siap. Unggah VO revisi, cek preview, lalu klik Record & Export.</div>
 
         <div id="downloadRow" class="btn-row" style="display: none;">
           <a id="btnDownloadVideo" class="btn btn-primary" download="edu-video-clean.webm" style="text-decoration: none; flex: 1;">⬇ Download Video</a>
@@ -694,7 +692,7 @@
     "use strict";
 
     /* =========================================================================
-       1. PALET EDITORIAL TERKUNCI (FORENSIC DARK — TOKSISITAS & KIMIA FORENSIK)
+       1. PALET EDITORIAL TERKUNCI: FORENSIC DARK (TAJAM, BERWIBAWA, KONTRAS)
        ========================================================================= */
     const THEME = {
       bg: "#10131A",
@@ -720,118 +718,138 @@
     const FONT_MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
 
     /* =========================================================================
-       2. TIMELINE STORYBOARD (100% STRICT VO FIDELITY — TANPA CTA PAKSAAN)
+       2. TIMELINE STORYBOARD (REVISI VO TANPA DEAD SPACE AKHIR — 100% STRICT VO)
        ========================================================================= */
-    const BASE_DURATION = 86.5;
+    const BASE_DURATION = 76.8;
 
     function createDefaultTimeline() {
       return [
         {
           id: "hook_split",
           start: 0.0,
-          end: 11.4,
+          end: 10.6,
           headline: "Urin Negatif, Rambut Positif?",
-          subline: "Berhenti seminggu vs terdeteksi berbulan-bulan",
+          accentWord: "Positif?",
+          accentColor: THEME.accent1,
+          subline: "Berhenti seminggu vs terlacak berbulan-bulan",
           subs: [
-            { s: 0.0, e: 5.2, text: "Kalau seseorang berhenti pakai narkoba seminggu lalu, hasil tes urinnya bisa aja sudah negatif." },
-            { s: 5.2, e: 11.4, text: "Tapi, dari sehelai rambutnya, jejak zat itu masih bisa terdeteksi sampai berbulan-bulan kemudian." }
+            { s: 0.0, e: 4.8, text: "Kalau seseorang berhenti pakai narkoba seminggu lalu, hasil tes urinnya bisa aja sudah negatif." },
+            { s: 4.8, e: 10.6, text: "Tapi, dari sehelai rambutnya, jejak zat itu masih bisa terdeteksi sampai berbulan-bulan kemudian." }
           ]
         },
         {
           id: "forensic_key",
-          start: 11.4,
-          end: 20.5,
+          start: 10.6,
+          end: 19.0,
           headline: "Cara Tubuh Memproses Zat",
-          subline: "Kunci utama di toksikologi forensik",
+          accentWord: "Memproses",
+          accentColor: THEME.accent2,
+          subline: "Kunci utamanya ada di toksikologi forensik",
           subs: [
-            { s: 11.4, e: 15.8, text: "Kenapa dua sampel dari orang yang sama bisa menghasilkan hasil yang beda banget?" },
-            { s: 15.8, e: 20.5, text: "Di toksikologi forensik, kuncinya ada di cara tubuh memproses zat asing." }
+            { s: 10.6, e: 14.8, text: "Kenapa dua sampel dari orang yang sama bisa menghasilkan hasil yang beda banget?" },
+            { s: 14.8, e: 19.0, text: "Di toksikologi forensik, kuncinya ada di cara tubuh memproses zat asing." }
           ]
         },
         {
           id: "kidney_flow",
-          start: 20.5,
-          end: 26.2,
+          start: 19.0,
+          end: 24.4,
           headline: "Ginjal Memecah & Membuang",
-          subline: "Sistem eliminasi cepat lewat urin",
+          accentWord: "Ginjal",
+          accentColor: THEME.accent2,
+          subline: "Eliminasi cepat sisa zat lewat urin",
           subs: [
-            { s: 20.5, e: 26.2, text: "Saat masuk ke tubuh, ginjal langsung bekerja memecah dan membuang sisa zat itu lewat urin." }
+            { s: 19.0, e: 24.4, text: "Saat masuk ke tubuh, ginjal langsung bekerja memecah dan membuang sisa zat itu lewat urin." }
           ]
         },
         {
           id: "urine_decay",
-          start: 26.2,
-          end: 33.4,
+          start: 24.4,
+          end: 30.8,
           headline: "Bertahan Hitungan Hari",
+          accentWord: "Hitungan Hari",
+          accentColor: THEME.accent2,
           subline: "Pembuangan cepat membuat jejak segera hilang",
           subs: [
-            { s: 26.2, e: 30.2, text: "Karena proses pembuangannya cepat, jejak di urin cuman bertahan sebentar." },
-            { s: 30.2, e: 33.4, text: "Biasanya hitungan hari, habis itu menghilang." }
+            { s: 24.4, e: 28.0, text: "Karena proses pembuangannya cepat, jejak di urin cuman bertahan sebentar." },
+            { s: 28.0, e: 30.8, text: "Biasanya hitungan hari, habis itu menghilang." }
           ]
         },
         {
           id: "hair_follicle",
-          start: 33.4,
-          end: 42.6,
+          start: 30.8,
+          end: 39.2,
           headline: "Terkunci di Batang Rambut",
-          subline: "Masuk dari aliran darah ke akar rambut",
+          accentWord: "Terkunci",
+          accentColor: THEME.accent1,
+          subline: "Dari aliran darah masuk ke akar rambut",
           subs: [
-            { s: 33.4, e: 38.0, text: "Beda sama rambut. Waktu beredar di aliran darah, sebagian molekulnya ikut masuk ke akar rambut," },
-            { s: 38.0, e: 42.6, text: "dan terkunci di dalam batang rambut yang terus tumbuh." }
+            { s: 30.8, e: 35.1, text: "Beda sama rambut. Waktu beredar di aliran darah, sebagian molekulnya ikut masuk ke akar rambut," },
+            { s: 35.1, e: 39.2, text: "dan terkunci di dalam batang rambut yang terus tumbuh." }
           ]
         },
         {
           id: "growth_timeline",
-          start: 42.6,
-          end: 51.8,
+          start: 39.2,
+          end: 47.8,
           headline: "1 cm Rambut = 1 Bulan",
-          subline: "Makin panjang, makin luas rentang lacak di lab",
+          accentWord: "1 Bulan",
+          accentColor: THEME.accent1,
+          subline: "Makin panjang rambut, makin luas rentang lacak lab",
           subs: [
-            { s: 42.6, e: 46.8, text: "Rata-rata rambut manusia tumbuh sekitar 1 sentimeter per bulan." },
-            { s: 46.8, e: 51.8, text: "Jadi makin panjang rambutnya, makin panjang juga rentang waktu yang bisa dilacak di laboratorium." }
+            { s: 39.2, e: 43.1, text: "Rata-rata rambut manusia tumbuh sekitar 1 sentimeter per bulan." },
+            { s: 43.1, e: 47.8, text: "Jadi makin panjang rambutnya, makin panjang juga rentang waktu yang bisa dilacak di laboratorium." }
           ]
         },
         {
           id: "not_simple",
-          start: 51.8,
-          end: 57.3,
+          start: 47.8,
+          end: 53.0,
           headline: "Nggak Sesimpel Potong Rambut",
-          subline: "Ada validasi ketat di kimia forensik",
+          accentWord: "Nggak Sesimpel",
+          accentColor: THEME.accent1,
+          subline: "Kimia forensik butuh validasi berlapis",
           subs: [
-            { s: 51.8, e: 57.3, text: "Tapi di kimia forensik, prosesnya nggak sesimpel potong rambut lalu langsung keluar hasil." }
+            { s: 47.8, e: 53.0, text: "Tapi di kimia forensik, prosesnya nggak sesimpel potong rambut lalu langsung keluar hasil." }
           ]
         },
         {
           id: "internal_vs_smoke",
-          start: 57.3,
-          end: 67.8,
+          start: 53.0,
+          end: 62.2,
           headline: "Dikonsumsi atau Nempel?",
-          subline: "Membedakan konsumsi nyata vs paparan asap",
+          accentWord: "Dikonsumsi",
+          accentColor: THEME.accent1,
+          subline: "Membedakan konsumsi nyata vs paparan asap sekitar",
           subs: [
-            { s: 57.3, e: 62.6, text: "Ilmuwan harus memastikan satu hal yang krusial: zat yang terdeteksi itu beneran masuk karena dikonsumsi," },
-            { s: 62.6, e: 67.8, text: "atau cuman nempel di luar, misalnya dari paparan asap di sekitar." }
+            { s: 53.0, e: 57.7, text: "Ilmuwan harus memastikan satu hal yang krusial: zat yang terdeteksi itu beneran masuk karena dikonsumsi," },
+            { s: 57.7, e: 62.2, text: "atau cuman nempel di luar, misalnya dari paparan asap di sekitar." }
           ]
         },
         {
           id: "wash_and_lcms",
-          start: 67.8,
-          end: 77.2,
+          start: 62.2,
+          end: 70.0,
           headline: "Cuci Khusus & Uji Molekuler",
+          accentWord: "Uji Molekuler",
+          accentColor: THEME.ok,
           subline: "Hasil akurat dan cegah orang salah tuduh",
           subs: [
-            { s: 67.8, e: 72.8, text: "Makanya, sampel rambut harus melalui tahap pencucian khusus dan analisis molekuler yang ketat," },
-            { s: 72.8, e: 77.2, text: "supaya hasilnya akurat dan nggak sampai bikin orang salah tuduh." }
+            { s: 62.2, e: 66.4, text: "Makanya, sampel rambut harus melalui tahap pencucian khusus dan analisis molekuler yang ketat," },
+            { s: 66.4, e: 70.0, text: "supaya hasilnya akurat dan nggak sampai bikin orang salah tuduh." }
           ]
         },
         {
           id: "conclusion_window",
-          start: 77.2,
-          end: 86.5,
+          start: 70.0,
+          end: 76.8,
           headline: "Beda Sampel, Beda Jendela Waktu",
+          accentWord: "Jendela Waktu",
+          accentColor: THEME.accent1,
           subline: "Urin untuk terbaru, rambut untuk jangka panjang",
           subs: [
-            { s: 77.2, e: 81.4, text: "Jadi, tes urin dan tes rambut bukan soal mana yang lebih unggul." },
-            { s: 81.4, e: 86.5, text: "Urin dipakai buat melihat pemakaian terbaru, sementara rambut dipakai untuk melihat riwayat jangka panjangnya." }
+            { s: 70.0, e: 73.1, text: "Jadi, tes urin dan tes rambut bukan soal mana yang lebih unggul." },
+            { s: 73.1, e: 76.8, text: "Urin dipakai buat melihat pemakaian terbaru, sementara rambut dipakai untuk melihat riwayat jangka panjangnya." }
           ]
         }
       ];
@@ -874,15 +892,13 @@
       bgmVol: 0.16,
       isTrimmed: false,
 
-      // Audio Buffers
       AC: null,
       rawVoBuffer: null,
-      workingVoBuffer: null,     // raw or trimmed
-      processedVoBuffer: null,   // normalized / denoised
+      workingVoBuffer: null,
+      processedVoBuffer: null,
       bgmBuffer: null,
       waveformPeaks: null,
 
-      // Playback nodes
       playStartAC: 0,
       playOffset: 0,
       playStartPerf: 0,
@@ -893,11 +909,9 @@
       voAnalyser: null,
       voAnalyserData: null,
 
-      // Tap-to-Sync
       tapSyncActive: false,
       tapSyncIndex: 1,
 
-      // Export
       mediaRecorder: null,
       exportChunks: [],
       exportCancelFlag: false,
@@ -968,7 +982,7 @@
     const ffmpegBox = document.getElementById("ffmpegBox");
 
     /* =========================================================================
-       5. OFFSCREEN BACKGROUND CACHE (ZERO-FREEZE OPTIMIZATION)
+       5. OFFSCREEN BACKGROUND CACHE (PRE-BAKED FOR ZERO-FREEZE 30 FPS)
        ========================================================================= */
     const bgCanvas = document.createElement("canvas");
     bgCanvas.width = 1080;
@@ -976,15 +990,14 @@
     const bgCtx = bgCanvas.getContext("2d", { alpha: false });
 
     function buildBackgroundCache() {
-      // Base gradient dark forensic slate
       const grad = bgCtx.createLinearGradient(0, 0, 0, 1920);
-      grad.addColorStop(0, "#121620");
-      grad.addColorStop(0.5, "#10131A");
-      grad.addColorStop(1, "#0B0E14");
+      grad.addColorStop(0, "#121621");
+      grad.addColorStop(0.48, "#10131A");
+      grad.addColorStop(1, "#0A0D13");
       bgCtx.fillStyle = grad;
       bgCtx.fillRect(0, 0, 1080, 1920);
 
-      // Subtle architectural grid (48px)
+      // Subtle architectural 48px grid
       bgCtx.strokeStyle = THEME.grid;
       bgCtx.lineWidth = 1;
       bgCtx.beginPath();
@@ -998,31 +1011,45 @@
       }
       bgCtx.stroke();
 
-      // Subtle top & center ambient radial glow (baked once!)
-      const glowTop = bgCtx.createRadialGradient(540, 520, 40, 540, 520, 540);
-      glowTop.addColorStop(0, "rgba(56, 189, 248, 0.055)");
-      glowTop.addColorStop(0.6, "rgba(245, 158, 11, 0.02)");
-      glowTop.addColorStop(1, "rgba(16, 19, 26, 0)");
-      bgCtx.fillStyle = glowTop;
-      bgCtx.fillRect(0, 0, 1080, 1200);
+      // Pre-baked dual studio ambient glow behind Hero Stage
+      const glowCyan = bgCtx.createRadialGradient(340, 480, 30, 340, 480, 480);
+      glowCyan.addColorStop(0, "rgba(56, 189, 248, 0.06)");
+      glowCyan.addColorStop(1, "rgba(16, 19, 26, 0)");
+      bgCtx.fillStyle = glowCyan;
+      bgCtx.fillRect(0, 120, 1080, 1040);
 
-      // Subtle lab corner calibration marks around hero frame
-      bgCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      const glowAmber = bgCtx.createRadialGradient(740, 660, 30, 740, 660, 480);
+      glowAmber.addColorStop(0, "rgba(245, 158, 11, 0.05)");
+      glowAmber.addColorStop(1, "rgba(16, 19, 26, 0)");
+      bgCtx.fillStyle = glowAmber;
+      bgCtx.fillRect(0, 180, 1080, 1040);
+
+      // Precision laboratory corner brackets around Hero Stage (y: 215..1024)
+      bgCtx.strokeStyle = "rgba(148, 163, 184, 0.17)";
       bgCtx.lineWidth = 2;
-      const m = 64;
-      const s = 18;
-      // Top-left & top-right subtle ticks
+      const m = 68, s = 20;
       bgCtx.beginPath();
-      bgCtx.moveTo(m, 210 + s); bgCtx.lineTo(m, 210); bgCtx.lineTo(m + s, 210);
-      bgCtx.moveTo(1080 - m - s, 210); bgCtx.lineTo(1080 - m, 210); bgCtx.lineTo(1080 - m, 210 + s);
-      bgCtx.moveTo(m, 1028 - s); bgCtx.lineTo(m, 1028); bgCtx.lineTo(m + s, 1028);
-      bgCtx.moveTo(1080 - m - s, 1028); bgCtx.lineTo(1080 - m, 1028); bgCtx.lineTo(1080 - m, 1028 - s);
+      bgCtx.moveTo(m, 215 + s); bgCtx.lineTo(m, 215); bgCtx.lineTo(m + s, 215);
+      bgCtx.moveTo(1080 - m - s, 215); bgCtx.lineTo(1080 - m, 215); bgCtx.lineTo(1080 - m, 215 + s);
+      bgCtx.moveTo(m, 1024 - s); bgCtx.lineTo(m, 1024); bgCtx.lineTo(m + s, 1024);
+      bgCtx.moveTo(1080 - m - s, 1024); bgCtx.lineTo(1080 - m, 1024); bgCtx.lineTo(1080 - m, 1024 - s);
+      bgCtx.stroke();
+
+      // Delicate vertical calibration ticks on left/right margins of Hero Stage
+      bgCtx.strokeStyle = "rgba(148, 163, 184, 0.09)";
+      bgCtx.lineWidth = 1.5;
+      bgCtx.beginPath();
+      for (let y = 280; y <= 960; y += 68) {
+        const len = y % 136 === 0 ? 12 : 6;
+        bgCtx.moveTo(42, y); bgCtx.lineTo(42 + len, y);
+        bgCtx.moveTo(1038 - len, y); bgCtx.lineTo(1038, y);
+      }
       bgCtx.stroke();
     }
     buildBackgroundCache();
 
     /* =========================================================================
-       6. VISUAL KIT PRIMITIVES (SHARP, SYMMETRICAL, ANTI-OVERLAP)
+       6. VISUAL KIT PRIMITIVES (EDITORIAL DKV, SHARP, ANTI-OVERLAP)
        ========================================================================= */
     const clamp01 = v => Math.max(0, Math.min(1, v));
     const lerp = (a, b, t) => a + (b - a) * t;
@@ -1056,12 +1083,18 @@
         accentTop = null,
         accentLeft = null,
         shadow = 10,
-        lineWidth = 2
+        lineWidth = 2,
+        highlightGlow = null
       } = opts;
       c.save();
       if (shadow > 0) {
         roundRectPath(c, x + shadow * 0.45, y + shadow, w, h, r);
-        c.fillStyle = "rgba(0,0,0,0.28)";
+        c.fillStyle = "rgba(0,0,0,0.32)";
+        c.fill();
+      }
+      if (highlightGlow) {
+        roundRectPath(c, x - 4, y - 4, w + 8, h + 8, r + 3);
+        c.fillStyle = highlightGlow;
         c.fill();
       }
       roundRectPath(c, x, y, w, h, r);
@@ -1090,11 +1123,11 @@
       c.restore();
     }
 
-    function drawPillBadge(c, cx, cy, text, bg, fg, strokeColor, fontSize = 24) {
+    function drawPillBadge(c, cx, cy, text, bg, fg, strokeColor, fontSize = 23) {
       c.save();
       c.font = `700 ${fontSize}px ${FONT_MONO}`;
       const tw = c.measureText(text).width;
-      const pw = tw + 38;
+      const pw = tw + 40;
       const ph = fontSize + 22;
       roundRectPath(c, cx - pw / 2, cy - ph / 2, pw, ph, ph / 2);
       c.fillStyle = bg;
@@ -1128,19 +1161,21 @@
       return lines;
     }
 
-    function drawKineticAnchor(c, headline, subline, p, theme) {
+    // Enhanced Kinetic Anchor dengan Accent Keyword Highlight (Anti-Overlap y: 1055..1355)
+    function drawKineticAnchor(c, scene, p, theme) {
+      const { headline, subline, accentWord, accentColor } = scene;
       const xCenter = 540;
       const maxW = 890;
-      const e1 = easeOutQuart(segProg(p, 0.04, 0.22));
-      const e2 = easeOutCubic(segProg(p, 0.14, 0.24));
+      const e1 = easeOutQuart(segProg(p, 0.03, 0.22));
+      const e2 = easeOutCubic(segProg(p, 0.13, 0.24));
+      const ruleColor = accentColor || theme.accent1;
 
       c.save();
-      c.textAlign = "center";
       c.textBaseline = "middle";
 
-      // Subtle divider rule above Kinetic Anchor (y = 1054)
-      const ruleW = 110 * e1;
-      c.strokeStyle = theme.accent1;
+      // Animated editorial divider rule (y: 1062)
+      const ruleW = 124 * e1;
+      c.strokeStyle = ruleColor;
       c.lineWidth = 4;
       c.lineCap = "round";
       c.beginPath();
@@ -1162,19 +1197,45 @@
         c.rect(60, y - lh * 0.62, 960, lh * 1.24);
         c.clip();
         c.globalAlpha = e1;
-        c.fillStyle = theme.ink;
-        c.fillText(ln, xCenter, y + (1 - e1) * 44);
+        const drawY = y + (1 - e1) * 44;
+
+        if (accentWord && ln.includes(accentWord)) {
+          const iStart = ln.indexOf(accentWord);
+          const before = ln.slice(0, iStart);
+          const match = ln.slice(iStart, iStart + accentWord.length);
+          const after = ln.slice(iStart + accentWord.length);
+          const totalW = c.measureText(ln).width;
+          let curX = xCenter - totalW / 2;
+          c.textAlign = "left";
+          if (before) {
+            c.fillStyle = theme.ink;
+            c.fillText(before, curX, drawY);
+            curX += c.measureText(before).width;
+          }
+          c.fillStyle = ruleColor;
+          c.fillText(match, curX, drawY);
+          curX += c.measureText(match).width;
+          if (after) {
+            c.fillStyle = theme.ink;
+            c.fillText(after, curX, drawY);
+          }
+        } else {
+          c.textAlign = "center";
+          c.fillStyle = theme.ink;
+          c.fillText(ln, xCenter, drawY);
+        }
         c.restore();
       });
 
-      // Subline (y: 1285..1335)
+      // Subline (y: 1282..1338)
       if (subline) {
         c.globalAlpha = e2;
+        c.textAlign = "center";
         c.font = `500 31px ${FONT_SANS}`;
         c.fillStyle = theme.muted;
         const subLines = wrapLines(c, subline, maxW).slice(0, 2);
         subLines.forEach((sl, i) => {
-          c.fillText(sl, xCenter, 1282 + i * 38 + (1 - e2) * 16);
+          c.fillText(sl, xCenter, 1284 + i * 38 + (1 - e2) * 16);
         });
       }
       c.restore();
@@ -1257,7 +1318,7 @@
       c.fillStyle = theme.subBg;
       c.fill();
       c.lineWidth = 1.5;
-      c.strokeStyle = "rgba(226, 232, 240, 0.14)";
+      c.strokeStyle = "rgba(226, 232, 240, 0.16)";
       c.stroke();
 
       c.fillStyle = theme.subText;
@@ -1288,11 +1349,6 @@
       c.restore();
     }
 
-    /* =========================================================================
-       7. SCENE DRAWERS (10 KOMPOSISI HERO VISUAL UNIK, LIVING MOTION, Y: 220..1020)
-       ========================================================================= */
-
-    // Helper: Gambar ikon molekul heksagonal bersih
     function drawMoleculeHex(c, cx, cy, r, color, rot = 0) {
       c.save();
       c.translate(cx, cy);
@@ -1308,6 +1364,14 @@
       }
       c.closePath();
       c.stroke();
+
+      // Inner aromatic ring hint
+      c.globalAlpha = 0.45;
+      c.beginPath();
+      c.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+      c.stroke();
+      c.globalAlpha = 1;
+
       c.fillStyle = color;
       for (let i = 0; i < 6; i += 2) {
         const a = (i * Math.PI) / 3;
@@ -1318,86 +1382,122 @@
       c.restore();
     }
 
+    /* =========================================================================
+       7. SCENE DRAWERS — ELEVATED FORENSIC EDITION (10 KOMPOSISI UNIK)
+       ========================================================================= */
     const SCENE_DRAWERS = {
       /* -----------------------------------------------------------------------
-         SCENE 0: CompareSplitStage (Left-Right: Urin Negatif vs Rambut Positif)
+         SCENE 0: CompareSplitStage — Active Spotlight Urin vs Rambut + Digital Readout
          ----------------------------------------------------------------------- */
       hook_split(c, p, t, theme) {
-        const leftIn = easeOutQuart(segProg(p, 0.0, 0.22));
-        const rightIn = easeOutQuart(segProg(p, 0.36, 0.24));
-        const badgeL = easeOutCubic(segProg(p, 0.20, 0.16));
-        const badgeR = easeOutCubic(segProg(p, 0.56, 0.18));
+        const leftIn = easeOutQuart(segProg(p, 0.0, 0.20));
+        const rightIn = easeOutQuart(segProg(p, 0.40, 0.22));
+        const badgeL = easeOutCubic(segProg(p, 0.22, 0.16));
+        const badgeR = easeOutCubic(segProg(p, 0.60, 0.16));
+        const focusRight = easeInOutCubic(segProg(p, 0.42, 0.16));
 
-        const cardW = 425;
-        const cardH = 660;
-        const topY = 290;
+        const cardW = 420;
+        const cardH = 668;
+        const topY = 294;
         const leftX = 95;
-        const rightX = 560;
+        const rightX = 565;
 
-        // Top mini context strip inside hero stage (y: 235..272)
-        drawPillBadge(c, 540, 250, "BERHENTI H+7 HARI • SAMPEL SAMA", theme.surfaceAlt, theme.muted, theme.border, 22);
+        // Top context pill inside hero stage
+        drawPillBadge(c, 540, 250, "BERHENTI H+7 HARI • ORANG YANG SAMA", theme.surfaceAlt, theme.muted, theme.border, 21);
 
         // === KIRI: SAMPEL URIN ===
         c.save();
-        c.globalAlpha = leftIn;
-        c.translate(0, (1 - leftIn) * 45);
+        c.globalAlpha = leftIn * lerp(1.0, 0.78, focusRight);
+        c.translate(0, (1 - leftIn) * 40);
         drawEditorialCard(c, leftX, topY, cardW, cardH, 24, theme, {
-          accentTop: theme.accent2
+          accentTop: theme.accent2,
+          stroke: focusRight < 0.5 ? "rgba(56, 189, 248, 0.52)" : theme.border,
+          highlightGlow: focusRight < 0.5 ? "rgba(56, 189, 248, 0.07)" : null
         });
 
+        const vx = leftX + cardW / 2;
         c.fillStyle = theme.accent2;
-        c.font = `700 24px ${FONT_MONO}`;
+        c.font = `700 22px ${FONT_MONO}`;
         c.textAlign = "center";
-        c.fillText("SAMPEL 01", leftX + cardW / 2, topY + 54);
+        c.fillText("SAMPEL 01 • CAIR", vx, topY + 50);
 
         c.fillStyle = theme.ink;
         c.font = `800 36px ${FONT_SANS}`;
-        c.fillText("TES URIN", leftX + cardW / 2, topY + 98);
+        c.fillText("TES URIN", vx, topY + 94);
 
-        // Precision Lab Sample Tube (x: center of left card)
-        const vx = leftX + cardW / 2;
-        const vy = topY + 325;
-        const tubeW = 136;
-        const tubeH = 260;
+        // Precision Sample Tube with clearing liquid, bubbles & digital readout
+        const vy = topY + 312;
+        const tubeW = 142;
+        const tubeH = 258;
 
-        // Tube glass outline
         c.save();
         roundRectPath(c, vx - tubeW / 2, vy - tubeH / 2, tubeW, tubeH, 42);
-        c.fillStyle = "#111622";
+        c.fillStyle = "#0E131E";
         c.fill();
         c.clip();
 
-        // Animated clearing liquid wave
-        const clearFactor = easeInOutCubic(segProg(p, 0.14, 0.3));
-        const liqY = vy + 18;
+        const clearFactor = easeInOutCubic(segProg(p, 0.10, 0.30));
+        const liqY = vy + 16;
+
+        // Back wave layer
         c.beginPath();
         c.moveTo(vx - tubeW, vy + tubeH);
         for (let x = -tubeW; x <= tubeW; x += 12) {
-          const wave = Math.sin(x * 0.045 + t * 3.2) * 6;
-          c.lineTo(vx + x, liqY + wave);
+          c.lineTo(vx + x, liqY - 4 + Math.sin(x * 0.04 - t * 2.6) * 5);
         }
         c.lineTo(vx + tubeW, vy + tubeH);
         c.closePath();
-        c.fillStyle = `rgba(56, 189, 248, ${lerp(0.32, 0.18, clearFactor)})`;
+        c.fillStyle = `rgba(56, 189, 248, ${lerp(0.18, 0.10, clearFactor)})`;
         c.fill();
 
-        // Fading trace dots
+        // Front wave layer
+        c.beginPath();
+        c.moveTo(vx - tubeW, vy + tubeH);
+        for (let x = -tubeW; x <= tubeW; x += 12) {
+          c.lineTo(vx + x, liqY + Math.sin(x * 0.048 + t * 3.4) * 6);
+        }
+        c.lineTo(vx + tubeW, vy + tubeH);
+        c.closePath();
+        c.fillStyle = `rgba(56, 189, 248, ${lerp(0.36, 0.18, clearFactor)})`;
+        c.fill();
+
+        // Subtle rising micro-bubbles
+        for (let b = 0; b < 5; b++) {
+          const bx = vx - 36 + b * 18;
+          const by = vy + 115 - ((t * 36 + b * 29) % 105);
+          if (by > liqY + 8) {
+            c.strokeStyle = "rgba(186, 230, 253, 0.32)";
+            c.lineWidth = 1.6;
+            c.beginPath();
+            c.arc(bx, by, 3.2 + (b % 2), 0, Math.PI * 2);
+            c.stroke();
+          }
+        }
+
+        // Fading residual amber trace dots
         for (let i = 0; i < 6; i++) {
-          const a = Math.max(0.04, (1 - clearFactor) * 0.8);
+          const a = Math.max(0.03, (1 - clearFactor) * 0.85);
           const dx = vx - 36 + (i % 3) * 36;
-          const dy = liqY + 35 + Math.floor(i / 3) * 42 + Math.sin(t * 2.5 + i) * 5;
+          const dy = liqY + 34 + Math.floor(i / 3) * 40 + Math.sin(t * 2.6 + i) * 5;
           c.fillStyle = `rgba(245, 158, 11, ${a})`;
-          c.beginPath();
-          c.arc(dx, dy, 5, 0, Math.PI * 2);
-          c.fill();
+          c.beginPath(); c.arc(dx, dy, 5, 0, Math.PI * 2); c.fill();
         }
         c.restore();
 
-        // Tube rim & cap
+        // Glass sheen & tube outline
         roundRectPath(c, vx - tubeW / 2, vy - tubeH / 2, tubeW, tubeH, 42);
-        c.strokeStyle = "rgba(226, 232, 240, 0.35)";
+        c.strokeStyle = "rgba(226, 232, 240, 0.36)";
         c.lineWidth = 3;
         c.stroke();
+        c.strokeStyle = "rgba(255,255,255,0.12)";
+        c.lineWidth = 4;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(vx - tubeW / 2 + 16, vy - 82);
+        c.lineTo(vx - tubeW / 2 + 16, vy + 70);
+        c.stroke();
+
+        // Tube cap
         roundRectPath(c, vx - tubeW / 2 - 12, vy - tubeH / 2 - 22, tubeW + 24, 28, 10);
         c.fillStyle = "#2A3346";
         c.fill();
@@ -1406,159 +1506,201 @@
         c.stroke();
 
         // Measurement ticks
-        c.strokeStyle = "rgba(148,163,184,0.35)";
+        c.strokeStyle = "rgba(148,163,184,0.38)";
         c.lineWidth = 2;
         for (let k = 0; k < 5; k++) {
-          const ty = vy - 60 + k * 34;
+          const ty = vy - 56 + k * 34;
           c.beginPath();
-          c.moveTo(vx + tubeW / 2 - 24, ty);
+          c.moveTo(vx + tubeW / 2 - (k % 2 === 0 ? 26 : 16), ty);
           c.lineTo(vx + tubeW / 2 - 8, ty);
           c.stroke();
         }
 
+        // Digital concentration readout
+        const conc = (lerp(18.4, 0.0, clearFactor)).toFixed(1);
+        c.fillStyle = theme.muted;
+        c.font = `700 20px ${FONT_MONO}`;
+        c.fillText(`${conc} ng/mL`, vx, topY + 480);
+
         // Badge NEGATIF
         c.save();
-        c.globalAlpha = badgeL * leftIn;
-        drawPillBadge(c, vx, topY + 540, "✓ NEGATIF", THEME.okSoft, THEME.ok, THEME.ok, 26);
+        c.globalAlpha = badgeL;
+        drawPillBadge(c, vx, topY + 544, "✓ NEGATIF", THEME.okSoft, THEME.ok, THEME.ok, 26);
         c.fillStyle = theme.muted;
         c.font = `600 23px ${FONT_SANS}`;
-        c.textAlign = "center";
-        c.fillText("Jejak cepat hilang", vx, topY + 602);
+        c.fillText("Jejak cepat hilang", vx, topY + 608);
         c.restore();
         c.restore();
 
         // === KANAN: SAMPEL RAMBUT ===
         c.save();
         c.globalAlpha = rightIn;
-        c.translate(0, (1 - rightIn) * 45);
+        c.translate(0, (1 - rightIn) * 40);
         drawEditorialCard(c, rightX, topY, cardW, cardH, 24, theme, {
           accentTop: theme.accent1,
-          stroke: "rgba(245, 158, 11, 0.45)"
+          stroke: "rgba(245, 158, 11, 0.56)",
+          highlightGlow: focusRight > 0.3 ? "rgba(245, 158, 11, 0.08)" : null
         });
 
+        const rx = rightX + cardW / 2;
         c.fillStyle = theme.accent1;
-        c.font = `700 24px ${FONT_MONO}`;
+        c.font = `700 22px ${FONT_MONO}`;
         c.textAlign = "center";
-        c.fillText("SAMPEL 02", rightX + cardW / 2, topY + 54);
+        c.fillText("SAMPEL 02 • KERATIN", rx, topY + 50);
 
         c.fillStyle = theme.ink;
         c.font = `800 36px ${FONT_SANS}`;
-        c.fillText("TES RAMBUT", rightX + cardW / 2, topY + 98);
+        c.fillText("TES RAMBUT", rx, topY + 94);
 
-        // Magnifier Reticle Lens showing single hair strand with locked amber nodes
-        const rx = rightX + cardW / 2;
-        const ry = topY + 325;
+        // High-precision Forensic Microscope Lens
+        const ry = topY + 312;
         const lensR = 132;
+
+        // Rotating degree ticks outside lens
+        c.save();
+        c.translate(rx, ry);
+        c.rotate(t * 0.25);
+        c.strokeStyle = "rgba(245, 158, 11, 0.32)";
+        c.lineWidth = 2;
+        for (let d = 0; d < 24; d++) {
+          const a = (d / 24) * Math.PI * 2;
+          c.beginPath();
+          c.moveTo(Math.cos(a) * (lensR + 8), Math.sin(a) * (lensR + 8));
+          c.lineTo(Math.cos(a) * (lensR + (d % 3 === 0 ? 18 : 13)), Math.sin(a) * (lensR + (d % 3 === 0 ? 18 : 13)));
+          c.stroke();
+        }
+        c.restore();
 
         c.save();
         c.beginPath();
         c.arc(rx, ry, lensR, 0, Math.PI * 2);
-        c.fillStyle = "#111622";
+        c.fillStyle = "#0E131E";
         c.fill();
         c.clip();
 
-        // Hair strand diagonal through lens
+        // Diagonal hair shaft with cuticle texture chevrons
         c.save();
         c.translate(rx, ry);
         c.rotate(-0.42);
-        c.fillStyle = "#2E3548";
-        c.fillRect(-170, -24, 340, 48);
-        c.strokeStyle = "rgba(226,232,240,0.3)";
+        c.fillStyle = "#2E364A";
+        c.fillRect(-175, -26, 350, 52);
+        c.strokeStyle = "rgba(226,232,240,0.34)";
         c.lineWidth = 2;
-        c.strokeRect(-170, -24, 340, 48);
+        c.strokeRect(-175, -26, 350, 52);
 
-        // Glowing locked molecular markers inside hair shaft
-        const pulse = 0.65 + 0.35 * Math.sin(t * 4.2);
-        for (let m = -3; m <= 3; m++) {
-          const mx = m * 40;
-          const my = (m % 2 === 0 ? -6 : 7);
-          c.fillStyle = `rgba(245, 158, 11, ${0.22 * pulse})`;
+        // Subtle cuticle scale lines
+        c.strokeStyle = "rgba(226,232,240,0.12)";
+        c.lineWidth = 1.5;
+        for (let sx = -150; sx <= 150; sx += 26) {
           c.beginPath();
-          c.arc(mx, my, 15, 0, Math.PI * 2);
-          c.fill();
-          c.fillStyle = theme.accent1;
-          c.beginPath();
-          c.arc(mx, my, 6.5, 0, Math.PI * 2);
-          c.fill();
+          c.moveTo(sx, -26); c.lineTo(sx + 10, 0); c.lineTo(sx, 26);
+          c.stroke();
         }
+
+        // Glowing locked molecular markers + target lock brackets on center node
+        const pulse = 0.65 + 0.35 * Math.sin(t * 4.5);
+        for (let m = -3; m <= 3; m++) {
+          const mx = m * 42;
+          const my = m % 2 === 0 ? -7 : 7;
+          c.fillStyle = `rgba(245, 158, 11, ${0.24 * pulse})`;
+          c.beginPath(); c.arc(mx, my, 16, 0, Math.PI * 2); c.fill();
+          c.fillStyle = theme.accent1;
+          c.beginPath(); c.arc(mx, my, 6.5, 0, Math.PI * 2); c.fill();
+        }
+        // Target lock brackets around central molecule
+        const bSize = 22 + Math.sin(t * 5) * 2.5;
+        c.strokeStyle = theme.accent2;
+        c.lineWidth = 2.5;
+        c.strokeRect(-bSize, -7 - bSize, bSize * 2, bSize * 2);
         c.restore();
 
-        // Animated forensic scanline sweeping vertically inside lens
-        const scanY = ry - lensR + ((t * 95) % (lensR * 2));
-        const scanGrad = c.createLinearGradient(0, scanY - 22, 0, scanY + 22);
+        // Forensic scanline sweep
+        const scanY = ry - lensR + ((t * 105) % (lensR * 2));
+        const scanGrad = c.createLinearGradient(0, scanY - 24, 0, scanY + 24);
         scanGrad.addColorStop(0, "rgba(245,158,11,0)");
-        scanGrad.addColorStop(0.5, "rgba(245,158,11,0.28)");
+        scanGrad.addColorStop(0.5, "rgba(245,158,11,0.30)");
         scanGrad.addColorStop(1, "rgba(245,158,11,0)");
         c.fillStyle = scanGrad;
-        c.fillRect(rx - lensR, scanY - 22, lensR * 2, 44);
+        c.fillRect(rx - lensR, scanY - 24, lensR * 2, 48);
         c.fillStyle = theme.accent1;
         c.fillRect(rx - lensR, scanY - 1, lensR * 2, 2);
         c.restore();
 
-        // Lens ring + reticle ticks
+        // Lens border
         c.strokeStyle = theme.accent1;
         c.lineWidth = 4;
-        c.beginPath();
-        c.arc(rx, ry, lensR, 0, Math.PI * 2);
-        c.stroke();
+        c.beginPath(); c.arc(rx, ry, lensR, 0, Math.PI * 2); c.stroke();
 
-        c.strokeStyle = "rgba(245,158,11,0.5)";
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(rx - lensR - 14, ry); c.lineTo(rx - lensR + 10, ry);
-        c.moveTo(rx + lensR - 10, ry); c.lineTo(rx + lensR + 14, ry);
-        c.moveTo(rx, ry - lensR - 14); c.lineTo(rx, ry - lensR + 10);
-        c.moveTo(rx, ry + lensR - 10); c.lineTo(rx, ry + lensR + 14);
-        c.stroke();
+        // Digital status readout
+        c.fillStyle = theme.accent1;
+        c.font = `700 20px ${FONT_MONO}`;
+        c.fillText("MATRIKS TERKUNCI", rx, topY + 480);
 
         // Badge TERDETEKSI
         c.save();
-        c.globalAlpha = badgeR * rightIn;
-        drawPillBadge(c, rx, topY + 540, "● TERDETEKSI", theme.accentSoft, theme.accent1, theme.accent1, 26);
+        c.globalAlpha = badgeR;
+        drawPillBadge(c, rx, topY + 544, "● TERDETEKSI", theme.accentSoft, theme.accent1, theme.accent1, 26);
         c.fillStyle = theme.muted;
         c.font = `600 23px ${FONT_SANS}`;
-        c.textAlign = "center";
-        c.fillText("Hingga berbulan-bulan", rx, topY + 602);
+        c.fillText("Hingga berbulan-bulan", rx, topY + 608);
         c.restore();
         c.restore();
+
+        // Center VS Connector Pill between both cards
+        if (rightIn > 0.2) {
+          c.save();
+          c.globalAlpha = rightIn;
+          c.beginPath();
+          c.arc(540, topY + cardH * 0.47, 34, 0, Math.PI * 2);
+          c.fillStyle = "#10131A";
+          c.fill();
+          c.strokeStyle = theme.border;
+          c.lineWidth = 2.5;
+          c.stroke();
+          c.fillStyle = theme.ink;
+          c.font = `800 22px ${FONT_MONO}`;
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText("VS", 540, topY + cardH * 0.47 + 1);
+          c.restore();
+        }
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 1: CleanFocusEmblem (Toksikologi Forensik: Proses Tubuh)
+         SCENE 1: CleanFocusEmblem — Toksikologi Forensik & Dual Pathway Circuit
          ----------------------------------------------------------------------- */
       forensic_key(c, p, t, theme) {
-        const eRing = easeOutQuart(segProg(p, 0.0, 0.28));
-        const eBranch = easeOutCubic(segProg(p, 0.26, 0.30));
+        const eRing = easeOutQuart(segProg(p, 0.0, 0.26));
+        const eBranch = easeOutCubic(segProg(p, 0.28, 0.28));
         const cx = 540;
-        const cy = 540;
+        const cy = 532;
 
-        // Rotating outer dashed calibration ring
+        drawPillBadge(c, 540, 248, "TOKSIKOLOGI FORENSIK", theme.surfaceAlt, theme.accent2, "rgba(56,189,248,0.38)", 22);
+
+        // Outer precision degree ring
         c.save();
         c.translate(cx, cy);
-        c.rotate(t * 0.22);
-        c.strokeStyle = "rgba(56, 189, 248, 0.26)";
+        c.globalAlpha = eRing;
+        c.rotate(t * 0.18);
+        c.strokeStyle = "rgba(56, 189, 248, 0.25)";
         c.lineWidth = 3;
-        c.setLineDash([18, 14]);
-        c.beginPath();
-        c.arc(0, 0, 265 * eRing, 0, Math.PI * 2);
-        c.stroke();
+        c.setLineDash([18, 12]);
+        c.beginPath(); c.arc(0, 0, 252 * eRing, 0, Math.PI * 2); c.stroke();
         c.restore();
 
-        // Counter-rotating inner amber arc
+        // Counter-rotating amber telemetry arcs
         c.save();
         c.translate(cx, cy);
-        c.rotate(-t * 0.35);
-        c.strokeStyle = "rgba(245, 158, 11, 0.42)";
+        c.globalAlpha = eRing;
+        c.rotate(-t * 0.32);
+        c.strokeStyle = "rgba(245, 158, 11, 0.48)";
         c.lineWidth = 4;
-        c.beginPath();
-        c.arc(0, 0, 215 * eRing, 0, Math.PI * 0.72);
-        c.stroke();
-        c.beginPath();
-        c.arc(0, 0, 215 * eRing, Math.PI, Math.PI * 1.72);
-        c.stroke();
+        c.lineCap = "round";
+        c.beginPath(); c.arc(0, 0, 206 * eRing, 0, Math.PI * 0.68); c.stroke();
+        c.beginPath(); c.arc(0, 0, 206 * eRing, Math.PI, Math.PI * 1.68); c.stroke();
         c.restore();
 
-        // Central Emblem Card (Circle)
+        // Central Emblem Circle
         c.save();
         c.globalAlpha = eRing;
         c.beginPath();
@@ -1566,181 +1708,202 @@
         c.fillStyle = theme.surface;
         c.fill();
         c.lineWidth = 3;
-        c.strokeStyle = theme.border;
+        c.strokeStyle = "rgba(226, 232, 240, 0.2)";
         c.stroke();
 
-        // Geometric Molecule & Metabolism Core
-        drawMoleculeHex(c, cx, cy - 16, 52, theme.accent1, t * 0.4);
-        drawMoleculeHex(c, cx, cy - 16, 26, theme.accent2, -t * 0.6);
-
-        c.fillStyle = theme.ink;
-        c.font = `700 22px ${FONT_MONO}`;
-        c.textAlign = "center";
-        c.fillText("METABOLISME", cx, cy + 72);
-        c.fillStyle = theme.muted;
-        c.font = `600 18px ${FONT_MONO}`;
-        c.fillText("ZAT ASING", cx, cy + 98);
-        c.restore();
-
-        // Two Diverging Analytical Pathway Cards at Bottom (y: 830..985)
-        const lx = 110, rx = 560, bw = 410, bh = 148, by = 838;
-
-        // Animated connecting curves from center circle to bottom cards
-        c.save();
-        c.globalAlpha = eBranch;
-        c.strokeStyle = theme.accent2;
+        // Twin linked molecular rings with living gentle orbit
+        const ox = Math.cos(t * 1.6) * 6;
+        const oy = Math.sin(t * 1.6) * 4;
+        c.strokeStyle = "rgba(226,232,240,0.35)";
         c.lineWidth = 3;
         c.beginPath();
-        c.moveTo(cx - 110, cy + 110);
-        c.quadraticCurveTo(lx + bw / 2, cy + 165, lx + bw / 2, by);
+        c.moveTo(cx - 32 + ox, cy - 22 + oy);
+        c.lineTo(cx + 32 - ox, cy - 22 - oy);
         c.stroke();
 
-        c.strokeStyle = theme.accent1;
+        drawMoleculeHex(c, cx - 34 + ox, cy - 22 + oy, 36, theme.accent2, t * 0.35);
+        drawMoleculeHex(c, cx + 34 - ox, cy - 22 - oy, 36, theme.accent1, -t * 0.45);
+
+        c.fillStyle = theme.ink;
+        c.font = `800 22px ${FONT_MONO}`;
+        c.textAlign = "center";
+        c.fillText("METABOLISME", cx, cy + 64);
+        c.fillStyle = theme.muted;
+        c.font = `600 18px ${FONT_MONO}`;
+        c.fillText("PROSES ZAT ASING", cx, cy + 92);
+        c.restore();
+
+        // Diverging Pathway Cards (y: 832..986)
+        const lx = 105, rx = 560, bw = 415, bh = 152, by = 834;
+        c.save();
+        c.globalAlpha = eBranch;
+
+        // Precision circuit curves
+        c.strokeStyle = "rgba(56, 189, 248, 0.55)";
+        c.lineWidth = 3;
         c.beginPath();
-        c.moveTo(cx + 110, cy + 110);
-        c.quadraticCurveTo(rx + bw / 2, cy + 165, rx + bw / 2, by);
+        c.moveTo(cx - 108, cy + 108);
+        c.quadraticCurveTo(lx + bw / 2, cy + 160, lx + bw / 2, by);
         c.stroke();
 
-        // Travelling pulse dots along both paths
-        const dotT = (t * 0.75) % 1;
-        const pL = {
-          x: (1 - dotT) * (1 - dotT) * (cx - 110) + 2 * (1 - dotT) * dotT * (lx + bw / 2) + dotT * dotT * (lx + bw / 2),
-          y: (1 - dotT) * (1 - dotT) * (cy + 110) + 2 * (1 - dotT) * dotT * (cy + 165) + dotT * dotT * by
-        };
-        const pR = {
-          x: (1 - dotT) * (1 - dotT) * (cx + 110) + 2 * (1 - dotT) * dotT * (rx + bw / 2) + dotT * dotT * (rx + bw / 2),
-          y: (1 - dotT) * (1 - dotT) * (cy + 110) + 2 * (1 - dotT) * dotT * (cy + 165) + dotT * dotT * by
-        };
-        c.fillStyle = theme.accent2;
-        c.beginPath(); c.arc(pL.x, pL.y, 7, 0, Math.PI * 2); c.fill();
-        c.fillStyle = theme.accent1;
-        c.beginPath(); c.arc(pR.x, pR.y, 7, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "rgba(245, 158, 11, 0.55)";
+        c.beginPath();
+        c.moveTo(cx + 108, cy + 108);
+        c.quadraticCurveTo(rx + bw / 2, cy + 160, rx + bw / 2, by);
+        c.stroke();
 
-        // Left Pathway Card
-        drawEditorialCard(c, lx, by, bw, bh, 18, theme, { accentLeft: theme.accent2 });
+        // Dual travelling pulse packets
+        for (let k = 0; k < 2; k++) {
+          const u = (t * 0.72 + k * 0.5) % 1;
+          const q = (p0, p1, p2) => (1 - u) * (1 - u) * p0 + 2 * (1 - u) * u * p1 + u * u * p2;
+          const pLx = q(cx - 108, lx + bw / 2, lx + bw / 2);
+          const pLy = q(cy + 108, cy + 160, by);
+          const pRx = q(cx + 108, rx + bw / 2, rx + bw / 2);
+          const pRy = q(cy + 108, cy + 160, by);
+
+          c.fillStyle = theme.accent2;
+          c.beginPath(); c.arc(pLx, pLy, 6.5, 0, Math.PI * 2); c.fill();
+          c.fillStyle = theme.accent1;
+          c.beginPath(); c.arc(pRx, pRy, 6.5, 0, Math.PI * 2); c.fill();
+        }
+
+        // Card Left: Urin
+        drawEditorialCard(c, lx, by, bw, bh, 20, theme, { accentLeft: theme.accent2 });
         c.textAlign = "left";
         c.fillStyle = theme.accent2;
         c.font = `700 21px ${FONT_MONO}`;
-        c.fillText("JALUR 01 • URIN", lx + 34, by + 48);
+        c.fillText("JALUR 01 • URIN", lx + 34, by + 46);
         c.fillStyle = theme.ink;
         c.font = `800 30px ${FONT_SANS}`;
-        c.fillText("Pembuangan Cepat", lx + 34, by + 94);
+        c.fillText("Eliminasi Cepat", lx + 34, by + 90);
+        c.fillStyle = theme.muted;
+        c.font = `500 22px ${FONT_SANS}`;
+        c.fillText("Keluar dalam hitungan hari", lx + 34, by + 125);
 
-        // Right Pathway Card
-        drawEditorialCard(c, rx, by, bw, bh, 18, theme, { accentLeft: theme.accent1 });
+        // Card Right: Rambut
+        drawEditorialCard(c, rx, by, bw, bh, 20, theme, { accentLeft: theme.accent1 });
         c.fillStyle = theme.accent1;
         c.font = `700 21px ${FONT_MONO}`;
-        c.fillText("JALUR 02 • RAMBUT", rx + 34, by + 48);
+        c.fillText("JALUR 02 • RAMBUT", rx + 34, by + 46);
         c.fillStyle = theme.ink;
         c.font = `800 30px ${FONT_SANS}`;
-        c.fillText("Terkunci di Matriks", rx + 34, by + 94);
+        c.fillText("Arsip Biologis", rx + 34, by + 90);
+        c.fillStyle = theme.muted;
+        c.font = `500 22px ${FONT_SANS}`;
+        c.fillText("Terkunci di batang rambut", rx + 34, by + 125);
         c.restore();
-
-        // Top Forensic Tag inside stage
-        drawPillBadge(c, 540, 250, "TOKSIKOLOGI FORENSIK", theme.surfaceAlt, theme.accent2, "rgba(56,189,248,0.35)", 22);
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 2: MechanismFlowStage (3 Simpul: Masuk -> Ginjal -> Urin)
+         SCENE 2: MechanismFlowStage — Active Spotlight 3-Stage Renal Elimination
          ----------------------------------------------------------------------- */
       kidney_flow(c, p, t, theme) {
         const steps = [
           {
             num: "01",
             title: "Zat Asing Masuk",
-            desc: "Beredar singkat di dalam sistem tubuh",
+            desc: "Beredar sementara di dalam aliran sistem tubuh",
             color: theme.accent1,
-            prog: easeOutQuart(segProg(p, 0.0, 0.25))
+            prog: easeOutQuart(segProg(p, 0.0, 0.24)),
+            active: p < 0.36
           },
           {
             num: "02",
             title: "Ginjal Memecah & Menyaring",
-            desc: "Filtrasi aktif mengubah zat jadi metabolit larut air",
+            desc: "Filtrasi aktif mengubah zat menjadi metabolit larut air",
             color: theme.accent2,
-            prog: easeOutQuart(segProg(p, 0.24, 0.28))
+            prog: easeOutQuart(segProg(p, 0.22, 0.26)),
+            active: p >= 0.30 && p < 0.72
           },
           {
             num: "03",
             title: "Dibuang Lewat Urin",
-            desc: "Keluar cepat dari tubuh tanpa menumpuk lama",
+            desc: "Diekskresikan cepat keluar tubuh tanpa bertahan lama",
             color: theme.ok,
-            prog: easeOutQuart(segProg(p, 0.50, 0.28))
+            prog: easeOutQuart(segProg(p, 0.48, 0.26)),
+            active: p >= 0.66
           }
         ];
 
-        const cardW = 840;
-        const cardH = 192;
-        const x = 120;
-        const ys = [265, 515, 765];
+        const cardW = 850;
+        const cardH = 194;
+        const x = 115;
+        const ys = [262, 514, 766];
 
-        // Vertical connector pipes + flowing particles
+        // Vertical conduits + flowing metabolites
         for (let i = 0; i < 2; i++) {
           const y1 = ys[i] + cardH;
           const y2 = ys[i + 1];
           const vis = steps[i + 1].prog;
           c.save();
           c.globalAlpha = vis;
-          c.strokeStyle = "rgba(148, 163, 184, 0.3)";
+          c.strokeStyle = "rgba(148, 163, 184, 0.28)";
           c.lineWidth = 4;
           c.beginPath();
-          c.moveTo(222, y1);
-          c.lineTo(222, y2);
+          c.moveTo(217, y1);
+          c.lineTo(217, y2);
           c.stroke();
 
-          // Flowing glowing particle
-          const pt = (t * 1.4 + i * 0.5) % 1;
-          const py = lerp(y1 + 6, y2 - 6, pt);
-          c.fillStyle = steps[i + 1].color;
-          c.beginPath();
-          c.arc(222, py, 7, 0, Math.PI * 2);
-          c.fill();
+          for (let d = 0; d < 2; d++) {
+            const pt = (t * 1.45 + i * 0.35 + d * 0.5) % 1;
+            const py = lerp(y1 + 6, y2 - 6, pt);
+            c.fillStyle = steps[i + 1].color;
+            c.beginPath(); c.arc(217, py, 6.5, 0, Math.PI * 2); c.fill();
+          }
           c.restore();
         }
 
-        // Draw each step card
         steps.forEach((st, idx) => {
           const y = ys[idx];
           c.save();
           c.globalAlpha = st.prog;
-          c.translate(0, (1 - st.prog) * 32);
+          c.translate(0, (1 - st.prog) * 30);
           drawEditorialCard(c, x, y, cardW, cardH, 22, theme, {
-            accentLeft: st.color
+            accentLeft: st.color,
+            stroke: st.active ? st.color : theme.border,
+            highlightGlow: st.active ? "rgba(56, 189, 248, 0.06)" : null
           });
 
-          // Left Geometric Icon Container
           const icx = x + 102;
           const icy = y + cardH / 2;
           roundRectPath(c, icx - 52, icy - 52, 104, 104, 20);
-          c.fillStyle = theme.surfaceAlt;
+          c.fillStyle = "#111622";
           c.fill();
           c.strokeStyle = st.color;
           c.lineWidth = 2.5;
           c.stroke();
 
           if (idx === 0) {
-            drawMoleculeHex(c, icx, icy, 28, st.color, t * 0.7);
+            drawMoleculeHex(c, icx, icy, 28, st.color, t * 0.75);
           } else if (idx === 1) {
-            // Precision filtration chamber (3 sieve bars + animated pulsing particles)
-            for (let b = -1; b <= 1; b++) {
-              c.strokeStyle = st.color;
-              c.lineWidth = 4;
-              c.lineCap = "round";
-              c.beginPath();
-              c.moveTo(icx - 28, icy + b * 18);
-              c.lineTo(icx + 28, icy + b * 18);
-              c.stroke();
-            }
-            const fy = icy - 26 + ((t * 42) % 52);
-            c.fillStyle = theme.accent1;
+            // Geometric filtration membrane + splitting molecule (amber -> smaller cyan)
+            c.strokeStyle = "rgba(56, 189, 248, 0.45)";
+            c.lineWidth = 3;
+            c.setLineDash([7, 5]);
             c.beginPath();
-            c.arc(icx + Math.sin(t * 5) * 14, fy, 6, 0, Math.PI * 2);
-            c.fill();
+            c.moveTo(icx - 34, icy);
+            c.lineTo(icx + 34, icy);
+            c.stroke();
+            c.setLineDash([]);
+
+            const cyc = (t * 0.95) % 1;
+            if (cyc < 0.45) {
+              const py = lerp(icy - 34, icy - 4, cyc / 0.45);
+              c.fillStyle = theme.accent1;
+              c.beginPath(); c.arc(icx, py, 9, 0, Math.PI * 2); c.fill();
+            } else {
+              const u = (cyc - 0.45) / 0.55;
+              const py = lerp(icy + 4, icy + 34, u);
+              c.fillStyle = theme.accent2;
+              c.beginPath(); c.arc(icx - u * 16, py, 5.5, 0, Math.PI * 2); c.fill();
+              c.beginPath(); c.arc(icx + u * 16, py, 5.5, 0, Math.PI * 2); c.fill();
+            }
           } else {
-            // Downward excretion droplet + arrow
+            // Animated downward excretion flow
             c.strokeStyle = st.color;
             c.lineWidth = 4;
             c.lineCap = "round";
-            const shift = Math.sin(t * 4) * 5;
+            const shift = Math.sin(t * 4.2) * 5;
             c.beginPath();
             c.moveTo(icx, icy - 26 + shift);
             c.lineTo(icx, icy + 22 + shift);
@@ -1750,64 +1913,76 @@
             c.stroke();
           }
 
-          // Text block
           c.textAlign = "left";
           c.fillStyle = st.color;
-          c.font = `700 22px ${FONT_MONO}`;
-          c.fillText(`TAHAP ${st.num}`, x + 186, y + 58);
+          c.font = `700 21px ${FONT_MONO}`;
+          c.fillText(`TAHAP ${st.num}`, x + 186, y + 56);
 
           c.fillStyle = theme.ink;
           c.font = `800 35px ${FONT_SANS}`;
-          c.fillText(st.title, x + 186, y + 105);
+          c.fillText(st.title, x + 186, y + 104);
 
           c.fillStyle = theme.muted;
-          c.font = `500 25px ${FONT_SANS}`;
+          c.font = `500 24px ${FONT_SANS}`;
           c.fillText(st.desc, x + 186, y + 148);
           c.restore();
         });
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 3: DataCurveStage (Kurva Peluruhan Cepat di Urin vs Batas Deteksi)
+         SCENE 3: DataCurveStage — Kurva Peluruhan Cepat + Shaded Zona Negatif + Live Telemetry
          ----------------------------------------------------------------------- */
       urine_decay(c, p, t, theme) {
-        const cardIn = easeOutQuart(segProg(p, 0.0, 0.2));
-        const curveP = easeInOutCubic(segProg(p, 0.14, 0.62));
+        const cardIn = easeOutQuart(segProg(p, 0.0, 0.18));
+        const curveP = easeInOutCubic(segProg(p, 0.10, 0.68));
 
-        const cx = 105, cy = 260, cw = 870, ch = 700;
+        const cx = 100, cy = 255, cw = 880, ch = 715;
         c.save();
         c.globalAlpha = cardIn;
         drawEditorialCard(c, cx, cy, cw, ch, 26, theme, { accentTop: theme.accent2 });
 
-        // Header inside chart card
+        // Header + live day counter readout
         c.textAlign = "left";
         c.fillStyle = theme.accent2;
-        c.font = `700 22px ${FONT_MONO}`;
-        c.fillText("KURVA ELIMINASI • SAMPEL URIN", cx + 44, cy + 58);
+        c.font = `700 21px ${FONT_MONO}`;
+        c.fillText("KURVA ELIMINASI • SAMPEL URIN", cx + 44, cy + 56);
 
         c.fillStyle = theme.ink;
         c.font = `800 34px ${FONT_SANS}`;
-        c.fillText("Konsentrasi Zat vs Waktu (Hari)", cx + 44, cy + 102);
+        c.fillText("Konsentrasi Zat vs Waktu", cx + 44, cy + 100);
 
-        // Plot bounds
+        const curDay = Math.min(7, Math.round(curveP * 7));
+        drawPillBadge(
+          c,
+          cx + cw - 132,
+          cy + 82,
+          `HARI KE-${curDay}`,
+          curDay >= 4 ? theme.okSoft : theme.cyanSoft,
+          curDay >= 4 ? theme.ok : theme.accent2,
+          curDay >= 4 ? theme.ok : "rgba(56,189,248,0.45)",
+          21
+        );
+
         const gx = cx + 82;
-        const gy = cy + 165;
+        const gy = cy + 168;
         const gw = cw - 134;
-        const gh = 420;
+        const gh = 432;
+        const lodY = gy + gh * 0.72;
 
-        // Gridlines horizontal
-        c.strokeStyle = "rgba(148,163,184,0.14)";
+        // Shaded ZONA NEGATIF below Cut-Off
+        c.fillStyle = "rgba(16, 185, 129, 0.08)";
+        c.fillRect(gx, lodY, gw, gy + gh - lodY);
+
+        // Gridlines
+        c.strokeStyle = "rgba(148,163,184,0.13)";
         c.lineWidth = 1.5;
         for (let i = 0; i <= 4; i++) {
           const y = gy + (gh * i) / 4;
-          c.beginPath();
-          c.moveTo(gx, y);
-          c.lineTo(gx + gw, y);
-          c.stroke();
+          c.beginPath(); c.moveTo(gx, y); c.lineTo(gx + gw, y); c.stroke();
         }
 
         // Axes
-        c.strokeStyle = "rgba(226,232,240,0.38)";
+        c.strokeStyle = "rgba(226,232,240,0.4)";
         c.lineWidth = 2.5;
         c.beginPath();
         c.moveTo(gx, gy);
@@ -1815,18 +1990,17 @@
         c.lineTo(gx + gw, gy + gh);
         c.stroke();
 
-        // X-axis day labels
+        // X-axis day ticks
         const days = ["H0", "H1", "H2", "H3", "H5", "H7"];
         c.fillStyle = theme.muted;
         c.font = `700 22px ${FONT_MONO}`;
         c.textAlign = "center";
         days.forEach((d, i) => {
           const dx = gx + (gw * i) / (days.length - 1);
-          c.fillText(d, dx, gy + gh + 38);
+          c.fillText(d, dx, gy + gh + 40);
         });
 
-        // Detection Threshold (LOD) dashed line
-        const lodY = gy + gh * 0.72;
+        // LOD dashed line
         c.save();
         c.strokeStyle = theme.accent1;
         c.lineWidth = 2.5;
@@ -1840,27 +2014,25 @@
         c.fillStyle = theme.accent1;
         c.font = `700 20px ${FONT_MONO}`;
         c.textAlign = "right";
-        c.fillText("BATAS DETEKSI (CUT-OFF)", gx + gw - 8, lodY - 12);
+        c.fillText("BATAS DETEKSI (CUT-OFF)", gx + gw - 10, lodY - 14);
 
-        // Decay function f(u): fast rise then exponential decay
         const decayVal = (u) => {
           if (u < 0.08) return (u / 0.08) * 0.92;
-          return 0.92 * Math.exp(-4.2 * (u - 0.08));
+          return 0.92 * Math.exp(-4.35 * (u - 0.08));
         };
 
-        // Area fill under curve
-        const steps = 80;
+        const steps = 84;
         const maxStep = Math.max(2, Math.floor(steps * curveP));
+        const lastU = maxStep / steps;
+
+        // Area fill
         c.save();
         c.beginPath();
         c.moveTo(gx, gy + gh);
         for (let i = 0; i <= maxStep; i++) {
           const u = i / steps;
-          const px = gx + u * gw;
-          const py = gy + gh - decayVal(u) * (gh - 20);
-          c.lineTo(px, py);
+          c.lineTo(gx + u * gw, gy + gh - decayVal(u) * (gh - 20));
         }
-        const lastU = maxStep / steps;
         c.lineTo(gx + lastU * gw, gy + gh);
         c.closePath();
         const areaGrad = c.createLinearGradient(0, gy, 0, gy + gh);
@@ -1884,142 +2056,170 @@
         }
         c.stroke();
 
-        // Living pulse head at current tip of curve
+        // Crossing point marker when curve falls below cut-off (~u = 0.36)
+        if (lastU >= 0.38) {
+          const crossX = gx + 0.36 * gw;
+          c.strokeStyle = theme.ok;
+          c.lineWidth = 2.5;
+          c.beginPath();
+          c.arc(crossX, lodY, 12, 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        // Living tip dot
         const tipX = gx + lastU * gw;
         const tipY = gy + gh - decayVal(lastU) * (gh - 20);
         const pulseR = 13 + Math.sin(t * 6) * 4;
-        c.fillStyle = "rgba(56, 189, 248, 0.25)";
+        c.fillStyle = "rgba(56, 189, 248, 0.28)";
         c.beginPath(); c.arc(tipX, tipY, pulseR, 0, Math.PI * 2); c.fill();
         c.fillStyle = "#FFFFFF";
         c.beginPath(); c.arc(tipX, tipY, 7, 0, Math.PI * 2); c.fill();
 
-        // Callout when curve drops below LOD
-        if (curveP > 0.65) {
-          const cAlpha = easeOutCubic(segProg(p, 0.55, 0.2));
+        if (curveP > 0.60) {
+          const cAlpha = easeOutCubic(segProg(p, 0.52, 0.22));
           c.save();
           c.globalAlpha = cAlpha;
-          drawPillBadge(c, gx + gw * 0.74, lodY + 62, "MENGHILANG / NEGATIF", THEME.okSoft, THEME.ok, THEME.ok, 22);
+          drawPillBadge(c, gx + gw * 0.72, lodY + 62, "MENGHILANG • NEGATIF", THEME.okSoft, THEME.ok, THEME.ok, 22);
           c.restore();
         }
         c.restore();
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 4: LayeredObjectStage (Anatomi Aliran Darah -> Akar -> Batang Rambut)
+         SCENE 4: LayeredObjectStage — Anatomi Kapiler -> Papila -> Batang Rambut
          ----------------------------------------------------------------------- */
       hair_follicle(c, p, t, theme) {
-        const baseIn = easeOutQuart(segProg(p, 0.0, 0.22));
-        const growP = easeOutCubic(segProg(p, 0.22, 0.55));
-        const calloutIn = easeOutCubic(segProg(p, 0.35, 0.25));
+        const baseIn = easeOutQuart(segProg(p, 0.0, 0.20));
+        const growP = easeOutCubic(segProg(p, 0.18, 0.56));
+        const calloutIn = easeOutCubic(segProg(p, 0.30, 0.24));
 
-        const fx = 105, fy = 250, fw = 870, fh = 735;
+        const fx = 100, fy = 248, fw = 880, fh = 740;
         c.save();
         c.globalAlpha = baseIn;
         drawEditorialCard(c, fx, fy, fw, fh, 26, theme, { accentTop: theme.accent1 });
 
-        // Skin surface divider line inside card
-        const skinY = fy + 435;
-        const bloodY = fy + 620;
+        const skinY = fy + 432;
+        const bloodY = fy + 628;
+        const hx = 395;
 
-        // Clip interior of diagram
         c.save();
         roundRectPath(c, fx + 4, fy + 10, fw - 8, fh - 14, 22);
         c.clip();
 
-        // Sub-dermal tissue band
-        c.fillStyle = "#1D2230";
+        // Dermis layer
+        c.fillStyle = "#1C2231";
         c.fillRect(fx, skinY, fw, fh - (skinY - fy));
 
-        // Epidermis highlight line
-        c.strokeStyle = "rgba(226,232,240,0.22)";
-        c.lineWidth = 3;
-        c.beginPath();
-        c.moveTo(fx, skinY);
-        c.lineTo(fx + fw, skinY);
-        c.stroke();
+        // Subtle epidermis strip
+        c.fillStyle = "rgba(226, 232, 240, 0.06)";
+        c.fillRect(fx, skinY - 16, fw, 16);
+        c.strokeStyle = "rgba(226,232,240,0.24)";
+        c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(fx, skinY); c.lineTo(fx + fw, skinY); c.stroke();
 
-        // Capillary bloodstream vessel at bottom (y: bloodY)
-        c.fillStyle = "rgba(239, 68, 68, 0.24)";
+        // Subtle left-edge layer tags
+        c.fillStyle = "rgba(148,163,184,0.45)";
+        c.font = `700 17px ${FONT_MONO}`;
+        c.textAlign = "left";
+        c.fillText("PERMUKAAN", fx + 24, skinY - 28);
+        c.fillText("DERMIS", fx + 24, skinY + 34);
+
+        // Capillary bloodstream + feeder branch up to follicle bulb
+        c.fillStyle = "rgba(239, 68, 68, 0.22)";
         c.fillRect(fx, bloodY - 26, fw, 52);
-        c.strokeStyle = "rgba(239, 68, 68, 0.65)";
+        c.strokeStyle = "rgba(239, 68, 68, 0.68)";
         c.lineWidth = 3;
         c.beginPath();
         c.moveTo(fx, bloodY - 26); c.lineTo(fx + fw, bloodY - 26);
         c.moveTo(fx, bloodY + 26); c.lineTo(fx + fw, bloodY + 26);
         c.stroke();
 
-        // Flowing blood & drug-molecule particles along bloodstream
-        for (let i = 0; i < 12; i++) {
-          const bx = fx + ((t * 140 + i * 80) % (fw + 40)) - 20;
-          const by = bloodY + Math.sin(i * 1.9 + t * 2) * 12;
+        // Capillary vertical loop feeding dermal papilla
+        c.strokeStyle = "rgba(248, 113, 113, 0.55)";
+        c.lineWidth = 8;
+        c.beginPath();
+        c.moveTo(hx - 14, bloodY - 24);
+        c.quadraticCurveTo(hx, bloodY - 72, hx + 14, bloodY - 24);
+        c.stroke();
+
+        // Flowing blood cells & drug molecules in bloodstream
+        for (let i = 0; i < 13; i++) {
+          const bx = fx + ((t * 145 + i * 74) % (fw + 40)) - 20;
+          const by = bloodY + Math.sin(i * 1.8 + t * 2.2) * 12;
           const isDrug = i % 3 === 0;
-          c.fillStyle = isDrug ? theme.accent1 : "rgba(248, 113, 113, 0.8)";
-          c.beginPath();
-          c.arc(bx, by, isDrug ? 7.5 : 5, 0, Math.PI * 2);
-          c.fill();
+          if (isDrug) {
+            c.fillStyle = theme.accent1;
+            c.beginPath(); c.arc(bx, by, 7.5, 0, Math.PI * 2); c.fill();
+          } else {
+            c.fillStyle = "rgba(248, 113, 113, 0.78)";
+            c.beginPath(); c.ellipse(bx, by, 9, 5, 0, 0, Math.PI * 2); c.fill();
+          }
         }
 
-        // Hair Follicle Bulb & Growing Hair Shaft at center-left (x = 420)
-        const hx = 420;
-        const shaftW = 72;
-        const shaftTop = lerp(skinY - 40, fy + 68, growP);
+        // Hair Follicle Bulb & Growing Hair Shaft
+        const shaftW = 76;
+        const shaftTop = lerp(skinY - 40, fy + 64, growP);
 
-        // Follicle pocket glow
-        c.fillStyle = "rgba(245, 158, 11, 0.12)";
+        c.fillStyle = "rgba(245, 158, 11, 0.11)";
         c.beginPath();
-        c.ellipse(hx, bloodY - 46, 74, 82, 0, 0, Math.PI * 2);
+        c.ellipse(hx, bloodY - 54, 78, 86, 0, 0, Math.PI * 2);
         c.fill();
 
-        // Hair shaft body
-        c.fillStyle = "#2F374B";
-        roundRectPath(c, hx - shaftW / 2, shaftTop, shaftW, (bloodY - 38) - shaftTop, 28);
+        // Shaft body
+        c.fillStyle = "#2E374C";
+        roundRectPath(c, hx - shaftW / 2, shaftTop, shaftW, (bloodY - 42) - shaftTop, 30);
         c.fill();
         c.strokeStyle = "rgba(226, 232, 240, 0.42)";
         c.lineWidth = 3;
         c.stroke();
 
-        // Hair bulb base
-        c.fillStyle = "#3A445C";
+        // Bulb
+        c.fillStyle = "#39445D";
         c.beginPath();
-        c.arc(hx, bloodY - 52, 50, 0, Math.PI * 2);
+        c.arc(hx, bloodY - 58, 52, 0, Math.PI * 2);
         c.fill();
         c.strokeStyle = theme.accent1;
         c.lineWidth = 3;
         c.stroke();
 
-        // Keratin band striations inside shaft
+        // Keratin band striations
         c.strokeStyle = "rgba(226,232,240,0.12)";
         c.lineWidth = 2;
-        for (let sy = bloodY - 105; sy > shaftTop + 20; sy -= 36) {
+        for (let sy = bloodY - 110; sy > shaftTop + 20; sy -= 36) {
           c.beginPath();
           c.moveTo(hx - shaftW / 2 + 8, sy);
           c.lineTo(hx + shaftW / 2 - 8, sy);
           c.stroke();
         }
 
-        // Molecules migrating from blood into bulb & locked inside shaft
-        const riseT = (t * 0.65) % 1;
-        const myMove = lerp(bloodY, bloodY - 76, riseT);
-        c.fillStyle = theme.accent1;
-        c.beginPath();
-        c.arc(hx + Math.sin(t * 5) * 8, myMove, 8, 0, Math.PI * 2);
-        c.fill();
+        // Molecules migrating up from blood into bulb
+        for (let m = 0; m < 2; m++) {
+          const riseT = (t * 0.65 + m * 0.5) % 1;
+          const myMove = lerp(bloodY, bloodY - 86, riseT);
+          c.fillStyle = theme.accent1;
+          c.beginPath();
+          c.arc(hx + Math.sin(t * 5 + m * 3) * 8, myMove, 7.5, 0, Math.PI * 2);
+          c.fill();
+        }
 
-        // Locked molecules trapped along the grown shaft
-        const lockedYs = [bloodY - 135, bloodY - 210, bloodY - 285, bloodY - 360, bloodY - 435];
+        // Permanently locked molecules inside ascending shaft with binding rings
+        const lockedYs = [bloodY - 142, bloodY - 216, bloodY - 290, bloodY - 364, bloodY - 438];
         lockedYs.forEach((ly, idx) => {
           if (ly > shaftTop + 24) {
-            const ox = idx % 2 === 0 ? -12 : 13;
-            const pulse = 0.7 + 0.3 * Math.sin(t * 4 + idx);
-            c.fillStyle = `rgba(245, 158, 11, ${0.26 * pulse})`;
-            c.beginPath(); c.arc(hx + ox, ly, 16, 0, Math.PI * 2); c.fill();
+            const ox = idx % 2 === 0 ? -13 : 13;
+            const pulse = 0.68 + 0.32 * Math.sin(t * 4 + idx);
+            c.fillStyle = `rgba(245, 158, 11, ${0.24 * pulse})`;
+            c.beginPath(); c.arc(hx + ox, ly, 17, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = `rgba(245, 158, 11, ${0.65 * pulse})`;
+            c.lineWidth = 1.8;
+            c.beginPath(); c.arc(hx + ox, ly, 12, 0, Math.PI * 2); c.stroke();
             c.fillStyle = theme.accent1;
-            c.beginPath(); c.arc(hx + ox, ly, 7, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(hx + ox, ly, 6.5, 0, Math.PI * 2); c.fill();
           }
         });
         c.restore();
 
-        // Clean Callout Leader Lines (Right side of stage)
+        // Precision Callout Leader Lines
         c.save();
         c.globalAlpha = calloutIn;
         const drawCallout = (ax, ay, lx, ly, label, sub, color) => {
@@ -2031,106 +2231,111 @@
           c.lineTo(lx, ly);
           c.stroke();
           c.fillStyle = color;
-          c.beginPath(); c.arc(ax, ay, 5, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(ax, ay, 5.5, 0, Math.PI * 2); c.fill();
 
           c.textAlign = "left";
           c.fillStyle = color;
           c.font = `700 22px ${FONT_MONO}`;
-          c.fillText(label, lx + 12, ly - 6);
+          c.fillText(label, lx + 12, ly - 8);
           c.fillStyle = theme.muted;
           c.font = `500 22px ${FONT_SANS}`;
-          c.fillText(sub, lx + 12, ly + 24);
+          c.fillText(sub, lx + 12, ly + 22);
         };
 
-        drawCallout(456, fy + 215, 575, fy + 215, "BATANG RAMBUT", "Molekul terkunci permanen", theme.accent1);
-        drawCallout(474, bloodY - 58, 575, fy + 515, "AKAR RAMBUT", "Menyerap zat dari kapiler", theme.accent2);
-        drawCallout(495, bloodY, 575, fy + 662, "ALIRAN DARAH", "Membawa molekul beredar", "#F87171");
+        drawCallout(434, fy + 215, 558, fy + 215, "BATANG RAMBUT", "Molekul terkunci di matriks", theme.accent1);
+        drawCallout(450, bloodY - 62, 558, fy + 518, "AKAR RAMBUT", "Menyerap zat dari kapiler", theme.accent2);
+        drawCallout(478, bloodY, 558, fy + 668, "ALIRAN DARAH", "Membawa molekul beredar", "#F87171");
         c.restore();
 
         c.restore();
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 5: TimelineTrackStage (Ruler Tumbuh 1 cm / Bulan)
+         SCENE 5: TimelineTrackStage — Live Growth Counter + 1 cm/Bulan Lab Ruler
          ----------------------------------------------------------------------- */
       growth_timeline(c, p, t, theme) {
-        const cardIn = easeOutQuart(segProg(p, 0.0, 0.2));
-        const growP = easeInOutCubic(segProg(p, 0.12, 0.72));
+        const cardIn = easeOutQuart(segProg(p, 0.0, 0.18));
+        const growP = easeInOutCubic(segProg(p, 0.10, 0.74));
 
-        const cx = 100, cy = 265, cw = 880, ch = 685;
+        const cx = 98, cy = 260, cw = 884, ch = 696;
         c.save();
         c.globalAlpha = cardIn;
         drawEditorialCard(c, cx, cy, cw, ch, 26, theme, { accentTop: theme.accent1 });
 
-        // Top Metric Callout inside card
+        // Top Live Telemetry Header
         c.textAlign = "left";
         c.fillStyle = theme.muted;
-        c.font = `700 22px ${FONT_MONO}`;
-        c.fillText("LAJU PERTUMBUHAN RATA-RATA", cx + 44, cy + 62);
+        c.font = `700 21px ${FONT_MONO}`;
+        c.fillText("LAJU PERTUMBUHAN RAMBUT", cx + 44, cy + 58);
 
         c.fillStyle = theme.accent1;
-        c.font = `800 54px ${FONT_SANS}`;
-        c.fillText("≈ 1 cm / bulan", cx + 44, cy + 124);
+        c.font = `800 52px ${FONT_SANS}`;
+        c.fillText("≈ 1 cm / bulan", cx + 44, cy + 120);
 
-        // Lab scope badge on top right
-        drawPillBadge(c, cx + cw - 165, cy + 92, "REKAM JEJAK LAB", theme.cyanSoft, theme.accent2, "rgba(56,189,248,0.4)", 20);
+        // Live animated counter badge on right
+        const curCm = (growP * 4.0).toFixed(1);
+        const curMo = Math.max(1, Math.min(4, Math.ceil(growP * 4)));
+        drawPillBadge(
+          c,
+          cx + cw - 162,
+          cy + 90,
+          `${curCm} cm ≈ ${curMo} BLN`,
+          theme.cyanSoft,
+          theme.accent2,
+          "rgba(56,189,248,0.48)",
+          21
+        );
 
-        // Horizontal Hair Segment Bar (4 months / 4 cm)
-        const tx = cx + 60;
-        const ty = cy + 285;
-        const tw = cw - 120;
+        const tx = cx + 56;
+        const ty = cy + 286;
+        const tw = cw - 112;
         const segCount = 4;
         const segW = tw / segCount;
 
         // Track background
-        roundRectPath(c, tx, ty - 34, tw, 68, 34);
-        c.fillStyle = "#111622";
+        roundRectPath(c, tx, ty - 35, tw, 70, 35);
+        c.fillStyle = "#101521";
         c.fill();
         c.strokeStyle = theme.border;
         c.lineWidth = 2;
         c.stroke();
 
         // Growing hair shaft fill
-        const activeW = Math.max(40, tw * growP);
+        const activeW = Math.max(44, tw * growP);
         c.save();
-        roundRectPath(c, tx, ty - 34, tw, 68, 34);
+        roundRectPath(c, tx, ty - 35, tw, 70, 35);
         c.clip();
         const hairGrad = c.createLinearGradient(tx, 0, tx + tw, 0);
         hairGrad.addColorStop(0, "#334155");
-        hairGrad.addColorStop(1, "#475569");
+        hairGrad.addColorStop(1, "#4E5D75");
         c.fillStyle = hairGrad;
-        c.fillRect(tx, ty - 34, activeW, 68);
+        c.fillRect(tx, ty - 35, activeW, 70);
 
-        // Embedded glowing markers in each cm segment
         for (let i = 0; i < segCount; i++) {
           const sx = tx + i * segW;
-          if (activeW > i * segW + 40) {
-            c.strokeStyle = "rgba(245, 158, 11, 0.55)";
+          if (activeW > i * segW + 36) {
+            c.strokeStyle = "rgba(245, 158, 11, 0.52)";
             c.lineWidth = 2;
             c.beginPath();
-            c.moveTo(sx + segW, ty - 34);
-            c.lineTo(sx + segW, ty + 34);
+            c.moveTo(sx + segW, ty - 35);
+            c.lineTo(sx + segW, ty + 35);
             c.stroke();
 
-            // Glowing trace dot
             const dx = sx + segW * 0.5;
-            const pulse = 0.65 + 0.35 * Math.sin(t * 4 + i);
+            const pulse = 0.65 + 0.35 * Math.sin(t * 4.2 + i);
             c.fillStyle = `rgba(245, 158, 11, ${0.28 * pulse})`;
-            c.beginPath(); c.arc(dx, ty, 18, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(dx, ty, 19, 0, Math.PI * 2); c.fill();
             c.fillStyle = theme.accent1;
             c.beginPath(); c.arc(dx, ty, 7, 0, Math.PI * 2); c.fill();
           }
         }
         c.restore();
 
-        // Precision Ruler ticks below hair bar
-        const rulerY = ty + 76;
-        c.strokeStyle = "rgba(226,232,240,0.4)";
+        // Precision Ruler
+        const rulerY = ty + 78;
+        c.strokeStyle = "rgba(226,232,240,0.42)";
         c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(tx, rulerY);
-        c.lineTo(tx + tw, rulerY);
-        c.stroke();
+        c.beginPath(); c.moveTo(tx, rulerY); c.lineTo(tx + tw, rulerY); c.stroke();
 
         for (let i = 0; i <= 20; i++) {
           const rx = tx + (tw * i) / 20;
@@ -2140,74 +2345,99 @@
           c.lineTo(rx, rulerY + (isMajor ? 24 : 12));
           c.stroke();
           if (isMajor) {
-            const cm = i / 5;
             c.fillStyle = theme.ink;
             c.font = `700 22px ${FONT_MONO}`;
             c.textAlign = "center";
-            c.fillText(`${cm} cm`, rx, rulerY + 52);
+            c.fillText(`${i / 5} cm`, rx, rulerY + 52);
           }
         }
 
-        // Monthly Timeline Cards underneath (y: cy+480..cy+625)
+        // Monthly Timeline Cards
         for (let i = 0; i < segCount; i++) {
-          const unlocked = growP >= (i + 0.25) / segCount;
+          const unlocked = growP >= (i + 0.22) / segCount;
           const bx = tx + i * segW + 6;
           const bw = segW - 12;
-          const by = cy + 485;
-          const bh = 140;
+          const by = cy + 492;
+          const bh = 148;
 
           drawEditorialCard(c, bx, by, bw, bh, 16, theme, {
             fill: unlocked ? theme.surfaceAlt : "#131822",
-            stroke: unlocked ? "rgba(245, 158, 11, 0.5)" : theme.border,
+            stroke: unlocked ? "rgba(245, 158, 11, 0.55)" : theme.border,
             shadow: 0
           });
 
           c.textAlign = "center";
           c.fillStyle = unlocked ? theme.accent1 : theme.muted;
-          c.font = `700 20px ${FONT_MONO}`;
-          c.fillText(`SEG ${i + 1}`, bx + bw / 2, by + 40);
+          c.font = `700 19px ${FONT_MONO}`;
+          c.fillText(unlocked ? "● TERLACAK" : `SEG ${i + 1}`, bx + bw / 2, by + 40);
 
           c.fillStyle = unlocked ? theme.ink : theme.muted;
-          c.font = `800 30px ${FONT_SANS}`;
-          c.fillText(`Bln ${i + 1}`, bx + bw / 2, by + 84);
+          c.font = `800 31px ${FONT_SANS}`;
+          c.fillText(`Bulan ${i + 1}`, bx + bw / 2, by + 84);
 
           c.fillStyle = theme.muted;
           c.font = `600 18px ${FONT_MONO}`;
-          c.fillText(`${i}-${i + 1} cm`, bx + bw / 2, by + 118);
+          c.fillText(`${i}–${i + 1} cm`, bx + bw / 2, by + 122);
         }
 
-        // Sliding Cyan Scanner Bracket sweeping over active hair length
-        const scanX = tx + ((t * 145) % Math.max(80, activeW));
+        // Lab Laser Scanner Beam sweeping smoothly across grown hair
+        const scanX = tx + ((t * 155) % Math.max(80, activeW));
+        c.fillStyle = "rgba(56, 189, 248, 0.18)";
+        c.fillRect(scanX - 10, ty - 52, 20, 104);
         c.strokeStyle = theme.accent2;
         c.lineWidth = 3;
         c.beginPath();
-        c.moveTo(scanX, ty - 52);
-        c.lineTo(scanX, ty + 52);
+        c.moveTo(scanX, ty - 54);
+        c.lineTo(scanX, ty + 54);
         c.stroke();
         c.restore();
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 6: BigStatGaugeStage (Protokol Kimia Forensik — Bukan Sekadar Potong)
+         SCENE 6: BigStatGaugeStage — Protokol Kimia Forensik (Multi-Checkpoint Dial)
          ----------------------------------------------------------------------- */
       not_simple(c, p, t, theme) {
-        const ringIn = easeOutQuart(segProg(p, 0.0, 0.32));
-        const arcFill = easeInOutCubic(segProg(p, 0.15, 0.65));
-        const cx = 540, cy = 590;
+        const ringIn = easeOutQuart(segProg(p, 0.0, 0.28));
+        const arcFill = easeInOutCubic(segProg(p, 0.14, 0.66));
+        const cx = 540, cy = 626;
 
-        drawPillBadge(c, 540, 255, "REALITA KIMIA FORENSIK", theme.surfaceAlt, theme.accent1, "rgba(245,158,11,0.4)", 22);
+        // Top Myth vs Reality banner inside Hero Stage
+        c.save();
+        c.globalAlpha = ringIn;
+        drawEditorialCard(c, 145, 244, 790, 86, 18, theme, {
+          fill: "#141925",
+          stroke: "rgba(239, 68, 68, 0.42)",
+          shadow: 6
+        });
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillStyle = "#94A3B8";
+        c.font = `700 24px ${FONT_MONO}`;
+        c.fillText("✂ POTONG RAMBUT  →  HASIL INSTAN", 540, 288);
 
-        // Outer segmented telemetry ticks
+        // Animated red strike-through line across the myth
+        const strikeW = 540 * easeOutCubic(segProg(p, 0.18, 0.25));
+        c.strokeStyle = theme.danger;
+        c.lineWidth = 4;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(540 - strikeW / 2, 288);
+        c.lineTo(540 + strikeW / 2, 288);
+        c.stroke();
+        c.restore();
+
+        // Precision Forensic Verification Dial
         c.save();
         c.translate(cx, cy);
         c.globalAlpha = ringIn;
+
         const ticks = 48;
         for (let i = 0; i < ticks; i++) {
           const a = (i / ticks) * Math.PI * 2 - Math.PI / 2;
           const active = i / ticks <= arcFill;
-          const r1 = 262;
-          const r2 = i % 4 === 0 ? 290 : 276;
-          c.strokeStyle = active ? theme.accent1 : "rgba(148, 163, 184, 0.2)";
+          const r1 = 248;
+          const r2 = i % 4 === 0 ? 276 : 262;
+          c.strokeStyle = active ? theme.accent1 : "rgba(148, 163, 184, 0.18)";
           c.lineWidth = i % 4 === 0 ? 4 : 2;
           c.beginPath();
           c.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
@@ -2218,40 +2448,36 @@
         // Background track ring
         c.strokeStyle = theme.surfaceAlt;
         c.lineWidth = 22;
-        c.beginPath();
-        c.arc(0, 0, 224, 0, Math.PI * 2);
-        c.stroke();
+        c.beginPath(); c.arc(0, 0, 212, 0, Math.PI * 2); c.stroke();
 
-        // Active glowing progress arc
+        // Glowing progress arc
         c.strokeStyle = theme.accent2;
         c.lineWidth = 22;
         c.lineCap = "round";
         c.beginPath();
-        c.arc(0, 0, 224, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.78 * arcFill);
+        c.arc(0, 0, 212, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.85 * arcFill);
         c.stroke();
 
-        // Slowly rotating inner reticle ring
+        // Rotating inner reticle
         c.save();
-        c.rotate(t * 0.4);
-        c.strokeStyle = "rgba(245, 158, 11, 0.35)";
+        c.rotate(t * 0.42);
+        c.strokeStyle = "rgba(245, 158, 11, 0.36)";
         c.lineWidth = 2.5;
         c.setLineDash([12, 16]);
-        c.beginPath();
-        c.arc(0, 0, 178, 0, Math.PI * 2);
-        c.stroke();
+        c.beginPath(); c.arc(0, 0, 168, 0, Math.PI * 2); c.stroke();
         c.restore();
 
         // Center plate
         c.beginPath();
-        c.arc(0, 0, 154, 0, Math.PI * 2);
+        c.arc(0, 0, 146, 0, Math.PI * 2);
         c.fillStyle = theme.surface;
         c.fill();
         c.strokeStyle = theme.border;
         c.lineWidth = 2.5;
         c.stroke();
 
-        // Clean geometric Caution / Rigor Emblem (Triangle + Exclamation + Hair Line)
-        const pulse = 1 + Math.sin(t * 3.5) * 0.03;
+        // Geometric Lab Rigor Emblem
+        const pulse = 1 + Math.sin(t * 3.6) * 0.025;
         c.save();
         c.scale(pulse, pulse);
         c.strokeStyle = theme.accent1;
@@ -2259,283 +2485,311 @@
         c.lineWidth = 5;
         c.lineJoin = "round";
         c.beginPath();
-        c.moveTo(0, -86);
-        c.lineTo(68, 32);
-        c.lineTo(-68, 32);
+        c.moveTo(0, -78);
+        c.lineTo(64, 30);
+        c.lineTo(-64, 30);
         c.closePath();
         c.fill();
         c.stroke();
 
-        // Exclamation bar
         c.strokeStyle = theme.accent1;
         c.lineWidth = 8;
         c.lineCap = "round";
-        c.beginPath();
-        c.moveTo(0, -44);
-        c.lineTo(0, -4);
-        c.stroke();
+        c.beginPath(); c.moveTo(0, -38); c.lineTo(0, -2); c.stroke();
         c.fillStyle = theme.accent1;
-        c.beginPath();
-        c.arc(0, 15, 5.5, 0, Math.PI * 2);
-        c.fill();
+        c.beginPath(); c.arc(0, 15, 5.5, 0, Math.PI * 2); c.fill();
         c.restore();
 
         c.fillStyle = theme.ink;
-        c.font = `800 24px ${FONT_MONO}`;
+        c.font = `800 22px ${FONT_MONO}`;
         c.textAlign = "center";
-        c.fillText("VALIDASI WAJIB", 0, 84);
+        c.fillText("PROTOKOL LAB", 0, 78);
         c.restore();
 
-        // Bottom caption strip inside hero stage
-        const capIn = easeOutCubic(segProg(p, 0.35, 0.25));
-        c.save();
-        c.globalAlpha = capIn;
-        drawEditorialCard(c, 155, 906, 770, 92, 18, theme, {
-          fill: theme.surface,
-          stroke: "rgba(56,189,248,0.35)",
-          shadow: 6
+        // 4 Mini Protocol Checkpoint Pills at bottom of Hero Stage (y: 938..995)
+        const labels = ["01 CUCI", "02 EKSTRAK", "03 MOLEKUL", "04 VALID"];
+        labels.forEach((lbl, i) => {
+          const lit = arcFill >= (i + 0.3) / labels.length;
+          const bx = 112 + i * 220;
+          drawPillBadge(
+            c,
+            bx + 98,
+            964,
+            lbl,
+            lit ? theme.cyanSoft : "#131823",
+            lit ? theme.accent2 : theme.muted,
+            lit ? "rgba(56,189,248,0.5)" : theme.border,
+            19
+          );
         });
-        c.textAlign = "center";
-        c.fillStyle = theme.accent2;
-        c.font = `700 24px ${FONT_MONO}`;
-        c.fillText("POTONG RAMBUT  ≠  HASIL INSTAN", 540, 954);
-        c.restore();
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 7: CompareSplitStage Horizontal (Konsumsi Internal vs Paparan Asap)
+         SCENE 7: CompareSplitStage Horizontal — Konsumsi Nyata vs Paparan Asap
          ----------------------------------------------------------------------- */
       internal_vs_smoke(c, p, t, theme) {
-        const topIn = easeOutQuart(segProg(p, 0.0, 0.24));
-        const botIn = easeOutQuart(segProg(p, 0.42, 0.24));
+        const topIn = easeOutQuart(segProg(p, 0.0, 0.22));
+        const botIn = easeOutQuart(segProg(p, 0.44, 0.22));
+        const focusBot = easeInOutCubic(segProg(p, 0.46, 0.16));
 
-        const x = 105, w = 870, h = 335;
-        const y1 = 260;
-        const y2 = 640;
+        const x = 100, w = 880, h = 342;
+        const y1 = 256;
+        const y2 = 636;
 
-        // === ATAS: KONSUMSI INTERNAL (DI DALAM KORTEKS) ===
+        // === ATAS: KONSUMSI NYATA (INTERNAL CORTEX) ===
         c.save();
-        c.globalAlpha = topIn;
-        c.translate(0, (1 - topIn) * 32);
-        drawEditorialCard(c, x, y1, w, h, 24, theme, { accentLeft: theme.accent1 });
+        c.globalAlpha = topIn * lerp(1.0, 0.78, focusBot);
+        c.translate(0, (1 - topIn) * 28);
+        drawEditorialCard(c, x, y1, w, h, 24, theme, {
+          accentLeft: theme.accent1,
+          stroke: focusBot < 0.5 ? "rgba(245, 158, 11, 0.55)" : theme.border,
+          highlightGlow: focusBot < 0.5 ? "rgba(245, 158, 11, 0.07)" : null
+        });
 
         c.textAlign = "left";
         c.fillStyle = theme.accent1;
-        c.font = `700 22px ${FONT_MONO}`;
-        c.fillText("SKENARIO A • KONSUMSI NYATA", x + 42, y1 + 52);
+        c.font = `700 21px ${FONT_MONO}`;
+        c.fillText("SKENARIO A • KONSUMSI NYATA", x + 42, y1 + 50);
 
         c.fillStyle = theme.ink;
         c.font = `800 34px ${FONT_SANS}`;
-        c.fillText("Masuk ke Dalam Inti Rambut", x + 42, y1 + 98);
+        c.fillText("Masuk ke Dalam Inti Rambut", x + 42, y1 + 96);
 
-        // Horizontal Hair Cross-Section A
         const sx = x + 42, sy = y1 + 162, sw = w - 84, sh = 112;
         roundRectPath(c, sx, sy, sw, sh, 56);
         c.fillStyle = "#2A3245";
         c.fill();
-        c.strokeStyle = "rgba(226,232,240,0.38)";
+        c.strokeStyle = "rgba(226,232,240,0.4)";
         c.lineWidth = 3;
         c.stroke();
 
-        // Inner cortex tube
+        // Inner cortex chamber
         roundRectPath(c, sx + 18, sy + 24, sw - 36, sh - 48, 32);
-        c.fillStyle = "#161B26";
+        c.fillStyle = "#151A25";
         c.fill();
 
-        // Pulsing amber metabolites embedded INSIDE cortex
+        // Deeply embedded glowing metabolites inside cortex
         for (let i = 0; i < 7; i++) {
-          const mx = sx + 75 + i * 106;
+          const mx = sx + 78 + i * 106;
           const my = sy + sh / 2 + (i % 2 === 0 ? -9 : 9);
-          const pulse = 0.65 + 0.35 * Math.sin(t * 4.2 + i);
-          c.fillStyle = `rgba(245, 158, 11, ${0.26 * pulse})`;
+          const pulse = 0.65 + 0.35 * Math.sin(t * 4.4 + i);
+          c.fillStyle = `rgba(245, 158, 11, ${0.28 * pulse})`;
           c.beginPath(); c.arc(mx, my, 20, 0, Math.PI * 2); c.fill();
           c.fillStyle = theme.accent1;
           c.beginPath(); c.arc(mx, my, 8.5, 0, Math.PI * 2); c.fill();
         }
 
-        c.fillStyle = theme.muted;
-        c.font = `600 21px ${FONT_MONO}`;
-        c.fillText("● TERIKAT DI KORTEKS INTERNAL", sx + 12, y1 + 308);
+        c.fillStyle = theme.accent1;
+        c.font = `700 20px ${FONT_MONO}`;
+        c.fillText("● TERIKAT KUAT DI KORTEKS INTERNAL", sx + 10, y1 + 312);
         c.restore();
 
-        // === BAWAH: PAPARAN EKSTERNAL (ASAP NEMPEL DI LUAR) ===
+        // === BAWAH: PAPARAN ASAP (EKSTERNAL KUTIKULA) ===
         c.save();
         c.globalAlpha = botIn;
-        c.translate(0, (1 - botIn) * 32);
-        drawEditorialCard(c, x, y2, w, h, 24, theme, { accentLeft: theme.accent2 });
+        c.translate(0, (1 - botIn) * 28);
+        drawEditorialCard(c, x, y2, w, h, 24, theme, {
+          accentLeft: theme.accent2,
+          stroke: focusBot > 0.3 ? "rgba(56, 189, 248, 0.55)" : theme.border,
+          highlightGlow: focusBot > 0.3 ? "rgba(56, 189, 248, 0.07)" : null
+        });
 
         c.textAlign = "left";
         c.fillStyle = theme.accent2;
-        c.font = `700 22px ${FONT_MONO}`;
-        c.fillText("SKENARIO B • KONTAMINASI EKSTERNAL", x + 42, y2 + 52);
+        c.font = `700 21px ${FONT_MONO}`;
+        c.fillText("SKENARIO B • PAPARAN EKSTERNAL", x + 42, y2 + 50);
 
         c.fillStyle = theme.ink;
         c.font = `800 34px ${FONT_SANS}`;
-        c.fillText("Cuman Nempel di Permukaan", x + 42, y2 + 98);
+        c.fillText("Cuman Nempel di Luar (Asap)", x + 42, y2 + 96);
 
-        // Horizontal Hair Cross-Section B
-        const sy2 = y2 + 170;
-        roundRectPath(c, sx, sy2, sw, sh, 56);
-        c.fillStyle = "#2A3245";
-        c.fill();
-        c.strokeStyle = "rgba(226,232,240,0.38)";
-        c.lineWidth = 3;
-        c.stroke();
+        const sy2 = y2 + 174;
 
-        // Clean empty inner cortex
-        roundRectPath(c, sx + 18, sy2 + 24, sw - 36, sh - 48, 32);
-        c.fillStyle = "#161B26";
-        c.fill();
-        c.fillStyle = "rgba(148,163,184,0.45)";
-        c.font = `600 21px ${FONT_MONO}`;
-        c.textAlign = "center";
-        c.fillText("INTI KORTEKS BERSIH", sx + sw / 2, sy2 + sh / 2 + 2);
-
-        // Drifting smoke wave & surface particles sticking ONLY outside cuticle
+        // Smooth drifting vector smoke ribbons above hair cuticle
         c.save();
-        for (let i = 0; i < 8; i++) {
-          const px = sx + 55 + i * 96 + Math.sin(t * 2.2 + i) * 8;
-          const pyTop = sy2 - 12 + Math.cos(t * 2.8 + i) * 5;
-          c.fillStyle = "rgba(148, 163, 184, 0.25)";
-          c.beginPath(); c.arc(px, pyTop - 16, 18, 0, Math.PI * 2); c.fill();
-          c.fillStyle = theme.accent2;
-          c.beginPath(); c.arc(px, sy2 - 3, 6.5, 0, Math.PI * 2); c.fill();
+        for (let r = 0; r < 2; r++) {
+          c.strokeStyle = r === 0 ? "rgba(148, 163, 184, 0.24)" : "rgba(56, 189, 248, 0.22)";
+          c.lineWidth = 10 - r * 3;
+          c.lineCap = "round";
+          c.beginPath();
+          for (let px = sx + 20; px <= sx + sw - 20; px += 20) {
+            const py = sy2 - 22 - r * 12 + Math.sin(px * 0.022 - t * 2.8 + r * 2) * 8;
+            if (px === sx + 20) c.moveTo(px, py); else c.lineTo(px, py);
+          }
+          c.stroke();
         }
         c.restore();
 
+        // Hair Cross-Section B
+        roundRectPath(c, sx, sy2, sw, sh, 56);
+        c.fillStyle = "#2A3245";
+        c.fill();
+        c.strokeStyle = "rgba(226,232,240,0.4)";
+        c.lineWidth = 3;
+        c.stroke();
+
+        // Empty clean inner cortex
+        roundRectPath(c, sx + 18, sy2 + 24, sw - 36, sh - 48, 32);
+        c.fillStyle = "#151A25";
+        c.fill();
+        c.fillStyle = "rgba(16, 185, 129, 0.72)";
+        c.font = `700 21px ${FONT_MONO}`;
+        c.textAlign = "center";
+        c.fillText("✓ INTI KORTEKS BERSIH", sx + sw / 2, sy2 + sh / 2 + 2);
+
+        // Surface particles clinging ONLY to outer cuticle
+        for (let i = 0; i < 8; i++) {
+          const px = sx + 56 + i * 96 + Math.sin(t * 2.0 + i) * 5;
+          c.fillStyle = theme.accent2;
+          c.beginPath(); c.arc(px, sy2 - 4, 6.5, 0, Math.PI * 2); c.fill();
+        }
+
         c.textAlign = "left";
-        c.fillStyle = theme.muted;
-        c.font = `600 21px ${FONT_MONO}`;
-        c.fillText("○ RESIDU ASAP DI KUTIKULA LUAR", sx + 12, y2 + 312);
+        c.fillStyle = theme.accent2;
+        c.font = `700 20px ${FONT_MONO}`;
+        c.fillText("○ RESIDU ASAP HANYA DI PERMUKAAN LUAR", sx + 10, y2 + 318);
         c.restore();
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 8: MatrixChecklistStage (Pencucian Khusus + Analisis Molekuler + Akurat)
+         SCENE 8: MatrixChecklistStage — Dekontaminasi + LC-MS Spectrum + Validasi
          ----------------------------------------------------------------------- */
       wash_and_lcms(c, p, t, theme) {
         const items = [
           {
             tag: "LANGKAH 01 • DEKONTAMINASI",
             title: "Pencucian Khusus",
-            sub: "Pelarut khusus membersihkan residu luar tanpa merusak inti",
+            sub: "Pelarut khusus membersihkan residu luar tanpa mengganggu inti",
             color: theme.accent2,
-            prog: easeOutQuart(segProg(p, 0.0, 0.25))
+            prog: easeOutQuart(segProg(p, 0.0, 0.24)),
+            active: p < 0.35
           },
           {
-            tag: "LANGKAH 02 • INSTRUMENTASI LAB",
+            tag: "LANGKAH 02 • ANALISIS LAB",
             title: "Analisis Molekuler Ketat",
-            sub: "Identifikasi spesifik sidik jari senyawa & metabolit",
+            sub: "Identifikasi spesifik sidik jari molekul & metabolit internal",
             color: theme.accent1,
-            prog: easeOutQuart(segProg(p, 0.28, 0.28))
+            prog: easeOutQuart(segProg(p, 0.26, 0.26)),
+            active: p >= 0.30 && p < 0.68
           },
           {
-            tag: "LANGKAH 03 • VALIDASI FORENSIK",
+            tag: "LANGKAH 03 • KEPASTIAN ILMIAH",
             title: "Akurat & Cegah Salah Tuduh",
-            sub: "Kepastian ilmiah sebelum kesimpulan hukum diambil",
+            sub: "Hasil terverifikasi demi keadilan dan ketepatan bukti",
             color: theme.ok,
-            prog: easeOutQuart(segProg(p, 0.56, 0.28))
+            prog: easeOutQuart(segProg(p, 0.54, 0.26)),
+            active: p >= 0.64
           }
         ];
 
-        const x = 105, w = 870, h = 212;
-        const ys = [255, 505, 755];
+        const x = 100, w = 880, h = 214;
+        const ys = [252, 504, 756];
 
         items.forEach((it, idx) => {
           const y = ys[idx];
           c.save();
           c.globalAlpha = it.prog;
-          c.translate(0, (1 - it.prog) * 34);
+          c.translate(0, (1 - it.prog) * 30);
           drawEditorialCard(c, x, y, w, h, 22, theme, {
-            accentLeft: it.color
+            accentLeft: it.color,
+            stroke: it.active ? it.color : theme.border,
+            highlightGlow: it.active ? "rgba(56, 189, 248, 0.05)" : null
           });
 
-          // Right visual widget box inside each row
-          const wx = x + w - 202;
-          const wy = y + 32;
-          const ww = 166;
-          const wh = 148;
+          // Right live lab monitor widget
+          const wx = x + w - 210;
+          const wy = y + 30;
+          const ww = 174;
+          const wh = 154;
           roundRectPath(c, wx, wy, ww, wh, 16);
-          c.fillStyle = "#111622";
+          c.fillStyle = "#0F141F";
           c.fill();
-          c.strokeStyle = "rgba(226,232,240,0.12)";
+          c.strokeStyle = "rgba(226,232,240,0.14)";
           c.lineWidth = 2;
           c.stroke();
 
           if (idx === 0) {
-            // Animated solvent rinse wave cleaning a strand
+            // Animated solvent sweep actively washing outer dust off the hair strand
             c.save();
             roundRectPath(c, wx, wy, ww, wh, 16);
             c.clip();
-            c.strokeStyle = "#475569";
-            c.lineWidth = 10;
-            c.beginPath();
-            c.moveTo(wx + 22, wy + wh / 2);
-            c.lineTo(wx + ww - 22, wy + wh / 2);
-            c.stroke();
+            const sweepFrac = (t * 0.68) % 1;
+            const sweepX = wx + sweepFrac * (ww + 36) - 18;
 
-            const sweep = ((t * 0.75) % 1) * (ww + 40) - 20;
-            c.fillStyle = "rgba(56, 189, 248, 0.25)";
-            c.fillRect(wx + sweep - 24, wy, 48, wh);
+            // Hair strand
+            c.fillStyle = "#3B455B";
+            c.fillRect(wx + 18, wy + wh / 2 - 12, ww - 36, 24);
+            // Inner amber dot stays locked
+            c.fillStyle = theme.accent1;
+            c.beginPath(); c.arc(wx + ww * 0.45, wy + wh / 2, 5, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(wx + ww * 0.68, wy + wh / 2, 5, 0, Math.PI * 2); c.fill();
+
+            // Surface contaminants disappear behind wash wave
+            for (let k = 0; k < 4; k++) {
+              const dx = wx + 32 + k * 34;
+              if (dx > sweepX) {
+                c.fillStyle = "#94A3B8";
+                c.beginPath(); c.arc(dx, wy + wh / 2 - 16, 4.5, 0, Math.PI * 2); c.fill();
+              }
+            }
+
+            // Cyan solvent rinse band
+            c.fillStyle = "rgba(56, 189, 248, 0.28)";
+            c.fillRect(sweepX - 22, wy, 44, wh);
             c.strokeStyle = theme.accent2;
             c.lineWidth = 3;
-            c.beginPath();
-            c.moveTo(wx + sweep, wy + 12);
-            c.lineTo(wx + sweep, wy + wh - 12);
-            c.stroke();
+            c.beginPath(); c.moveTo(sweepX, wy + 10); c.lineTo(sweepX, wy + wh - 10); c.stroke();
             c.restore();
           } else if (idx === 1) {
-            // Live Mass-Spectrum / Chromatogram peaks
-            const baseY = wy + wh - 24;
+            // Live Mass-Spectrum / LC-MS peak chromatogram
+            const baseY = wy + wh - 26;
             c.strokeStyle = "rgba(148,163,184,0.35)";
             c.lineWidth = 2;
-            c.beginPath();
-            c.moveTo(wx + 16, baseY);
-            c.lineTo(wx + ww - 16, baseY);
-            c.stroke();
+            c.beginPath(); c.moveTo(wx + 14, baseY); c.lineTo(wx + ww - 14, baseY); c.stroke();
 
-            const peaks = [0.22, 0.88, 0.35, 0.64, 0.18, 0.48];
+            const peaks = [0.24, 0.90, 0.36, 0.68, 0.22, 0.50];
             peaks.forEach((pk, k) => {
-              const px = wx + 28 + k * 22;
-              const liveH = pk * 92 * (0.9 + 0.1 * Math.sin(t * 4.5 + k * 1.4));
+              const px = wx + 28 + k * 23;
+              const liveH = pk * 94 * (0.9 + 0.1 * Math.sin(t * 4.5 + k * 1.4));
               c.strokeStyle = k === 1 || k === 3 ? theme.accent1 : theme.accent2;
               c.lineWidth = 5;
               c.lineCap = "round";
-              c.beginPath();
-              c.moveTo(px, baseY - 2);
-              c.lineTo(px, baseY - liveH);
-              c.stroke();
+              c.beginPath(); c.moveTo(px, baseY - 2); c.lineTo(px, baseY - liveH); c.stroke();
             });
+            c.fillStyle = theme.muted;
+            c.font = `700 13px ${FONT_MONO}`;
+            c.textAlign = "right";
+            c.fillText("m/z", wx + ww - 14, wy + 24);
           } else {
-            // Verified Forensic Shield Checkmark
+            // Forensic Verified Shield + Checkmark
             const sx = wx + ww / 2;
             const sy = wy + wh / 2;
-            c.fillStyle = theme.okSoft;
+            const glow = 0.75 + 0.25 * Math.sin(t * 3.8);
+            c.fillStyle = `rgba(16, 185, 129, ${0.18 * glow})`;
             c.strokeStyle = theme.ok;
             c.lineWidth = 3.5;
             c.beginPath();
-            c.moveTo(sx, sy - 44);
-            c.lineTo(sx + 38, sy - 26);
-            c.lineTo(sx + 32, sy + 18);
-            c.quadraticCurveTo(sx, sy + 46, sx, sy + 46);
-            c.quadraticCurveTo(sx, sy + 46, sx - 32, sy + 18);
-            c.lineTo(sx - 38, sy - 26);
+            c.moveTo(sx, sy - 46);
+            c.lineTo(sx + 40, sy - 27);
+            c.lineTo(sx + 34, sy + 18);
+            c.quadraticCurveTo(sx, sy + 48, sx, sy + 48);
+            c.quadraticCurveTo(sx, sy + 48, sx - 34, sy + 18);
+            c.lineTo(sx - 40, sy - 27);
             c.closePath();
             c.fill();
             c.stroke();
 
             c.strokeStyle = theme.ok;
-            c.lineWidth = 5;
+            c.lineWidth = 5.5;
             c.lineCap = "round";
             c.lineJoin = "round";
             c.beginPath();
             c.moveTo(sx - 16, sy + 2);
-            c.lineTo(sx - 4, sy + 14);
-            c.lineTo(sx + 18, sy - 12);
+            c.lineTo(sx - 4, sy + 15);
+            c.lineTo(sx + 20, sy - 13);
             c.stroke();
           }
 
-          // Text left
           c.textAlign = "left";
           c.fillStyle = it.color;
           c.font = `700 20px ${FONT_MONO}`;
@@ -2549,124 +2803,138 @@
           c.font = `500 23px ${FONT_SANS}`;
           const subLines = wrapLines(c, it.sub, 580).slice(0, 2);
           subLines.forEach((ln, li) => {
-            c.fillText(ln, x + 38, y + 140 + li * 30);
+            c.fillText(ln, x + 38, y + 142 + li * 30);
           });
           c.restore();
         });
       },
 
       /* -----------------------------------------------------------------------
-         SCENE 9: Dual Time-Window Synthesis Dashboard (Kesimpulan — TANPA CTA)
+         SCENE 9: Dual Time-Window Synthesis Dashboard (Kesimpulan Alami — TANPA CTA)
          ----------------------------------------------------------------------- */
       conclusion_window(c, p, t, theme) {
         const headerIn = easeOutQuart(segProg(p, 0.0, 0.22));
-        const urineIn = easeOutQuart(segProg(p, 0.28, 0.26));
-        const hairIn = easeOutQuart(segProg(p, 0.50, 0.26));
+        const urineIn = easeOutQuart(segProg(p, 0.26, 0.25));
+        const hairIn = easeOutQuart(segProg(p, 0.48, 0.25));
 
-        // Top Synthesis Pill
         c.save();
         c.globalAlpha = headerIn;
-        drawPillBadge(c, 540, 268, "BUKAN MANA LEBIH UNGGUL • SALING MELENGKAPI", theme.surfaceAlt, theme.ink, theme.border, 21);
+        drawPillBadge(c, 540, 260, "BUKAN MANA LEBIH UNGGUL • SALING MELENGKAPI", theme.surfaceAlt, theme.ink, theme.border, 21);
         c.restore();
 
-        // Main Dashboard Card
-        const cx = 100, cy = 328, cw = 880, ch = 640;
+        const cx = 98, cy = 316, cw = 884, ch = 668;
         drawEditorialCard(c, cx, cy, cw, ch, 26, theme, {
           stroke: "rgba(226, 232, 240, 0.16)"
         });
 
-        // Row 1: TES URIN (Short-Term Window)
+        const bx = cx + 76;
+        const bw = cw - 152;
+
+        // Row 1: TES URIN (Short Window)
         c.save();
         c.globalAlpha = urineIn;
-        c.translate(0, (1 - urineIn) * 28);
-        const r1y = cy + 48;
-        drawEditorialCard(c, cx + 40, r1y, cw - 80, 248, 20, theme, {
+        c.translate(0, (1 - urineIn) * 26);
+        const r1y = cy + 42;
+        drawEditorialCard(c, cx + 38, r1y, cw - 76, 236, 20, theme, {
           fill: "#121722",
-          stroke: "rgba(56, 189, 248, 0.45)",
+          stroke: "rgba(56, 189, 248, 0.48)",
           accentLeft: theme.accent2,
           shadow: 0
         });
 
         c.textAlign = "left";
         c.fillStyle = theme.accent2;
-        c.font = `700 22px ${FONT_MONO}`;
-        c.fillText("JENDELA PENDEK • HITUNGAN HARI", cx + 78, r1y + 52);
+        c.font = `700 21px ${FONT_MONO}`;
+        c.fillText("JENDELA PENDEK • HITUNGAN HARI", bx, r1y + 48);
 
         c.fillStyle = theme.ink;
-        c.font = `800 38px ${FONT_SANS}`;
-        c.fillText("Tes Urin → Pemakaian Terbaru", cx + 78, r1y + 102);
+        c.font = `800 37px ${FONT_SANS}`;
+        c.fillText("Tes Urin → Pemakaian Terbaru", bx, r1y + 98);
 
-        // Animated short-window bar
-        const bx = cx + 78, bw = cw - 156, by1 = r1y + 158;
+        const by1 = r1y + 152;
         roundRectPath(c, bx, by1, bw, 36, 18);
         c.fillStyle = "#1E2636";
         c.fill();
-        const shortFill = bw * 0.22 * easeOutQuart(segProg(p, 0.34, 0.28));
-        roundRectPath(c, bx, by1, Math.max(36, shortFill), 36, 18);
+        const shortFill = Math.max(36, bw * 0.24 * easeOutQuart(segProg(p, 0.30, 0.28)));
+        roundRectPath(c, bx, by1, shortFill, 36, 18);
         c.fillStyle = theme.accent2;
         c.fill();
 
-        // Pulsing active indicator at end of short bar
-        const p1 = 0.6 + 0.4 * Math.sin(t * 4.5);
-        c.fillStyle = `rgba(56, 189, 248, ${0.32 * p1})`;
-        c.beginPath(); c.arc(bx + Math.max(36, shortFill) - 18, by1 + 18, 24, 0, Math.PI * 2); c.fill();
-
-        c.fillStyle = theme.muted;
-        c.font = `600 20px ${FONT_MONO}`;
-        c.fillText("SAAT INI", bx, by1 + 64);
-        c.textAlign = "right";
-        c.fillText("H+1 s/d H+7", bx + bw, by1 + 64);
+        const p1 = 0.65 + 0.35 * Math.sin(t * 4.5);
+        c.fillStyle = `rgba(56, 189, 248, ${0.34 * p1})`;
+        c.beginPath(); c.arc(bx + shortFill - 18, by1 + 18, 24, 0, Math.PI * 2); c.fill();
         c.restore();
 
-        // Row 2: TES RAMBUT (Long-Term Window)
+        // Row 2: TES RAMBUT (Long Window)
         c.save();
         c.globalAlpha = hairIn;
-        c.translate(0, (1 - hairIn) * 28);
-        const r2y = cy + 340;
-        drawEditorialCard(c, cx + 40, r2y, cw - 80, 248, 20, theme, {
+        c.translate(0, (1 - hairIn) * 26);
+        const r2y = cy + 310;
+        drawEditorialCard(c, cx + 38, r2y, cw - 76, 236, 20, theme, {
           fill: "#121722",
-          stroke: "rgba(245, 158, 11, 0.48)",
+          stroke: "rgba(245, 158, 11, 0.52)",
           accentLeft: theme.accent1,
           shadow: 0
         });
 
         c.textAlign = "left";
         c.fillStyle = theme.accent1;
-        c.font = `700 22px ${FONT_MONO}`;
-        c.fillText("JENDELA PANJANG • HITUNGAN BULAN", cx + 78, r2y + 52);
+        c.font = `700 21px ${FONT_MONO}`;
+        c.fillText("JENDELA PANJANG • HITUNGAN BULAN", bx, r2y + 48);
 
         c.fillStyle = theme.ink;
-        c.font = `800 38px ${FONT_SANS}`;
-        c.fillText("Tes Rambut → Riwayat Jangka Panjang", cx + 78, r2y + 102);
+        c.font = `800 37px ${FONT_SANS}`;
+        c.fillText("Tes Rambut → Riwayat Jangka Panjang", bx, r2y + 98);
 
-        // Animated long-window bar
-        const by2 = r2y + 158;
+        const by2 = r2y + 152;
         roundRectPath(c, bx, by2, bw, 36, 18);
         c.fillStyle = "#1E2636";
         c.fill();
-        const longFill = bw * 0.92 * easeOutQuart(segProg(p, 0.55, 0.30));
-        roundRectPath(c, bx, by2, Math.max(36, longFill), 36, 18);
+        const longFill = Math.max(36, bw * 0.94 * easeOutQuart(segProg(p, 0.52, 0.30)));
+        roundRectPath(c, bx, by2, longFill, 36, 18);
         const barGrad = c.createLinearGradient(bx, 0, bx + bw, 0);
         barGrad.addColorStop(0, "#D97706");
         barGrad.addColorStop(1, "#F59E0B");
         c.fillStyle = barGrad;
         c.fill();
 
-        const p2 = 0.6 + 0.4 * Math.sin(t * 4.5 + 1.5);
-        c.fillStyle = `rgba(245, 158, 11, ${0.32 * p2})`;
-        c.beginPath(); c.arc(bx + Math.max(36, longFill) - 18, by2 + 18, 24, 0, Math.PI * 2); c.fill();
+        const p2 = 0.65 + 0.35 * Math.sin(t * 4.5 + 1.4);
+        c.fillStyle = `rgba(245, 158, 11, ${0.34 * p2})`;
+        c.beginPath(); c.arc(bx + longFill - 18, by2 + 18, 24, 0, Math.PI * 2); c.fill();
+        c.restore();
 
-        c.fillStyle = theme.muted;
-        c.font = `600 20px ${FONT_MONO}`;
-        c.fillText("BLN 1", bx, by2 + 64);
-        c.textAlign = "right";
-        c.fillText("BERBULAN-BULAN", bx + bw, by2 + 64);
+        // Shared Forensic Time-Axis Scale at bottom of Dashboard (y: cy+582..cy+640)
+        const scaleIn = easeOutCubic(segProg(p, 0.36, 0.24));
+        c.save();
+        c.globalAlpha = scaleIn;
+        const axisY = cy + 592;
+        c.strokeStyle = "rgba(148,163,184,0.35)";
+        c.lineWidth = 2;
+        c.beginPath(); c.moveTo(bx, axisY); c.lineTo(bx + bw, axisY); c.stroke();
+
+        const marks = [
+          { f: 0.0, txt: "HARI 1" },
+          { f: 0.24, txt: "HARI 7" },
+          { f: 0.58, txt: "BULAN 1" },
+          { f: 1.0, txt: "BERBULAN-BULAN" }
+        ];
+        marks.forEach((mk, idx) => {
+          const mx = bx + bw * mk.f;
+          c.strokeStyle = idx <= 1 ? theme.accent2 : theme.accent1;
+          c.lineWidth = 2.5;
+          c.beginPath(); c.moveTo(mx, axisY - 8); c.lineTo(mx, axisY + 8); c.stroke();
+
+          c.fillStyle = idx <= 1 ? theme.accent2 : theme.accent1;
+          c.font = `700 18px ${FONT_MONO}`;
+          c.textAlign = idx === 0 ? "left" : idx === marks.length - 1 ? "right" : "center";
+          c.fillText(mk.txt, mx, axisY + 34);
+        });
         c.restore();
       }
     };
 
     /* =========================================================================
-       8. MAIN RENDER PIPELINE (1080×1920 — 0 OVERLAP, SMOOTH CROSS-FADE)
+       8. MAIN RENDER PIPELINE (SILKY TRANSITIONS, 0 OVERLAP, 30 FPS READY)
        ========================================================================= */
     function getSceneAt(t) {
       const tl = state.timeline;
@@ -2684,7 +2952,6 @@
         const sb = scene.subs[i];
         if (t >= sb.s && t <= sb.e) return sb.text;
       }
-      // Fallback to nearest sub inside scene
       return t < scene.subs[0].s ? scene.subs[0].text : scene.subs[scene.subs.length - 1].text;
     }
 
@@ -2695,10 +2962,10 @@
       const scDur = Math.max(0.1, scene.end - scene.start);
       const p = clamp01((clampedT - scene.start) / scDur);
 
-      // 1. Offscreen cached background
+      // 1. Pre-baked offscreen background
       ctx.drawImage(bgCanvas, 0, 0);
 
-      // 2. Top thin progress line (y: 0..6)
+      // 2. Top progress line (y: 0..6)
       ctx.fillStyle = "rgba(255,255,255,0.08)";
       ctx.fillRect(0, 0, 1080, 6);
       ctx.fillStyle = THEME.accent1;
@@ -2707,19 +2974,23 @@
       // 3. Social username header (ONLY when toggled ON, y = 148)
       drawSocialHeader(ctx, state.platform, THEME);
 
-      // 4. Smooth scene entrance & exit alpha
-      const fadeIn = easeOutCubic(clamp01((clampedT - scene.start) / 0.22));
-      const fadeOut = index === state.timeline.length - 1
+      // 4. Smooth Editorial Entrance / Exit + subtle micro-scale settle
+      const enterE = easeOutCubic(clamp01((clampedT - scene.start) / 0.24));
+      const exitE = index === state.timeline.length - 1
         ? 1
         : easeOutCubic(clamp01((scene.end - clampedT) / 0.16));
-      const sceneAlpha = Math.min(fadeIn, fadeOut);
+      const sceneAlpha = Math.min(enterE, exitE);
+      const microScale = lerp(0.985, 1.0, enterE);
 
-      // 5. Hero Visual Stage (strictly clipped to y: 215..1030)
+      // 5. Hero Visual Stage (strictly clipped to y: 215..1026)
       ctx.save();
       ctx.globalAlpha = sceneAlpha;
       ctx.beginPath();
-      ctx.rect(0, 215, 1080, 815);
+      ctx.rect(0, 215, 1080, 811);
       ctx.clip();
+      ctx.translate(540, 620);
+      ctx.scale(microScale, microScale);
+      ctx.translate(-540, -620);
       const drawer = SCENE_DRAWERS[scene.id];
       if (drawer) drawer(ctx, p, clampedT, THEME);
       ctx.restore();
@@ -2727,7 +2998,7 @@
       // 6. Kinetic Anchor (y: 1055..1355)
       ctx.save();
       ctx.globalAlpha = sceneAlpha;
-      drawKineticAnchor(ctx, scene.headline, scene.subline, p, THEME);
+      drawKineticAnchor(ctx, scene, p, THEME);
       ctx.restore();
 
       // 7. Conventional Subtitles (y: 1410..1585)
@@ -2736,12 +3007,11 @@
         drawSubtitlePill(ctx, subText, THEME);
       }
 
-      // 8. Safe Zone Overlay (hidden automatically during recording)
+      // 8. Safe Zone Overlay (hidden automatically during export)
       if (state.showSafeZone && !state.isRecording) {
         drawSafeZoneOverlay(ctx);
       }
 
-      // Update small HUD indicator when not recording
       if (!state.isRecording) {
         syncSceneBadge.textContent = `Scene ${index + 1} / ${state.timeline.length}`;
       }
@@ -2761,7 +3031,6 @@
       return state.AC;
     }
 
-    // A. Smooth Lookahead Soft Expander (Khusus Preset Noisy Room)
     function applySmoothDeNoise(ac, srcBuf) {
       const sr = srcBuf.sampleRate;
       const len = srcBuf.length;
@@ -2836,7 +3105,6 @@
       return out;
     }
 
-    // B. RMS Loudness Normalization + Soft Peak Limiter
     function normalizeBroadcastBuffer(ac, srcBuf, targetRmsDb = -17) {
       const sr = srcBuf.sampleRate;
       const len = srcBuf.length;
@@ -2880,7 +3148,6 @@
       return out;
     }
 
-    // C. Smart Dead-Space Trimmer + Exact Piecewise Time-Remap
     function trimDeadSpaceWithMap(ac, srcBuf, relThreshDb = -28, minSilenceSec = 0.38) {
       const sr = srcBuf.sampleRate;
       const len = srcBuf.length;
@@ -2993,7 +3260,6 @@
       return map[map.length - 1].newEnd;
     }
 
-    // D. Recompute Processed VO Buffer for Active Preset
     function rebuildProcessedBuffer() {
       if (!state.workingVoBuffer) return;
       const ac = ensureAudioContext();
@@ -3016,7 +3282,6 @@
       drawWaveform();
     }
 
-    // E. Build Live Web Audio Vocal Chain
     function buildVocalChain(ac, preset, sourceNode, destNode) {
       if (preset === "off") {
         sourceNode.connect(destNode);
@@ -3105,7 +3370,6 @@
       wCtx.fillStyle = "#0B0E14";
       wCtx.fillRect(0, 0, w, h);
 
-      // Center line
       wCtx.strokeStyle = "rgba(148,163,184,0.15)";
       wCtx.lineWidth = 1;
       wCtx.beginPath();
@@ -3115,7 +3379,6 @@
 
       const progressFrac = clamp01(state.currentTime / Math.max(0.1, state.duration));
 
-      // Waveform bars
       if (state.waveformPeaks) {
         const bins = state.waveformPeaks.length;
         const barW = w / bins;
@@ -3129,17 +3392,16 @@
         }
       } else {
         wCtx.fillStyle = "rgba(148,163,184,0.4)";
-        wCtx.font = `600 20px ${FONT_MONO}`;
+        wCtx.font = `600 19px ${FONT_MONO}`;
         wCtx.textAlign = "center";
         wCtx.textBaseline = "middle";
-        wCtx.fillText("UNGGAH VO UNTUK MELIHAT WAVEFORM • KLIK UNTUK SCRUB", w / 2, h / 2);
+        wCtx.fillText("UNGGAH VO UNTUK WAVEFORM • KLIK / DRAG UNTUK SCRUB", w / 2, h / 2);
       }
 
-      // Scene boundary markers
       state.timeline.forEach((sc, idx) => {
         if (idx === 0) return;
         const sx = (sc.start / Math.max(0.1, state.duration)) * w;
-        wCtx.strokeStyle = "rgba(245, 158, 11, 0.55)";
+        wCtx.strokeStyle = "rgba(245, 158, 11, 0.58)";
         wCtx.lineWidth = 1.5;
         wCtx.beginPath();
         wCtx.moveTo(sx, 0);
@@ -3147,7 +3409,6 @@
         wCtx.stroke();
       });
 
-      // Playhead
       const px = progressFrac * w;
       wCtx.fillStyle = "#F59E0B";
       wCtx.fillRect(px - 1.5, 0, 3, h);
@@ -3215,7 +3476,6 @@
       masterGain.gain.value = 1.0;
       masterGain.connect(destNode);
 
-      // VO Analyser for real-time BGM auto-ducking
       const voAnalyser = ac.createAnalyser();
       voAnalyser.fftSize = 256;
       state.voAnalyser = voAnalyser;
@@ -3225,7 +3485,6 @@
       voMixBus.connect(voAnalyser);
       voMixBus.connect(masterGain);
 
-      // Dual parallel paths (Wet + Dry) for zero-glitch A/B Bypass
       const wetGain = ac.createGain();
       const dryGain = ac.createGain();
       wetGain.gain.value = state.abBypass ? 0.0 : 1.0;
@@ -3245,7 +3504,6 @@
 
       const sources = [wetSrc, drySrc];
 
-      // Optional BGM with loop & auto-ducking gain node
       if (state.bgmBuffer) {
         const bgmSrc = ac.createBufferSource();
         bgmSrc.buffer = state.bgmBuffer;
@@ -3348,7 +3606,6 @@
         state.duration = decoded.duration;
         state.currentTime = 0;
 
-        // Auto-scale timeline proportions cleanly to exact uploaded VO duration
         state.untrimmedTimeline = scaleTimeline(createDefaultTimeline(), decoded.duration);
         state.timeline = cloneTimeline(state.untrimmedTimeline);
 
@@ -3366,7 +3623,7 @@
         updateTimerText();
         renderFrame(0);
         drawWaveform();
-        setExportStatus("VO siap! Kamu bisa langsung uji Play, pilih preset Vocal Enhancer (mis. Noisy Room bila ada suara latar), lalu Export.", "ok");
+        setExportStatus("VO revisi siap! Coba preview dengan preset Natural Clean atau Noisy Room, lalu Export.", "ok");
       } catch (err) {
         voMetaBadge.textContent = "Gagal decode";
         voMetaBadge.className = "badge warn";
@@ -3383,7 +3640,6 @@
       if (e.dataTransfer.files.length) handleVoFile(e.dataTransfer.files[0]);
     });
 
-    // Preset selection
     presetGroup.addEventListener("click", (e) => {
       const btn = e.target.closest(".pill");
       if (!btn || state.isRecording) return;
@@ -3397,7 +3653,6 @@
       if (wasPlaying) startPlayback(cur);
     });
 
-    // A/B Bypass Hold
     function setBypass(on) {
       state.abBypass = on;
       btnAB.classList.toggle("active", on);
@@ -3411,7 +3666,6 @@
     window.addEventListener("pointerup", () => { if (state.abBypass) setBypass(false); });
     btnAB.addEventListener("pointercancel", () => setBypass(false));
 
-    // Smart Dead-Space Trimmer Controls
     trimThresh.addEventListener("input", () => { threshVal.textContent = `${trimThresh.value} dB`; });
     trimMinGap.addEventListener("input", () => { minGapVal.textContent = `${Number(trimMinGap.value).toFixed(2)}s`; });
 
@@ -3429,7 +3683,6 @@
       state.isTrimmed = true;
       state.currentTime = 0;
 
-      // Exact piecewise time-remap from untrimmed timeline
       state.timeline = state.untrimmedTimeline.map((sc, idx, arr) => ({
         ...sc,
         start: idx === 0 ? 0 : +remapTimestamp(sc.start, map).toFixed(3),
@@ -3443,7 +3696,6 @@
         }))
       }));
 
-      // Ensure monotonic non-zero scene spans
       for (let i = 0; i < state.timeline.length - 1; i++) {
         if (state.timeline[i].end <= state.timeline[i].start + 0.15) {
           state.timeline[i].end = Math.min(state.duration - 0.1, state.timeline[i].start + 0.25);
@@ -3510,12 +3762,11 @@
       }
     }
 
-    // Tap-to-Sync (Spasi)
     function updateTapSyncCue() {
       if (!state.tapSyncActive) {
         cueHeader.textContent = "Cue Scene Berikutnya";
-        cueText.textContent = "Siap menyinkronkan: tekan tombol lalu ketuk Spasi di tiap perpindahan kalimat utama.";
-        btnTapSync.textContent = "● Mulai Tap-to-Sync (Spasi)";
+        cueText.textContent = "Tekan tombol lalu ketuk Spasi di tiap pergantian kalimat utama untuk kalibrasi milidetik.";
+        btnTapSync.textContent = "● Tap-to-Sync (Spasi)";
         btnTapSync.classList.remove("btn-warning");
         btnTapSync.classList.add("btn-primary");
         return;
@@ -3544,7 +3795,6 @@
       prev.end = tNow;
       state.timeline[idx].start = tNow;
 
-      // Redistribute prev scene's internal subtitle timestamps smoothly
       if (prev.subs && prev.subs.length) {
         const span = prev.end - prev.start;
         prev.subs.forEach((sb, j) => {
@@ -3599,7 +3849,6 @@
       }
     });
 
-    // Save & Load JSON
     btnSaveSync.addEventListener("click", () => {
       const payload = {
         version: "edu-motion-v7",
@@ -3636,7 +3885,6 @@
       syncFileInput.value = "";
     });
 
-    // Quick-Sync Editor
     btnToggleEditor.addEventListener("click", () => {
       quickEditor.classList.toggle("open");
     });
@@ -3709,7 +3957,6 @@
       drawWaveform();
     });
 
-    // Toggles & BGM
     chkSubtitle.addEventListener("change", () => {
       state.showSubtitles = chkSubtitle.checked;
       renderFrame(state.currentTime);
@@ -3749,7 +3996,6 @@
       }
     });
 
-    // Transport buttons
     btnPlay.addEventListener("click", () => {
       if (state.isRecording) return;
       if (state.isPlaying) stopPlayback(); else startPlayback();
@@ -3793,7 +4039,7 @@
     function startExport() {
       if (state.isRecording) return;
       if (!state.workingVoBuffer) {
-        setExportStatus("Unggah file VO terlebih dahulu sebelum memulai Record & Export.", "err");
+        setExportStatus("Unggah file VO revisi terlebih dahulu sebelum memulai Record & Export.", "err");
         return;
       }
       if (typeof MediaRecorder === "undefined") {
@@ -3843,7 +4089,7 @@
       exportProgressFill.style.width = "0%";
       exportProgressLabel.textContent = "Rendering... 0%";
       exportProgressTime.textContent = `0.0s / ${state.duration.toFixed(1)}s`;
-      setExportStatus(`Merekam Full HD 1080×1920 (${chosen.mime || "default"})... Jangan pindah tab.`, "");
+      setExportStatus(`Merekam Full HD 1080×1920 (${chosen.mime || "default"})... Pastikan tab tetap aktif.`, "");
 
       rec.ondataavailable = (ev) => {
         if (ev.data && ev.data.size > 0) state.exportChunks.push(ev.data);
@@ -3894,19 +4140,15 @@
         setExportStatus(`Render selesai (${mb} MB). Klik Download Video, atau ganti toggle Platform untuk ekspor versi lain.`, "ok");
       };
 
-      // Atomic Sync-Start: MediaRecorder + AudioBufferSourceNode
       const { startAt, masterGain } = setupAudioGraphForRun(ac, dest, 0);
       state.playStartAC = startAt;
 
-      // Also monitor gently on speakers? Keep muted during export to avoid echo/distraction,
-      // masterGain routes purely to MediaStreamDestination.
       const fadeStart = startAt + Math.max(0.1, state.duration - 0.35);
       masterGain.gain.setValueAtTime(1.0, fadeStart);
       masterGain.gain.linearRampToValueAtTime(0.0001, startAt + state.duration);
 
       rec.start(250);
 
-      // Throttled Progress Updater (250ms) + Stall Watchdog (> 3.2s freeze protection)
       let lastObservedT = -1;
       let stalledMs = 0;
       let stopScheduled = false;
