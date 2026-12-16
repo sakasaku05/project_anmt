@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Edu-Motion Studio — Logam Tanah Jarang (1080×1920)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0C0E13;
@@ -24,919 +23,2247 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.45;
-    min-height: 100vh;
+    padding: 18px;
+  }
+  .container { max-width: 1380px; margin: 0 auto; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+  }
+  .topbar h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .topbar .badge {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px;
   }
   .studio-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 16px;
+    display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start;
   }
   @media (min-width: 960px) {
-    .studio-grid {
-      grid-template-columns: minmax(320px, 440px) minmax(400px, 1fr);
-      gap: 24px;
-      padding: 20px;
-      align-items: start;
-    }
-    .stage-col {
-      position: sticky;
-      top: 20px;
-    }
+    .studio-grid { grid-template-columns: 420px 1fr; }
+    .stage-col { position: sticky; top: 18px; }
   }
-  .stage-col {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 15px; margin-bottom: 14px;
   }
-  .canvas-wrap {
-    background: #07090D;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  .panel-title {
+    font-size: 13px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--muted); margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
   }
   #stageCanvas {
-    width: 100%;
-    max-height: 70vh;
-    aspect-ratio: 9 / 16;
-    object-fit: contain;
-    border-radius: 12px;
-    display: block;
-    background: #000;
-  }
-  .wave-box {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 8px;
+    width: 100%; max-height: 70vh; aspect-ratio: 9 / 16;
+    object-fit: contain; border-radius: 16px; background: #000;
+    display: block; margin: 0 auto 10px; border: 1px solid var(--border);
   }
   #waveCanvas {
-    width: 100%;
-    height: 72px;
-    display: block;
-    border-radius: 8px;
-    cursor: pointer;
-    touch-action: none;
+    width: 100%; height: 72px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    display: block; cursor: pointer; margin-bottom: 10px;
   }
-  .wave-hint {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 5px;
-    display: flex;
-    justify-content: space-between;
+  .transport {
+    display: flex; align-items: center; gap: 8px;
   }
-  .transport-bar {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .time-mono {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--text); margin-left: auto; background: var(--card);
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
   }
-  .timer {
-    margin-left: auto;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 13px;
-    color: var(--text);
-    background: var(--card);
-    padding: 6px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
+  .btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: 0.15s; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
-  .controls-col {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .card-title {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .badge {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: "JetBrains Mono", monospace;
-  }
-  .badge.ok { color: var(--success); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
-  .badge.warn { color: var(--warning); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
-  .dropzone {
-    border: 1.5px dashed var(--border);
-    background: var(--card);
-    border-radius: 10px;
-    padding: 12px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .dropzone:hover, .dropzone.drag {
-    border-color: var(--accent);
-    background: rgba(59,130,246,0.08);
-    color: var(--text);
-  }
-  .dropzone input { display: none; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .row-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
-  .btn, .pill {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 12.5px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.08s;
-  }
-  .btn:hover, .pill:hover { border-color: #475569; background: #232A39; }
-  .btn:active, .pill:active { transform: translateY(1px); }
+  .btn:hover:not(:disabled) { border-color: var(--accent); background: #222938; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary, .pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #2563EB; }
+  .btn-success { background: var(--success); border-color: var(--success); color: #052e16; }
+  .btn-danger { background: #450a0a; border-color: var(--danger); color: #fecaca; }
+  .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+  .dropzone {
+    display: block; border: 1.5px dashed var(--border); border-radius: 11px;
+    padding: 14px; text-align: center; cursor: pointer; background: var(--card);
+    transition: 0.15s; margin-bottom: 10px;
   }
-  .btn-primary:hover, .pill.active:hover { background: #2563EB; }
-  .btn-success { background: var(--success); border-color: var(--success); color: #052E16; font-weight: 700; }
-  .btn-success:hover { background: #059669; color: #fff; }
-  .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: #FCA5A5; }
-  .btn-danger:hover { background: var(--danger); color: #fff; }
-  .btn-warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.45); color: #FCD34D; }
-  .btn-sm { padding: 5px 9px; font-size: 11.5px; }
-  .field-label {
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 4px;
+  .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: #1e2638; }
+  .dropzone input { display: none; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .pill {
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; transition: 0.15s;
   }
-  .slider-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .slider-group { grid-template-columns: 1fr; } }
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--accent);
-    cursor: pointer;
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .slider-row {
+    display: grid; grid-template-columns: 145px 1fr 48px; align-items: center;
+    gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 8px;
   }
-  .sub-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .toggle-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .toggle-label input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
-  .sync-preview {
-    font-size: 12px;
-    color: var(--muted);
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-  }
-  .sync-preview strong { color: var(--text); }
-  .manual-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 290px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
-  .scene-row {
-    display: grid;
-    grid-template-columns: 42px 68px 68px auto;
-    gap: 6px;
-    align-items: center;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 8px;
-    font-size: 11.5px;
-  }
-  .scene-row.active-row { border-color: var(--accent); background: rgba(59,130,246,0.08); }
-  .scene-row input[type="number"] {
-    width: 100%;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 4px 5px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-  }
-  .scene-row .scene-txt {
-    grid-column: 1 / -1;
-    color: var(--muted);
-    font-size: 11px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .progress-track {
-    width: 100%;
-    height: 10px;
-    background: var(--card);
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent), var(--success));
-    transition: width 0.18s linear;
-  }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   .status-line {
-    font-size: 12px;
-    color: var(--muted);
+    font-size: 12px; color: var(--muted); background: var(--card);
+    padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+    margin-top: 8px;
   }
-  .status-line.err { color: #FCA5A5; }
-  .status-line.ok { color: var(--success); }
-  .hidden { display: none !important; }
-  .divider { height: 1px; background: var(--border); margin: 2px 0; }
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  .flex-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .sync-list { max-height: 280px; overflow-y: auto; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .sync-row {
+    display: grid; grid-template-columns: 38px 66px 66px auto; gap: 6px;
+    align-items: center; background: var(--card); padding: 7px; border-radius: 9px;
+    border: 1px solid var(--border); font-size: 12px;
+  }
+  .sync-row input[type="number"] {
+    width: 100%; background: var(--panel); border: 1px solid var(--border);
+    color: var(--text); padding: 4px 6px; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  }
+  .sync-text { grid-column: 1 / -1; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .progress-wrap {
+    width: 100%; height: 10px; background: var(--card); border-radius: 999px;
+    overflow: hidden; border: 1px solid var(--border); margin: 10px 0 6px;
+  }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--success)); transition: width 0.2s; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer; }
 </style>
 </head>
 <body>
+<div class="container">
+  <div id="runtimeErrorBox" style="display:none;background:#450a0a;border:1px solid #ef4444;color:#fecaca;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:13px;"></div>
 
-<div class="studio-grid">
-  <!-- LEFT STICKY STAGE -->
-  <div class="stage-col">
-    <div class="canvas-wrap">
-      <canvas id="stageCanvas" width="1080" height="1920"></canvas>
-    </div>
-
-    <div class="wave-box">
-      <canvas id="waveCanvas" width="840" height="72"></canvas>
-      <div class="wave-hint">
-        <span>Klik waveform untuk seek · Drag garis kuning untuk geser batas scene</span>
-        <span id="waveSceneTag">Scene 1 / 10</span>
-      </div>
-    </div>
-
-    <div class="transport-bar">
-      <button id="btnPlay" class="btn btn-primary">▶ Play</button>
-      <button id="btnRestart" class="btn">⏮ Restart</button>
-      <div id="timerDisplay" class="timer">00:00.0 / 01:18.0</div>
-    </div>
+  <div class="topbar">
+    <h1>Edu-Motion Studio • Logam Tanah Jarang (REE)</h1>
+    <span class="badge">1080×1920 • 30 FPS • Full HD Zero-Watermark</span>
   </div>
 
-  <!-- RIGHT STUDIO CONTROLS -->
-  <div class="controls-col">
-
-    <!-- CARD 1: AUDIO VO & STUDIO VOCAL PRO -->
-    <section class="card">
-      <div class="card-title">
-        <span>1. Audio VO &amp; Studio Vocal Pro</span>
-        <span id="voBadge" class="badge">Belum ada VO</span>
+  <div class="studio-grid">
+    <!-- KOLOM KIRI: STAGE -->
+    <div class="stage-col">
+      <div class="panel" style="margin-bottom:0;">
+        <canvas id="stageCanvas" width="1080" height="1920"></canvas>
+        <canvas id="waveCanvas" width="600" height="72" title="Klik untuk seek, geser garis batas scene"></canvas>
+        <div class="transport">
+          <button id="btnPlay" class="btn btn-primary">▶ Play</button>
+          <button id="btnRestart" class="btn">↺ Restart</button>
+          <span id="timeLabel" class="time-mono">00:00.0 / 01:20.5</span>
+        </div>
       </div>
+    </div>
 
-      <label id="voDropzone" class="dropzone">
-        <input id="voInput" type="file" accept="audio/*,.mp3,.wav,.m4a" />
-        <div id="voDropLabel">Klik atau tarik file VO ke sini (MP3 / WAV / M4A)</div>
-      </label>
+    <!-- KOLOM KANAN: 5 KARTU -->
+    <div class="controls-col">
+      <!-- 1. AUDIO VO & STUDIO VOCAL PRO -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>1. Audio VO & Studio Vocal Pro</span>
+          <span id="voInfo" style="color:var(--accent);font-weight:700;text-transform:none;">Mode Preview (Belum ada VO)</span>
+        </div>
+        <label id="voDropzone" class="dropzone">
+          <input id="voFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a">
+          <div style="font-weight:700;font-size:13px;margin-bottom:3px;">Klik atau Drop File VO di sini (MP3 / WAV / M4A)</div>
+          <div style="font-size:11px;color:var(--muted);">Otomatis menyesuaikan durasi timeline & memproses Studio Broadcast</div>
+        </label>
 
-      <div>
-        <div class="field-label"><span>Preset Mastering Vokal</span><span id="vocalStatus">Siap</span></div>
-        <div class="pill-group" id="presetGroup">
-          <button class="pill" data-preset="off">Off (Asli)</button>
+        <div class="pill-row" id="vocalPresetPills">
+          <button class="pill" data-preset="off">Off</button>
           <button class="pill active" data-preset="broadcast">Studio Broadcast</button>
           <button class="pill" data-preset="isolation">Voice Isolation Max</button>
           <button class="pill" data-preset="podcast">Crisp Podcast</button>
         </div>
-      </div>
 
-      <div class="slider-group">
-        <div>
-          <div class="field-label"><span>Noise &amp; Isolation</span><span id="noiseVal">55%</span></div>
-          <input id="noiseSlider" type="range" min="0" max="100" value="55" />
+        <div class="slider-row">
+          <span>Noise & Isolation</span>
+          <input id="slNoise" type="range" min="0" max="100" value="55">
+          <span id="valNoise">55%</span>
         </div>
-        <div>
-          <div class="field-label"><span>Vocal Clarity &amp; Warmth</span><span id="clarityVal">78%</span></div>
-          <input id="claritySlider" type="range" min="0" max="100" value="78" />
+        <div class="slider-row">
+          <span>Vocal Clarity & Warmth</span>
+          <input id="slClarity" type="range" min="0" max="100" value="78">
+          <span id="valClarity">78%</span>
         </div>
-      </div>
 
-      <div class="row-between">
-        <button id="btnAB" class="btn btn-warn" disabled>A/B Bandingkan (Tahan = Suara Asli)</button>
-        <span id="abState" class="badge">Mode: Studio</span>
-      </div>
+        <div class="flex-row" style="margin-top:6px;">
+          <button id="btnAB" class="btn btn-sm" disabled>A/B Bandingkan (Tahan = Asli)</button>
+        </div>
+        <div id="voDspStatus" class="status-line">Menunggu file VO. Preview animasi sudah bisa diputar sekarang.</div>
 
-      <div class="sub-box">
-        <div class="row-between">
-          <strong style="font-size:12.5px;">Smart Dead-Space Trimmer</strong>
-          <span id="trimBadge" class="badge">Asli</span>
+        <div class="divider"></div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;">Smart Dead-Space Trimmer (Exact Timeline Remap)</div>
+        <div class="slider-row">
+          <span>Ambang Hening</span>
+          <input id="slTrimDb" type="range" min="-45" max="-15" value="-28">
+          <span id="valTrimDb">-28 dB</span>
         </div>
-        <div class="slider-group">
-          <div>
-            <div class="field-label"><span>Ambang Hening</span><span id="trimDbVal">-28 dB</span></div>
-            <input id="trimDbSlider" type="range" min="-36" max="-20" step="1" value="-28" />
-          </div>
-          <div>
-            <div class="field-label"><span>Jeda Min</span><span id="trimGapVal">0.38s</span></div>
-            <input id="trimGapSlider" type="range" min="0.25" max="0.70" step="0.01" value="0.38" />
-          </div>
+        <div class="slider-row">
+          <span>Jeda Maksimal</span>
+          <input id="slTrimGap" type="range" min="15" max="80" value="38">
+          <span id="valTrimGap">0.38s</span>
         </div>
-        <div class="row">
-          <button id="btnTrim" class="btn btn-sm btn-primary" disabled>Hapus Dead Space</button>
-          <button id="btnRestoreVo" class="btn btn-sm" disabled>Pulihkan Asli</button>
+        <div class="flex-row">
+          <button id="btnTrimDead" class="btn btn-sm" disabled>✂ Hapus Dead Space</button>
+          <button id="btnRestoreRaw" class="btn btn-sm" disabled>↺ Pulihkan Asli</button>
         </div>
       </div>
-    </section>
 
-    <!-- CARD 2: TEMA KANVAS & PLATFORM SOSMED -->
-    <section class="card">
-      <div class="card-title">
-        <span>2. Tema Kanvas &amp; Platform Sosmed</span>
-        <span class="badge">Live Switch</span>
-      </div>
-
-      <div>
-        <div class="field-label"><span>Tema Visual Kanvas</span></div>
-        <div class="pill-group" id="themeGroup">
-          <button class="pill active" data-theme="warmLight">Warm Light</button>
+      <!-- 2. TEMA KANVAS & PLATFORM SOSMED -->
+      <div class="panel">
+        <div class="panel-title"><span>2. Tema Kanvas & Platform Sosmed</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Tema Visual (Live Switch):</div>
+        <div class="pill-row" id="themePills">
+          <button class="pill" data-theme="warmLight">Warm Light</button>
           <button class="pill" data-theme="cleanSlate">Clean Slate</button>
-          <button class="pill" data-theme="forensicDark">Forensic Dark</button>
+          <button class="pill active" data-theme="forensicDark">Forensic Dark</button>
         </div>
-      </div>
-
-      <div>
-        <div class="field-label"><span>Header Platform (Logo Minimalis)</span></div>
-        <div class="pill-group" id="platformGroup">
-          <button class="pill" data-platform="clean">Off</button>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Header Logo Minimalis Sosmed (Ekspor 3 Versi):</div>
+        <div class="pill-row" id="platformPills">
+          <button class="pill" data-platform="clean">Off (Clean)</button>
           <button class="pill active" data-platform="ig">IG (@bram_adjie)</button>
           <button class="pill" data-platform="tiktok">TikTok (sakasaku05)</button>
           <button class="pill" data-platform="yt">YT (Brahmanti Adjiesaka)</button>
         </div>
       </div>
-    </section>
 
-    <!-- CARD 3: SINKRONISASI TIMELINE -->
-    <section class="card">
-      <div class="card-title">
-        <span>3. Sinkronisasi Timeline (Tap-to-Sync &amp; Manual)</span>
-        <span id="syncBadge" class="badge">10 Scene</span>
-      </div>
-
-      <div class="row">
-        <button id="btnTapSync" class="btn btn-primary">Tap-to-Sync (Spasi)</button>
-        <button id="btnSaveSync" class="btn btn-sm">Save Sync (.json)</button>
-        <button id="btnLoadSync" class="btn btn-sm">Load Sync (.json)</button>
-        <input id="loadSyncInput" type="file" accept=".json,application/json" class="hidden" />
-        <button id="btnToggleManual" class="btn btn-sm">Manual Quick-Sync ▾</button>
-      </div>
-
-      <div id="syncPreview" class="sync-preview">
-        Tekan <strong>Play</strong> lalu tekan <strong>Spasi</strong> tepat saat kalimat scene berikutnya dimulai.
-      </div>
-
-      <div id="manualPanel" class="sub-box hidden">
-        <div class="row-between">
-          <label class="toggle-label">
-            <input id="chkLinkBounds" type="checkbox" checked />
-            <span>Auto-Sambung Batas Scene</span>
+      <!-- 3. SINKRONISASI TIMELINE -->
+      <div class="panel">
+        <div class="panel-title"><span>3. Sinkronisasi Timeline</span></div>
+        <div class="flex-row" style="margin-bottom:8px;">
+          <button id="btnTapSync" class="btn btn-sm">⌨ Tap-to-Sync (Spasi)</button>
+          <button id="btnSaveJson" class="btn btn-sm">💾 Save JSON</button>
+          <label class="btn btn-sm" style="margin:0;">
+            📂 Load JSON
+            <input id="jsonFileInput" type="file" accept=".json" style="display:none;">
           </label>
-          <button id="btnResetTimeline" class="btn btn-sm">Reset Proporsional</button>
+          <button id="btnToggleQuickSync" class="btn btn-sm">⚙ Manual Quick-Sync</button>
         </div>
-        <div id="manualSceneList" class="manual-list"></div>
-      </div>
-    </section>
+        <div id="tapSyncHint" class="status-line" style="display:none;"></div>
 
-    <!-- CARD 4: TAMPILAN, BGM & AUTO-SFX STUDIO -->
-    <section class="card">
-      <div class="card-title">
-        <span>4. Tampilan, BGM &amp; Auto-SFX Studio</span>
-        <span id="bgmBadge" class="badge">Tanpa BGM</span>
-      </div>
-
-      <div class="row" style="gap:16px;">
-        <label class="toggle-label"><input id="chkSubtitle" type="checkbox" checked /><span>Subtitle Konvensional</span></label>
-        <label class="toggle-label"><input id="chkSafeZone" type="checkbox" /><span>Safe Zone 9:16</span></label>
-      </div>
-
-      <div class="divider"></div>
-
-      <label id="bgmDropzone" class="dropzone" style="padding:9px;">
-        <input id="bgmInput" type="file" accept="audio/*,.mp3,.wav,.m4a" />
-        <div id="bgmDropLabel">Upload BGM opsional (MP3 / WAV / M4A)</div>
-      </label>
-
-      <div class="row-between">
-        <div style="flex:1; min-width:160px;">
-          <div class="field-label"><span>Volume BGM</span><span id="bgmVolVal">24%</span></div>
-          <input id="bgmVolSlider" type="range" min="0" max="100" value="24" />
+        <div id="quickSyncWrap" style="display:none;margin-top:10px;">
+          <label class="chk" style="margin-bottom:8px;">
+            <input id="chkLinkBound" type="checkbox" checked> Auto-Sambung Batas Scene
+          </label>
+          <div id="quickSyncList" class="sync-list"></div>
         </div>
-        <label class="toggle-label"><input id="chkDucking" type="checkbox" checked /><span>Auto-Ducking</span></label>
       </div>
 
-      <div class="row">
-        <button id="btnTestBgm" class="btn btn-sm" disabled>Test BGM (3s)</button>
-        <button id="btnClearBgm" class="btn btn-sm btn-danger" disabled>Hapus BGM</button>
+      <!-- 4. TAMPILAN, BGM & AUTO-SFX STUDIO -->
+      <div class="panel">
+        <div class="panel-title"><span>4. Tampilan, BGM & Auto-SFX Studio</span></div>
+        <div class="flex-row" style="margin-bottom:10px;">
+          <label class="chk"><input id="chkSub" type="checkbox" checked> Subtitle</label>
+          <label class="chk"><input id="chkSafe" type="checkbox"> Safe Zone</label>
+          <label class="chk"><input id="chkSfx" type="checkbox" checked> Auto-SFX</label>
+          <label class="chk"><input id="chkDuck" type="checkbox" checked> BGM Auto-Ducking</label>
+        </div>
+        <div class="flex-row" style="margin-bottom:10px;">
+          <label class="btn btn-sm" style="margin:0;">
+            🎵 Upload BGM
+            <input id="bgmFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a" style="display:none;">
+          </label>
+          <button id="btnTestBgm" class="btn btn-sm" disabled>Test BGM (3s)</button>
+          <button id="btnClearBgm" class="btn btn-sm" disabled>Hapus BGM</button>
+          <button id="btnTestSfx" class="btn btn-sm">🔊 Test SFX</button>
+        </div>
+        <div id="bgmStatus" class="status-line" style="margin-top:0;margin-bottom:10px;">BGM: Tidak ada (opsional)</div>
+        <div class="slider-row">
+          <span>Volume BGM</span>
+          <input id="slBgmVol" type="range" min="0" max="100" value="24">
+          <span id="valBgmVol">24%</span>
+        </div>
+        <div class="slider-row">
+          <span>Volume Auto-SFX</span>
+          <input id="slSfxVol" type="range" min="0" max="100" value="32">
+          <span id="valSfxVol">32%</span>
+        </div>
       </div>
 
-      <div class="divider"></div>
-
-      <div class="row-between">
-        <label class="toggle-label"><input id="chkSfx" type="checkbox" checked /><span>Auto-SFX Bawaan</span></label>
-        <button id="btnTestSfx" class="btn btn-sm">Test SFX</button>
+      <!-- 5. RENDER & EKSPOR FULL HD -->
+      <div class="panel">
+        <div class="panel-title"><span>5. Render & Ekspor Full HD (1080×1920)</span></div>
+        <div class="flex-row">
+          <button id="btnRecord" class="btn btn-success">● Record & Export Video</button>
+          <button id="btnCancelRec" class="btn btn-danger" style="display:none;">✕ Cancel</button>
+          <a id="btnDownload" class="btn btn-primary" style="display:none;text-decoration:none;">⬇ Download Video</a>
+          <button id="btnCopyFfmpeg" class="btn btn-sm" style="display:none;">📋 Copy Command ffmpeg</button>
+        </div>
+        <div class="progress-wrap"><div id="recProgressBar" class="progress-fill"></div></div>
+        <div id="recStatus" class="status-line" style="margin-top:4px;">Siap ekspor setelah VO diunggah.</div>
       </div>
-      <div>
-        <div class="field-label"><span>Volume SFX</span><span id="sfxVolVal">32%</span></div>
-        <input id="sfxVolSlider" type="range" min="0" max="100" value="32" />
-      </div>
-    </section>
-
-    <!-- CARD 5: RENDER & EKSPOR FULL HD -->
-    <section class="card">
-      <div class="card-title">
-        <span>5. Render &amp; Ekspor Full HD (1080×1920)</span>
-        <span class="badge">30 FPS · 6 Mbps</span>
-      </div>
-
-      <div class="row">
-        <button id="btnExport" class="btn btn-success">⏺ Record &amp; Export Video</button>
-        <button id="btnCancelExport" class="btn btn-danger hidden">Cancel</button>
-        <span id="exportPct" class="badge" style="margin-left:auto;">0%</span>
-      </div>
-
-      <div class="progress-track"><div id="exportProgress" class="progress-fill"></div></div>
-      <div id="exportStatus" class="status-line">Unggah VO terlebih dahulu agar audio terekam penuh, atau ekspor langsung dalam mode preview.</div>
-
-      <div id="exportActions" class="row hidden">
-        <a id="btnDownload" class="btn btn-primary" download="edu-video-ig.webm" style="text-decoration:none;">⬇ Download Video</a>
-        <button id="btnCopyFfmpeg" class="btn">Copy Command ffmpeg</button>
-      </div>
-    </section>
-
+    </div>
   </div>
 </div>
 
 <script>
-(() => {
-  'use strict';
+// ============================================================================
+// [BLOK 1] GLOBAL ERROR GUARD & DOM REFERENCES
+// ============================================================================
+function showRuntimeError(msg) {
+  const box = document.getElementById('runtimeErrorBox');
+  if (box) { box.style.display = 'block'; box.textContent = 'Error Studio: ' + msg; }
+  console.error('[EduMotion]', msg);
+}
+window.addEventListener('error', e => showRuntimeError(e.message || String(e)));
+window.addEventListener('unhandledrejection', e => showRuntimeError(e.reason?.message || String(e.reason)));
 
-  // =========================================================================
-  // 1. PALETTES & LIVE THEME SWITCHER (VISUAL KIT v7.3)
-  // =========================================================================
-  const PALETTES = {
-    warmLight: {
-      id: 'warmLight', name: 'Warm Light', isDark: false,
-      bg: '#F6F3EC', bgEdge: '#EAE4D7', grid: 'rgba(24,28,36,0.045)',
-      stageGlow: 'rgba(217,93,57,0.09)', floorShadow: 'rgba(24,28,36,0.14)',
-      surface: '#FFFFFF', surfaceAlt: '#EFEAE0', border: 'rgba(24,28,36,0.13)',
-      ink: '#161A22', muted: '#525B6B',
-      accent1: '#D95D39', accent1Light: '#F29472', accent1Dark: '#9A381D',
-      accent2: '#1F7A6E', accent2Light: '#56B8AA', accent2Dark: '#124D45',
-      danger: '#DC2626', success: '#15803D',
-      glassFill: 'rgba(255,255,255,0.58)', glassRim: 'rgba(24,28,36,0.22)',
-      pillBg: 'rgba(255,255,255,0.92)', pillText: '#161A22',
-      subBg: 'rgba(22,26,34,0.88)', subText: '#F8FAFC'
-    },
-    cleanSlate: {
-      id: 'cleanSlate', name: 'Clean Slate', isDark: false,
-      bg: '#F2F5FA', bgEdge: '#E3EAF4', grid: 'rgba(15,23,42,0.045)',
-      stageGlow: 'rgba(37,99,235,0.09)', floorShadow: 'rgba(15,23,42,0.14)',
-      surface: '#FFFFFF', surfaceAlt: '#E8EEF7', border: 'rgba(15,23,42,0.13)',
-      ink: '#0F172A', muted: '#475569',
-      accent1: '#2563EB', accent1Light: '#60A5FA', accent1Dark: '#1D4ED8',
-      accent2: '#0D9488', accent2Light: '#2DD4BF', accent2Dark: '#0F766E',
-      danger: '#DC2626', success: '#059669',
-      glassFill: 'rgba(255,255,255,0.62)', glassRim: 'rgba(15,23,42,0.20)',
-      pillBg: 'rgba(255,255,255,0.94)', pillText: '#0F172A',
-      subBg: 'rgba(15,23,42,0.90)', subText: '#F8FAFC'
-    },
-    forensicDark: {
-      id: 'forensicDark', name: 'Forensic Dark', isDark: true,
-      bg: '#0E121A', bgEdge: '#07090E', grid: 'rgba(226,232,240,0.045)',
-      stageGlow: 'rgba(56,189,248,0.13)', floorShadow: 'rgba(0,0,0,0.48)',
-      surface: '#171D2A', surfaceAlt: '#212A3C', border: 'rgba(226,232,240,0.14)',
-      ink: '#F8FAFC', muted: '#94A3B8',
-      accent1: '#F59E0B', accent1Light: '#FCD34D', accent1Dark: '#B45309',
-      accent2: '#38BDF8', accent2Light: '#7DD3FC', accent2Dark: '#0369A1',
-      danger: '#F87171', success: '#34D399',
-      glassFill: 'rgba(255,255,255,0.09)', glassRim: 'rgba(226,232,240,0.28)',
-      pillBg: 'rgba(14,18,26,0.92)', pillText: '#F8FAFC',
-      subBg: 'rgba(8,11,17,0.90)', subText: '#F8FAFC'
-    }
+const stageCanvas = document.getElementById('stageCanvas');
+const ctx = stageCanvas.getContext('2d', { alpha: false });
+const waveCanvas = document.getElementById('waveCanvas');
+const wctx = waveCanvas.getContext('2d');
+
+// ============================================================================
+// [BLOK 2] PALETTES, STATE GLOBAL & BG CACHE
+// ============================================================================
+const PALETTES = {
+  warmLight: {
+    id: 'warmLight', name: 'Warm Light', isDark: false,
+    bg: '#F6F3EC', bgEdge: '#EAE4D7', grid: 'rgba(24,28,36,0.045)',
+    stageGlow: 'rgba(217,93,57,0.09)', floorShadow: 'rgba(24,28,36,0.14)',
+    surface: '#FFFFFF', surfaceAlt: '#EFEAE0', border: 'rgba(24,28,36,0.13)',
+    ink: '#161A22', muted: '#525B6B',
+    accent1: '#D95D39', accent1Light: '#F29472', accent1Dark: '#9A381D',
+    accent2: '#1F7A6E', accent2Light: '#56B8AA', accent2Dark: '#124D45',
+    danger: '#DC2626', success: '#15803D',
+    glassFill: 'rgba(255,255,255,0.58)', glassRim: 'rgba(24,28,36,0.22)',
+    pillBg: 'rgba(255,255,255,0.92)', pillText: '#161A22',
+    subBg: 'rgba(22,26,34,0.88)', subText: '#F8FAFC'
+  },
+  cleanSlate: {
+    id: 'cleanSlate', name: 'Clean Slate', isDark: false,
+    bg: '#F2F5FA', bgEdge: '#E3EAF4', grid: 'rgba(15,23,42,0.045)',
+    stageGlow: 'rgba(37,99,235,0.09)', floorShadow: 'rgba(15,23,42,0.14)',
+    surface: '#FFFFFF', surfaceAlt: '#E8EEF7', border: 'rgba(15,23,42,0.13)',
+    ink: '#0F172A', muted: '#475569',
+    accent1: '#2563EB', accent1Light: '#60A5FA', accent1Dark: '#1D4ED8',
+    accent2: '#0D9488', accent2Light: '#2DD4BF', accent2Dark: '#0F766E',
+    danger: '#DC2626', success: '#059669',
+    glassFill: 'rgba(255,255,255,0.62)', glassRim: 'rgba(15,23,42,0.20)',
+    pillBg: 'rgba(255,255,255,0.94)', pillText: '#0F172A',
+    subBg: 'rgba(15,23,42,0.90)', subText: '#F8FAFC'
+  },
+  forensicDark: {
+    id: 'forensicDark', name: 'Forensic Dark', isDark: true,
+    bg: '#0E121A', bgEdge: '#07090E', grid: 'rgba(226,232,240,0.045)',
+    stageGlow: 'rgba(56,189,248,0.13)', floorShadow: 'rgba(0,0,0,0.48)',
+    surface: '#171D2A', surfaceAlt: '#212A3C', border: 'rgba(226,232,240,0.14)',
+    ink: '#F8FAFC', muted: '#94A3B8',
+    accent1: '#F59E0B', accent1Light: '#FCD34D', accent1Dark: '#B45309',
+    accent2: '#38BDF8', accent2Light: '#7DD3FC', accent2Dark: '#0369A1',
+    danger: '#F87171', success: '#34D399',
+    glassFill: 'rgba(255,255,255,0.09)', glassRim: 'rgba(226,232,240,0.28)',
+    pillBg: 'rgba(14,18,26,0.92)', pillText: '#F8FAFC',
+    subBg: 'rgba(8,11,17,0.90)', subText: '#F8FAFC'
+  }
+};
+
+let activeThemeKey = 'forensicDark';
+let theme = PALETTES[activeThemeKey];
+let activePlatform = 'ig';
+let showSubtitles = true;
+let showSafeZone = false;
+let sfxEnabled = true;
+let sfxVolume = 0.32;
+let bgmVolume = 0.24;
+let bgmMuted = false;
+let autoDuckEnabled = true;
+let linkBoundaries = true;
+let abBypassActive = false;
+
+let activeVocalPreset = 'broadcast';
+let vocalNoiseStrength = 0.55;
+let vocalClarityStrength = 0.78;
+
+// State Audio & Playback (ZERO top-level AudioContext!)
+let AC = null, masterBus = null, masterLimiter = null, recDest = null;
+let voGain = null, voAnalyser = null, voTimeData = null;
+let bgmUserGain = null, bgmDuckGain = null, sfxGain = null, sfxNoiseBuf = null;
+
+let originalAudioBuffer = null;
+let rawWorkingBuffer = null;
+let activeVoBuffer = null;
+let bgmBuffer = null;
+let voSource = null, bgmSource = null;
+
+let isPlaying = false;
+let isRecording = false;
+let playbackOffset = 0;
+let playStartClock = 0;
+let usingWallClock = true;
+let rafId = null;
+let tapSyncMode = false;
+let tapSyncIndex = 1;
+let lastExportFilename = 'edu-video-ig.webm';
+
+const bgCanvas = document.createElement('canvas');
+bgCanvas.width = 1080; bgCanvas.height = 1920;
+
+function rebuildBgCache() {
+  const bctx = bgCanvas.getContext('2d');
+  const g = bctx.createRadialGradient(540, 720, 120, 540, 960, 1280);
+  g.addColorStop(0, theme.bg);
+  g.addColorStop(1, theme.bgEdge);
+  bctx.fillStyle = g;
+  bctx.fillRect(0, 0, 1080, 1920);
+  bctx.strokeStyle = theme.grid;
+  bctx.lineWidth = 1;
+  for (let x = 60; x < 1080; x += 60) { bctx.beginPath(); bctx.moveTo(x, 0); bctx.lineTo(x, 1920); bctx.stroke(); }
+  for (let y = 60; y < 1920; y += 60) { bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(1080, y); bctx.stroke(); }
+}
+
+// ============================================================================
+// [BLOK 3] EASING & VISUAL KIT PRIMITIVES (VERBATIM)
+// ============================================================================
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
+const easeOutQuart = t => 1 - Math.pow(1 - clamp01(t), 4);
+const easeInOutCubic = t => {
+  t = clamp01(t);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+};
+const timeIn = (localT, delaySec = 0, durSec = 0.45) => easeOutQuart((localT - delaySec) / Math.max(0.05, durSec));
+const segProg = (p, start, dur) => clamp01((p - start) / Math.max(0.001, dur));
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(x, y, w, h, rad);
+  } else {
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+}
+
+function drawSocialHeader(ctx, platform, theme) {
+  if (!platform || platform === 'clean') return;
+  const map = {
+    ig:     { label: '@bram_adjie',        type: 'ig' },
+    tiktok: { label: 'sakasaku05',         type: 'tiktok' },
+    yt:     { label: 'Brahmanti Adjiesaka', type: 'yt' }
   };
+  const info = map[platform];
+  if (!info) return;
 
-  let activeThemeKey = 'warmLight';
-  let theme = PALETTES[activeThemeKey];
-  let activePlatform = 'ig';
-  let showSubtitle = true;
-  let showSafeZone = false;
+  ctx.save();
+  ctx.globalAlpha = 0.78;
+  ctx.font = '600 28px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+  const textW = ctx.measureText(info.label).width;
+  const iconW = info.type === 'yt' ? 34 : 28;
+  const gap = 12;
+  const totalW = iconW + gap + textW;
+  const sx = 540 - totalW / 2;
+  const cy = 148;
 
-  const canvas = document.getElementById('stageCanvas');
-  const ctx = canvas.getContext('2d', { alpha: false });
-  const bgCanvas = document.createElement('canvas');
-  bgCanvas.width = 1080; bgCanvas.height = 1920;
+  ctx.strokeStyle = theme.ink;
+  ctx.fillStyle = theme.ink;
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
 
-  function rebuildBgCache() {
-    const bctx = bgCanvas.getContext('2d');
-    const g = bctx.createRadialGradient(540, 720, 120, 540, 960, 1280);
-    g.addColorStop(0, theme.bg);
-    g.addColorStop(1, theme.bgEdge);
-    bctx.fillStyle = g;
-    bctx.fillRect(0, 0, 1080, 1920);
-    bctx.strokeStyle = theme.grid;
-    bctx.lineWidth = 1;
-    for (let x = 60; x < 1080; x += 60) {
-      bctx.beginPath(); bctx.moveTo(x, 0); bctx.lineTo(x, 1920); bctx.stroke();
-    }
-    for (let y = 60; y < 1920; y += 60) {
-      bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(1080, y); bctx.stroke();
-    }
+  if (info.type === 'ig') {
+    roundRectPath(ctx, sx, cy - 14, 28, 28, 7.5); ctx.stroke();
+    ctx.beginPath(); ctx.arc(sx + 14, cy, 6.4, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(sx + 21.5, cy - 7.5, 1.8, 0, Math.PI * 2); ctx.fill();
+  } else if (info.type === 'tiktok') {
+    ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.arc(sx + 10.5, cy + 6.5, 6.2, -0.35 * Math.PI, 1.25 * Math.PI, false); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx + 16.5, cy + 6.5); ctx.lineTo(sx + 16.5, cy - 13);
+    ctx.bezierCurveTo(sx + 17.5, cy - 6, sx + 22, cy - 4.5, sx + 26.5, cy - 4.5); ctx.stroke();
+  } else if (info.type === 'yt') {
+    roundRectPath(ctx, sx, cy - 12, 34, 24, 6.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx + 13.5, cy - 5.5); ctx.lineTo(sx + 23.5, cy); ctx.lineTo(sx + 13.5, cy + 5.5); ctx.closePath(); ctx.fill();
   }
 
-  function setCanvasTheme(key) {
-    if (!PALETTES[key]) return;
-    activeThemeKey = key;
-    theme = PALETTES[key];
-    rebuildBgCache();
-    renderFrame(getCurrentTime());
-  }
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(info.label, sx + iconW + gap, cy + 1);
+  ctx.restore();
+}
 
-  // =========================================================================
-  // 2. EASING, VERBATIM HEADER, KINETIC ANCHOR & 2.5D KIT
-  // =========================================================================
-  const clamp01 = v => Math.max(0, Math.min(1, v));
-  const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
-  const easeOutQuart = t => 1 - Math.pow(1 - clamp01(t), 4);
-  const easeInOutCubic = t => {
-    t = clamp01(t);
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function wrapLines(ctx, text, maxW) {
+  const words = String(text || '').replace(/\*/g, '').split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function parseHighlightTokens(str) {
+  const tokens = [];
+  const regex = /\*([^*]+)\*/g;
+  let lastIdx = 0, match;
+  const pushChunk = (chunk, hl) => {
+    const clean = chunk.replace(/\*/g, '').trim();
+    if (!clean) return;
+    clean.split(/\s+/).forEach(word => { if (word) tokens.push({ text: word, hl }); });
   };
-  const timeIn = (localT, delaySec = 0, durSec = 0.45) => easeOutQuart((localT - delaySec) / Math.max(0.05, durSec));
-  const segProg = (p, start, dur) => clamp01((p - start) / Math.max(0.001, dur));
-
-  function roundRectPath(ctx, x, y, w, h, r) {
-    ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+  while ((match = regex.exec(str)) !== null) {
+    if (match.index > lastIdx) pushChunk(str.slice(lastIdx, match.index), false);
+    pushChunk(match[1], true);
+    lastIdx = regex.lastIndex;
   }
+  if (lastIdx < str.length) pushChunk(str.slice(lastIdx), false);
+  return tokens;
+}
 
-  function drawSocialHeader(ctx, platform, theme) {
-    if (!platform || platform === 'clean') return;
-    const map = {
-      ig:     { label: '@bram_adjie',        type: 'ig' },
-      tiktok: { label: 'sakasaku05',         type: 'tiktok' },
-      yt:     { label: 'Brahmanti Adjiesaka', type: 'yt' }
-    };
-    const info = map[platform];
-    if (!info) return;
+function drawKineticAnchor(ctx, headline, subline, localT, theme, accentOverride = null) {
+  const xCenter = 540, maxW = 900;
+  const e1 = timeIn(localT, 0.04, 0.42);
+  const e2 = timeIn(localT, 0.20, 0.40);
+  const accent = accentOverride || theme.accent1;
+  const rawTokens = parseHighlightTokens(String(headline || ''));
 
+  ctx.save();
+  const plainLen = rawTokens.map(t => t.text).join(' ').length;
+  const fontSize = plainLen > 24 ? 54 : 64;
+  ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+
+  const lines = [];
+  let curLine = [], curW = 0;
+  const spaceW = ctx.measureText(' ').width;
+  for (const tok of rawTokens) {
+    const w = ctx.measureText(tok.text).width;
+    if (curLine.length && curW + spaceW + w > maxW) {
+      lines.push({ tokens: curLine, width: curW }); curLine = [tok]; curW = w;
+    } else {
+      if (curLine.length) curW += spaceW;
+      curLine.push(tok); curW += w;
+    }
+  }
+  if (curLine.length) lines.push({ tokens: curLine, width: curW });
+
+  const clippedLines = lines.slice(0, 3);
+  const lh = fontSize * 1.18;
+  const startY = 1140 - ((clippedLines.length - 1) * lh) / 2;
+
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  clippedLines.forEach((ln, idx) => {
+    const y = startY + idx * lh;
     ctx.save();
-    ctx.globalAlpha = 0.78;
-    ctx.font = '600 28px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
-    const textW = ctx.measureText(info.label).width;
-    const iconW = info.type === 'yt' ? 34 : 28;
-    const gap = 12;
-    const totalW = iconW + gap + textW;
-    const sx = 540 - totalW / 2;
-    const cy = 148;
+    ctx.beginPath(); ctx.rect(50, y - lh * 0.62, 980, lh * 1.24); ctx.clip();
+    ctx.globalAlpha = e1;
+    let dx = xCenter - ln.width / 2;
+    ln.tokens.forEach((tok, ti) => {
+      ctx.fillStyle = tok.hl ? accent : theme.ink;
+      ctx.fillText(tok.text, dx, y + (1 - e1) * 40);
+      dx += ctx.measureText(tok.text).width + (ti < ln.tokens.length - 1 ? spaceW : 0);
+    });
+    ctx.restore();
+  });
 
-    ctx.strokeStyle = theme.ink;
-    ctx.fillStyle = theme.ink;
-    ctx.lineWidth = 2.6;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
+  if (subline) {
+    ctx.textAlign = 'center';
+    ctx.globalAlpha = e2;
+    ctx.font = `500 31px "Plus Jakarta Sans", -apple-system, sans-serif`;
+    ctx.fillStyle = theme.muted;
+    const subLines = wrapLines(ctx, subline, maxW).slice(0, 2);
+    subLines.forEach((sl, i) => ctx.fillText(sl, xCenter, 1285 + i * 42 + (1 - e2) * 14));
+  }
+  ctx.restore();
+}
 
-    if (info.type === 'ig') {
-      roundRectPath(ctx, sx, cy - 14, 28, 28, 7.5);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(sx + 14, cy, 6.4, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(sx + 21.5, cy - 7.5, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (info.type === 'tiktok') {
-      ctx.lineWidth = 3.2;
-      ctx.beginPath();
-      ctx.arc(sx + 10.5, cy + 6.5, 6.2, -0.35 * Math.PI, 1.25 * Math.PI, false);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(sx + 16.5, cy + 6.5);
-      ctx.lineTo(sx + 16.5, cy - 13);
-      ctx.bezierCurveTo(sx + 17.5, cy - 6, sx + 22, cy - 4.5, sx + 26.5, cy - 4.5);
-      ctx.stroke();
-    } else if (info.type === 'yt') {
-      roundRectPath(ctx, sx, cy - 12, 34, 24, 6.5);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(sx + 13.5, cy - 5.5);
-      ctx.lineTo(sx + 23.5, cy);
-      ctx.lineTo(sx + 13.5, cy + 5.5);
-      ctx.closePath();
-      ctx.fill();
-    }
+function drawStageSpotlight(ctx, cx, cy, radius, color) {
+  ctx.save();
+  const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
+  g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
 
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(info.label, sx + iconW + gap, cy + 1);
+function drawFloorShadow(ctx, cx, cy, rx, ry, theme, alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const g = ctx.createRadialGradient(cx, cy, rx * 0.1, cx, cy, rx);
+  g.addColorStop(0, theme.floorShadow); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.translate(cx, cy); ctx.scale(1, ry / Math.max(1, rx));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function draw3DSphere(ctx, x, y, r, colorLight, colorMid, colorDark, glowColor = null) {
+  ctx.save();
+  if (glowColor) {
+    const gg = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 2.0);
+    gg.addColorStop(0, glowColor); gg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, r * 2.0, 0, Math.PI * 2); ctx.fill();
+  }
+  const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+  g.addColorStop(0, colorLight); g.addColorStop(0.55, colorMid); g.addColorStop(1, colorDark);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.68)';
+  ctx.beginPath(); ctx.ellipse(x - r * 0.3, y - r * 0.32, r * 0.22, r * 0.13, -0.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function draw3DCylinder(ctx, x, y, w, h, r, cDark, cMid, cLight, horizontal = false) {
+  ctx.save();
+  const g = horizontal ? ctx.createLinearGradient(x, y, x, y + h) : ctx.createLinearGradient(x, y, x + w, y);
+  g.addColorStop(0.00, cDark); g.addColorStop(0.28, cLight);
+  g.addColorStop(0.58, cMid);  g.addColorStop(0.88, cDark); g.addColorStop(1.00, cMid);
+  roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = g; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  if (horizontal) ctx.fillRect(x, y + h * 0.16, w, h * 0.15);
+  else ctx.fillRect(x + w * 0.18, y, w * 0.14, h);
+  ctx.restore(); ctx.restore();
+}
+
+function drawFacetedCrystal(ctx, cx, cy, w, h, cLight, cMid, cDark) {
+  ctx.save();
+  const topY = cy - h * 0.5, botY = cy + h * 0.5, midY = cy - h * 0.12, hw = w * 0.5;
+  ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx - hw, midY); ctx.lineTo(cx - hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
+  ctx.fillStyle = cLight; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx + hw, midY); ctx.lineTo(cx + hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
+  ctx.fillStyle = cMid; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx, midY + h * 0.08); ctx.lineTo(cx + hw, midY); ctx.lineTo(cx + hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
+  ctx.fillStyle = cDark; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, botY); ctx.stroke();
+  ctx.restore();
+}
+
+function drawGlassVessel(ctx, x, y, w, h, fillRatio, liquidLight, liquidDark, globalT, theme) {
+  ctx.save();
+  const r = Math.min(28, w * 0.22);
+  roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = theme.glassFill; ctx.fill();
+  ctx.save(); ctx.clip();
+  const liqH = Math.max(0, Math.min(1, fillRatio)) * (h - 24);
+  const liqY = y + h - liqH;
+  if (liqH > 4) {
+    const lg = ctx.createLinearGradient(x, liqY, x + w, liqY + liqH);
+    lg.addColorStop(0, liquidLight); lg.addColorStop(0.55, liquidDark); lg.addColorStop(1, liquidDark);
+    ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, liqY);
+    for (let px = 0; px <= w; px += 12) ctx.lineTo(x + px, liqY + Math.sin(px * 0.045 + globalT * 3.0) * 4.5);
+    ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fillStyle = lg; ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.26)';
+    ctx.beginPath(); ctx.ellipse(x + w / 2, liqY + 2, w * 0.48, 8, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  const spec = ctx.createLinearGradient(x, y, x + w * 0.35, y);
+  spec.addColorStop(0, 'rgba(255,255,255,0.34)'); spec.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = spec; ctx.fillRect(x + 12, y + 10, w * 0.22, h - 20);
+  ctx.restore();
+  roundRectPath(ctx, x, y, w, h, r); ctx.lineWidth = 2.5; ctx.strokeStyle = theme.glassRim; ctx.stroke();
+  ctx.restore();
+}
+
+function drawLabelPill(ctx, cx, cy, text, theme, accentColor = null) {
+  ctx.save();
+  ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, sans-serif';
+  const tw = ctx.measureText(text).width, pw = tw + 30, ph = 38;
+  roundRectPath(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 19);
+  ctx.fillStyle = theme.pillBg; ctx.fill();
+  ctx.lineWidth = 1.8; ctx.strokeStyle = accentColor || theme.border; ctx.stroke();
+  ctx.fillStyle = accentColor || theme.pillText;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, cx, cy + 1);
+  ctx.restore();
+}
+
+function drawEditorialCard(ctx, x, y, w, h, r, theme, opts = {}) {
+  const { fill = theme.surface, stroke = theme.border, accentTop = null, shadow = 12 } = opts;
+  ctx.save();
+  if (shadow > 0) { roundRectPath(ctx, x, y + shadow, w, h, r); ctx.fillStyle = theme.floorShadow; ctx.fill(); }
+  roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
+  ctx.save(); roundRectPath(ctx, x, y, w, h, r); ctx.clip();
+  ctx.fillStyle = accentTop || (theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.85)');
+  ctx.fillRect(x, y, w, accentTop ? 7 : 3);
+  ctx.restore(); ctx.restore();
+}
+
+// ============================================================================
+// [BLOK 4] SCENE DRAWERS (2.5D PRO, ANCHORED STRUCTURE, FUNCTIONAL MOTION)
+// ============================================================================
+function drawScene1_Hook(ctx, localT, p, globalT, theme) {
+  // Stage-Floating 2.5D: Cluster kristal REE + angka counter $200+ Miliar + fakta "TIDAK JARANG"
+  const eIn = timeIn(localT, 0.0, 0.48);
+  const eFact = timeIn(localT, 4.8, 0.45);
+  const counterVal = Math.round(200 * easeOutCubic(clamp01(localT / 2.2)));
+
+  drawStageSpotlight(ctx, 540, 620, 380, theme.stageGlow);
+  drawFloorShadow(ctx, 540, 865, 230, 34, theme, eIn);
+
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  // Cluster 3 kristal 2.5D diam kokoh
+  const baseY = 665 + (1 - eIn) * 35;
+  drawFacetedCrystal(ctx, 415, baseY + 55, 118, 220, theme.accent2Light, theme.accent2, theme.accent2Dark);
+  drawFacetedCrystal(ctx, 665, baseY + 65, 112, 200, theme.accent2Light, theme.accent2, theme.accent2Dark);
+  drawFacetedCrystal(ctx, 540, baseY - 15, 175, 340, theme.accent1Light, theme.accent1, theme.accent1Dark);
+
+  // Garis scanner cahaya menyapu kristal secara kontinu (gerak kontekstual)
+  const scanY = 470 + ((globalT * 110) % 360);
+  const sg = ctx.createLinearGradient(340, scanY - 18, 340, scanY + 18);
+  sg.addColorStop(0, 'rgba(255,255,255,0)');
+  sg.addColorStop(0.5, theme.isDark ? 'rgba(252,211,77,0.45)' : 'rgba(255,255,255,0.65)');
+  sg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = sg;
+  ctx.fillRect(350, scanY - 18, 380, 36);
+
+  // Angka counter melayang di atas kristal
+  ctx.font = '800 76px "Plus Jakarta Sans", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = theme.accent1;
+  ctx.fillText(`>$${counterVal} Miliar`, 540, 370);
+  drawLabelPill(ctx, 540, 432, 'Estimasi Cadangan REE Indonesia', theme, theme.accent2);
+
+  // Fakta kontras muncul saat narasi "sama sekali nggak jarang"
+  if (eFact > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = eFact;
+    drawLabelPill(ctx, 540, 910, 'FAKTA: SAMA SEKALI TIDAK JARANG', theme, theme.danger);
     ctx.restore();
   }
+  ctx.restore();
 
-  function wrapLines(ctx, text, maxW) {
-    const words = String(text || '').replace(/\*/g, '').split(/\s+/).filter(Boolean);
-    const lines = [];
-    let line = '';
-    for (const w of words) {
-      const test = line ? line + ' ' + w : w;
-      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
-      else line = test;
-    }
-    if (line) lines.push(line);
-    return lines;
-  }
+  drawKineticAnchor(ctx, 'Cadangan *>$200 Miliar*, Tapi Tidak Jarang', 'Logam Tanah Jarang (Rare Earth Elements)', localT, theme);
+}
 
-  function parseHighlightTokens(str) {
-    const tokens = [];
-    const regex = /\*([^*]+)\*/g;
-    let lastIdx = 0, match;
-    const pushChunk = (chunk, hl) => {
-      const clean = chunk.replace(/\*/g, '').trim();
-      if (!clean) return;
-      clean.split(/\s+/).forEach(word => {
-        if (word) tokens.push({ text: word, hl });
-      });
-    };
-    while ((match = regex.exec(str)) !== null) {
-      if (match.index > lastIdx) pushChunk(str.slice(lastIdx, match.index), false);
-      pushChunk(match[1], true);
-      lastIdx = regex.lastIndex;
-    }
-    if (lastIdx < str.length) pushChunk(str.slice(lastIdx), false);
-    return tokens;
-  }
+function drawScene2_Periodic(ctx, localT, p, globalT, theme) {
+  const eIn = timeIn(localT, 0.0, 0.45);
+  const eApp = timeIn(localT, 3.8, 0.45);
+  drawStageSpotlight(ctx, 540, 520, 390, theme.stageGlow);
 
-  function drawKineticAnchor(ctx, headline, subline, localT, theme, accentOverride = null) {
-    const xCenter = 540, maxW = 900;
-    const e1 = timeIn(localT, 0.04, 0.42);
-    const e2 = timeIn(localT, 0.20, 0.40);
-    const accent = accentOverride || theme.accent1;
-    const rawTokens = parseHighlightTokens(String(headline || ''));
-
-    ctx.save();
-    const plainLen = rawTokens.map(t => t.text).join(' ').length;
-    const fontSize = plainLen > 24 ? 54 : 64;
-    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-
-    const lines = [];
-    let curLine = [], curW = 0;
-    const spaceW = ctx.measureText(' ').width;
-    for (const tok of rawTokens) {
-      const w = ctx.measureText(tok.text).width;
-      if (curLine.length && curW + spaceW + w > maxW) {
-        lines.push({ tokens: curLine, width: curW });
-        curLine = [tok]; curW = w;
-      } else {
-        if (curLine.length) curW += spaceW;
-        curLine.push(tok); curW += w;
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  // Tabel Periodik Minimalis (Diam Kokoh)
+  const tx = 135, ty = 300, cellW = 42, cellH = 34, gap = 3;
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 18; c++) {
+      if (r === 0 && c > 0 && c < 17) continue;
+      if (r === 1 && c > 1 && c < 12) continue;
+      const isScY = (c === 2 && (r === 3 || r === 4));
+      const x = tx + c * (cellW + gap), y = ty + r * (cellH + gap);
+      roundRectPath(ctx, x, y, cellW, cellH, 6);
+      ctx.fillStyle = isScY ? theme.accent1 : theme.surfaceAlt;
+      ctx.fill();
+      ctx.strokeStyle = isScY ? theme.accent1Light : theme.border;
+      ctx.lineWidth = 1.5; ctx.stroke();
+      if (isScY) {
+        ctx.fillStyle = '#fff'; ctx.font = '800 16px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(r === 3 ? 'Sc' : 'Y', x + cellW / 2, y + cellH / 2 + 1);
       }
     }
-    if (curLine.length) lines.push({ tokens: curLine, width: curW });
+  }
 
-    const clippedLines = lines.slice(0, 3);
-    const lh = fontSize * 1.18;
-    const startY = 1140 - ((clippedLines.length - 1) * lh) / 2;
+  // Baris 15 Lantanida di bawah (Disorot!)
+  const lan = ['La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu'];
+  const lx0 = 162, ly = 515, lw = 48, lh = 52, lg = 3;
+  const sweepIdx = Math.floor((globalT * 5.5) % 15);
+  lan.forEach((sym, i) => {
+    const x = lx0 + i * (lw + lg);
+    const active = i === sweepIdx;
+    roundRectPath(ctx, x, ly, lw, lh, 8);
+    ctx.fillStyle = active ? theme.accent2 : theme.accent1;
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '800 18px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(sym, x + lw / 2, ly + lh / 2 + 1);
+  });
+  drawLabelPill(ctx, 540, 608, '17 Unsur Kimia (Sc, Y + 15 Lantanida)', theme, theme.accent1);
 
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    clippedLines.forEach((ln, idx) => {
-      const y = startY + idx * lh;
+  // 3 Aplikasi Wajib (Magnet EV, Layar HP, Radar Militer)
+  if (eApp > 0.01) {
+    ctx.globalAlpha = eApp;
+    const apps = [
+      { cx: 245, label: 'Magnet EV', sub: 'Neodimium', col: theme.accent1 },
+      { cx: 540, label: 'Layar HP', sub: 'Europium', col: theme.accent2 },
+      { cx: 835, label: 'Radar Militer', sub: 'Samarium', col: theme.danger }
+    ];
+    apps.forEach((a, idx) => {
+      const ay = 785 + (1 - eApp) * 24;
+      drawEditorialCard(ctx, a.cx - 125, ay - 95, 250, 190, 22, theme, { accentTop: a.col, shadow: 10 });
+      // Ikon geometris presisi
       ctx.save();
-      ctx.beginPath(); ctx.rect(50, y - lh * 0.62, 980, lh * 1.24); ctx.clip();
-      ctx.globalAlpha = e1;
-      let dx = xCenter - ln.width / 2;
-      ln.tokens.forEach((tok, ti) => {
-        ctx.fillStyle = tok.hl ? accent : theme.ink;
-        ctx.fillText(tok.text, dx, y + (1 - e1) * 40);
-        dx += ctx.measureText(tok.text).width + (ti < ln.tokens.length - 1 ? spaceW : 0);
-      });
+      ctx.strokeStyle = a.col; ctx.fillStyle = a.col; ctx.lineWidth = 4;
+      if (idx === 0) {
+        // Ikon Magnet U
+        ctx.beginPath(); ctx.arc(a.cx, ay - 26, 26, Math.PI, 0, false); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(a.cx - 26, ay - 26); ctx.lineTo(a.cx - 26, ay + 2);
+        ctx.moveTo(a.cx + 26, ay - 26); ctx.lineTo(a.cx + 26, ay + 2); ctx.stroke();
+      } else if (idx === 1) {
+        // Ikon Smartphone
+        roundRectPath(ctx, a.cx - 20, ay - 52, 40, 64, 7); ctx.stroke();
+        ctx.beginPath(); ctx.arc(a.cx, ay + 2, 3, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Ikon Radar
+        ctx.beginPath(); ctx.arc(a.cx, ay - 20, 28, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(a.cx, ay - 20, 14, 0, Math.PI * 2); ctx.stroke();
+        const ang = globalT * 2.6;
+        ctx.beginPath(); ctx.moveTo(a.cx, ay - 20);
+        ctx.lineTo(a.cx + Math.cos(ang) * 28, ay - 20 + Math.sin(ang) * 28); ctx.stroke();
+      }
       ctx.restore();
-    });
-
-    if (subline) {
-      ctx.textAlign = 'center';
-      ctx.globalAlpha = e2;
-      ctx.font = `500 31px "Plus Jakarta Sans", -apple-system, sans-serif`;
+      ctx.textAlign = 'center'; ctx.fillStyle = theme.ink;
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(a.label, a.cx, ay + 46);
       ctx.fillStyle = theme.muted;
-      const subLines = wrapLines(ctx, subline, maxW).slice(0, 2);
-      subLines.forEach((sl, i) => ctx.fillText(sl, xCenter, 1285 + i * 42 + (1 - e2) * 14));
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(a.sub, a.cx, ay + 74);
+    });
+  }
+  ctx.restore();
+
+  drawKineticAnchor(ctx, '*17 Unsur* Penopang Teknologi Modern', 'Magnet EV, Layar HP, hingga Radar Militer', localT, theme);
+}
+
+function drawScene3_AbundanceChart(ctx, localT, p, globalT, theme) {
+  // True-to-Scale Bar Chart: Cerium (Ce) 66 ppm vs Copper (Cu) 60 ppm vs Gold (Au) 0.004 ppm (konteks)
+  const eIn = timeIn(localT, 0.0, 0.45);
+  const grow = easeOutQuart(clamp01((localT - 0.35) / 1.4));
+
+  drawStageSpotlight(ctx, 540, 630, 360, theme.stageGlow);
+  ctx.save();
+  ctx.globalAlpha = eIn;
+
+  drawEditorialCard(ctx, 130, 310, 820, 620, 28, theme, { shadow: 14 });
+  ctx.textAlign = 'left'; ctx.fillStyle = theme.ink;
+  ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Kelimpahan di Kerak Bumi (ppm)', 180, 375);
+  ctx.fillStyle = theme.muted;
+  ctx.font = '500 21px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Skala proporsional aktual (parts per million)', 180, 412);
+
+  // Baseline grafik
+  const baseY = 825, maxBarH = 340, maxVal = 75;
+  ctx.strokeStyle = theme.border; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(180, baseY); ctx.lineTo(900, baseY); ctx.stroke();
+
+  const bars = [
+    { name: 'Serium (Ce)', tag: 'Logam Tanah Jarang', val: 66, cDark: theme.accent1Dark, cMid: theme.accent1, cLight: theme.accent1Light },
+    { name: 'Tembaga (Cu)', tag: 'Logam Umum', val: 60, cDark: theme.accent2Dark, cMid: theme.accent2, cLight: theme.accent2Light }
+  ];
+
+  bars.forEach((b, i) => {
+    const bx = i === 0 ? 290 : 620;
+    const bw = 170;
+    const h = (b.val / maxVal) * maxBarH * grow;
+    draw3DCylinder(ctx, bx, baseY - h, bw, Math.max(8, h), 16, b.cDark, b.cMid, b.cLight, false);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = i === 0 ? theme.accent1 : theme.accent2;
+    ctx.font = '800 40px "JetBrains Mono", monospace';
+    ctx.fillText(`${Math.round(b.val * grow)} ppm`, bx + bw / 2, baseY - h - 26);
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(b.name, bx + bw / 2, baseY + 38);
+    ctx.fillStyle = theme.muted;
+    ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(b.tag, bx + bw / 2, baseY + 68);
+  });
+  ctx.restore();
+
+  drawKineticAnchor(ctx, '*Serium* Lebih Melimpah dari Tembaga', 'Kelimpahan unsur REE di kerak bumi cukup tinggi', localT, theme);
+}
+
+function drawScene4_WhyRare(ctx, localT, p, globalT, theme) {
+  // Split Comparison: Bukan Jumlahnya, Melainkan Sifat Kimianya
+  const eLeft = timeIn(localT, 0.0, 0.45);
+  const eRight = timeIn(localT, 1.8, 0.48);
+
+  drawStageSpotlight(ctx, 540, 620, 360, theme.stageGlow);
+
+  // Kartu Kiri: Jumlah (Redup / Dicoret halus)
+  ctx.save();
+  ctx.globalAlpha = eLeft * 0.72;
+  drawEditorialCard(ctx, 110, 360, 405, 510, 26, theme, { accentTop: theme.muted, shadow: 10 });
+  ctx.textAlign = 'center';
+  ctx.fillStyle = theme.muted; ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('JUMLAH CADANGAN', 312, 445);
+  drawFacetedCrystal(ctx, 312, 600, 110, 180, theme.muted, theme.surfaceAlt, theme.border);
+  drawLabelPill(ctx, 312, 775, 'Bukan Masalah Utama', theme, theme.muted);
+  ctx.restore();
+
+  // Kartu Kanan: Sifat Kimia (Aktif & Menonjol)
+  ctx.save();
+  ctx.globalAlpha = eRight;
+  const ry = 360 + (1 - eRight) * 30;
+  drawEditorialCard(ctx, 565, ry, 405, 510, 26, theme, { accentTop: theme.accent1, shadow: 14 });
+  ctx.textAlign = 'center';
+  ctx.fillStyle = theme.accent1; ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('SIFAT KIMIANYA', 767, ry + 85);
+
+  // Atom 2.5D dengan elektron mengorbit kontinu
+  const cx = 767, cy = ry + 240;
+  ctx.strokeStyle = theme.accent2; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.ellipse(cx, cy, 88, 34, 0.45, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx, cy, 88, 34, -0.45, 0, Math.PI * 2); ctx.stroke();
+  draw3DSphere(ctx, cx, cy, 34, theme.accent1Light, theme.accent1, theme.accent1Dark, theme.stageGlow);
+  const eAng = globalT * 3.0;
+  draw3DSphere(ctx, cx + Math.cos(eAng) * 82, cy + Math.sin(eAng) * 32, 10, '#fff', theme.accent2Light, theme.accent2);
+
+  drawLabelPill(ctx, 767, ry + 415, 'Akar Masalah Sebenarnya', theme, theme.accent1);
+  ctx.restore();
+
+  drawKineticAnchor(ctx, 'Masalahnya pada *Sifat Kimianya*', 'Bukan karena jumlahnya sedikit di alam', localT, theme);
+}
+
+function drawScene5_LanthanideIons(ctx, localT, p, globalT, theme) {
+  // Stage-Floating 2.5D: 3 Ion Lantanida dengan ukuran hampir identik & elektron terluar mengorbit
+  const eIn = timeIn(localT, 0.0, 0.45);
+  drawStageSpotlight(ctx, 540, 600, 390, theme.stageGlow);
+  drawFloorShadow(ctx, 540, 860, 340, 32, theme, eIn);
+
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  const ions = [
+    { x: 255, sym: 'Ce³⁺', rText: '101 pm', rPx: 54 },
+    { x: 540, sym: 'Nd³⁺', rText: '98 pm',  rPx: 52 },
+    { x: 825, sym: 'Eu³⁺', rText: '95 pm',  rPx: 50 }
+  ];
+  const cy = 595;
+
+  // Garis pembanding ukuran atas & bawah (hampir sejajar!)
+  ctx.strokeStyle = theme.accent2; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+  ctx.beginPath(); ctx.moveTo(150, cy - 54); ctx.lineTo(930, cy - 54); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(150, cy + 54); ctx.lineTo(930, cy + 54); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ions.forEach((ion, i) => {
+    // Orbit elektron terluar (6s² / konfigurasi identik)
+    ctx.strokeStyle = theme.border; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(ion.x, cy, 98, 0, Math.PI * 2); ctx.stroke();
+    const ang1 = globalT * 2.2 + i * 1.1;
+    const ang2 = ang1 + Math.PI;
+    draw3DSphere(ctx, ion.x + Math.cos(ang1) * 98, cy + Math.sin(ang1) * 98, 10, '#fff', theme.accent2Light, theme.accent2);
+    draw3DSphere(ctx, ion.x + Math.cos(ang2) * 98, cy + Math.sin(ang2) * 98, 10, '#fff', theme.accent2Light, theme.accent2);
+
+    // Inti Ion 3D diam kokoh
+    draw3DSphere(ctx, ion.x, cy, ion.rPx, theme.accent1Light, theme.accent1, theme.accent1Dark);
+    ctx.fillStyle = '#fff'; ctx.font = '800 30px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ion.sym, ion.x, cy + 1);
+
+    drawLabelPill(ctx, ion.x, cy + 150, `r ≈ ${ion.rText}`, theme, theme.accent2);
+  });
+
+  drawLabelPill(ctx, 540, 385, 'Elektron Terluar & Ukuran Ion Hampir Identik', theme, theme.accent1);
+  ctx.restore();
+
+  drawKineticAnchor(ctx, '15 Lantanida *Hampir Identik*', 'Ukuran ion dan konfigurasi elektron terluar nyaris sama', localT, theme);
+}
+
+function drawScene6_TwinsCluster(ctx, localT, p, globalT, theme) {
+  // Stage-Floating 2.5D: 15 ion kembar bercampur rapat + garis scanner mencari perbedaan
+  const eIn = timeIn(localT, 0.0, 0.45);
+  drawStageSpotlight(ctx, 540, 620, 360, theme.stageGlow);
+  drawFloorShadow(ctx, 540, 885, 240, 32, theme, eIn);
+
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  const pts = [
+    [0,0],[82,-12],[-84,10],[40,74],[-46,72],[44,-76],[-42,-74],
+    [136,52],[-134,58],[132,-56],[-130,-52],[0,136],[0,-138],[94,116],[-96,112]
+  ];
+  const syms = ['La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu'];
+  const cx = 540, cy = 620;
+
+  pts.forEach((pt, i) => {
+    const x = cx + pt[0] * 1.12;
+    const y = cy + pt[1] * 1.12;
+    draw3DSphere(ctx, x, y, 42, theme.accent2Light, theme.accent2, theme.accent2Dark);
+    ctx.fillStyle = '#fff'; ctx.font = '800 22px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(syms[i], x, y + 1);
+  });
+
+  // Lensa pemindai bergerak halus menyapu cluster
+  const scanX = cx + Math.sin(globalT * 1.8) * 145;
+  ctx.strokeStyle = theme.accent1; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(scanX, cy, 82, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = 'rgba(245,158,11,0.12)';
+  ctx.beginPath(); ctx.arc(scanX, cy, 82, 0, Math.PI * 2); ctx.fill();
+
+  drawLabelPill(ctx, 540, 905, '15 Unsur Kembar Bercampur di Alam', theme, theme.accent1);
+  ctx.restore();
+
+  drawKineticAnchor(ctx, 'Seperti *Belasan Anak Kembar*', 'Selalu bercampur di alam & sulit dibedakan', localT, theme);
+}
+
+function drawScene7_Extraction(ctx, localT, p, globalT, theme) {
+  // Process Flow 2.5D: Deretan Beaker Ekstraksi Pelarut Kimia -> 1 Unsur Murni
+  const eIn = timeIn(localT, 0.0, 0.45);
+  drawStageSpotlight(ctx, 540, 620, 380, theme.stageGlow);
+
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  const vessels = [
+    { x: 115, label: 'Tahap 1', fill: 0.72, c1: theme.muted, c2: theme.surfaceAlt },
+    { x: 355, label: 'Tahap 50', fill: 0.68, c1: theme.accent2Light, c2: theme.accent2Dark },
+    { x: 595, label: 'Tahap 100+', fill: 0.65, c1: theme.accent1Light, c2: theme.accent1Dark }
+  ];
+
+  // Pipa penghubung + partikel mengalir kontinu
+  ctx.strokeStyle = theme.border; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(265, 610); ctx.lineTo(835, 610); ctx.stroke();
+  for (let k = 0; k < 5; k++) {
+    const px = 265 + ((globalT * 160 + k * 115) % 570);
+    draw3DSphere(ctx, px, 610, 8, '#fff', theme.accent1Light, theme.accent1);
+  }
+
+  vessels.forEach(v => {
+    drawFloorShadow(ctx, v.x + 80, 790, 88, 18, theme, eIn);
+    drawGlassVessel(ctx, v.x, 470, 160, 290, v.fill, v.c1, v.c2, globalT, theme);
+    drawLabelPill(ctx, v.x + 80, 825, v.label, theme, theme.accent2);
+  });
+
+  // Hasil Akhir: 1 Kristal Murni
+  drawFloorShadow(ctx, 900, 775, 65, 16, theme, eIn);
+  drawFacetedCrystal(ctx, 900, 615, 95, 195, theme.accent1Light, theme.accent1, theme.accent1Dark);
+  drawLabelPill(ctx, 900, 825, '1 Murni', theme, theme.accent1);
+  ctx.restore();
+
+  drawKineticAnchor(ctx, '*Ratusan Tahap* Ekstraksi Kimia', 'Proses pemisahan pelarut yang rumit dan mahal', localT, theme);
+}
+
+function drawScene8_TinRadioactive(ctx, localT, p, globalT, theme) {
+  // Stage-Floating 2.5D: Limbah Tambang Timah + Unsur Radioaktif Torium (Th-232)
+  const eIn = timeIn(localT, 0.0, 0.45);
+  const eRad = timeIn(localT, 2.2, 0.45);
+  drawStageSpotlight(ctx, 540, 620, 360, 'rgba(248,113,113,0.14)');
+  drawFloorShadow(ctx, 540, 860, 220, 30, theme, eIn);
+
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  // Wadah Kaca Limbah Tailing Timah (Sn)
+  drawGlassVessel(ctx, 370, 405, 340, 420, 0.62, '#64748B', '#334155', globalT, theme);
+  // Kristal REE terperangkap di dalam
+  drawFacetedCrystal(ctx, 470, 680, 82, 150, theme.accent2Light, theme.accent2, theme.accent2Dark);
+
+  // Inti Radioaktif Torium (Th) + Gelombang radiasi kontinu
+  if (eRad > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = eRad;
+    const rx = 605, ry = 675;
+    for (let ring = 0; ring < 2; ring++) {
+      const rp = ((globalT * 0.9 + ring * 0.5) % 1);
+      ctx.strokeStyle = theme.danger;
+      ctx.globalAlpha = eRad * (1 - rp) * 0.7;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(rx, ry, 36 + rp * 85, 0, Math.PI * 2); ctx.stroke();
     }
+    ctx.globalAlpha = eRad;
+    draw3DSphere(ctx, rx, ry, 42, '#FCA5A5', theme.danger, '#991B1B');
+    ctx.fillStyle = '#fff'; ctx.font = '800 28px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Th', rx, ry + 1);
+    drawLabelPill(ctx, 785, 515, '☢ Radioaktif Torium', theme, theme.danger);
     ctx.restore();
   }
 
-  function drawStageSpotlight(ctx, cx, cy, radius, color) {
-    ctx.save();
-    const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
-    g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+  drawLabelPill(ctx, 300, 515, 'Limbah Tambang Timah', theme, theme.accent2);
+  ctx.restore();
+
+  drawKineticAnchor(ctx, 'Bercampur *Limbah Timah* & *Torium*', 'Tantangan unsur radioaktif pada cadangan Indonesia', localT, theme, theme.danger);
+}
+
+function drawScene9_Winner(ctx, localT, p, globalT, theme) {
+  // Podium Editorial 2.5D: Tambang Terbesar vs Ilmu Kimia Pemisahan
+  const eIn = timeIn(localT, 0.0, 0.45);
+  const eWin = timeIn(localT, 3.2, 0.5);
+  drawStageSpotlight(ctx, 710, 540, 340, theme.stageGlow);
+
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  const baseY = 865;
+
+  // Podium Kiri (Sekunder): Tambang Terbesar
+  drawFloorShadow(ctx, 330, baseY + 12, 160, 22, theme, eIn);
+  draw3DCylinder(ctx, 200, baseY - 210, 260, 210, 22, theme.surfaceAlt, theme.surface, theme.border, false);
+  drawFacetedCrystal(ctx, 330, baseY - 315, 95, 165, theme.muted, theme.surfaceAlt, theme.border);
+  ctx.textAlign = 'center'; ctx.fillStyle = theme.muted;
+  ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Tambang Terbesar', 330, baseY - 105);
+  ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Belum Cukup', 330, baseY - 70);
+
+  // Podium Kanan (Pemenang): Ilmu Kimia Pemisahan
+  const winH = 340 * (0.4 + 0.6 * eWin);
+  drawFloorShadow(ctx, 730, baseY + 12, 180, 24, theme, eIn);
+  draw3DCylinder(ctx, 585, baseY - winH, 290, winH, 24, theme.accent1Dark, theme.accent1, theme.accent1Light, false);
+
+  // Gelas Lab + Molekul di atas podium pemenang
+  drawGlassVessel(ctx, 675, baseY - winH - 185, 110, 165, 0.7, theme.accent2Light, theme.accent2Dark, globalT, theme);
+  ctx.fillStyle = '#fff'; ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Ilmu Kimia', 730, baseY - winH + 95);
+  ctx.fillText('Pemisahan', 730, baseY - winH + 132);
+  if (eWin > 0.2) drawLabelPill(ctx, 730, baseY - winH - 220, 'PEMENANG INDUSTRI REE', theme, theme.accent1);
+  ctx.restore();
+
+  drawKineticAnchor(ctx, 'Pemenangnya: *Ilmu Kimia Pemisahan*', 'Bukan sekadar negara dengan tambang terbesar', localT, theme);
+}
+
+function drawScene10_Discussion(ctx, localT, p, globalT, theme) {
+  // Penutup sesuai VO aktual: "Menurut kalian, apakah Indonesia sendiri sudah mampu mengelolanya? Coba tulis di kolom komentar."
+  const eIn = timeIn(localT, 0.0, 0.45);
+  drawStageSpotlight(ctx, 540, 600, 350, theme.stageGlow);
+  drawFloorShadow(ctx, 540, 825, 190, 26, theme, eIn);
+
+  ctx.save();
+  ctx.globalAlpha = eIn;
+  // Speech Bubble 2.5D Editorial
+  const bx = 260, by = 430, bw = 560, bh = 310;
+  drawEditorialCard(ctx, bx, by, bw, bh, 34, theme, { accentTop: theme.accent2, shadow: 16 });
+  ctx.textAlign = 'center'; ctx.fillStyle = theme.accent1;
+  ctx.font = '800 92px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('?', 540, by + 135);
+  ctx.fillStyle = theme.ink;
+  ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Siap Mengelola Mandiri?', 540, by + 230);
+
+  // 3 titik typing animasi halus
+  for (let i = 0; i < 3; i++) {
+    const pulse = 0.45 + 0.55 * Math.sin(globalT * 4.5 - i * 0.8);
+    ctx.globalAlpha = eIn * pulse;
+    ctx.fillStyle = theme.accent2;
+    ctx.beginPath(); ctx.arc(500 + i * 40, by + 275, 7, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+
+  drawKineticAnchor(ctx, 'Apakah *Indonesia* Sudah Mampu?', 'Tulis pendapatmu di kolom komentar', localT, theme, theme.accent2);
+}
+
+// ============================================================================
+// [BLOK 4B] TIMELINE (SINKRON DENGAN VO AKTUAL, ZERO GAP)
+// ============================================================================
+const TIMELINE = [
+  {
+    id: 'S1', start: 0.00, end: 8.50, draw: drawScene1_Hook,
+    sub: 'Indonesia disebut punya cadangan logam tanah jarang >$200 miliar, tapi sebenarnya sama sekali nggak jarang.',
+    sfx: [{ at: 0.08, type: 'thump' }, { at: 2.8, type: 'chime' }, { at: 5.2, type: 'pop' }]
+  },
+  {
+    id: 'S2', start: 8.50, end: 19.00, draw: drawScene2_Periodic,
+    sub: 'Kelompok 17 unsur kimia di bawah tabel periodik: bahan wajib magnet mobil listrik, layar HP, sampai radar militer.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 2.2, type: 'scan' }, { at: 5.5, type: 'tick' }, { at: 7.0, type: 'tick' }, { at: 8.4, type: 'tick' }]
+  },
+  {
+    id: 'S3', start: 19.00, end: 25.50, draw: drawScene3_AbundanceChart,
+    sub: 'Padahal di kerak bumi, beberapa unsurnya seperti serium justru lebih melimpah daripada tembaga.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 2.0, type: 'pop' }, { at: 3.8, type: 'chime' }]
+  },
+  {
+    id: 'S4', start: 25.50, end: 32.00, draw: drawScene4_WhyRare,
+    sub: 'Lalu kenapa disebut jarang dan jadi rebutan dunia? Masalahnya bukan jumlahnya, tapi sifat kimianya.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 3.0, type: 'thump' }]
+  },
+  {
+    id: 'S5', start: 32.00, end: 40.50, draw: drawScene5_LanthanideIons,
+    sub: 'Ke-15 unsur lantanida punya ukuran ion dan konfigurasi elektron terluar yang hampir identik satu sama lain.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 1.5, type: 'scan' }, { at: 4.8, type: 'tick' }]
+  },
+  {
+    id: 'S6', start: 40.50, end: 48.00, draw: drawScene6_TwinsCluster,
+    sub: 'Akibatnya di alam mereka selalu bercampur jadi satu seperti belasan anak kembar yang sulit dibedakan.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 2.0, type: 'pop' }, { at: 4.2, type: 'scan' }]
+  },
+  {
+    id: 'S7', start: 48.00, end: 54.50, draw: drawScene7_Extraction,
+    sub: 'Memisahkan satu unsur murni butuh ratusan tahap ekstraksi pelarut kimia yang rumit dan mahal.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 1.6, type: 'tick' }, { at: 2.3, type: 'tick' }, { at: 3.0, type: 'tick' }, { at: 4.6, type: 'chime' }]
+  },
+  {
+    id: 'S8', start: 54.50, end: 62.50, draw: drawScene8_TinRadioactive,
+    sub: 'Di Indonesia, logam ini banyak di limbah tambang timah yang sering bercampur unsur radioaktif seperti torium.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 2.8, type: 'thump' }, { at: 4.8, type: 'scan' }]
+  },
+  {
+    id: 'S9', start: 62.50, end: 73.50, draw: drawScene9_Winner,
+    sub: 'Pemenang sebenarnya bukan negara dengan tambang terbesar, melainkan yang menguasai ilmu kimia pemisahannya.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 4.5, type: 'thump' }, { at: 7.4, type: 'chime' }]
+  },
+  {
+    id: 'S10', start: 73.50, end: 80.50, draw: drawScene10_Discussion,
+    sub: 'Menurut kalian, apakah Indonesia sendiri sudah mampu mengelolanya? Coba tulis di kolom komentar.',
+    sfx: [{ at: 0.05, type: 'whoosh' }, { at: 1.4, type: 'pop' }, { at: 4.0, type: 'typewriter', count: 6 }]
+  }
+];
+
+function getTotalDuration() {
+  if (activeVoBuffer) return activeVoBuffer.duration;
+  return TIMELINE.length ? TIMELINE[TIMELINE.length - 1].end : 30;
+}
+
+function getCurrentTime() {
+  if (!isPlaying) return playbackOffset;
+  const elapsed = usingWallClock
+    ? (performance.now() / 1000) - playStartClock
+    : (AC ? AC.currentTime - playStartClock : 0);
+  return Math.max(0, Math.min(getTotalDuration(), playbackOffset + Math.max(0, elapsed)));
+}
+
+// ============================================================================
+// [BLOK 5] RENDERER (TRY/CATCH PER SCENE + CROSS-FADE HALUS)
+// ============================================================================
+function drawSubtitlePill(ctx, text, theme) {
+  if (!showSubtitles || !text) return;
+  ctx.save();
+  ctx.font = '600 34px "Plus Jakarta Sans", -apple-system, sans-serif';
+  const lines = wrapLines(ctx, text, 860).slice(0, 2);
+  if (!lines.length) { ctx.restore(); return; }
+  const maxW = Math.max(...lines.map(l => ctx.measureText(l).width));
+  const padX = 34, padY = 20, lh = 46;
+  const boxW = Math.min(930, maxW + padX * 2);
+  const boxH = lines.length * lh + padY * 2 - 8;
+  const bx = 540 - boxW / 2;
+  const by = 1495 - boxH / 2;
+
+  roundRectPath(ctx, bx, by, boxW, boxH, 22);
+  ctx.fillStyle = theme.subBg; ctx.fill();
+  ctx.fillStyle = theme.subText;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((ln, i) => ctx.fillText(ln, 540, by + padY + lh * 0.45 + i * lh));
+  ctx.restore();
+}
+
+function drawSafeZoneOverlay(ctx) {
+  if (!showSafeZone || isRecording) return;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(239,68,68,0.65)';
+  ctx.lineWidth = 3; ctx.setLineDash([12, 10]);
+  ctx.strokeRect(75, 125, 930, 1465);
+  ctx.fillStyle = 'rgba(239,68,68,0.14)';
+  ctx.fillRect(0, 1630, 1080, 290);
+  ctx.fillRect(920, 950, 160, 680);
+  ctx.restore();
+}
+
+function renderFrame(t) {
+  const dur = getTotalDuration();
+  ctx.drawImage(bgCanvas, 0, 0);
+
+  // Top progress line
+  ctx.fillStyle = theme.accent1;
+  ctx.fillRect(0, 0, 1080 * clamp01(t / Math.max(0.1, dur)), 5);
+
+  // Social Header (Clean Top Zone y: 176-245 dijaga 100% kosong)
+  drawSocialHeader(ctx, activePlatform, theme);
+
+  // Cari scene aktif + cross-fade 0.22s
+  let curIdx = TIMELINE.findIndex(s => t >= s.start && t < s.end);
+  if (curIdx === -1) curIdx = t >= TIMELINE[TIMELINE.length - 1].start ? TIMELINE.length - 1 : 0;
+  const sc = TIMELINE[curIdx];
+  const localT = Math.max(0, t - sc.start);
+  const scDur = Math.max(0.1, sc.end - sc.start);
+  const p = clamp01(localT / scDur);
+
+  const fadeDur = 0.22;
+  if (curIdx > 0 && localT < fadeDur) {
+    const prev = TIMELINE[curIdx - 1];
+    const alpha = clamp01(localT / fadeDur);
+    ctx.save(); ctx.globalAlpha = 1 - alpha;
+    try { prev.draw(ctx, Math.max(0, prev.end - prev.start), 1, t, theme); } catch (e) { console.error(e); }
     ctx.restore();
+    ctx.save(); ctx.globalAlpha = alpha;
+    try { sc.draw(ctx, localT, p, t, theme); } catch (e) { console.error(e); }
+    ctx.restore();
+  } else {
+    try { sc.draw(ctx, localT, p, t, theme); } catch (e) { console.error(e); }
   }
 
-  function drawFloorShadow(ctx, cx, cy, rx, ry, theme, alpha = 1) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    const g = ctx.createRadialGradient(cx, cy, rx * 0.1, cx, cy, rx);
-    g.addColorStop(0, theme.floorShadow); g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.translate(cx, cy); ctx.scale(1, ry / Math.max(1, rx));
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
+  drawSubtitlePill(ctx, sc.sub, theme);
+  drawSafeZoneOverlay(ctx);
+}
 
-  function draw3DSphere(ctx, x, y, r, colorLight, colorMid, colorDark, glowColor = null) {
-    ctx.save();
-    if (glowColor) {
-      const gg = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 2.0);
-      gg.addColorStop(0, glowColor); gg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, r * 2.0, 0, Math.PI * 2); ctx.fill();
+// ============================================================================
+// [BLOK 6] LAZY AUDIO GRAPH, FAST STFT DSP, BGM, AUTO-SFX & TRIMMER
+// ============================================================================
+async function ensureAudio() {
+  if (!AC) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) throw new Error('Browser tidak mendukung Web Audio API.');
+    AC = new AudioCtx();
+
+    masterBus = AC.createGain();
+    masterLimiter = AC.createDynamicsCompressor();
+    masterLimiter.threshold.value = -1.5; masterLimiter.knee.value = 3; masterLimiter.ratio.value = 12;
+    masterLimiter.attack.value = 0.002; masterLimiter.release.value = 0.08;
+
+    recDest = AC.createMediaStreamDestination();
+    masterBus.connect(masterLimiter);
+    masterLimiter.connect(AC.destination);
+    masterLimiter.connect(recDest);
+
+    voGain = AC.createGain();
+    voAnalyser = AC.createAnalyser();
+    voAnalyser.fftSize = 512;
+    voTimeData = new Float32Array(voAnalyser.fftSize);
+    voGain.connect(voAnalyser);
+    voAnalyser.connect(masterBus);
+
+    bgmUserGain = AC.createGain();
+    bgmDuckGain = AC.createGain();
+    bgmUserGain.gain.value = bgmVolume;
+    bgmDuckGain.gain.value = 1.0;
+    bgmUserGain.connect(bgmDuckGain);
+    bgmDuckGain.connect(masterBus);
+
+    sfxGain = AC.createGain();
+    sfxGain.gain.value = sfxVolume;
+    sfxGain.connect(masterBus);
+
+    sfxNoiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+    const nd = sfxNoiseBuf.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  }
+  if (AC.state === 'suspended') {
+    try { await AC.resume(); } catch (_) {}
+  }
+  return AC;
+}
+
+function stopAudioSources() {
+  if (voSource) { try { voSource.stop(); voSource.disconnect(); } catch (_) {} voSource = null; }
+  if (bgmSource) { try { bgmSource.stop(); bgmSource.disconnect(); } catch (_) {} bgmSource = null; }
+}
+
+function startAudioSources(offsetSec) {
+  stopAudioSources();
+  if (!AC) return 0;
+  const t0 = AC.currentTime + 0.02;
+  masterBus.gain.cancelScheduledValues(AC.currentTime);
+  masterBus.gain.setValueAtTime(1.0, AC.currentTime);
+
+  const voBuf = abBypassActive ? rawWorkingBuffer : activeVoBuffer;
+  if (voBuf) {
+    voSource = AC.createBufferSource();
+    voSource.buffer = voBuf;
+    voSource.connect(voGain);
+    const safeOff = Math.max(0, Math.min(offsetSec, Math.max(0, voBuf.duration - 0.02)));
+    voSource.start(t0, safeOff);
+  }
+  if (bgmBuffer && !bgmMuted && bgmVolume > 0.001) {
+    bgmSource = AC.createBufferSource();
+    bgmSource.buffer = bgmBuffer;
+    bgmSource.loop = true;
+    bgmSource.connect(bgmUserGain);
+    bgmUserGain.gain.setValueAtTime(bgmVolume, t0);
+    bgmDuckGain.gain.setValueAtTime(1.0, t0);
+    bgmSource.start(t0, offsetSec % Math.max(0.1, bgmBuffer.duration));
+  }
+  return t0;
+}
+
+function updateBgmAutoDucking() {
+  if (!AC || !bgmBuffer || !bgmSource || !voAnalyser || !voTimeData) return;
+  if (!autoDuckEnabled) { bgmDuckGain.gain.setTargetAtTime(1.0, AC.currentTime, 0.06); return; }
+  voAnalyser.getFloatTimeDomainData(voTimeData);
+  let sum = 0;
+  for (let i = 0; i < voTimeData.length; i++) sum += voTimeData[i] * voTimeData[i];
+  const rms = Math.sqrt(sum / voTimeData.length);
+  const targetDuck = rms > 0.016 ? 0.42 : 1.0;
+  bgmDuckGain.gain.setTargetAtTime(targetDuck, AC.currentTime, rms > 0.016 ? 0.06 : 0.18);
+}
+
+// Fast STFT Voice Isolation & Broadcast Mastering
+function fftInPlace(re, im, invert) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = (2 * Math.PI / len) * (invert ? 1 : -1);
+    const wRe = Math.cos(ang), wIm = Math.sin(ang);
+    const half = len >> 1;
+    for (let i = 0; i < n; i += len) {
+      let curRe = 1, curIm = 0;
+      for (let j = 0; j < half; j++) {
+        const uRe = re[i + j], uIm = im[i + j];
+        const vRe = re[i + j + half] * curRe - im[i + j + half] * curIm;
+        const vIm = re[i + j + half] * curIm + im[i + j + half] * curRe;
+        re[i + j] = uRe + vRe; im[i + j] = uIm + vIm;
+        re[i + j + half] = uRe - vRe; im[i + j + half] = uIm - vIm;
+        const nRe = curRe * wRe - curIm * wIm;
+        curIm = curRe * wIm + curIm * wRe;
+        curRe = nRe;
+      }
     }
-    const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
-    g.addColorStop(0, colorLight); g.addColorStop(0.55, colorMid); g.addColorStop(1, colorDark);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.68)';
-    ctx.beginPath(); ctx.ellipse(x - r * 0.3, y - r * 0.32, r * 0.22, r * 0.13, -0.6, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+  }
+  if (invert) { for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; } }
+}
+
+function spectralVoiceIsolate(ctx, srcBuf, strength = 0.55) {
+  if (strength <= 0.02) return srcBuf;
+  const sr = srcBuf.sampleRate, len = srcBuf.length, chCount = srcBuf.numberOfChannels;
+  const N = 1024, hop = 512, half = N >> 1;
+  const win = new Float32Array(N);
+  for (let i = 0; i < N; i++) win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / N));
+
+  const mono = new Float32Array(len);
+  for (let c = 0; c < chCount; c++) {
+    const d = srcBuf.getChannelData(c);
+    for (let i = 0; i < len; i++) mono[i] += d[i] / chCount;
   }
 
-  function draw3DCylinder(ctx, x, y, w, h, r, cDark, cMid, cLight, horizontal = false) {
-    ctx.save();
-    const g = horizontal
-      ? ctx.createLinearGradient(x, y, x, y + h)
-      : ctx.createLinearGradient(x, y, x + w, y);
-    g.addColorStop(0.00, cDark); g.addColorStop(0.28, cLight);
-    g.addColorStop(0.58, cMid);  g.addColorStop(0.88, cDark); g.addColorStop(1.00, cMid);
-    roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = g; ctx.fill();
-    ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.22)';
-    if (horizontal) ctx.fillRect(x, y + h * 0.16, w, h * 0.15);
-    else ctx.fillRect(x + w * 0.18, y, w * 0.14, h);
-    ctx.restore(); ctx.restore();
+  const numFrames = Math.max(1, Math.ceil((len - N) / hop) + 1);
+  const frameEnergies = [];
+  for (let f = 0; f < numFrames; f++) {
+    const pos = f * hop;
+    let sq = 0;
+    for (let i = 0; i < N && pos + i < len; i++) sq += mono[pos + i] * mono[pos + i];
+    const rms = Math.sqrt(sq / N);
+    if (rms > 1e-5) frameEnergies.push({ f, rms });
+  }
+  frameEnergies.sort((a, b) => a.rms - b.rms);
+  const noiseCount = Math.min(48, Math.max(4, Math.floor(frameEnergies.length * 0.12)));
+
+  const noisePow = new Float32Array(half + 1);
+  const re = new Float32Array(N), im = new Float32Array(N);
+  for (let idx = 0; idx < Math.min(noiseCount, frameEnergies.length); idx++) {
+    const pos = frameEnergies[idx].f * hop;
+    re.fill(0); im.fill(0);
+    for (let i = 0; i < N && pos + i < len; i++) re[i] = mono[pos + i] * win[i];
+    fftInPlace(re, im, false);
+    for (let k = 0; k <= half; k++) noisePow[k] += (re[k] * re[k] + im[k] * im[k]) / noiseCount;
   }
 
-  function drawFacetedCrystal(ctx, cx, cy, w, h, cLight, cMid, cDark) {
-    ctx.save();
-    const topY = cy - h * 0.5, botY = cy + h * 0.5;
-    const midY = cy - h * 0.12, hw = w * 0.5;
-    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx - hw, midY); ctx.lineTo(cx - hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
-    ctx.fillStyle = cLight; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx + hw, midY); ctx.lineTo(cx + hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
-    ctx.fillStyle = cMid; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(cx, midY + h * 0.08); ctx.lineTo(cx + hw, midY); ctx.lineTo(cx + hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
-    ctx.fillStyle = cDark; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, botY); ctx.stroke();
-    ctx.restore();
-  }
+  const out = ctx.createBuffer(1, len, sr);
+  const dst = out.getChannelData(0);
+  const norm = new Float32Array(len);
+  const prevG = new Float32Array(half + 1).fill(1.0);
+  const floorBeta = Math.max(0.06, 0.24 - strength * 0.18);
 
-  function drawGlassVessel(ctx, x, y, w, h, fillRatio, liquidLight, liquidDark, globalT, theme) {
-    ctx.save();
-    const r = Math.min(28, w * 0.22);
-    roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = theme.glassFill; ctx.fill();
-    ctx.save(); ctx.clip();
-    const liqH = Math.max(0, Math.min(1, fillRatio)) * (h - 24);
-    const liqY = y + h - liqH;
-    if (liqH > 4) {
-      const lg = ctx.createLinearGradient(x, liqY, x + w, liqY + liqH);
-      lg.addColorStop(0, liquidLight); lg.addColorStop(0.55, liquidDark); lg.addColorStop(1, liquidDark);
-      ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, liqY);
-      for (let px = 0; px <= w; px += 12) ctx.lineTo(x + px, liqY + Math.sin(px * 0.045 + globalT * 3.0) * 4.5);
-      ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fillStyle = lg; ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.26)';
-      ctx.beginPath(); ctx.ellipse(x + w / 2, liqY + 2, w * 0.48, 8, 0, 0, Math.PI * 2); ctx.fill();
+  for (let f = 0; f < numFrames; f++) {
+    const pos = f * hop;
+    re.fill(0); im.fill(0);
+    for (let i = 0; i < N && pos + i < len; i++) re[i] = mono[pos + i] * win[i];
+    fftInPlace(re, im, false);
+    for (let k = 0; k <= half; k++) {
+      const freq = (k * sr) / N;
+      const mag2 = re[k] * re[k] + im[k] * im[k];
+      let bandW = 1.15;
+      if (freq < 95 || freq > 9200) bandW = 1.75;
+      else if (freq >= 150 && freq <= 5200) bandW = 0.92;
+      const alpha = (1.1 + strength * 2.4) * bandW;
+      const rawG = Math.max(floorBeta, 1 - (alpha * noisePow[k]) / (mag2 + 1e-12));
+      const smoothG = 0.55 * prevG[k] + 0.45 * rawG;
+      prevG[k] = smoothG;
+      re[k] *= smoothG; im[k] *= smoothG;
+      if (k > 0 && k < half) { re[N - k] *= smoothG; im[N - k] *= smoothG; }
     }
-    const spec = ctx.createLinearGradient(x, y, x + w * 0.35, y);
-    spec.addColorStop(0, 'rgba(255,255,255,0.34)'); spec.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = spec; ctx.fillRect(x + 12, y + 10, w * 0.22, h - 20);
-    ctx.restore();
-    roundRectPath(ctx, x, y, w, h, r); ctx.lineWidth = 2.5; ctx.strokeStyle = theme.glassRim; ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawEditorialCard(ctx, x, y, w, h, r, theme, opts = {}) {
-    const { fill = theme.surface, stroke = theme.border, accentTop = null, shadow = 12 } = opts;
-    ctx.save();
-    if (shadow > 0) {
-      roundRectPath(ctx, x, y + shadow, w, h, r); ctx.fillStyle = theme.floorShadow; ctx.fill();
+    fftInPlace(re, im, true);
+    for (let i = 0; i < N && pos + i < len; i++) {
+      dst[pos + i] += re[i] * win[i];
+      norm[pos + i] += win[i] * win[i];
     }
-    roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
-    ctx.save(); roundRectPath(ctx, x, y, w, h, r); ctx.clip();
-    ctx.fillStyle = accentTop || (theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.85)');
-    ctx.fillRect(x, y, w, accentTop ? 7 : 3);
-    ctx.restore(); ctx.restore();
+  }
+  for (let i = 0; i < len; i++) dst[i] = norm[i] > 1e-4 ? dst[i] / norm[i] : mono[i];
+  return out;
+}
+
+const VOCAL_PRESETS = {
+  off:       { label: 'Off (Asli)',          noise: 0.00, clarity: 0.00, targetDb: -16.0, lpf: 18000, expander: false },
+  broadcast: { label: 'Studio Broadcast',    noise: 0.55, clarity: 0.78, targetDb: -15.5, lpf: 13500, expander: false },
+  isolation: { label: 'Voice Isolation Max', noise: 0.86, clarity: 0.85, targetDb: -15.0, lpf: 10500, expander: true  },
+  podcast:   { label: 'Crisp Podcast',       noise: 0.30, clarity: 0.95, targetDb: -15.0, lpf: 14000, expander: false }
+};
+
+function applySmoothExpander(ctx, srcBuf, depth = 0.25) {
+  const sr = srcBuf.sampleRate, len = srcBuf.length, chCount = srcBuf.numberOfChannels;
+  const out = ctx.createBuffer(chCount, len, sr);
+  const win = Math.max(64, Math.floor(sr * 0.02)), hop = Math.max(32, Math.floor(sr * 0.01));
+  const numFrames = Math.ceil(len / hop), frameDb = new Float32Array(numFrames), active = [];
+  for (let f = 0; f < numFrames; f++) {
+    const s = f * hop, e = Math.min(len, s + win);
+    let sum = 0;
+    for (let c = 0; c < chCount; c++) { const d = srcBuf.getChannelData(c); for (let i = s; i < e; i++) sum += d[i] * d[i]; }
+    const db = 20 * Math.log10(Math.sqrt(sum / Math.max(1, (e - s) * chCount)) + 1e-7);
+    frameDb[f] = db; if (db > -72) active.push(db);
+  }
+  active.sort((a, b) => a - b);
+  const floor = active.length ? Math.min(-26, Math.max(-60, active[Math.floor(active.length * 0.14)])) : -50;
+  const openTh = floor + 7.0, closeTh = floor + 2.0, tgt = new Float32Array(numFrames);
+  let hold = 0;
+  for (let f = 0; f < numFrames; f++) {
+    const cur = Math.max(frameDb[f], frameDb[Math.min(numFrames - 1, f + 2)]);
+    if (cur >= openTh) { tgt[f] = 1; hold = 14; }
+    else if (hold > 0) { tgt[f] = 1; hold--; }
+    else if (cur <= closeTh) tgt[f] = depth;
+    else tgt[f] = depth + (1 - depth) * ((cur - closeTh) / Math.max(1, openTh - closeTh));
+  }
+  const att = 1 - Math.exp(-1 / (sr * 0.008)), rel = 1 - Math.exp(-1 / (sr * 0.15)), env = new Float32Array(len);
+  let g = depth;
+  for (let i = 0; i < len; i++) {
+    const t = tgt[Math.min(numFrames - 1, Math.floor(i / hop))];
+    g += (t > g ? att : rel) * (t - g); env[i] = g;
+  }
+  for (let c = 0; c < chCount; c++) {
+    const s = srcBuf.getChannelData(c), d = out.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = s[i] * env[i];
+  }
+  return out;
+}
+
+function normalizeBroadcastBuffer(ctx, srcBuf, targetRmsDb = -15.5) {
+  const sr = srcBuf.sampleRate, len = srcBuf.length, chCount = srcBuf.numberOfChannels;
+  const out = ctx.createBuffer(chCount, len, sr);
+  const hop = Math.max(64, Math.floor(sr * 0.02));
+  let activeSum = 0, activeN = 0;
+  for (let s = 0; s < len; s += hop) {
+    const e = Math.min(len, s + hop);
+    let sq = 0;
+    for (let c = 0; c < chCount; c++) { const d = srcBuf.getChannelData(c); for (let i = s; i < e; i++) sq += d[i] * d[i]; }
+    const rms = Math.sqrt(sq / Math.max(1, (e - s) * chCount));
+    if (20 * Math.log10(rms + 1e-7) > -44) { activeSum += sq; activeN += (e - s) * chCount; }
+  }
+  const speechRms = activeN ? Math.sqrt(activeSum / activeN) : 0.1;
+  const gain = Math.min(4.5, Math.max(0.45, Math.pow(10, targetRmsDb / 20) / Math.max(1e-4, speechRms)));
+  for (let c = 0; c < chCount; c++) {
+    const src = srcBuf.getChannelData(c), dst = out.getChannelData(c);
+    for (let i = 0; i < len; i++) {
+      let v = src[i] * gain, av = Math.abs(v);
+      if (av > 0.85) v = Math.sign(v) * (0.85 + 0.07 * Math.tanh((av - 0.85) / 0.07));
+      dst[i] = v;
+    }
+  }
+  return out;
+}
+
+async function renderStudioVocal(ac, rawBuf, presetKey, noiseOverride, clarityOverride) {
+  if (!rawBuf || presetKey === 'off') return rawBuf;
+  const p = VOCAL_PRESETS[presetKey] || VOCAL_PRESETS.broadcast;
+  const noise = noiseOverride !== undefined ? noiseOverride : p.noise;
+  const clarity = clarityOverride !== undefined ? clarityOverride : p.clarity;
+
+  let buf = spectralVoiceIsolate(ac, rawBuf, noise);
+  if (p.expander || noise >= 0.75) buf = applySmoothExpander(ac, buf, 0.24);
+
+  const OffCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OffCtx) return normalizeBroadcastBuffer(ac, buf, p.targetDb);
+
+  const off = new OffCtx(buf.numberOfChannels, buf.length, buf.sampleRate);
+  const src = off.createBufferSource(); src.buffer = buf;
+  const hpf1 = off.createBiquadFilter(); hpf1.type = 'highpass'; hpf1.frequency.value = 88; hpf1.Q.value = 0.7;
+  const hpf2 = off.createBiquadFilter(); hpf2.type = 'highpass'; hpf2.frequency.value = 88; hpf2.Q.value = 0.7;
+  const warmth = off.createBiquadFilter(); warmth.type = 'peaking'; warmth.frequency.value = 135; warmth.Q.value = 1.0; warmth.gain.value = 2.0 * clarity;
+  const demud = off.createBiquadFilter(); demud.type = 'peaking'; demud.frequency.value = 300; demud.Q.value = 1.3; demud.gain.value = -3.0 * clarity;
+  const presence = off.createBiquadFilter(); presence.type = 'peaking'; presence.frequency.value = 3100; presence.Q.value = 1.05; presence.gain.value = 3.0 * clarity;
+  const deesser = off.createBiquadFilter(); deesser.type = 'peaking'; deesser.frequency.value = 6400; deesser.Q.value = 3.0; deesser.gain.value = -2.6;
+  const air = off.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 9500; air.gain.value = 1.5 * clarity;
+  const lpf = off.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = p.lpf; lpf.Q.value = 0.7;
+  const comp1 = off.createDynamicsCompressor();
+  comp1.threshold.value = -24; comp1.knee.value = 18; comp1.ratio.value = 2.6; comp1.attack.value = 0.018; comp1.release.value = 0.20;
+  const comp2 = off.createDynamicsCompressor();
+  comp2.threshold.value = -7; comp2.knee.value = 6; comp2.ratio.value = 7.0; comp2.attack.value = 0.003; comp2.release.value = 0.08;
+
+  src.connect(hpf1); hpf1.connect(hpf2); hpf2.connect(warmth); warmth.connect(demud);
+  demud.connect(presence); presence.connect(deesser); deesser.connect(air); air.connect(lpf);
+  lpf.connect(comp1); comp1.connect(comp2); comp2.connect(off.destination);
+  src.start(0);
+  const mastered = await off.startRendering();
+  return normalizeBroadcastBuffer(ac, mastered, p.targetDb);
+}
+
+// Procedural Auto-SFX
+function playSfx(type, delaySec = 0, opts = {}) {
+  if (!sfxEnabled || !AC || !sfxGain || !sfxNoiseBuf || AC.state !== 'running') return;
+  const now = AC.currentTime + Math.max(0, delaySec);
+  if (type === 'whoosh') {
+    const dur = opts.dur || 0.24;
+    const src = AC.createBufferSource(); src.buffer = sfxNoiseBuf;
+    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.5;
+    bp.frequency.setValueAtTime(280, now);
+    bp.frequency.exponentialRampToValueAtTime(1600, now + dur * 0.55);
+    bp.frequency.exponentialRampToValueAtTime(420, now + dur);
+    const env = AC.createGain();
+    env.gain.setValueAtTime(0.001, now); env.gain.linearRampToValueAtTime(0.32, now + dur * 0.4); env.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(bp); bp.connect(env); env.connect(sfxGain);
+    src.start(now, Math.random() * 0.5, dur + 0.02);
+  } else if (type === 'typewriter') {
+    const count = opts.count || 5, gap = opts.gap || 0.055;
+    for (let k = 0; k < count; k++) {
+      const tk = now + k * (gap * (0.85 + Math.random() * 0.3));
+      const src = AC.createBufferSource(); src.buffer = sfxNoiseBuf;
+      const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(2400 + Math.random() * 900, tk); bp.Q.value = 3.2;
+      const env = AC.createGain();
+      env.gain.setValueAtTime(0.001, tk); env.gain.linearRampToValueAtTime(0.24, tk + 0.003); env.gain.exponentialRampToValueAtTime(0.001, tk + 0.026);
+      src.connect(bp); bp.connect(env); env.connect(sfxGain);
+      src.start(tk, Math.random() * 0.7, 0.032);
+    }
+  } else if (type === 'pop') {
+    const osc = AC.createOscillator(); osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(190, now + 0.075);
+    const env = AC.createGain();
+    env.gain.setValueAtTime(0.001, now); env.gain.linearRampToValueAtTime(0.28, now + 0.008); env.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+    osc.connect(env); env.connect(sfxGain); osc.start(now); osc.stop(now + 0.095);
+  } else if (type === 'tick') {
+    const src = AC.createBufferSource(); src.buffer = sfxNoiseBuf;
+    const hp = AC.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 3600; hp.Q.value = 4.5;
+    const env = AC.createGain();
+    env.gain.setValueAtTime(0.001, now); env.gain.linearRampToValueAtTime(0.18, now + 0.002); env.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+    src.connect(hp); hp.connect(env); env.connect(sfxGain); src.start(now, Math.random() * 0.6, 0.025);
+  } else if (type === 'thump') {
+    const osc = AC.createOscillator(); osc.type = 'sine';
+    osc.frequency.setValueAtTime(118, now); osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+    const env = AC.createGain();
+    env.gain.setValueAtTime(0.001, now); env.gain.linearRampToValueAtTime(0.45, now + 0.012); env.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    osc.connect(env); env.connect(sfxGain); osc.start(now); osc.stop(now + 0.28);
+  } else if (type === 'chime') {
+    [523.25, 783.99].forEach((freq, idx) => {
+      const osc = AC.createOscillator(); osc.type = 'triangle';
+      const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+      osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+      const env = AC.createGain();
+      env.gain.setValueAtTime(0.001, now + idx * 0.06); env.gain.linearRampToValueAtTime(0.14, now + idx * 0.06 + 0.02); env.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.45);
+      osc.connect(lp); lp.connect(env); env.connect(sfxGain); osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.48);
+    });
+  } else if (type === 'scan') {
+    const osc = AC.createOscillator(); osc.type = 'sine';
+    osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(980, now + 0.30);
+    const env = AC.createGain();
+    env.gain.setValueAtTime(0.001, now); env.gain.linearRampToValueAtTime(0.10, now + 0.08); env.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+    osc.connect(env); env.connect(sfxGain); osc.start(now); osc.stop(now + 0.36);
+  }
+}
+
+const playedSfxKeys = new Set();
+function resetSfxCues(fromTime = 0) {
+  playedSfxKeys.clear();
+  TIMELINE.forEach((sc, sIdx) => {
+    (sc.sfx || []).forEach((cue, cIdx) => { if (sc.start + cue.at < fromTime - 0.05) playedSfxKeys.add(`${sIdx}:${cIdx}`); });
+  });
+}
+function triggerTimelineSfx(curTime) {
+  if (!sfxEnabled || !isPlaying) return;
+  TIMELINE.forEach((sc, sIdx) => {
+    (sc.sfx || []).forEach((cue, cIdx) => {
+      const key = `${sIdx}:${cIdx}`, fireAt = sc.start + cue.at;
+      if (!playedSfxKeys.has(key) && curTime >= fireAt && curTime <= fireAt + 0.18) {
+        playedSfxKeys.add(key); playSfx(cue.type, 0, cue);
+      }
+    });
+  });
+}
+
+// Smart Dead-Space Trimmer + Exact Piecewise Time-Remap
+function trimDeadSpaceWithMap(ac, srcBuf, threshDb = -28, minGapSec = 0.38) {
+  const sr = srcBuf.sampleRate, len = srcBuf.length, ch = srcBuf.numberOfChannels;
+  const hop = Math.max(64, Math.floor(sr * 0.02));
+  const data0 = srcBuf.getChannelData(0);
+  const segs = [];
+  const threshLin = Math.pow(10, threshDb / 20);
+  let inSpeech = false, sStart = 0;
+
+  for (let i = 0; i < len; i += hop) {
+    let sq = 0, cnt = Math.min(hop, len - i);
+    for (let k = 0; k < cnt; k++) sq += data0[i + k] * data0[i + k];
+    const rms = Math.sqrt(sq / cnt);
+    if (rms >= threshLin && !inSpeech) { inSpeech = true; sStart = i; }
+    else if (rms < threshLin && inSpeech) { inSpeech = false; segs.push([sStart, i]); }
+  }
+  if (inSpeech) segs.push([sStart, len]);
+  if (!segs.length) return { buffer: srcBuf, map: [[0, srcBuf.duration, 0]] };
+
+  const prePad = Math.floor(sr * 0.09), postPad = Math.floor(sr * 0.14), minGapSamp = Math.floor(sr * minGapSec);
+  const merged = [];
+  for (const [s, e] of segs) {
+    const ps = Math.max(0, s - prePad), pe = Math.min(len, e + postPad);
+    if (merged.length && ps - merged[merged.length - 1][1] < minGapSamp) merged[merged.length - 1][1] = pe;
+    else merged.push([ps, pe]);
   }
 
-  // =========================================================================
-  // 3. TIMELINE (STRICT VO FIDELITY + CONTEXTUAL AUTO-SFX)
-  // =========================================================================
-  const BASE_TIMELINE = [
-    {
-      id: 'S1', start: 0.0, end: 8.1,
-      headline: 'CADANGAN *$200 MILIAR*, TAPI *NGGAK JARANG*',
-      subline: 'Fakta di balik Logam Tanah Jarang Indonesia',
-      accent: 'accent1',
-      subs: [
-        'Indonesia baru aja disebut punya cadangan logam tanah jarang',
-        'senilai lebih dari 200 miliar US dolar,',
-        'tapi faktanya, logam ini sebenarnya sama sekali nggak jarang.'
-      ],
-      sfx: [
-        { at: 0.05, type: 'thump' },
-        { at: 0.35, type: 'typewriter', count: 6, gap: 0.05 },
-        { at: 4.90, type: 'pop' }
-      ],
-      draw: drawScene01_Hook
-    },
-    {
-      id: 'S2', start: 8.1, end: 18.8,
-      headline: '*17 UNSUR* KUNCI *TEKNOLOGI MODERN*',
-      subline: 'Magnet mobil listrik · Layar HP · Radar militer',
-      accent: 'accent2',
-      subs: [
-        'Namanya memang rare earth atau logam tanah jarang.',
-        'Ini adalah kelompok 17 unsur kimia di bawah tabel periodik',
-        'yang jadi bahan wajib untuk magnet mobil listrik, layar HP, sampai radar militer.'
-      ],
-      sfx: [
-        { at: 0.00, type: 'whoosh' },
-        { at: 1.50, type: 'tick' },
-        { at: 2.10, type: 'tick' },
-        { at: 5.80, type: 'pop' },
-        { at: 7.20, type: 'pop' },
-        { at: 8.60, type: 'scan' }
-      Siap Mas Bram, ini *blueprint* dan *storyboard motion graphics* dari VO tersebut—langsung dibagi ke 7 *scene* mengikuti alur narasi *hook–twist–penjelasan kimia–CTA*[span_0](start_span)[span_0](end_span).
+  const fadeSamp = Math.floor(sr * 0.015);
+  let totalSamp = 0;
+  const map = [];
+  for (const [s, e] of merged) {
+    map.push([s / sr, e / sr, totalSamp / sr]);
+    totalSamp += (e - s);
+  }
+  const out = ac.createBuffer(ch, Math.max(1, totalSamp), sr);
+  for (let c = 0; c < ch; c++) {
+    const src = srcBuf.getChannelData(c), dst = out.getChannelData(c);
+    let pos = 0;
+    for (const [s, e] of merged) {
+      const segLen = e - s;
+      for (let i = 0; i < segLen; i++) {
+        let gain = 1;
+        if (i < fadeSamp) gain = 0.5 * (1 - Math.cos(Math.PI * i / fadeSamp));
+        else if (i > segLen - fadeSamp) gain = 0.5 * (1 - Math.cos(Math.PI * (segLen - i) / fadeSamp));
+        dst[pos + i] = src[s + i] * gain;
+      }
+      pos += segLen;
+    }
+  }
+  return { buffer: out, map };
+}
 
-## Arahan Gaya Visual (Creative Brief)
-* **Gaya Grafis:** *Modern Editorial Motion* (gaya *Vox* / *Kurzgesagt* versi lebih *clean* & tajam)—kombinasi vektor 2D geometris, tekstur *grain/paper* tipis, dan animasi UI/infografis data.
-* **Palet Warna:** Latar *deep slate/charcoal* (`#12161F`) agar elemen neon & metalik menonjol; aksen *amber/gold* untuk nilai ekonomi & tembaga, *electric cyan* untuk teknologi & kimia, serta *hazard yellow/green* khusus saat masuk segmen torium[span_1](start_span)[span_1](end_span).
-* **Pacing & Audio:** Mulai cepat dengan *riser* di *hook*, sedikit melambat dengan *ambient synth* ritmis saat penjelasan unsur lantanida, lalu naik lagi dengan *percussive beat* di segmen pemisahan kimia dan penutup[span_2](start_span)[span_2](end_span).
+function remapTimestamp(t, map, newDur) {
+  if (!map.length) return Math.min(t, newDur);
+  for (let i = 0; i < map.length; i++) {
+    const [os, oe, ns] = map[i];
+    if (t <= os) return ns;
+    if (t <= oe) return ns + (t - os);
+  }
+  return newDur;
+}
 
----
+// ============================================================================
+// [BLOK 7] PLAYBACK ENGINE, UPLOAD HANDLER, WAVEFORM, SYNC & ZERO-FREEZE EXPORT
+// ============================================================================
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const rem = (s % 60).toFixed(1).padStart(4, '0');
+  return `${String(m).padStart(2, '0')}:${rem}`;
+}
 
-## Storyboard Motion Graphics
+function updateTimeLabel(t) {
+  document.getElementById('timeLabel').textContent = `${fmtTime(t)} / ${fmtTime(getTotalDuration())}`;
+}
 
-| Scene | Inti Narasi VO | Arahan Visual & Motion | Kinetic Type & SFX |
-| :--- | :--- | :--- | :--- |
-| **1. Hook** | Cadangan logam tanah jarang Indonesia disebut >200 miliar USD, padahal faktanya tidak jarang[span_3](start_span)[span_3](end_span). | Peta topografi Indonesia muncul dengan efek *scanline*, lalu tumpukan bongkahan mineral/batuan menyala dari bawah tanah. Saat kata *"enggak jarang"*, muncul cap stempel/garis coret diagonal membelah teks *"JARANG"*[span_4](start_span)[span_4](end_span). | **Teks:** `>$200 MILIAR` → `LOGAM TANAH ~~JARANG~~`[span_5](start_span)[span_5](end_span)<br>**SFX:** *Whoosh*, bunyi *cash counter*, lalu *record scratch / heavy thud*. |
-| **2. Definisi & Aplikasi** | *Rare earth* terdiri dari 17 unsur kimia di bawah tabel periodik; bahan wajib magnet mobil listrik, layar HP, hingga radar militer[span_6](start_span)[span_6](end_span). | Tabel periodik muncul penuh, lalu kamera *zoom-in* menyorot blok bawah (15 lantanida) plus sorotan tipis ke Sc & Y di golongan 3 agar tetap akurat secara kimia (total 17 unsur)[span_7](start_span)[span_7](end_span). Unsur-unsur itu pecah jadi partikel cahaya yang mengalir masuk membentuk siluet motor magnet EV, layar *smartphone*, dan sapuan layar radar hijau[span_8](start_span)[span_8](end_span). | **Teks:** `17 UNSUR KIMIA` / label singkat `EV • HP • RADAR`[span_9](start_span)[span_9](end_span)<br>**SFX:** *Pop* beruntun, *hum* elektrik, *ping* radar. |
-| **3. Plot Twist Kelimpahan** | Di kerak bumi, beberapa unsurnya seperti serium justru lebih melimpah daripada tembaga[span_10](start_span)[span_10](end_span). | Transisi *match-cut* ke potongan penampang kerak bumi (*cross-section*). Muncul grafik batang (*bar chart*) perbandingan massa yang naik cepat: batang **Serium (Ce)** melesat lebih tinggi melampaui batang **Tembaga (Cu)**[span_11](start_span)[span_11](end_span). | **Teks:** `Ce (Serium) > Cu (Tembaga)`[span_12](start_span)[span_12](end_span)<br>**SFX:** *Slide-up chime*, *ding* saat Ce melewati Cu. |
-| **4. Akar Masalah** | Kenapa disebut jarang dan jadi rebutan dunia? Masalahnya bukan di jumlah, melainkan sifat kimianya[span_13](start_span)[span_13](end_span). | Bola dunia berputar dengan ikon-ikon panah rebutan dari berbagai negara, lalu mendadak *freeze* dan memudar. Kamera masuk (*zoom through*) ke dalam satu bongkahan batu hingga ke skala mikroskopis atom[span_14](start_span)[span_14](end_span). | **Teks:** `Bukan Jumlahnya` → `SIFAT KIMIANYA`[span_15](start_span)[span_15](end_span)<br>**SFX:** *Low-pass filter sweep*, efek *zoom suction*. |
-| **5. Kembar Lantanida** | 15 unsur lantanida punya ukuran ion dan konfigurasi elektron terluar hampir identik, sehingga selalu bercampur seperti belasan anak kembar yang sulit dibedakan[span_16](start_span)[span_16](end_span). | 15 lingkaran atom lantanida muncul berjejer dengan diameter hampir persis sama dan cincin elektron terluar yang berkedip serempak. Transisi *morphing*: lingkaran atom berubah jadi 15 karakter siluet "anak kembar" identik yang berkumpul rapat dan saling bertukar posisi (*shuffle*) di dalam satu wadah batuan[span_17](start_span)[span_17](end_span). | **Teks:** `15 Lantanida` • `Ukuran Ion & Elektron Hampir Identik`[span_18](start_span)[span_18](end_span)<br>**SFX:** *Blip* ritmis seragam, bunyi langkah cepat/acak. |
-| **6. Ekstraksi & Limbah Timah** | Memisahkan satu unsur murni butuh ratusan tahap ekstraksi pelarut kimia yang rumit dan mahal; di Indonesia tersimpan di limbah tambang timah dan sering bercampur torium radioaktif[span_19](start_span)[span_19](end_span). | Ilustrasi sistem *mixer-settler* (rangkaian tabung/tangki ekstraksi pelarut bertingkat yang memanjang horizontal tanpa henti dengan kamera *panning* cepat ke kanan, simbol mata uang `$` terus menyala)[span_20](start_span)[span_20](end_span). Transisi *wipe* ke tumpukan tailing/limbah tambang timah; saat disorot sinar-X, muncul partikel bercahaya hijau dengan simbol radiasi **Torium (Th)** di tengah campuran[span_21](start_span)[span_21](end_span). | **Teks:** `100+ Tahap Ekstraksi` → `Limbah Timah + Torium (Radioaktif)`[span_22](start_span)[span_22](end_span)<br>**SFX:** Gelembung cairan kimia, *geiger counter click* pelan saat torium muncul. |
-| **7. Kesimpulan & CTA** | Cadangan melimpah tidak cukup; pemenangnya adalah negara yang menguasai kimia pemisahannya. Pertanyaan CTA ke kolom komentar soal kesiapan Indonesia[span_23](start_span)[span_23](end_span). | *Split-screen*: sisi kiri menampilkan ilustrasi tambang galian (*raw*) yang perlahan redup/monokrom; sisi kanan menampilkan fasilitas laboratorium/pabrik pemurnian modern bercahaya terang yang melebar memenuhi layar[span_24](start_span)[span_24](end_span). Di akhir, muncul kotak komentar interaktif dengan ikon bendera Indonesia dan tanda tanya besar[span_25](start_span)[span_25](end_span). | **Teks:** `Pemenang = Penguasa Kimia Pemisahan` / `Indonesia Sudah Mampu?`[span_26](start_span)[span_26](end_span)<br>**SFX:** *Impact boom* pelan, *notification pop* untuk CTA. |
+function updatePlayButtonUI() {
+  document.getElementById('btnPlay').textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+}
 
----
+function setVoStatus(msg) {
+  document.getElementById('voDspStatus').textContent = msg;
+}
 
-## Catatan Teknis Biar Visualnya Tajam
-* **Akurasi Scene 2 (17 Unsur):** Karena VO menyebut *"17 unsur kimia di bawah tabel periodik"*[span_27](start_span)[span_27](end_span), secara visual blok bawahnya berisi 15 unsur (La–Lu). Supaya rapi dan akurat, nyalakan dulu 15 unsur di baris lantanida lalu sambungkan garis tipis ke Sc dan Y agar angka 17-nya pas saat dihitung mata penonton.
-* **Metafora Scene 5:** Buat pembeda warna sangat halus (misal beda saturasi 5% saja antar 15 karakter/ion) agar penonton langsung *ngerasain* betapa susahnya membedakan unsur-unsur tersebut secara visual[span_28](start_span)[span_28](end_span).
-* **Scene 6 (Pacing Ratusan Tahap):** Manfaatkan teknik *looping parallax* untuk deretan tangki ekstraksi pelarut sehingga kesan "ratusan tahap yang rumit[span_29](start_span)"[span_29](end_span) terasa tanpa harus menggambar 100 aset unik.
+function updateVoInfoUI(name, dur) {
+  document.getElementById('voInfo').textContent = `${name} (${dur.toFixed(1)}s)`;
+  document.getElementById('btnAB').disabled = false;
+  document.getElementById('btnTrimDead').disabled = false;
+  document.getElementById('btnRestoreRaw').disabled = false;
+}
 
----
+async function startPlayback(fromSec = playbackOffset) {
+  if (isRecording) return;
+  const dur = getTotalDuration();
+  if (fromSec >= dur - 0.05) fromSec = 0;
+  playbackOffset = Math.max(0, Math.min(fromSec, dur));
 
-Supaya lanjut ke tahap eksekusi berikutnya makin pas, ada beberapa hal yang perlu kita kunci bareng nih, Mas Bram:
-1. **Format & Platform:** Ini mau dibuat vertikal **9:16** (Reels/TikTok/Shorts) atau horizontal **16:9** (YouTube)? Pengaruh banget ke tata letak tabel periodik di Scene 2 dan *split-screen* di Scene 7.
-2. **Alur Produksi & Software:** Mas Bram ngerjain animasinya di After Effects, CapCut/Alight Motion, atau pakai bantuan *asset generator* dulu?
-3. **Langkah Berikutnya:** Mau langsung kita pecah jadi **Asset List & Prompt Gambar/Vektor per scene**, atau bikin **Timecode Sheet detik-per-detik** yang sinkron dengan audio VO-nya?
+  await ensureAudio();
+  resetSfxCues(playbackOffset);
+
+  if (activeVoBuffer || bgmBuffer) {
+    usingWallClock = false;
+    playStartClock = startAudioSources(playbackOffset);
+  } else {
+    stopAudioSources();
+    usingWallClock = true;
+    playStartClock = performance.now() / 1000;
+  }
+
+  isPlaying = true;
+  updatePlayButtonUI();
+  if (!rafId) rafId = requestAnimationFrame(tickLoop);
+}
+
+function pausePlayback() {
+  if (!isPlaying) return;
+  playbackOffset = getCurrentTime();
+  isPlaying = false;
+  stopAudioSources();
+  updatePlayButtonUI();
+  renderFrame(playbackOffset);
+  drawWaveform();
+}
+
+function seekTo(sec) {
+  const dur = getTotalDuration();
+  const target = Math.max(0, Math.min(dur, sec));
+  if (isPlaying && !isRecording) {
+    startPlayback(target);
+  } else {
+    playbackOffset = target;
+    renderFrame(target);
+    drawWaveform();
+    updateTimeLabel(target);
+  }
+}
+
+function tickLoop() {
+  rafId = null;
+  const t = getCurrentTime();
+  const dur = getTotalDuration();
+  renderFrame(t);
+  if (!isRecording) {
+    drawWaveform();
+    updateTimeLabel(t);
+  }
+  if (isPlaying) {
+    triggerTimelineSfx(t);
+    updateBgmAutoDucking();
+    if (t >= dur - 0.01 && !isRecording) {
+      isPlaying = false;
+      playbackOffset = dur;
+      stopAudioSources();
+      updatePlayButtonUI();
+      renderFrame(dur);
+      drawWaveform();
+      return;
+    }
+    rafId = requestAnimationFrame(tickLoop);
+  }
+}
+
+async function handleVoFile(file) {
+  if (!file) return;
+  pausePlayback();
+  setVoStatus('Membaca & mendekode file VO...');
+  try {
+    await ensureAudio();
+    const arr = await file.arrayBuffer();
+    const decoded = await AC.decodeAudioData(arr.slice(0));
+    originalAudioBuffer = decoded;
+    rawWorkingBuffer = decoded;
+    activeVoBuffer = decoded;
+
+    const oldDur = TIMELINE[TIMELINE.length - 1].end || decoded.duration;
+    if (Math.abs(oldDur - decoded.duration) > 0.15) {
+      const ratio = decoded.duration / Math.max(0.1, oldDur);
+      TIMELINE.forEach((sc, i) => {
+        sc.start = i === 0 ? 0 : Math.round(sc.start * ratio * 100) / 100;
+        sc.end = i === TIMELINE.length - 1 ? Math.round(decoded.duration * 100) / 100 : Math.round(sc.end * ratio * 100) / 100;
+      });
+      for (let i = 1; i < TIMELINE.length; i++) TIMELINE[i].start = TIMELINE[i - 1].end;
+    }
+
+    playbackOffset = 0;
+    updateVoInfoUI(file.name, decoded.duration);
+    renderQuickSync();
+    drawWaveform();
+    renderFrame(0);
+    updateTimeLabel(0);
+    await applyCurrentVocalPreset();
+  } catch (err) {
+    showRuntimeError('Gagal membaca audio VO: ' + (err.message || err));
+    setVoStatus('Gagal memuat audio. Coba format MP3/WAV/M4A lain.');
+  }
+}
+
+async function applyCurrentVocalPreset() {
+  if (!rawWorkingBuffer) return;
+  if (activeVocalPreset === 'off') {
+    activeVoBuffer = rawWorkingBuffer;
+    setVoStatus('Off (Suara Asli)');
+    drawWaveform();
+    return;
+  }
+  setVoStatus('Memproses Studio Vocal Pro...');
+  await new Promise(r => setTimeout(r, 25));
+  try {
+    activeVoBuffer = await renderStudioVocal(AC, rawWorkingBuffer, activeVocalPreset, vocalNoiseStrength, vocalClarityStrength);
+    const p = VOCAL_PRESETS[activeVocalPreset];
+    setVoStatus(`${p.label} • De-Noise ${Math.round(vocalNoiseStrength * 100)}% • RMS ${p.targetDb} dBFS`);
+  } catch (err) {
+    console.warn('DSP fallback ke raw audio:', err);
+    activeVoBuffer = rawWorkingBuffer;
+    setVoStatus('Mode Aman (Audio Asli aktif — DSP dilewati)');
+  }
+  drawWaveform();
+}
+
+// Waveform Scrubber + Draggable Scene Boundary Markers
+let draggingBoundaryIdx = -1;
+function drawWaveform() {
+  const W = waveCanvas.width, H = waveCanvas.height;
+  wctx.fillStyle = '#1B202C';
+  wctx.fillRect(0, 0, W, H);
+  const dur = getTotalDuration();
+
+  if (activeVoBuffer) {
+    const data = activeVoBuffer.getChannelData(0);
+    const step = Math.max(1, Math.floor(data.length / W));
+    wctx.fillStyle = '#3B82F6';
+    for (let x = 0; x < W; x++) {
+      let peak = 0;
+      const start = x * step;
+      for (let i = 0; i < step && start + i < data.length; i += Math.max(1, step >> 3)) {
+        const v = Math.abs(data[start + i]);
+        if (v > peak) peak = v;
+      }
+      const bh = Math.max(2, peak * (H - 12));
+      wctx.fillRect(x, (H - bh) / 2, 1, bh);
+    }
+  } else {
+    wctx.strokeStyle = '#334155';
+    wctx.beginPath(); wctx.moveTo(0, H / 2); wctx.lineTo(W, H / 2); wctx.stroke();
+  }
+
+  // Batas scene
+  TIMELINE.forEach((sc, idx) => {
+    if (idx === 0) return;
+    const x = (sc.start / Math.max(0.1, dur)) * W;
+    wctx.strokeStyle = 'rgba(245,158,11,0.75)';
+    wctx.lineWidth = 1.5;
+    wctx.beginPath(); wctx.moveTo(x, 0); wctx.lineTo(x, H); wctx.stroke();
+  });
+
+  // Playhead
+  const px = (getCurrentTime() / Math.max(0.1, dur)) * W;
+  wctx.strokeStyle = '#10B981';
+  wctx.lineWidth = 2.5;
+  wctx.beginPath(); wctx.moveTo(px, 0); wctx.lineTo(px, H); wctx.stroke();
+}
+
+waveCanvas.addEventListener('pointerdown', e => {
+  const rect = waveCanvas.getBoundingClientRect();
+  const relX = (e.clientX - rect.left) / rect.width;
+  const dur = getTotalDuration();
+  const px = relX * waveCanvas.width;
+  draggingBoundaryIdx = -1;
+  for (let i = 1; i < TIMELINE.length; i++) {
+    const bx = (TIMELINE[i].start / Math.max(0.1, dur)) * waveCanvas.width;
+    if (Math.abs(px - bx) <= 8) { draggingBoundaryIdx = i; break; }
+  }
+  if (draggingBoundaryIdx === -1) seekTo(relX * dur);
+});
+waveCanvas.addEventListener('pointermove', e => {
+  const rect = waveCanvas.getBoundingClientRect();
+  const relX = clamp01((e.clientX - rect.left) / rect.width);
+  const dur = getTotalDuration();
+  const px = relX * waveCanvas.width;
+  if (draggingBoundaryIdx > 0) {
+    updateSceneBoundary(draggingBoundaryIdx, 'start', Math.round(relX * dur * 100) / 100);
+    return;
+  }
+  let near = false;
+  for (let i = 1; i < TIMELINE.length; i++) {
+    const bx = (TIMELINE[i].start / Math.max(0.1, dur)) * waveCanvas.width;
+    if (Math.abs(px - bx) <= 8) { near = true; break; }
+  }
+  waveCanvas.style.cursor = near ? 'ew-resize' : 'pointer';
+});
+window.addEventListener('pointerup', () => { draggingBoundaryIdx = -1; });
+
+// Linked Quick-Sync
+function updateSceneBoundary(idx, field, val) {
+  const dur = getTotalDuration();
+  const v = Math.max(0, Math.min(dur, Number(val) || 0));
+  TIMELINE[idx][field] = Math.round(v * 100) / 100;
+  if (linkBoundaries) {
+    if (field === 'end' && idx < TIMELINE.length - 1) TIMELINE[idx + 1].start = TIMELINE[idx].end;
+    if (field === 'start' && idx > 0) TIMELINE[idx - 1].end = TIMELINE[idx].start;
+  }
+  renderQuickSync();
+  drawWaveform();
+  renderFrame(getCurrentTime());
+}
+
+function renderQuickSync() {
+  const list = document.getElementById('quickSyncList');
+  list.innerHTML = '';
+  TIMELINE.forEach((sc, idx) => {
+    const row = document.createElement('div');
+    row.className = 'sync-row';
+    row.innerHTML = `
+      <button class="btn btn-sm" data-jump="${idx}">${sc.id}</button>
+      <input type="number" step="0.1" value="${sc.start.toFixed(2)}" data-idx="${idx}" data-field="start">
+      <input type="number" step="0.1" value="${sc.end.toFixed(2)}" data-idx="${idx}" data-field="end">
+      <div class="flex-row" style="gap:4px;">
+        <button class="btn btn-sm" data-nudge="${idx}" data-delta="-0.1">-0.1</button>
+        <button class="btn btn-sm" data-nudge="${idx}" data-delta="0.1">+0.1</button>
+        <button class="btn btn-sm" data-setnow="${idx}">End=Now</button>
+      </div>
+      <div class="sync-text">${sc.sub}</div>
+    `;
+    list.appendChild(row);
+  });
+  list.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => seekTo(TIMELINE[+b.dataset.jump].start));
+  list.querySelectorAll('input[type="number"]').forEach(inp => inp.onchange = () => updateSceneBoundary(+inp.dataset.idx, inp.dataset.field, inp.value));
+  list.querySelectorAll('[data-nudge]').forEach(b => b.onclick = () => {
+    const idx = +b.dataset.nudge;
+    updateSceneBoundary(idx, 'end', TIMELINE[idx].end + parseFloat(b.dataset.delta));
+  });
+  list.querySelectorAll('[data-setnow]').forEach(b => b.onclick = () => updateSceneBoundary(+b.dataset.setnow, 'end', getCurrentTime()));
+}
+
+// ============================================================================
+// [BLOK 8] EVENT LISTENERS & ZERO-FREEZE EXPORTER
+// ============================================================================
+document.getElementById('btnPlay').onclick = () => isPlaying ? pausePlayback() : startPlayback(playbackOffset);
+document.getElementById('btnRestart').onclick = () => startPlayback(0);
+
+const voInput = document.getElementById('voFileInput');
+const voDrop = document.getElementById('voDropzone');
+voInput.onchange = e => { if (e.target.files[0]) handleVoFile(e.target.files[0]); };
+voDrop.ondragover = e => { e.preventDefault(); voDrop.classList.add('dragover'); };
+voDrop.ondragleave = () => voDrop.classList.remove('dragover');
+voDrop.ondrop = e => {
+  e.preventDefault(); voDrop.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) handleVoFile(e.dataTransfer.files[0]);
+};
+
+document.querySelectorAll('#vocalPresetPills .pill').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#vocalPresetPills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeVocalPreset = btn.dataset.preset;
+    const p = VOCAL_PRESETS[activeVocalPreset];
+    vocalNoiseStrength = p.noise; vocalClarityStrength = p.clarity;
+    document.getElementById('slNoise').value = Math.round(p.noise * 100);
+    document.getElementById('valNoise').textContent = Math.round(p.noise * 100) + '%';
+    document.getElementById('slClarity').value = Math.round(p.clarity * 100);
+    document.getElementById('valClarity').textContent = Math.round(p.clarity * 100) + '%';
+    applyCurrentVocalPreset();
+  };
+});
+document.getElementById('slNoise').oninput = e => {
+  vocalNoiseStrength = e.target.value / 100;
+  document.getElementById('valNoise').textContent = e.target.value + '%';
+};
+document.getElementById('slNoise').onchange = () => applyCurrentVocalPreset();
+document.getElementById('slClarity').oninput = e => {
+  vocalClarityStrength = e.target.value / 100;
+  document.getElementById('valClarity').textContent = e.target.value + '%';
+};
+document.getElementById('slClarity').onchange = () => applyCurrentVocalPreset();
+
+const btnAB = document.getElementById('btnAB');
+const setBypass = on => {
+  if (!rawWorkingBuffer) return;
+  abBypassActive = on;
+  btnAB.textContent = on ? '🔊 Sedang Memutar: ASLI' : 'A/B Bandingkan (Tahan = Asli)';
+  if (isPlaying) startPlayback(getCurrentTime());
+};
+btnAB.onpointerdown = () => setBypass(true);
+btnAB.onpointerup = () => setBypass(false);
+btnAB.onpointerleave = () => { if (abBypassActive) setBypass(false); };
+
+document.getElementById('slTrimDb').oninput = e => document.getElementById('valTrimDb').textContent = e.target.value + ' dB';
+document.getElementById('slTrimGap').oninput = e => document.getElementById('valTrimGap').textContent = (e.target.value / 100).toFixed(2) + 's';
+document.getElementById('btnTrimDead').onclick = async () => {
+  if (!rawWorkingBuffer) return;
+  pausePlayback();
+  await ensureAudio();
+  const db = parseFloat(document.getElementById('slTrimDb').value);
+  const gap = parseFloat(document.getElementById('slTrimGap').value) / 100;
+  const res = trimDeadSpaceWithMap(AC, rawWorkingBuffer, db, gap);
+  rawWorkingBuffer = res.buffer;
+  const newDur = rawWorkingBuffer.duration;
+  TIMELINE.forEach((sc, i) => {
+    sc.start = i === 0 ? 0 : Math.round(remapTimestamp(sc.start, res.map, newDur) * 100) / 100;
+    sc.end = i === TIMELINE.length - 1 ? Math.round(newDur * 100) / 100 : Math.round(remapTimestamp(sc.end, res.map, newDur) * 100) / 100;
+  });
+  for (let i = 1; i < TIMELINE.length; i++) TIMELINE[i].start = TIMELINE[i - 1].end;
+  await applyCurrentVocalPreset();
+  renderQuickSync(); drawWaveform(); renderFrame(0); updateTimeLabel(0);
+};
+document.getElementById('btnRestoreRaw').onclick = async () => {
+  if (!originalAudioBuffer) return;
+  pausePlayback();
+  rawWorkingBuffer = originalAudioBuffer;
+  await applyCurrentVocalPreset();
+  drawWaveform(); renderFrame(0); updateTimeLabel(0);
+};
+
+document.querySelectorAll('#themePills .pill').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#themePills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeThemeKey = btn.dataset.theme;
+    theme = PALETTES[activeThemeKey];
+    rebuildBgCache();
+    renderFrame(getCurrentTime());
+  };
+});
+
+document.querySelectorAll('#platformPills .pill').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#platformPills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activePlatform = btn.dataset.platform;
+    renderFrame(getCurrentTime());
+  };
+});
+
+document.getElementById('btnToggleQuickSync').onclick = () => {
+  const w = document.getElementById('quickSyncWrap');
+  w.style.display = w.style.display === 'none' ? 'block' : 'none';
+};
+document.getElementById('chkLinkBound').onchange = e => linkBoundaries = e.target.checked;
+
+document.getElementById('btnTapSync').onclick = () => {
+  tapSyncMode = !tapSyncMode;
+  tapSyncIndex = 1;
+  const hint = document.getElementById('tapSyncHint');
+  if (tapSyncMode) {
+    hint.style.display = 'block';
+    hint.textContent = `Tap-to-Sync AKTIF! Tekan SPASI saat masuk ${TIMELINE[1].id}: "${TIMELINE[1].sub.slice(0, 52)}..."`;
+    startPlayback(0);
+  } else {
+    hint.style.display = 'none';
+  }
+};
+window.addEventListener('keydown', e => {
+  if (!tapSyncMode || e.code !== 'Space') return;
+  e.preventDefault();
+  if (tapSyncIndex < TIMELINE.length) {
+    updateSceneBoundary(tapSyncIndex, 'start', getCurrentTime());
+    tapSyncIndex++;
+    const hint = document.getElementById('tapSyncHint');
+    if (tapSyncIndex < TIMELINE.length) {
+      hint.textContent = `Tersimpan! Berikutnya SPASI untuk ${TIMELINE[tapSyncIndex].id}: "${TIMELINE[tapSyncIndex].sub.slice(0, 52)}..."`;
+    } else {
+      tapSyncMode = false;
+      hint.textContent = 'Tap-to-Sync selesai untuk semua scene!';
+    }
+  }
+});
+
+document.getElementById('btnSaveJson').onclick = () => {
+  const payload = TIMELINE.map(s => ({ id: s.id, start: s.start, end: s.end, sub: s.sub }));
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'timeline-ree.json'; a.click();
+};
+document.getElementById('jsonFileInput').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const arr = JSON.parse(await f.text());
+  arr.forEach((item, i) => { if (TIMELINE[i]) { TIMELINE[i].start = item.start; TIMELINE[i].end = item.end; } });
+  renderQuickSync(); drawWaveform(); renderFrame(getCurrentTime());
+};
+
+document.getElementById('chkSub').onchange = e => { showSubtitles = e.target.checked; renderFrame(getCurrentTime()); };
+document.getElementById('chkSafe').onchange = e => { showSafeZone = e.target.checked; renderFrame(getCurrentTime()); };
+document.getElementById('chkSfx').onchange = e => sfxEnabled = e.target.checked;
+document.getElementById('chkDuck').onchange = e => autoDuckEnabled = e.target.checked;
+
+document.getElementById('bgmFileInput').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    await ensureAudio();
+    bgmBuffer = await AC.decodeAudioData((await f.arrayBuffer()).slice(0));
+    document.getElementById('bgmStatus').textContent = `BGM Aktif: ${f.name} (${bgmBuffer.duration.toFixed(1)}s)`;
+    document.getElementById('btnTestBgm').disabled = false;
+    document.getElementById('btnClearBgm').disabled = false;
+  } catch (err) { showRuntimeError('Gagal memuat BGM: ' + err.message); }
+};
+document.getElementById('btnTestBgm').onclick = async () => {
+  if (!bgmBuffer) return;
+  await ensureAudio();
+  const s = AC.createBufferSource(); s.buffer = bgmBuffer; s.connect(bgmUserGain);
+  s.start(0, 0, 3);
+};
+document.getElementById('btnClearBgm').onclick = () => {
+  bgmBuffer = null;
+  document.getElementById('bgmStatus').textContent = 'BGM: Tidak ada (opsional)';
+  document.getElementById('btnTestBgm').disabled = true;
+  document.getElementById('btnClearBgm').disabled = true;
+};
+document.getElementById('btnTestSfx').onclick = async () => { await ensureAudio(); playSfx('chime'); };
+document.getElementById('slBgmVol').oninput = e => {
+  bgmVolume = e.target.value / 100;
+  document.getElementById('valBgmVol').textContent = e.target.value + '%';
+  if (bgmUserGain && AC) bgmUserGain.gain.setTargetAtTime(bgmVolume, AC.currentTime, 0.03);
+};
+document.getElementById('slSfxVol').oninput = e => {
+  sfxVolume = e.target.value / 100;
+  document.getElementById('valSfxVol').textContent = e.target.value + '%';
+  if (sfxGain && AC) sfxGain.gain.setTargetAtTime(sfxVolume, AC.currentTime, 0.03);
+};
+
+// Zero-Freeze MediaRecorder Exporter
+let activeRecorder = null, recTimer = null, recCancelled = false;
+document.getElementById('btnRecord').onclick = async () => {
+  if (!activeVoBuffer) {
+    document.getElementById('recStatus').textContent = 'Unggah file VO terlebih dahulu sebelum ekspor.';
+    return;
+  }
+  pausePlayback();
+  await ensureAudio();
+
+  const codecs = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/mp4'];
+  const mimeType = codecs.find(c => MediaRecorder.isTypeSupported(c)) || '';
+  const stream = new MediaStream([
+    ...stageCanvas.captureStream(30).getVideoTracks(),
+    ...recDest.stream.getAudioTracks()
+  ]);
+
+  const chunks = [];
+  recCancelled = false;
+  activeRecorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 6_000_000 } : { videoBitsPerSecond: 6_000_000 });
+  activeRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+  activeRecorder.onerror = e => showRuntimeError('Recorder error: ' + (e.error?.message || e));
+  activeRecorder.onstop = () => {
+    clearInterval(recTimer);
+    isRecording = false; isPlaying = false;
+    stopAudioSources();
+    document.getElementById('btnRecord').disabled = false;
+    document.getElementById('btnCancelRec').style.display = 'none';
+    if (recCancelled) {
+      document.getElementById('recStatus').textContent = 'Ekspor dibatalkan.';
+      return;
+    }
+    const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    lastExportFilename = `edu-video-${activePlatform}.webm`;
+    const dl = document.getElementById('btnDownload');
+    dl.href = url; dl.download = lastExportFilename; dl.style.display = 'inline-flex';
+    document.getElementById('btnCopyFfmpeg').style.display = 'inline-flex';
+    document.getElementById('recProgressBar').style.width = '100%';
+    document.getElementById('recStatus').textContent = `Selesai! File siap diunduh: ${lastExportFilename}`;
+  };
+
+  document.getElementById('btnRecord').disabled = true;
+  document.getElementById('btnCancelRec').style.display = 'inline-flex';
+  document.getElementById('btnDownload').style.display = 'none';
+  document.getElementById('recStatus').textContent = 'Merekam 1080×1920 @ 30 FPS... Jangan tutup tab.';
+
+  playbackOffset = 0;
+  resetSfxCues(0);
+  const t0 = startAudioSources(0);
+  usingWallClock = false;
+  playStartClock = t0;
+  isPlaying = true;
+  isRecording = true;
+  activeRecorder.start(250);
+  if (!rafId) rafId = requestAnimationFrame(tickLoop);
+
+  const targetDur = activeVoBuffer.duration;
+  let lastMovedT = -1, stallTicks = 0, fadeTriggered = false;
+  recTimer = setInterval(() => {
+    const cur = getCurrentTime();
+    const pct = Math.min(100, Math.round((cur / Math.max(0.1, targetDur)) * 100));
+    document.getElementById('recProgressBar').style.width = pct + '%';
+    document.getElementById('recStatus').textContent = `Merekam... ${pct}% (${fmtTime(cur)} / ${fmtTime(targetDur)})`;
+    if (Math.abs(cur - lastMovedT) < 0.01) {
+      stallTicks++;
+      if (stallTicks > 12) { showRuntimeError('Watchdog: Rekaman macet > 3 detik.'); activeRecorder.stop(); }
+    } else { stallTicks = 0; lastMovedT = cur; }
+
+    if (cur >= targetDur - 0.1 && !fadeTriggered) {
+      fadeTriggered = true;
+      masterBus.gain.setTargetAtTime(0.001, AC.currentTime, 0.12);
+      setTimeout(() => { if (activeRecorder && activeRecorder.state === 'recording') activeRecorder.stop(); }, 450);
+    }
+  }, 250);
+};
+
+document.getElementById('btnCancelRec').onclick = () => {
+  recCancelled = true;
+  if (activeRecorder && activeRecorder.state === 'recording') activeRecorder.stop();
+};
+document.getElementById('btnCopyFfmpeg').onclick = () => {
+  const cmd = `ffmpeg -i ${lastExportFilename} -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k ${lastExportFilename.replace('.webm', '.mp4')}`;
+  navigator.clipboard.writeText(cmd);
+  document.getElementById('recStatus').textContent = 'Command ffmpeg MP4 disalin ke clipboard!';
+};
+
+// ============================================================================
+// [BLOK 9] BOOT AWAL (LANGSUNG HIDUP TANPA LAYAR HITAM)
+// ============================================================================
+rebuildBgCache();
+renderQuickSync();
+drawWaveform();
+renderFrame(0);
+updateTimeLabel(0);
+</script>
+</body>
+</html>
