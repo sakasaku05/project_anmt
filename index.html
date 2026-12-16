@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Edu-Motion Studio v7.2 — Logam Tanah Jarang (Rare Earth)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Edu-Motion Studio — Logam Tanah Jarang (1080×1920)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #0C0E13;
@@ -16,21 +16,19 @@
     --text: #F1F5F9;
     --muted: #94A3B8;
     --accent: #3B82F6;
-    --accent-hover: #2563EB;
     --success: #10B981;
     --danger: #EF4444;
     --warning: #F59E0B;
   }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; padding: 0;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
     background: var(--bg);
     color: var(--text);
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 13.5px;
     line-height: 1.45;
+    min-height: 100vh;
   }
-  .app-shell {
+  .studio-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
@@ -39,7 +37,7 @@
     padding: 16px;
   }
   @media (min-width: 960px) {
-    .app-shell {
+    .studio-grid {
       grid-template-columns: minmax(320px, 440px) minmax(400px, 1fr);
       gap: 24px;
       padding: 20px;
@@ -47,7 +45,7 @@
     }
     .stage-col {
       position: sticky;
-      top: 16px;
+      top: 20px;
     }
   }
   .stage-col {
@@ -55,32 +53,29 @@
     flex-direction: column;
     gap: 12px;
   }
-  .stage-frame {
-    background: var(--panel);
+  .canvas-wrap {
+    background: #07090D;
     border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 12px;
+    border-radius: 16px;
+    padding: 10px;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 10px;
   }
   #stageCanvas {
     width: 100%;
     max-height: 70vh;
     aspect-ratio: 9 / 16;
     object-fit: contain;
-    border-radius: 16px;
-    background: #000;
+    border-radius: 12px;
     display: block;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    background: #000;
   }
-  .wave-wrap {
-    width: 100%;
-    background: var(--card);
+  .wave-box {
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 6px 8px;
+    padding: 8px;
   }
   #waveCanvas {
     width: 100%;
@@ -91,31 +86,30 @@
     touch-action: none;
   }
   .wave-hint {
-    display: flex;
-    justify-content: space-between;
     font-size: 11px;
     color: var(--muted);
-    margin-top: 4px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
   }
-  .transport {
-    width: 100%;
+  .transport-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
   }
-  .transport-left {
-    display: flex;
-    gap: 8px;
-  }
-  .timer-display {
+  .timer {
+    margin-left: auto;
     font-family: "JetBrains Mono", monospace;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--text);
     background: var(--card);
+    padding: 6px 10px;
+    border-radius: 8px;
     border: 1px solid var(--border);
-    padding: 7px 11px;
-    border-radius: 9px;
   }
   .controls-col {
     display: flex;
@@ -125,7 +119,7 @@
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 14px;
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -133,444 +127,387 @@
   }
   .card-title {
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.01em;
+    color: var(--text);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0;
-  }
-  .card-title span.num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    background: rgba(59, 130, 246, 0.16);
-    color: #93C5FD;
-    font-size: 12px;
-    margin-right: 8px;
-  }
-  .dropzone {
-    border: 1.5px dashed var(--border);
-    background: var(--card);
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.18s, background 0.18s;
-  }
-  .dropzone:hover, .dropzone.dragover {
-    border-color: var(--accent);
-    background: rgba(59, 130, 246, 0.08);
-  }
-  .dropzone input { display: none; }
-  .dropzone strong { color: var(--text); display: block; margin-bottom: 3px; }
-  .dropzone small { color: var(--muted); font-size: 11.5px; }
-  .badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     gap: 8px;
   }
   .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11.5px;
-    padding: 5px 10px;
-    border-radius: 999px;
-  }
-  .badge.ok { border-color: rgba(16, 185, 129, 0.45); color: #6EE7B7; background: rgba(16, 185, 129, 0.08); }
-  .badge.warn { border-color: rgba(245, 158, 11, 0.45); color: #FCD34D; background: rgba(245, 158, 11, 0.08); }
-  .badge.err { border-color: rgba(239, 68, 68, 0.45); color: #FCA5A5; background: rgba(239, 68, 68, 0.08); }
-  .pill-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .pill {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    padding: 7px 12px;
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .pill:hover { border-color: #475569; color: var(--text); }
-  .pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-  }
-  .btn {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    padding: 8px 13px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: all 0.15s;
-  }
-  .btn:hover:not(:disabled) { border-color: #475569; background: #232A3A; }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #FFF; }
-  .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
-  .btn.success { background: var(--success); border-color: var(--success); color: #042117; }
-  .btn.danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); color: #FCA5A5; }
-  .btn.warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #FCD34D; }
-  .btn.sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
-  .btn.holding { background: var(--warning); color: #111827; border-color: var(--warning); }
-  .slider-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .slider-box {
+    padding: 3px 8px;
+    border-radius: 999px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 11px;
-  }
-  .slider-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11.5px;
-    margin-bottom: 5px;
     color: var(--muted);
-  }
-  .slider-head strong {
-    color: var(--text);
     font-family: "JetBrains Mono", monospace;
   }
+  .badge.ok { color: var(--success); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+  .badge.warn { color: var(--warning); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+  .dropzone {
+    border: 1.5px dashed var(--border);
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .dropzone:hover, .dropzone.drag {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.08);
+    color: var(--text);
+  }
+  .dropzone input { display: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn, .pill {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+  }
+  .btn:hover, .pill:hover { border-color: #475569; background: #232A39; }
+  .btn:active, .pill:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary, .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover, .pill.active:hover { background: #2563EB; }
+  .btn-success { background: var(--success); border-color: var(--success); color: #052E16; font-weight: 700; }
+  .btn-success:hover { background: #059669; color: #fff; }
+  .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: #FCA5A5; }
+  .btn-danger:hover { background: var(--danger); color: #fff; }
+  .btn-warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.45); color: #FCD34D; }
+  .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+  .field-label {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .slider-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .slider-group { grid-template-columns: 1fr; } }
   input[type="range"] {
     width: 100%;
     accent-color: var(--accent);
     cursor: pointer;
-    margin: 0;
   }
-  .sub-panel {
-    background: rgba(12, 14, 19, 0.55);
+  .sub-box {
+    background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px;
+    border-radius: 10px;
+    padding: 10px 12px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
-  }
-  .sub-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .row-between {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 8px;
   }
   .toggle-label {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     font-size: 12.5px;
-    color: var(--text);
     cursor: pointer;
     user-select: none;
   }
-  .toggle-label input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
-  .status-line {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
+  .toggle-label input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .sync-preview {
+    font-size: 12px;
     color: var(--muted);
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 7px 10px;
+    padding: 8px 10px;
   }
-  .tap-preview {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 11px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .tap-preview strong { color: #93C5FD; }
-  .sync-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    max-height: 310px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
-  .sync-item {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
+  .sync-preview strong { color: var(--text); }
+  .manual-list {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding-right: 4px;
   }
-  .sync-item.active-scene { border-color: var(--accent); }
-  .sync-row-top {
-    display: flex;
+  .scene-row {
+    display: grid;
+    grid-template-columns: 42px 68px 68px auto;
+    gap: 6px;
     align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .sync-input {
-    width: 68px;
-    background: var(--bg);
+    background: var(--panel);
     border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+  .scene-row.active-row { border-color: var(--accent); background: rgba(59,130,246,0.08); }
+  .scene-row input[type="number"] {
+    width: 100%;
+    background: var(--bg);
     color: var(--text);
-    border-radius: 7px;
-    padding: 4px 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 5px;
     font-family: "JetBrains Mono", monospace;
     font-size: 11.5px;
   }
-  .sync-text {
-    width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 7px;
-    padding: 5px 8px;
-    font-family: inherit;
-    font-size: 11.5px;
+  .scene-row .scene-txt {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .progress-wrap {
+  .progress-track {
     width: 100%;
     height: 10px;
     background: var(--card);
-    border: 1px solid var(--border);
     border-radius: 999px;
     overflow: hidden;
+    border: 1px solid var(--border);
   }
   .progress-fill {
     height: 100%;
     width: 0%;
     background: linear-gradient(90deg, var(--accent), var(--success));
-    transition: width 0.18s ease;
+    transition: width 0.18s linear;
   }
+  .status-line {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .status-line.err { color: #FCA5A5; }
+  .status-line.ok { color: var(--success); }
   .hidden { display: none !important; }
-  @media (max-width: 540px) {
-    .slider-grid { grid-template-columns: 1fr; }
-  }
+  .divider { height: 1px; background: var(--border); margin: 2px 0; }
 </style>
 </head>
 <body>
-<div class="app-shell">
-  <!-- KOLOM KIRI: STAGE & WAVEFORM -->
+
+<div class="studio-grid">
+  <!-- LEFT STICKY STAGE -->
   <div class="stage-col">
-    <div class="stage-frame">
+    <div class="canvas-wrap">
       <canvas id="stageCanvas" width="1080" height="1920"></canvas>
-      <div class="wave-wrap">
-        <canvas id="waveCanvas" width="800" height="144"></canvas>
-        <div class="wave-hint">
-          <span>Klik/geser untuk seek • Geser garis biru untuk atur batas scene</span>
-          <span id="activeSceneLabel">S1 / 13</span>
-        </div>
+    </div>
+
+    <div class="wave-box">
+      <canvas id="waveCanvas" width="840" height="72"></canvas>
+      <div class="wave-hint">
+        <span>Klik waveform untuk seek · Drag garis kuning untuk geser batas scene</span>
+        <span id="waveSceneTag">Scene 1 / 10</span>
       </div>
-      <div class="transport">
-        <div class="transport-left">
-          <button id="btnPlay" class="btn primary">▶ Play</button>
-          <button id="btnRestart" class="btn">↺ Restart</button>
-        </div>
-        <div id="timerDisplay" class="timer-display">00:00.0 / 01:14.5</div>
-      </div>
+    </div>
+
+    <div class="transport-bar">
+      <button id="btnPlay" class="btn btn-primary">▶ Play</button>
+      <button id="btnRestart" class="btn">⏮ Restart</button>
+      <div id="timerDisplay" class="timer">00:00.0 / 01:18.0</div>
     </div>
   </div>
 
-  <!-- KOLOM KANAN: 5 KARTU KONTROL STUDIO -->
+  <!-- RIGHT STUDIO CONTROLS -->
   <div class="controls-col">
-    <!-- KARTU 1: AUDIO VO & STUDIO VOCAL PRO -->
-    <section class="card">
-      <h2 class="card-title"><span><span class="num">1</span>Audio VO &amp; Studio Vocal Pro</span></h2>
-      <label class="dropzone" id="voDropzone">
-        <input type="file" id="voFileInput" accept="audio/*,.mp3,.wav,.m4a" />
-        <strong>Unggah File Voice Over (MP3 / WAV / M4A)</strong>
-        <small>Otomatis diproses dengan STFT Spectral Voice Isolation + Broadcast Mastering</small>
-      </label>
-      <div class="badge-row">
-        <span id="voBadge" class="badge">Belum ada VO (Mode Preview Simulasi 74.5s)</span>
-        <span id="trimBadge" class="badge hidden"></span>
-      </div>
-      <div class="pill-group" id="vocalPresetGroup">
-        <button class="pill" data-preset="off">Off (Asli)</button>
-        <button class="pill active" data-preset="broadcast">Studio Broadcast</button>
-        <button class="pill" data-preset="isolation">Voice Isolation Max</button>
-        <button class="pill" data-preset="podcast">Crisp Podcast</button>
-      </div>
-      <div class="slider-grid">
-        <div class="slider-box">
-          <div class="slider-head"><span>Noise &amp; Isolation</span><strong id="noiseVal">55%</strong></div>
-          <input type="range" id="noiseSlider" min="0" max="100" value="55" />
-        </div>
-        <div class="slider-box">
-          <div class="slider-head"><span>Vocal Clarity &amp; Warmth</span><strong id="clarityVal">78%</strong></div>
-          <input type="range" id="claritySlider" min="0" max="100" value="78" />
-        </div>
-      </div>
-      <div class="row-between">
-        <button id="btnAB" class="btn sm" disabled>A/B Bandingkan (Tahan = Suara Asli)</button>
-      </div>
-      <div id="vocalStatus" class="status-line">Studio Broadcast • Spectral De-Noise 55% • -15.5 dBFS</div>
 
-      <div class="sub-panel">
-        <div class="sub-title">
-          <span>Smart Dead-Space Trimmer (Exact Time-Remap)</span>
+    <!-- CARD 1: AUDIO VO & STUDIO VOCAL PRO -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Audio VO &amp; Studio Vocal Pro</span>
+        <span id="voBadge" class="badge">Belum ada VO</span>
+      </div>
+
+      <label id="voDropzone" class="dropzone">
+        <input id="voInput" type="file" accept="audio/*,.mp3,.wav,.m4a" />
+        <div id="voDropLabel">Klik atau tarik file VO ke sini (MP3 / WAV / M4A)</div>
+      </label>
+
+      <div>
+        <div class="field-label"><span>Preset Mastering Vokal</span><span id="vocalStatus">Siap</span></div>
+        <div class="pill-group" id="presetGroup">
+          <button class="pill" data-preset="off">Off (Asli)</button>
+          <button class="pill active" data-preset="broadcast">Studio Broadcast</button>
+          <button class="pill" data-preset="isolation">Voice Isolation Max</button>
+          <button class="pill" data-preset="podcast">Crisp Podcast</button>
         </div>
-        <div class="slider-grid">
-          <div class="slider-box">
-            <div class="slider-head"><span>Ambang Hening</span><strong id="trimDbVal">-28 dB</strong></div>
-            <input type="range" id="trimDbSlider" min="-36" max="-20" step="1" value="-28" />
-          </div>
-          <div class="slider-box">
-            <div class="slider-head"><span>Jeda Min</span><strong id="trimMinVal">0.38s</strong></div>
-            <input type="range" id="trimMinSlider" min="0.25" max="0.70" step="0.01" value="0.38" />
-          </div>
+      </div>
+
+      <div class="slider-group">
+        <div>
+          <div class="field-label"><span>Noise &amp; Isolation</span><span id="noiseVal">55%</span></div>
+          <input id="noiseSlider" type="range" min="0" max="100" value="55" />
         </div>
+        <div>
+          <div class="field-label"><span>Vocal Clarity &amp; Warmth</span><span id="clarityVal">78%</span></div>
+          <input id="claritySlider" type="range" min="0" max="100" value="78" />
+        </div>
+      </div>
+
+      <div class="row-between">
+        <button id="btnAB" class="btn btn-warn" disabled>A/B Bandingkan (Tahan = Suara Asli)</button>
+        <span id="abState" class="badge">Mode: Studio</span>
+      </div>
+
+      <div class="sub-box">
         <div class="row-between">
-          <button id="btnTrimDeadSpace" class="btn sm warning" disabled>✂ Hapus Dead Space</button>
-          <button id="btnRestoreVo" class="btn sm" disabled>↺ Pulihkan Asli</button>
+          <strong style="font-size:12.5px;">Smart Dead-Space Trimmer</strong>
+          <span id="trimBadge" class="badge">Asli</span>
+        </div>
+        <div class="slider-group">
+          <div>
+            <div class="field-label"><span>Ambang Hening</span><span id="trimDbVal">-28 dB</span></div>
+            <input id="trimDbSlider" type="range" min="-36" max="-20" step="1" value="-28" />
+          </div>
+          <div>
+            <div class="field-label"><span>Jeda Min</span><span id="trimGapVal">0.38s</span></div>
+            <input id="trimGapSlider" type="range" min="0.25" max="0.70" step="0.01" value="0.38" />
+          </div>
+        </div>
+        <div class="row">
+          <button id="btnTrim" class="btn btn-sm btn-primary" disabled>Hapus Dead Space</button>
+          <button id="btnRestoreVo" class="btn btn-sm" disabled>Pulihkan Asli</button>
         </div>
       </div>
     </section>
 
-    <!-- KARTU 2: TEMA KANVAS & PLATFORM SOSMED -->
+    <!-- CARD 2: TEMA KANVAS & PLATFORM SOSMED -->
     <section class="card">
-      <h2 class="card-title"><span><span class="num">2</span>Tema Kanvas &amp; Platform Sosmed</span></h2>
+      <div class="card-title">
+        <span>2. Tema Kanvas &amp; Platform Sosmed</span>
+        <span class="badge">Live Switch</span>
+      </div>
+
       <div>
-        <div class="slider-head" style="margin-bottom:6px;"><span>Tema Visual (Live Switch — 1 Klik Tanpa Regenerate)</span></div>
+        <div class="field-label"><span>Tema Visual Kanvas</span></div>
         <div class="pill-group" id="themeGroup">
           <button class="pill active" data-theme="warmLight">Warm Light</button>
           <button class="pill" data-theme="cleanSlate">Clean Slate</button>
           <button class="pill" data-theme="forensicDark">Forensic Dark</button>
         </div>
       </div>
+
       <div>
-        <div class="slider-head" style="margin-bottom:6px;"><span>Header Username Sosmed (Kanvas Atas Clean)</span></div>
+        <div class="field-label"><span>Header Platform (Logo Minimalis)</span></div>
         <div class="pill-group" id="platformGroup">
-          <button class="pill active" data-platform="off">Off (Clean)</button>
-          <button class="pill" data-platform="instagram">IG (@bram_adjie)</button>
+          <button class="pill" data-platform="clean">Off</button>
+          <button class="pill active" data-platform="ig">IG (@bram_adjie)</button>
           <button class="pill" data-platform="tiktok">TikTok (sakasaku05)</button>
-          <button class="pill" data-platform="youtube">YT (Brahmanti Adjiesaka)</button>
+          <button class="pill" data-platform="yt">YT (Brahmanti Adjiesaka)</button>
         </div>
       </div>
     </section>
 
-    <!-- KARTU 3: SINKRONISASI TIMELINE -->
+    <!-- CARD 3: SINKRONISASI TIMELINE -->
     <section class="card">
-      <h2 class="card-title"><span><span class="num">3</span>Sinkronisasi Timeline</span></h2>
-      <div class="row-between">
-        <button id="btnTapSync" class="btn primary">⏱ Tap-to-Sync (Spasi)</button>
-        <div class="badge-row">
-          <button id="btnSaveJson" class="btn sm">💾 Save Sync (.json)</button>
-          <button id="btnLoadJson" class="btn sm">📂 Load Sync (.json)</button>
-          <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" />
-          <button id="btnToggleManual" class="btn sm">⚙ Manual Quick-Sync</button>
-        </div>
+      <div class="card-title">
+        <span>3. Sinkronisasi Timeline (Tap-to-Sync &amp; Manual)</span>
+        <span id="syncBadge" class="badge">10 Scene</span>
       </div>
-      <div id="tapPreview" class="tap-preview">
-        Mode Tap-to-Sync nonaktif. Klik tombol di atas lalu tekan <strong>Spasi</strong> tepat saat kalimat scene berikutnya dimulai.
+
+      <div class="row">
+        <button id="btnTapSync" class="btn btn-primary">Tap-to-Sync (Spasi)</button>
+        <button id="btnSaveSync" class="btn btn-sm">Save Sync (.json)</button>
+        <button id="btnLoadSync" class="btn btn-sm">Load Sync (.json)</button>
+        <input id="loadSyncInput" type="file" accept=".json,application/json" class="hidden" />
+        <button id="btnToggleManual" class="btn btn-sm">Manual Quick-Sync ▾</button>
       </div>
-      <div id="manualSyncPanel" class="sub-panel hidden">
+
+      <div id="syncPreview" class="sync-preview">
+        Tekan <strong>Play</strong> lalu tekan <strong>Spasi</strong> tepat saat kalimat scene berikutnya dimulai.
+      </div>
+
+      <div id="manualPanel" class="sub-box hidden">
         <div class="row-between">
           <label class="toggle-label">
-            <input type="checkbox" id="chkLinkBoundaries" checked />
-            <span><strong>Auto-Sambung Batas Scene</strong> (End S[i] = Start S[i+1])</span>
+            <input id="chkLinkBounds" type="checkbox" checked />
+            <span>Auto-Sambung Batas Scene</span>
           </label>
+          <button id="btnResetTimeline" class="btn btn-sm">Reset Proporsional</button>
         </div>
-        <div id="syncList" class="sync-list"></div>
+        <div id="manualSceneList" class="manual-list"></div>
       </div>
     </section>
 
-    <!-- KARTU 4: TAMPILAN, BGM & STUDIO SFX -->
+    <!-- CARD 4: TAMPILAN, BGM & AUTO-SFX STUDIO -->
     <section class="card">
-      <h2 class="card-title"><span><span class="num">4</span>Tampilan, BGM &amp; Studio SFX</span></h2>
-      <div class="row-between">
-        <label class="toggle-label">
-          <input type="checkbox" id="chkSubtitle" checked />
-          <span>Subtitle Konvensional</span>
-        </label>
-        <label class="toggle-label">
-          <input type="checkbox" id="chkSafeZone" />
-          <span>Safe Zone 9:16 (Preview Only)</span>
-        </label>
+      <div class="card-title">
+        <span>4. Tampilan, BGM &amp; Auto-SFX Studio</span>
+        <span id="bgmBadge" class="badge">Tanpa BGM</span>
       </div>
-      <label class="dropzone" id="bgmDropzone" style="padding:10px;">
-        <input type="file" id="bgmFileInput" accept="audio/*,.mp3,.wav,.m4a" />
-        <strong>Upload BGM (MP3 / WAV / M4A)</strong>
-        <small>Loop otomatis • AudioBuffer Routing anti-bisu + Auto-Ducking</small>
+
+      <div class="row" style="gap:16px;">
+        <label class="toggle-label"><input id="chkSubtitle" type="checkbox" checked /><span>Subtitle Konvensional</span></label>
+        <label class="toggle-label"><input id="chkSafeZone" type="checkbox" /><span>Safe Zone 9:16</span></label>
+      </div>
+
+      <div class="divider"></div>
+
+      <label id="bgmDropzone" class="dropzone" style="padding:9px;">
+        <input id="bgmInput" type="file" accept="audio/*,.mp3,.wav,.m4a" />
+        <div id="bgmDropLabel">Upload BGM opsional (MP3 / WAV / M4A)</div>
       </label>
+
       <div class="row-between">
-        <span id="bgmBadge" class="badge">BGM belum diunggah</span>
-        <div class="badge-row">
-          <button id="btnTestBgm" class="btn sm" disabled>🔊 Test BGM (3s)</button>
-          <button id="btnRemoveBgm" class="btn sm danger" disabled>✕ Hapus BGM</button>
+        <div style="flex:1; min-width:160px;">
+          <div class="field-label"><span>Volume BGM</span><span id="bgmVolVal">24%</span></div>
+          <input id="bgmVolSlider" type="range" min="0" max="100" value="24" />
         </div>
+        <label class="toggle-label"><input id="chkDucking" type="checkbox" checked /><span>Auto-Ducking</span></label>
       </div>
-      <div class="slider-grid">
-        <div class="slider-box">
-          <div class="slider-head"><span>Volume BGM</span><strong id="bgmVolVal">24%</strong></div>
-          <input type="range" id="bgmVolSlider" min="0" max="100" value="24" />
-          <label class="toggle-label" style="margin-top:7px;font-size:11.5px;">
-            <input type="checkbox" id="chkAutoDuck" checked />
-            <span>Auto-Ducking saat VO bicara</span>
-          </label>
-        </div>
-        <div class="slider-box">
-          <div class="slider-head"><span>Volume Studio SFX</span><strong id="sfxVolVal">30%</strong></div>
-          <input type="range" id="sfxVolSlider" min="0" max="100" value="30" />
-          <label class="toggle-label" style="margin-top:7px;font-size:11.5px;">
-            <input type="checkbox" id="chkSfx" checked />
-            <span>Studio Micro-SFX (Whoosh)</span>
-          </label>
-        </div>
+
+      <div class="row">
+        <button id="btnTestBgm" class="btn btn-sm" disabled>Test BGM (3s)</button>
+        <button id="btnClearBgm" class="btn btn-sm btn-danger" disabled>Hapus BGM</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row-between">
+        <label class="toggle-label"><input id="chkSfx" type="checkbox" checked /><span>Auto-SFX Bawaan</span></label>
+        <button id="btnTestSfx" class="btn btn-sm">Test SFX</button>
+      </div>
+      <div>
+        <div class="field-label"><span>Volume SFX</span><span id="sfxVolVal">32%</span></div>
+        <input id="sfxVolSlider" type="range" min="0" max="100" value="32" />
       </div>
     </section>
 
-    <!-- KARTU 5: RENDER & EKSPOR FULL HD -->
+    <!-- CARD 5: RENDER & EKSPOR FULL HD -->
     <section class="card">
-      <h2 class="card-title"><span><span class="num">5</span>Render &amp; Ekspor Full HD (1080×1920)</span></h2>
-      <div class="row-between">
-        <button id="btnExport" class="btn success" style="flex:1;">● Record &amp; Export Video (30 FPS)</button>
-        <button id="btnCancelExport" class="btn danger hidden">✕ Cancel</button>
+      <div class="card-title">
+        <span>5. Render &amp; Ekspor Full HD (1080×1920)</span>
+        <span class="badge">30 FPS · 6 Mbps</span>
       </div>
-      <div class="progress-wrap"><div id="exportProgressBar" class="progress-fill"></div></div>
-      <div id="exportStatus" class="status-line">Siap ekspor 1080×1920 Full HD (Zero-Freeze • 6 Mbps).</div>
-      <div class="row-between">
-        <a id="btnDownload" class="btn primary hidden" download="edu-video-off.webm">⬇ Download Video</a>
-        <button id="btnCopyFfmpeg" class="btn sm">📋 Copy Command ffmpeg (MP4)</button>
+
+      <div class="row">
+        <button id="btnExport" class="btn btn-success">⏺ Record &amp; Export Video</button>
+        <button id="btnCancelExport" class="btn btn-danger hidden">Cancel</button>
+        <span id="exportPct" class="badge" style="margin-left:auto;">0%</span>
+      </div>
+
+      <div class="progress-track"><div id="exportProgress" class="progress-fill"></div></div>
+      <div id="exportStatus" class="status-line">Unggah VO terlebih dahulu agar audio terekam penuh, atau ekspor langsung dalam mode preview.</div>
+
+      <div id="exportActions" class="row hidden">
+        <a id="btnDownload" class="btn btn-primary" download="edu-video-ig.webm" style="text-decoration:none;">⬇ Download Video</a>
+        <button id="btnCopyFfmpeg" class="btn">Copy Command ffmpeg</button>
       </div>
     </section>
+
   </div>
 </div>
 
@@ -579,13 +516,13 @@
   'use strict';
 
   // =========================================================================
-  // 1. THREE SEMANTIC PALETTES (LIVE THEME SWITCHER — ZERO HARDCODED COLORS)
+  // 1. PALETTES & LIVE THEME SWITCHER (VISUAL KIT v7.3)
   // =========================================================================
   const PALETTES = {
     warmLight: {
       id: 'warmLight', name: 'Warm Light', isDark: false,
       bg: '#F6F3EC', bgEdge: '#EAE4D7', grid: 'rgba(24,28,36,0.045)',
-      stageGlow: 'rgba(217,93,57,0.10)', floorShadow: 'rgba(24,28,36,0.14)',
+      stageGlow: 'rgba(217,93,57,0.09)', floorShadow: 'rgba(24,28,36,0.14)',
       surface: '#FFFFFF', surfaceAlt: '#EFEAE0', border: 'rgba(24,28,36,0.13)',
       ink: '#161A22', muted: '#525B6B',
       accent1: '#D95D39', accent1Light: '#F29472', accent1Dark: '#9A381D',
@@ -598,7 +535,7 @@
     cleanSlate: {
       id: 'cleanSlate', name: 'Clean Slate', isDark: false,
       bg: '#F2F5FA', bgEdge: '#E3EAF4', grid: 'rgba(15,23,42,0.045)',
-      stageGlow: 'rgba(37,99,235,0.10)', floorShadow: 'rgba(15,23,42,0.14)',
+      stageGlow: 'rgba(37,99,235,0.09)', floorShadow: 'rgba(15,23,42,0.14)',
       surface: '#FFFFFF', surfaceAlt: '#E8EEF7', border: 'rgba(15,23,42,0.13)',
       ink: '#0F172A', muted: '#475569',
       accent1: '#2563EB', accent1Light: '#60A5FA', accent1Dark: '#1D4ED8',
@@ -611,7 +548,7 @@
     forensicDark: {
       id: 'forensicDark', name: 'Forensic Dark', isDark: true,
       bg: '#0E121A', bgEdge: '#07090E', grid: 'rgba(226,232,240,0.045)',
-      stageGlow: 'rgba(56,189,248,0.14)', floorShadow: 'rgba(0,0,0,0.48)',
+      stageGlow: 'rgba(56,189,248,0.13)', floorShadow: 'rgba(0,0,0,0.48)',
       surface: '#171D2A', surfaceAlt: '#212A3C', border: 'rgba(226,232,240,0.14)',
       ink: '#F8FAFC', muted: '#94A3B8',
       accent1: '#F59E0B', accent1Light: '#FCD34D', accent1Dark: '#B45309',
@@ -623,1494 +560,14 @@
     }
   };
 
-  const SOCIAL_HANDLES = {
-    off: '',
-    instagram: '@bram_adjie',
-    tiktok: 'sakasaku05',
-    youtube: 'Brahmanti Adjiesaka'
-  };
-
-  // =========================================================================
-  // 2. EASING & TIME-BASED SNAPPY ENTRANCE HELPERS
-  // =========================================================================
-  const clamp01 = v => Math.max(0, Math.min(1, v));
-  const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
-  const easeOutQuart = t => 1 - Math.pow(1 - clamp01(t), 4);
-  const easeInOutCubic = t => {
-    t = clamp01(t);
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  };
-  const timeIn = (localT, delaySec = 0, durSec = 0.45) =>
-    easeOutQuart((localT - delaySec) / Math.max(0.05, durSec));
-  const segProg = (p, start, dur) => clamp01((p - start) / Math.max(0.001, dur));
-
-  function roundRectPath(ctx, x, y, w, h, r) {
-    const rad = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
-    ctx.beginPath();
-    if (typeof ctx.roundRect === 'function') {
-      ctx.roundRect(x, y, w, h, rad);
-    } else {
-      ctx.moveTo(x + rad, y);
-      ctx.arcTo(x + w, y, x + w, y + h, rad);
-      ctx.arcTo(x + w, y + h, x, y + h, rad);
-      ctx.arcTo(x, y + h, x, y, rad);
-      ctx.arcTo(x, y, x + w, y, rad);
-      ctx.closePath();
-    }
-  }
-
-  function wrapLines(ctx, text, maxW) {
-    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    const lines = [];
-    let cur = words[0];
-    for (let i = 1; i < words.length; i++) {
-      const test = cur + ' ' + words[i];
-      if (ctx.measureText(test).width <= maxW) cur = test;
-      else { lines.push(cur); cur = words[i]; }
-    }
-    lines.push(cur);
-    return lines;
-  }
-
-  // =========================================================================
-  // 3. 2.5D VOLUMETRIC VECTOR SHADING KIT
-  // =========================================================================
-  function drawStageSpotlight(ctx, cx, cy, radius, color) {
-    const r = Math.max(12, radius);
-    ctx.save();
-    const g = ctx.createRadialGradient(cx, cy, Math.min(10, r * 0.2), cx, cy, r);
-    g.addColorStop(0, color);
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawFloorShadow(ctx, cx, cy, rx, ry, t, alpha = 1) {
-    const safeRx = Math.max(8, rx), safeRy = Math.max(4, ry);
-    ctx.save();
-    ctx.globalAlpha = clamp01(alpha);
-    const g = ctx.createRadialGradient(cx, cy, safeRx * 0.1, cx, cy, safeRx);
-    g.addColorStop(0, t.floorShadow);
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.translate(cx, cy);
-    ctx.scale(1, safeRy / safeRx);
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(0, 0, safeRx, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function draw3DSphere(ctx, x, y, r, colorLight, colorMid, colorDark, glowColor = null) {
-    const sr = Math.max(2, r);
-    ctx.save();
-    if (glowColor) {
-      const gg = ctx.createRadialGradient(x, y, sr * 0.55, x, y, sr * 2.1);
-      gg.addColorStop(0, glowColor);
-      gg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = gg;
-      ctx.beginPath();
-      ctx.arc(x, y, sr * 2.1, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    const g = ctx.createRadialGradient(x - sr * 0.32, y - sr * 0.32, sr * 0.08, x, y, sr);
-    g.addColorStop(0, colorLight);
-    g.addColorStop(0.55, colorMid);
-    g.addColorStop(1, colorDark);
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, sr, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.68)';
-    ctx.beginPath();
-    ctx.ellipse(x - sr * 0.3, y - sr * 0.32, sr * 0.22, sr * 0.13, -0.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function draw3DCylinder(ctx, x, y, w, h, r, cDark, cMid, cLight, horizontal = false) {
-    if (w <= 1 || h <= 1) return;
-    ctx.save();
-    const g = horizontal
-      ? ctx.createLinearGradient(x, y, x, y + h)
-      : ctx.createLinearGradient(x, y, x + w, y);
-    g.addColorStop(0.00, cDark);
-    g.addColorStop(0.28, cLight);
-    g.addColorStop(0.58, cMid);
-    g.addColorStop(0.88, cDark);
-    g.addColorStop(1.00, cMid);
-    roundRectPath(ctx, x, y, w, h, r);
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.save();
-    ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,0.22)';
-    if (horizontal) ctx.fillRect(x, y + h * 0.16, w, h * 0.16);
-    else ctx.fillRect(x + w * 0.18, y, w * 0.15, h);
-    ctx.restore();
-    ctx.restore();
-  }
-
-  function drawGlassVessel(ctx, x, y, w, h, fillRatio, liquidLight, liquidDark, globalT, t) {
-    ctx.save();
-    const r = Math.min(28, w * 0.22);
-    roundRectPath(ctx, x, y, w, h, r);
-    ctx.fillStyle = t.glassFill;
-    ctx.fill();
-    ctx.save();
-    ctx.clip();
-    const liqH = Math.max(0, Math.min(1, fillRatio)) * (h - 24);
-    const liqY = y + h - liqH;
-    if (liqH > 4) {
-      const lg = ctx.createLinearGradient(x, liqY, x + w, liqY + liqH);
-      lg.addColorStop(0, liquidLight);
-      lg.addColorStop(0.55, liquidDark);
-      lg.addColorStop(1, liquidDark);
-      ctx.beginPath();
-      ctx.moveTo(x, y + h);
-      ctx.lineTo(x, liqY);
-      for (let px = 0; px <= w; px += 10) {
-        const wy = liqY + Math.sin(px * 0.055 + globalT * 3.4) * 4.5;
-        ctx.lineTo(x + px, wy);
-      }
-      ctx.lineTo(x + w, y + h);
-      ctx.closePath();
-      ctx.fillStyle = lg;
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.28)';
-      ctx.beginPath();
-      ctx.ellipse(x + w / 2, liqY + 2, Math.max(4, w * 0.48), 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    const spec = ctx.createLinearGradient(x, y, x + w * 0.35, y);
-    spec.addColorStop(0, 'rgba(255,255,255,0.34)');
-    spec.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = spec;
-    ctx.fillRect(x + 10, y + 8, w * 0.22, h - 16);
-    ctx.restore();
-    roundRectPath(ctx, x, y, w, h, r);
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = t.glassRim;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawLabelPill(ctx, cx, cy, text, t, accentColor = null) {
-    ctx.save();
-    ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, sans-serif';
-    const tw = ctx.measureText(text).width;
-    const pw = tw + 30, ph = 38;
-    roundRectPath(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 19);
-    ctx.fillStyle = t.pillBg;
-    ctx.fill();
-    ctx.lineWidth = 1.8;
-    ctx.strokeStyle = accentColor || t.border;
-    ctx.stroke();
-    ctx.fillStyle = accentColor || t.pillText;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, cx, cy + 1);
-    ctx.restore();
-  }
-
-  function drawEditorialCard(ctx, x, y, w, h, r, t, opts = {}) {
-    const { fill = t.surface, stroke = t.border, accentTop = null, shadow = 12 } = opts;
-    ctx.save();
-    if (shadow > 0) {
-      roundRectPath(ctx, x, y + shadow, w, h, r);
-      ctx.fillStyle = t.floorShadow;
-      ctx.fill();
-    }
-    roundRectPath(ctx, x, y, w, h, r);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-    ctx.save();
-    roundRectPath(ctx, x, y, w, h, r);
-    ctx.clip();
-    if (accentTop) {
-      ctx.fillStyle = accentTop;
-      ctx.fillRect(x, y, w, 7);
-    } else {
-      ctx.fillStyle = t.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.8)';
-      ctx.fillRect(x, y, w, 3);
-    }
-    ctx.restore();
-    ctx.restore();
-  }
-
-  function drawCrystalFacet(ctx, cx, cy, size, t, primary = true) {
-    const cLight = primary ? t.accent2Light : t.accent1Light;
-    const cMid = primary ? t.accent2 : t.accent1;
-    const cDark = primary ? t.accent2Dark : t.accent1Dark;
-    ctx.save();
-    ctx.translate(cx, cy);
-    // Main crystal body (6-vertex polygonal gem)
-    const pts = [
-      [0, -size],
-      [size * 0.72, -size * 0.32],
-      [size * 0.56, size * 0.62],
-      [0, size],
-      [-size * 0.56, size * 0.62],
-      [-size * 0.72, -size * 0.32]
-    ];
-    const center = [0, -size * 0.08];
-    const facetColors = [cLight, cMid, cDark, cDark, cMid, cLight];
-    for (let i = 0; i < pts.length; i++) {
-      const a = pts[i], b = pts[(i + 1) % pts.length];
-      ctx.beginPath();
-      ctx.moveTo(center[0], center[1]);
-      ctx.lineTo(a[0], a[1]);
-      ctx.lineTo(b[0], b[1]);
-      ctx.closePath();
-      ctx.fillStyle = facetColors[i];
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-    // Bright top specular facet
-    ctx.beginPath();
-    ctx.moveTo(0, -size);
-    ctx.lineTo(size * 0.34, -size * 0.25);
-    ctx.lineTo(0, -size * 0.08);
-    ctx.lineTo(-size * 0.34, -size * 0.25);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(255,255,255,0.36)';
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawIndonesiaMap(ctx, cx, cy, scale, fillColor, strokeColor) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = fillColor;
-    ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = 2.5 / Math.max(0.4, scale);
-    const islands = [
-      // Sumatra
-      [[-240,-58],[-195,-30],[-148,18],[-122,55],[-144,68],[-192,20],[-250,-42]],
-      // Bangka-Belitung highlight dot
-      [[-116,24],[-100,24],[-98,38],[-114,40]],
-      // Java
-      [[-116,74],[-40,78],[38,88],[62,98],[25,108],[-55,98],[-120,88]],
-      // Kalimantan
-      [[-58,-54],[14,-66],[52,-22],[40,34],[-18,40],[-60,12]],
-      // Sulawesi
-      [[78,-42],[112,-38],[100,-4],[126,18],[108,38],[88,16],[78,42],[64,12]],
-      // Nusa Tenggara
-      [[76,94],[122,96],[154,98],[145,108],[74,104]],
-      // Papua
-      [[175,-20],[238,-8],[275,26],[262,64],[208,46],[184,18]]
-    ];
-    islands.forEach(poly => {
-      ctx.beginPath();
-      poly.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    });
-    ctx.restore();
-  }
-
-  function drawKineticAnchor(ctx, headline, subline, localT, t, accentOverride = null) {
-    const xCenter = 540, maxW = 900;
-    const e1 = timeIn(localT, 0.05, 0.42);
-    const e2 = timeIn(localT, 0.22, 0.40);
-    const accent = accentOverride || t.accent1;
-
-    const rawTokens = String(headline || '').split(/\s+/).filter(Boolean).map(w => {
-      const isHl = w.startsWith('*') && w.endsWith('*') && w.length > 2;
-      return { text: isHl ? w.slice(1, -1) : w, hl: isHl };
-    });
-
-    ctx.save();
-    const plainLen = rawTokens.map(tok => tok.text).join(' ').length;
-    const fontSize = plainLen > 24 ? 54 : 64;
-    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-
-    const lines = [];
-    let curLine = [], curW = 0;
-    const spaceW = ctx.measureText(' ').width;
-    for (const tok of rawTokens) {
-      const w = ctx.measureText(tok.text).width;
-      if (curLine.length && curW + spaceW + w > maxW) {
-        lines.push({ tokens: curLine, width: curW });
-        curLine = [tok]; curW = w;
-      } else {
-        if (curLine.length) curW += spaceW;
-        curLine.push(tok); curW += w;
-      }
-    }
-    if (curLine.length) lines.push({ tokens: curLine, width: curW });
-
-    const clippedLines = lines.slice(0, 3);
-    const lh = fontSize * 1.18;
-    const startY = 1148 - ((clippedLines.length - 1) * lh) / 2;
-
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    clippedLines.forEach((ln, idx) => {
-      const y = startY + idx * lh;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(50, y - lh * 0.62, 980, lh * 1.24);
-      ctx.clip();
-      ctx.globalAlpha = e1;
-      let dx = xCenter - ln.width / 2;
-      ln.tokens.forEach((tok, ti) => {
-        ctx.fillStyle = tok.hl ? accent : t.ink;
-        ctx.fillText(tok.text, dx, y + (1 - e1) * 42);
-        dx += ctx.measureText(tok.text).width + (ti < ln.tokens.length - 1 ? spaceW : 0);
-      });
-      ctx.restore();
-    });
-
-    if (subline) {
-      ctx.textAlign = 'center';
-      ctx.globalAlpha = e2;
-      ctx.font = '500 30px "Plus Jakarta Sans", -apple-system, sans-serif';
-      ctx.fillStyle = t.muted;
-      const subLines = wrapLines(ctx, subline, maxW).slice(0, 2);
-      subLines.forEach((sl, i) => ctx.fillText(sl, xCenter, 1285 + i * 39 + (1 - e2) * 16));
-    }
-    ctx.restore();
-  }
-
-  function drawSocialHeader(ctx, platform, t) {
-    const handle = SOCIAL_HANDLES[platform];
-    if (!handle) return;
-    ctx.save();
-    ctx.font = '700 26px "Plus Jakarta Sans", -apple-system, sans-serif';
-    ctx.fillStyle = t.muted;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(handle, 540, 148);
-    ctx.restore();
-  }
-
-  function drawSubtitle(ctx, text, p, t) {
-    if (!showSubtitle || !text) return;
-    ctx.save();
-    ctx.font = '600 33px "Plus Jakarta Sans", -apple-system, sans-serif';
-    const allLines = wrapLines(ctx, text, 860);
-    if (!allLines.length) { ctx.restore(); return; }
-    // Chunk into pairs of max 2 lines so long VO sentences stay cleanly inside y:1410-1585
-    const chunks = [];
-    for (let i = 0; i < allLines.length; i += 2) {
-      chunks.push(allLines.slice(i, i + 2));
-    }
-    const chunkIdx = Math.min(chunks.length - 1, Math.floor(clamp01(p) * chunks.length));
-    const lines = chunks[chunkIdx];
-    const lh = 44;
-    const maxLineW = Math.max(...lines.map(l => ctx.measureText(l).width));
-    const pw = Math.min(930, maxLineW + 64);
-    const ph = lines.length * lh + 32;
-    const cy = 1498;
-    roundRectPath(ctx, 540 - pw / 2, cy - ph / 2, pw, ph, 24);
-    ctx.fillStyle = t.subBg;
-    ctx.fill();
-    ctx.strokeStyle = t.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.14)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.fillStyle = t.subText;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const baseY = cy - ((lines.length - 1) * lh) / 2;
-    lines.forEach((ln, i) => ctx.fillText(ln, 540, baseY + i * lh + 1));
-    ctx.restore();
-  }
-
-  function drawSafeZoneOverlay(ctx) {
-    ctx.save();
-    ctx.strokeStyle = 'rgba(239,68,68,0.65)';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([12, 8]);
-    ctx.strokeRect(75, 115, 930, 1485);
-    ctx.fillStyle = 'rgba(239,68,68,0.14)';
-    ctx.fillRect(0, 1620, 1080, 300);
-    ctx.fillRect(960, 900, 120, 720);
-    ctx.fillStyle = '#FCA5A5';
-    ctx.font = '700 22px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('SAFE ZONE 9:16 (AREA TOMBOL TIKTOK / REELS / SHORTS DI BAWAH)', 540, 1740);
-    ctx.restore();
-  }
-
-  // =========================================================================
-  // 4. 13 UNIQUE 2.5D SCENE DRAWERS (STRICT VO FIDELITY + ANTI-KOTAK MONOTON)
-  // =========================================================================
-
-  // S1: Stage-Floating 2.5D — Cadangan $200 Miliar USD + Indonesia Contour + Crystal Cluster
-  function drawScene1(ctx, p, localT, globalT, t) {
-    const eHero = timeIn(localT, 0.0, 0.48);
-    const eMap = timeIn(localT, 0.16, 0.45);
-    const eTag = timeIn(localT, 0.30, 0.42);
-    const bob = Math.sin(globalT * 2.4) * 10;
-
-    drawStageSpotlight(ctx, 540, 560, 420, t.stageGlow);
-    drawFloorShadow(ctx, 540, 880, 300, 38, t, eMap * 0.9);
-
-    // Glowing Indonesia Archipelago Base
-    ctx.save();
-    ctx.globalAlpha = eMap;
-    drawIndonesiaMap(ctx, 540, 760 + (1 - eMap) * 30, 1.38,
-      t.isDark ? 'rgba(56,189,248,0.20)' : 'rgba(31,122,110,0.18)',
-      t.accent2);
-    // Pulse hotspot at Bangka-Belitung
-    const pulse = (globalT * 1.4) % 1;
-    ctx.strokeStyle = t.accent1;
-    ctx.globalAlpha = eMap * (1 - pulse);
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(392, 800, 12 + pulse * 52, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-
-    // Floating 2.5D Rare-Earth Crystal Cluster
-    ctx.save();
-    ctx.globalAlpha = eHero;
-    ctx.translate(540, 520 + bob + (1 - eHero) * 50);
-    ctx.scale(0.86 + 0.14 * eHero, 0.86 + 0.14 * eHero);
-    drawCrystalFacet(ctx, -108, 42, 74, t, false);
-    drawCrystalFacet(ctx, 112, 34, 80, t, true);
-    drawCrystalFacet(ctx, 0, -18, 138, t, true);
-    // Orbiting 3D Metallic Spheres
-    for (let i = 0; i < 4; i++) {
-      const ang = globalT * 1.1 + i * (Math.PI / 2);
-      const ox = Math.cos(ang) * 205;
-      const oy = Math.sin(ang) * 70 - 15;
-      draw3DSphere(ctx, ox, oy, i % 2 === 0 ? 18 : 13,
-        t.accent1Light, t.accent1, t.accent1Dark, t.stageGlow);
-    }
-    ctx.restore();
-
-    // Floating Valuation Pill
-    ctx.save();
-    ctx.globalAlpha = eTag;
-    const countVal = Math.round(200 * easeOutCubic(segProg(localT, 0.25, 1.1)));
-    drawLabelPill(ctx, 540, 315 + (1 - eTag) * 18, `ESTIMASI NILAI > $${countVal} MILIAR USD`, t, t.accent1);
-    ctx.restore();
-  }
-
-  // S2: Stage-Floating 2.5D — Myth-Busting ("Nggak Jarang")
-  function drawScene2(ctx, p, localT, globalT, t) {
-    const eCube = timeIn(localT, 0.0, 0.45);
-    const eStamp = timeIn(localT, 0.35, 0.35);
-    const eCheck = timeIn(localT, 0.65, 0.40);
-    const floatY = Math.sin(globalT * 2.6) * 8;
-
-    drawStageSpotlight(ctx, 540, 580, 400, t.stageGlow);
-    drawFloorShadow(ctx, 540, 870, 260, 34, t, eCube);
-
-    // Floating 3D Element Block "REE"
-    ctx.save();
-    ctx.globalAlpha = eCube;
-    const bx = 370, by = 385 + floatY + (1 - eCube) * 36, bw = 340, bh = 340;
-    drawEditorialCard(ctx, bx, by, bw, bh, 36, t, {
-      fill: t.surface, stroke: t.accent2, accentTop: t.accent2, shadow: 18
-    });
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = '800 30px "JetBrains Mono", monospace';
-    ctx.fillStyle = t.accent2;
-    ctx.fillText('57 – 71 + Sc, Y', 540, by + 64);
-    ctx.font = '800 124px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.ink;
-    ctx.fillText('REE', 540, by + 178);
-    ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.muted;
-    ctx.fillText('RARE EARTH ELEMENTS', 540, by + 275);
-    ctx.restore();
-
-    // Diagonal Crossed-out "LANGKA?" Stamp
-    ctx.save();
-    ctx.globalAlpha = eStamp;
-    ctx.translate(540, 560 + floatY);
-    ctx.rotate(-0.22);
-    const sc = 1.45 - 0.45 * eStamp;
-    ctx.scale(sc, sc);
-    roundRectPath(ctx, -220, -52, 440, 104, 18);
-    ctx.fillStyle = t.isDark ? 'rgba(248,113,113,0.16)' : 'rgba(220,38,38,0.10)';
-    ctx.fill();
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = t.danger;
-    ctx.stroke();
-    ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.danger;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('MITOS: LANGKA', 0, 2);
-    ctx.restore();
-
-    // Bottom Truth Pill
-    ctx.save();
-    ctx.globalAlpha = eCheck;
-    drawLabelPill(ctx, 540, 810 + (1 - eCheck) * 20, '✓ TERSEBAR LUAS DI KERAK BUMI', t, t.success);
-    ctx.restore();
-  }
-
-  // S3: 2.5D Periodic Table Extrusion (17 Unsur: Sc, Y + 15 Lantanida)
-  function drawScene3(ctx, p, localT, globalT, t) {
-    const eGrid = timeIn(localT, 0.0, 0.45);
-    const ePop = timeIn(localT, 0.30, 0.50);
-
-    drawStageSpotlight(ctx, 540, 620, 440, t.stageGlow);
-
-    const cols = 18;
-    const cell = 44, gap = 4;
-    const totalW = cols * (cell + gap) - gap;
-    const ox = 540 - totalW / 2;
-    const oy = 320;
-
-    ctx.save();
-    ctx.globalAlpha = eGrid;
-    // Draw main Periodic Table blocks (7 rows)
-    for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 18; c++) {
-        let show = true;
-        if (r === 0 && c > 0 && c < 17) show = false;
-        if ((r === 1 || r === 2) && c > 1 && c < 12) show = false;
-        if (!show) continue;
-        const x = ox + c * (cell + gap);
-        const y = oy + r * (cell + gap);
-        const isScY = (r === 3 && c === 2) || (r === 4 && c === 2);
-        const isLanSlot = (r === 5 && c === 2);
-        roundRectPath(ctx, x, y, cell, cell, 7);
-        if (isScY) {
-          ctx.fillStyle = t.accent2;
-          ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '800 18px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(r === 3 ? 'Sc' : 'Y', x + cell / 2, y + cell / 2 + 1);
-        } else if (isLanSlot) {
-          ctx.fillStyle = t.accent1;
-          ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '800 14px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('57-71', x + cell / 2, y + cell / 2 + 1);
-        } else {
-          ctx.fillStyle = t.surfaceAlt;
-          ctx.fill();
-          ctx.strokeStyle = t.border;
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-      }
-    }
-    ctx.restore();
-
-    // Extruded 2.5D Lanthanide Row (15 elements popping forward!)
-    const lanSymbols = ['La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu'];
-    const cardW = 900, cardH = 190;
-    const cardX = 90, cardY = 735 - ePop * 26;
-
-    // Connecting beam lines from slot (57-71) to zoomed tray
-    ctx.save();
-    ctx.globalAlpha = ePop * 0.45;
-    ctx.strokeStyle = t.accent1;
-    ctx.lineWidth = 2.5;
-    ctx.setLineDash([8, 6]);
-    const slotX = ox + 2 * (cell + gap) + cell / 2;
-    const slotY = oy + 5 * (cell + gap) + cell;
-    ctx.beginPath(); ctx.moveTo(slotX, slotY); ctx.lineTo(cardX + 24, cardY); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(slotX, slotY); ctx.lineTo(cardX + cardW - 24, cardY); ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    ctx.globalAlpha = ePop;
-    drawEditorialCard(ctx, cardX, cardY, cardW, cardH, 24, t, {
-      fill: t.surface, stroke: t.accent1, accentTop: t.accent1, shadow: 16
-    });
-    const lCell = 51, lGap = 6;
-    const lStart = 540 - (15 * (lCell + lGap) - lGap) / 2;
-    lanSymbols.forEach((sym, i) => {
-      const lx = lStart + i * (lCell + lGap);
-      const wave = Math.sin(globalT * 3.5 - i * 0.45) * 4;
-      const ly = cardY + 56 + wave;
-      draw3DCylinder(ctx, lx, ly, lCell, 66, 10, t.accent1Dark, t.accent1, t.accent1Light, false);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 20px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(sym, lx + lCell / 2, ly + 35);
-    });
-    ctx.fillStyle = t.ink;
-    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('15 UNSUR LANTANIDA (57–71)  +  SKANDIUM (Sc) & ITRIUM (Y)  =  17 UNSUR', 540, cardY + 158);
-    ctx.restore();
-
-    ctx.save();
-    ctx.globalAlpha = timeIn(localT, 0.25, 0.4);
-    drawLabelPill(ctx, 540, 272, 'BARIS BAWAH TABEL PERIODIK', t, t.accent2);
-    ctx.restore();
-  }
-
-  // S4: 3-Node Floating Orbit — Magnet EV, Layar HP, Radar Militer
-  function drawScene4(ctx, p, localT, globalT, t) {
-    const e1 = timeIn(localT, 0.0, 0.42);
-    const e2 = timeIn(localT, 0.25, 0.42);
-    const e3 = timeIn(localT, 0.50, 0.42);
-
-    drawStageSpotlight(ctx, 540, 610, 440, t.stageGlow);
-
-    // Subtle energy triangle linking the 3 floating tech icons
-    ctx.save();
-    ctx.globalAlpha = e2 * 0.35;
-    ctx.strokeStyle = t.accent2;
-    ctx.lineWidth = 3;
-    ctx.setLineDash([10, 8]);
-    ctx.beginPath();
-    ctx.moveTo(310, 440); ctx.lineTo(770, 440); ctx.lineTo(540, 775); ctx.closePath();
-    ctx.stroke();
-    ctx.restore();
-
-    // Central REE core orb
-    ctx.save();
-    ctx.globalAlpha = e1;
-    draw3DSphere(ctx, 540, 560, 44, t.accent1Light, t.accent1, t.accent1Dark, t.stageGlow);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 24px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('REE', 540, 562);
-    ctx.restore();
-
-    // Node 1 (Top-Left): 2.5D Neodymium Magnet (Mobil Listrik)
-    ctx.save();
-    ctx.globalAlpha = e1;
-    const my = 420 + Math.sin(globalT * 2.5) * 7 + (1 - e1) * 30;
-    drawFloorShadow(ctx, 300, my + 128, 105, 16, t, 0.8);
-    // U-shaped 3D magnet
-    ctx.lineWidth = 42;
-    ctx.lineCap = 'butt';
-    ctx.strokeStyle = t.accent1;
-    ctx.beginPath();
-    ctx.arc(300, my + 10, 62, Math.PI, 0, false);
-    ctx.stroke();
-    draw3DCylinder(ctx, 217, my + 8, 42, 74, 8, t.accent1Dark, t.accent1, t.accent1Light);
-    draw3DCylinder(ctx, 341, my + 8, 42, 74, 8, t.accent1Dark, t.accent1, t.accent1Light);
-    // Silver magnetic tips
-    draw3DCylinder(ctx, 217, my + 56, 42, 28, 6, '#64748B', '#CBD5E1', '#F8FAFC');
-    draw3DCylinder(ctx, 341, my + 56, 42, 28, 6, '#64748B', '#CBD5E1', '#F8FAFC');
-    // Magnetic field arcs
-    ctx.strokeStyle = t.accent2;
-    ctx.lineWidth = 2.5;
-    for (let k = 0; k < 2; k++) {
-      ctx.beginPath();
-      ctx.arc(300, my + 86, 36 + k * 18, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-    }
-    drawLabelPill(ctx, 300, my - 98, 'MAGNET MOBIL LISTRIK', t, t.accent1);
-    ctx.restore();
-
-    // Node 2 (Top-Right): 2.5D Smartphone Display
-    ctx.save();
-    ctx.globalAlpha = e2;
-    const py = 420 + Math.sin(globalT * 2.5 + 1.6) * 7 + (1 - e2) * 30;
-    drawFloorShadow(ctx, 780, py + 128, 86, 16, t, 0.8);
-    draw3DCylinder(ctx, 718, py - 58, 124, 178, 22, '#1E293B', '#334155', '#64748B');
-    // Illuminated screen
-    roundRectPath(ctx, 728, py - 46, 104, 154, 14);
-    const sg = ctx.createLinearGradient(728, py - 46, 832, py + 108);
-    sg.addColorStop(0, t.accent2Light);
-    sg.addColorStop(0.55, t.accent2);
-    sg.addColorStop(1, t.accent1);
-    ctx.fillStyle = sg;
-    ctx.fill();
-    // Glass diagonal sheen
-    ctx.fillStyle = 'rgba(255,255,255,0.28)';
-    ctx.beginPath();
-    ctx.moveTo(728, py - 10); ctx.lineTo(790, py - 46); ctx.lineTo(820, py - 46); ctx.lineTo(728, py + 24);
-    ctx.closePath(); ctx.fill();
-    drawLabelPill(ctx, 780, py - 98, 'LAYAR SMARTPHONE', t, t.accent2);
-    ctx.restore();
-
-    // Node 3 (Bottom-Center): 2.5D Military Radar Sweep
-    ctx.save();
-    ctx.globalAlpha = e3;
-    const ry = 780 + Math.sin(globalT * 2.5 + 3.1) * 6 + (1 - e3) * 30;
-    drawFloorShadow(ctx, 540, ry + 115, 130, 18, t, 0.85);
-    // Radar bezel
-    draw3DSphere(ctx, 540, ry, 92, t.surfaceAlt, t.surface, t.border);
-    ctx.beginPath(); ctx.arc(540, ry, 80, 0, Math.PI * 2);
-    ctx.fillStyle = t.isDark ? '#0B1722' : '#13262F'; ctx.fill();
-    // Radar rings
-    ctx.strokeStyle = 'rgba(52,211,153,0.35)';
-    ctx.lineWidth = 1.8;
-    [26, 52, 76].forEach(rad => { ctx.beginPath(); ctx.arc(540, ry, rad, 0, Math.PI * 2); ctx.stroke(); });
-    // Rotating sweep wedge
-    const sweep = globalT * 2.2;
-    ctx.save();
-    ctx.translate(540, ry);
-    ctx.rotate(sweep);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, 78, -0.55, 0);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(52,211,153,0.38)';
-    ctx.fill();
-    ctx.strokeStyle = '#34D399'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(78, 0); ctx.stroke();
-    ctx.restore();
-    // Radar target dot
-    draw3DSphere(ctx, 540 + 36, ry - 26, 6, '#A7F3D0', '#34D399', '#059669');
-    drawLabelPill(ctx, 540, ry + 132, 'RADAR MILITER & PRESISI', t, t.accent2);
-    ctx.restore();
-  }
-
-  // S5: 3D Volumetric Bar Chart — Serium (Ce) > Tembaga (Cu) di Kerak Bumi
-  function drawScene5(ctx, p, localT, globalT, t) {
-    const eBase = timeIn(localT, 0.0, 0.42);
-    const eBar1 = timeIn(localT, 0.12, 0.55);
-    const eBar2 = timeIn(localT, 0.28, 0.55);
-
-    drawStageSpotlight(ctx, 540, 580, 440, t.stageGlow);
-
-    // Subtle Earth Crust Strata Arc at bottom
-    ctx.save();
-    ctx.globalAlpha = eBase;
-    const baseY = 875;
-    roundRectPath(ctx, 110, baseY - 12, 860, 74, 24);
-    ctx.fillStyle = t.surfaceAlt;
-    ctx.fill();
-    ctx.strokeStyle = t.border;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = t.muted;
-    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('KELIMPAHAN UNSUR DI KERAK BUMI (PPM)', 540, baseY + 32);
-
-    // Subtle horizontal reference grid lines
-    ctx.strokeStyle = t.border;
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([6, 8]);
-    [420, 560, 700].forEach(gy => {
-      ctx.beginPath(); ctx.moveTo(150, gy); ctx.lineTo(930, gy); ctx.stroke();
-    });
-    ctx.restore();
-
-    // Bar 1: Serium (Ce ~66 ppm) — taller gleaming 3D cylinder
-    const hCe = 435 * eBar1;
-    const ceX = 275, ceW = 165, ceY = 860 - hCe;
-    drawFloorShadow(ctx, ceX + ceW / 2, 864, 110, 16, t, eBar1);
-    draw3DCylinder(ctx, ceX, ceY, ceW, hCe, 24, t.accent2Dark, t.accent2, t.accent2Light);
-    if (eBar1 > 0.2) {
-      ctx.save();
-      ctx.globalAlpha = eBar1;
-      draw3DSphere(ctx, ceX + ceW / 2, ceY - 58, 44, t.accent2Light, t.accent2, t.accent2Dark, t.stageGlow);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 32px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('Ce', ceX + ceW / 2, ceY - 57);
-      drawLabelPill(ctx, ceX + ceW / 2, ceY - 126, 'SERIUM (~66 ppm)', t, t.accent2);
-      ctx.restore();
-    }
-
-    // Bar 2: Tembaga (Cu ~60 ppm) — visibly shorter copper cylinder
-    const hCu = 345 * eBar2;
-    const cuX = 640, cuW = 165, cuY = 860 - hCu;
-    drawFloorShadow(ctx, cuX + cuW / 2, 864, 110, 16, t, eBar2);
-    draw3DCylinder(ctx, cuX, cuY, cuW, hCu, 24, t.accent1Dark, t.accent1, t.accent1Light);
-    if (eBar2 > 0.2) {
-      ctx.save();
-      ctx.globalAlpha = eBar2;
-      draw3DSphere(ctx, cuX + cuW / 2, cuY - 58, 44, t.accent1Light, t.accent1, t.accent1Dark);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 32px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('Cu', cuX + cuW / 2, cuY - 57);
-      drawLabelPill(ctx, cuX + cuW / 2, cuY - 126, 'TEMBAGA (~60 ppm)', t, t.accent1);
-      ctx.restore();
-    }
-
-    // Floating ">" Comparison Badge in middle
-    ctx.save();
-    ctx.globalAlpha = eBar2;
-    draw3DSphere(ctx, 540, 620, 42, t.surface, t.surfaceAlt, t.border);
-    ctx.fillStyle = t.ink;
-    ctx.font = '800 46px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('>', 540, 622);
-    ctx.restore();
-  }
-
-  // S6: Split Comparison Cards — Bukan Jumlahnya vs Sifat Kimianya
-  function drawScene6(ctx, p, localT, globalT, t) {
-    const eLeft = timeIn(localT, 0.0, 0.42);
-    const eRight = timeIn(localT, 0.22, 0.45);
-
-    drawStageSpotlight(ctx, 775, 580, 360, t.stageGlow);
-
-    // Left Card: Jumlah (Muted / Crossed Out)
-    ctx.save();
-    ctx.globalAlpha = eLeft * 0.72;
-    const lx = 90, ly = 330 + (1 - eLeft) * 28, lw = 425, lh = 565;
-    drawEditorialCard(ctx, lx, ly, lw, lh, 28, t, {
-      fill: t.surfaceAlt, stroke: t.border, accentTop: t.danger, shadow: 10
-    });
-    // Pile of muted spheres
-    const pile = [[240,585],[302,585],[364,585],[271,532],[333,532],[302,480]];
-    pile.forEach(([px, py]) => draw3DSphere(ctx, px, py, 32, '#94A3B8', '#64748B', '#334155'));
-    // Crisp Red Cross
-    ctx.strokeStyle = t.danger; ctx.lineWidth = 10; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(225, 455); ctx.lineTo(380, 610); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(380, 455); ctx.lineTo(225, 610); ctx.stroke();
-
-    ctx.textAlign = 'center';
-    ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.ink;
-    ctx.fillText('JUMLAHNYA', lx + lw / 2, ly + 415);
-    ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.danger;
-    ctx.fillText('BUKAN MASALAH UTAMA', lx + lw / 2, ly + 462);
-    ctx.restore();
-
-    // Right Card: Sifat Kimia (Illuminated 3D Atom)
-    ctx.save();
-    ctx.globalAlpha = eRight;
-    const rx = 565, ry = 330 + (1 - eRight) * 28, rw = 425, rh = 565;
-    drawEditorialCard(ctx, rx, ry, rw, rh, 28, t, {
-      fill: t.surface, stroke: t.accent2, accentTop: t.accent2, shadow: 16
-    });
-    const ax = rx + rw / 2, ay = ry + 205;
-    // Rotating 3D Electron Orbits
-    for (let i = 0; i < 3; i++) {
-      ctx.save();
-      ctx.translate(ax, ay);
-      ctx.rotate((i * Math.PI) / 3 + globalT * 0.45);
-      ctx.strokeStyle = t.accent2;
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.ellipse(0, 0, 118, 42, 0, 0, Math.PI * 2); ctx.stroke();
-      const ea = globalT * 2.6 + i * 2.1;
-      draw3DSphere(ctx, Math.cos(ea) * 118, Math.sin(ea) * 42, 11, t.accent1Light, t.accent1, t.accent1Dark);
-      ctx.restore();
-    }
-    draw3DSphere(ctx, ax, ay, 34, t.accent2Light, t.accent2, t.accent2Dark, t.stageGlow);
-
-    ctx.textAlign = 'center';
-    ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.ink;
-    ctx.fillText('SIFAT KIMIA', rx + rw / 2, ry + 415);
-    ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.accent2;
-    ctx.fillText('AKAR MASALAH SEBENARNYA', rx + rw / 2, ry + 462);
-    ctx.restore();
-  }
-
-  // S7: Stage-Floating 2.5D — Ukuran Ion & Elektron Terluar Hampir Identik
-  function drawScene7(ctx, p, localT, globalT, t) {
-    const eMain = timeIn(localT, 0.0, 0.45);
-    const eCaliper = timeIn(localT, 0.30, 0.45);
-
-    drawStageSpotlight(ctx, 540, 595, 460, t.stageGlow);
-
-    const ions = [
-      { sym: 'La³⁺', x: 245, r: 58, sizeTxt: '1.03 Å', cL: t.accent2Light, cM: t.accent2, cD: t.accent2Dark },
-      { sym: 'Nd³⁺', x: 540, r: 55, sizeTxt: '0.98 Å', cL: t.accent1Light, cM: t.accent1, cD: t.accent1Dark },
-      { sym: 'Eu³⁺', x: 835, r: 53, sizeTxt: '0.95 Å', cL: t.accent2Light, cM: t.accent2, cD: t.accent2Dark }
-    ];
-
-    ions.forEach((ion, idx) => {
-      const ei = timeIn(localT, idx * 0.14, 0.44);
-      const cy = 590 + Math.sin(globalT * 2.2 + idx) * 7 + (1 - ei) * 28;
-      ctx.save();
-      ctx.globalAlpha = ei;
-      drawFloorShadow(ctx, ion.x, 825, 100, 16, t, 0.85);
-
-      // Outer valence shell (identical 5s² 5p⁶ / 6s² visual envelope)
-      ctx.strokeStyle = t.accent2;
-      ctx.lineWidth = 3;
-      ctx.setLineDash([8, 6]);
-      ctx.beginPath(); ctx.arc(ion.x, cy, 118, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Orbiting outer valence electrons (identical count/radius)
-      for (let e = 0; e < 6; e++) {
-        const ang = globalT * 1.3 + (e * Math.PI * 2) / 6 + idx * 0.4;
-        draw3DSphere(ctx, ion.x + Math.cos(ang) * 118, cy + Math.sin(ang) * 118, 9,
-          t.accent1Light, t.accent1, t.accent1Dark);
-      }
-
-      // Inner 3D ionic core
-      draw3DSphere(ctx, ion.x, cy, ion.r, ion.cL, ion.cM, ion.cD, t.stageGlow);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 32px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(ion.sym, ion.x, cy + 1);
-
-      // Precision radius caliper under each ion
-      ctx.globalAlpha = ei * eCaliper;
-      ctx.strokeStyle = t.muted;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(ion.x - ion.r, 755); ctx.lineTo(ion.x + ion.r, 755);
-      ctx.moveTo(ion.x - ion.r, 744); ctx.lineTo(ion.x - ion.r, 766);
-      ctx.moveTo(ion.x + ion.r, 744); ctx.lineTo(ion.x + ion.r, 766);
-      ctx.stroke();
-
-      drawLabelPill(ctx, ion.x, 868, ion.sizeTxt, t, idx === 1 ? t.accent1 : t.accent2);
-      ctx.restore();
-    });
-
-    // Top annotation pill
-    ctx.save();
-    ctx.globalAlpha = eCaliper;
-    drawLabelPill(ctx, 540, 322, 'ELEKTRON TERLUAR & JARI-JARI ION NYARIS SAMA', t, t.accent1);
-    ctx.restore();
-  }
-
-  // S8: Stage-Floating 2.5D — Belasan Anak Kembar Bercampur + Magnifying Lens
-  function drawScene8(ctx, p, localT, globalT, t) {
-    const eCluster = timeIn(localT, 0.0, 0.46);
-    const eLens = timeIn(localT, 0.25, 0.46);
-
-    drawStageSpotlight(ctx, 540, 595, 420, t.stageGlow);
-    drawFloorShadow(ctx, 540, 880, 290, 34, t, eCluster);
-
-    const syms = ['La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu'];
-    // Deterministic organic cluster positions of 15 nearly identical twin spheres
-    const offsets = [
-      [0,0],[-92,-48],[92,-48],[-95,52],[95,52],[0,-105],[0,105],
-      [-182,4],[182,4],[-145,-125],[145,-125],[-145,125],[145,125],[-52,-165],[58,162]
-    ];
-
-    // Translucent ore matrix aura
-    ctx.save();
-    ctx.globalAlpha = eCluster;
-    ctx.beginPath();
-    ctx.arc(540, 590, 255, 0, Math.PI * 2);
-    ctx.fillStyle = t.isDark ? 'rgba(148,163,184,0.08)' : 'rgba(24,28,36,0.06)';
-    ctx.fill();
-    ctx.strokeStyle = t.border;
-    ctx.lineWidth = 2.5;
-    ctx.setLineDash([12, 10]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // 15 nearly identical twin spheres gently drifting
-    offsets.forEach(([ox, oy], i) => {
-      const dx = Math.sin(globalT * 1.9 + i * 1.3) * 7;
-      const dy = Math.cos(globalT * 1.7 + i * 0.9) * 7;
-      const x = 540 + ox * eCluster + dx;
-      const y = 590 + oy * eCluster + dy;
-      const isSlightlyWarm = i % 3 === 0;
-      draw3DSphere(ctx, x, y, 42,
-        isSlightlyWarm ? t.accent2Light : t.accent2Light,
-        isSlightlyWarm ? t.accent2 : t.accent2,
-        t.accent2Dark);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 22px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(syms[i], x, y + 1);
-    });
-    ctx.restore();
-
-    // Sweeping 2.5D Glass Magnifying Lens
-    ctx.save();
-    ctx.globalAlpha = eLens;
-    const lx = 540 + Math.sin(globalT * 1.45) * 145;
-    const ly = 585 + Math.cos(globalT * 1.1) * 55;
-    // Handle
-    ctx.save();
-    ctx.translate(lx, ly);
-    ctx.rotate(0.75);
-    draw3DCylinder(ctx, 108, -16, 130, 32, 14, t.accent1Dark, t.accent1, t.accent1Light, true);
-    ctx.restore();
-    // Glass lens body
-    ctx.beginPath(); ctx.arc(lx, ly, 114, 0, Math.PI * 2);
-    ctx.fillStyle = t.glassFill; ctx.fill();
-    ctx.lineWidth = 12; ctx.strokeStyle = t.accent1; ctx.stroke();
-    // Specular reflection arc
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-    ctx.lineWidth = 7; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.arc(lx, ly, 88, -2.35, -1.25); ctx.stroke();
-    // Confused "?" highlight inside lens
-    drawLabelPill(ctx, lx, ly - 135, 'SULIT DIBEDAKAN (?)', t, t.accent1);
-    ctx.restore();
-  }
-
-  // S9: Process Flow — Ratusan Tahap Ekstraksi Pelarut Kimia (Multi-Vessel Cascade)
-  function drawScene9(ctx, p, localT, globalT, t) {
-    const eStage = timeIn(localT, 0.0, 0.45);
-    const ePure = timeIn(localT, 0.45, 0.48);
-
-    drawStageSpotlight(ctx, 540, 595, 450, t.stageGlow);
-
-    const vessels = [
-      { x: 120, label: 'TAHAP 1', fill: 0.72, mix: 0.9 },
-      { x: 345, label: 'TAHAP 40', fill: 0.68, mix: 0.6 },
-      { x: 570, label: 'TAHAP 120', fill: 0.65, mix: 0.3 },
-      { x: 795, label: 'MURNI 99.9%', fill: 0.78, mix: 0.0 }
-    ];
-
-    // Connecting transfer pipes with animated flowing droplets
-    ctx.save();
-    ctx.globalAlpha = eStage;
-    for (let i = 0; i < 3; i++) {
-      const px = vessels[i].x + 150;
-      const py = 540 + (i % 2) * 35;
-      draw3DCylinder(ctx, px - 6, py, 86, 18, 9, t.border, t.surfaceAlt, t.surface, true);
-      const dotP = (globalT * 1.6 + i * 0.33) % 1;
-      draw3DSphere(ctx, px + dotP * 74, py + 9, 8, t.accent1Light, t.accent1, t.accent1Dark);
-    }
-    ctx.restore();
-
-    // 4 Cascading 2.5D Glass Extraction Vessels
-    vessels.forEach((v, idx) => {
-      const ev = timeIn(localT, idx * 0.12, 0.42);
-      const vx = v.x, vy = 415 + (1 - ev) * 34, vw = 152, vh = 335;
-      ctx.save();
-      ctx.globalAlpha = ev;
-      drawFloorShadow(ctx, vx + vw / 2, 782, 82, 14, t, 0.85);
-
-      const isFinal = idx === 3;
-      drawGlassVessel(ctx, vx, vy, vw, vh, v.fill,
-        isFinal ? t.accent2Light : t.accent1Light,
-        isFinal ? t.accent2Dark : t.accent1Dark,
-        globalT + idx, t);
-
-      // Organic vs Aqueous phase separation line inside glass
-      const sepY = vy + vh * 0.54;
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 5]);
-      ctx.beginPath(); ctx.moveTo(vx + 10, sepY); ctx.lineTo(vx + vw - 10, sepY); ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Particles inside: mixed at left, pure single element at right
-      if (!isFinal) {
-        for (let k = 0; k < 5 - idx; k++) {
-          const px = vx + 36 + ((k * 37) % 80);
-          const py = vy + 155 + Math.sin(globalT * 2.5 + k + idx) * 28 + k * 20;
-          draw3DSphere(ctx, px, py, 10, t.accent2Light, t.accent2, t.accent2Dark);
-        }
-      } else {
-        draw3DSphere(ctx, vx + vw / 2, vy + 205 + Math.sin(globalT * 3) * 8, 28,
-          t.accent2Light, t.accent2, t.accent2Dark, t.stageGlow);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '800 20px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('Nd', vx + vw / 2, vy + 206 + Math.sin(globalT * 3) * 8);
-      }
-
-      drawLabelPill(ctx, vx + vw / 2, 828, v.label, t, isFinal ? t.accent2 : t.muted);
-      ctx.restore();
-    });
-
-    // Live Stage Counter Pill at Top
-    ctx.save();
-    ctx.globalAlpha = ePure;
-    const stageNum = Math.round(1 + 199 * easeOutCubic(segProg(p, 0.05, 0.75)));
-    drawLabelPill(ctx, 540, 318, `SIKLUS EKSTRAKSI PELARUT: ${stageNum}+ TAHAP`, t, t.accent1);
-    ctx.restore();
-  }
-
-  // S10: Layered 2.5D Stage — Limbah Tambang Timah + Unsur Radioaktif Torium
-  function drawScene10(ctx, p, localT, globalT, t) {
-    const eMound = timeIn(localT, 0.0, 0.46);
-    const eRad = timeIn(localT, 0.28, 0.45);
-
-    drawStageSpotlight(ctx, 540, 610, 440, t.isDark ? 'rgba(248,113,113,0.14)' : 'rgba(220,38,38,0.10)');
-    drawFloorShadow(ctx, 540, 880, 340, 34, t, eMound);
-
-    // 2.5D Tin Tailing / Monazite Sand Mound (Layered Bezier Cross-Section)
-    ctx.save();
-    ctx.globalAlpha = eMound;
-    const my = 865 + (1 - eMound) * 40;
-    const mg = ctx.createLinearGradient(540, 470, 540, my);
-    mg.addColorStop(0, t.isDark ? '#334155' : '#94A3B8');
-    mg.addColorStop(1, t.isDark ? '#1E293B' : '#475569');
-    ctx.beginPath();
-    ctx.moveTo(150, my);
-    ctx.bezierCurveTo(260, 520, 420, 470, 540, 475);
-    ctx.bezierCurveTo(660, 470, 820, 520, 930, my);
-    ctx.closePath();
-    ctx.fillStyle = mg;
-    ctx.fill();
-    ctx.strokeStyle = t.border;
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    // Embedded Tin (Sn) + Rare Earth (REE) granules inside tailing
-    const granules = [
-      [330, 745, 'Sn', false], [420, 645, 'Ce', true], [655, 735, 'Sn', false],
-      [735, 790, 'Nd', true], [285, 815, 'La', true], [595, 650, 'Sn', false]
-    ];
-    granules.forEach(([gx, gy, sym, isRee]) => {
-      draw3DSphere(ctx, gx, gy, 24,
-        isRee ? t.accent2Light : '#CBD5E1',
-        isRee ? t.accent2 : '#64748B',
-        isRee ? t.accent2Dark : '#334155');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 17px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(sym, gx, gy + 1);
-    });
-    ctx.restore();
-
-    // Pulsing Radioactive Thorium (Th-90) Core + Geometric Radiation Trefoil
-    ctx.save();
-    ctx.globalAlpha = eRad;
-    const tx = 540, ty = 625;
-    for (let ring = 0; ring < 3; ring++) {
-      const rp = (globalT * 0.9 + ring * 0.33) % 1;
-      ctx.strokeStyle = t.danger;
-      ctx.globalAlpha = eRad * (1 - rp) * 0.75;
-      ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(tx, ty, 65 + rp * 175, 0, Math.PI * 2); ctx.stroke();
-    }
-    ctx.globalAlpha = eRad;
-    draw3DSphere(ctx, tx, ty, 68, '#FCA5A5', t.danger, '#7F1D1D', 'rgba(220,38,38,0.35)');
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 42px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('Th', tx, ty - 6);
-    ctx.font = '700 18px "JetBrains Mono", monospace';
-    ctx.fillText('RADIOAKTIF', tx, ty + 28);
-
-    // Floating Hazard Trefoil Badge Top-Right
-    const hx = 815, hy = 395 + Math.sin(globalT * 2.5) * 6;
-    draw3DSphere(ctx, hx, hy, 54, '#FEF08A', '#F59E0B', '#B45309');
-    ctx.fillStyle = '#161A22';
-    ctx.beginPath(); ctx.arc(hx, hy, 9, 0, Math.PI * 2); ctx.fill();
-    for (let k = 0; k < 3; k++) {
-      const a0 = -Math.PI / 2 + k * ((Math.PI * 2) / 3) - 0.45;
-      ctx.beginPath();
-      ctx.moveTo(hx, hy);
-      ctx.arc(hx, hy, 38, a0, a0 + 0.9);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.fillStyle = '#F59E0B';
-    ctx.beginPath(); ctx.arc(hx, hy, 14, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#161A22';
-    ctx.beginPath(); ctx.arc(hx, hy, 7, 0, Math.PI * 2); ctx.fill();
-
-    drawLabelPill(ctx, 540, 315, 'LIMBAH TAMBANG TIMAH (MONASIT) + TORIUM', t, t.danger);
-    ctx.restore();
-  }
-
-  // S11: Underground Vault Progress Gauge — Cadangan Melimpah Belum Cukup
-  function drawScene11(ctx, p, localT, globalT, t) {
-    const e1 = timeIn(localT, 0.0, 0.45);
-    const e2 = timeIn(localT, 0.24, 0.45);
-
-    drawStageSpotlight(ctx, 540, 580, 420, t.stageGlow);
-    drawFloorShadow(ctx, 540, 880, 310, 32, t, e1);
-
-    // 2.5D Cross-Section Underground Ore Vault Card
-    ctx.save();
-    ctx.globalAlpha = e1;
-    drawEditorialCard(ctx, 130, 330 + (1 - e1) * 24, 820, 515, 32, t, {
-      fill: t.surface, stroke: t.border, accentTop: t.accent1, shadow: 16
-    });
-
-    // Ground surface horizon line inside visual
-    ctx.fillStyle = t.surfaceAlt;
-    roundRectPath(ctx, 175, 405, 730, 215, 22);
-    ctx.fill();
-    ctx.strokeStyle = t.border; ctx.lineWidth = 2; ctx.stroke();
-
-    // Glowing underground raw crystals locked below surface
-    drawCrystalFacet(ctx, 340, 520, 56, t, true);
-    drawCrystalFacet(ctx, 540, 510, 74, t, false);
-    drawCrystalFacet(ctx, 740, 522, 54, t, true);
-    drawLabelPill(ctx, 540, 412, 'POTENSI BAHAN MENTAH DI DALAM TANAH', t, t.muted);
-
-    // Readiness Progress Bar stopping at 35% ("BELUM CUKUP")
-    const barX = 195, barY = 690, barW = 690, barH = 44;
-    roundRectPath(ctx, barX, barY, barW, barH, 22);
-    ctx.fillStyle = t.surfaceAlt;
-    ctx.fill();
-    const fillW = barW * 0.35 * e2;
-    draw3DCylinder(ctx, barX, barY, Math.max(24, fillW), barH, 22, t.accent1Dark, t.accent1, t.accent1Light, true);
-
-    ctx.textAlign = 'left';
-    ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.ink;
-    ctx.fillText('NILAI TAMBAH INDUSTRI', barX, barY - 22);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = t.danger;
-    ctx.fillText('BARU TAHAP HULU • BELUM CUKUP', barX + barW, barY - 22);
-
-    ctx.textAlign = 'center';
-    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.muted;
-    ctx.fillText('Tanpa pemurnian, mineral hanya bernilai kecil sebagai bahan mentah', 540, 788);
-    ctx.restore();
-  }
-
-  // S12: Asymmetric Power Podium — Tambang Terbesar vs Ilmu Kimia Pemisahan
-  function drawScene12(ctx, p, localT, globalT, t) {
-    const eLeft = timeIn(localT, 0.0, 0.42);
-    const eRight = timeIn(localT, 0.22, 0.50);
-
-    drawStageSpotlight(ctx, 735, 505, 400, t.stageGlow);
-    drawFloorShadow(ctx, 310, 885, 165, 22, t, eLeft);
-    drawFloorShadow(ctx, 735, 885, 200, 26, t, eRight);
-
-    // Left Podium (Lower, Muted): Tambang Terbesar
-    ctx.save();
-    ctx.globalAlpha = eLeft * 0.78;
-    const lh = 225 * eLeft;
-    const ly = 875 - lh;
-    draw3DCylinder(ctx, 180, ly, 260, lh, 22, '#334155', '#64748B', '#94A3B8');
-    // Raw rocks sitting on left podium
-    draw3DSphere(ctx, 270, ly - 32, 34, '#CBD5E1', '#64748B', '#334155');
-    draw3DSphere(ctx, 338, ly - 26, 28, '#94A3B8', '#475569', '#1E293B');
-    draw3DSphere(ctx, 305, ly - 64, 24, '#CBD5E1', '#64748B', '#334155');
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('TAMBANG', 310, ly + 88);
-    ctx.fillText('TERBESAR', 310, ly + 122);
-    drawLabelPill(ctx, 310, ly - 122, 'BUKAN PENENTU UTAMA', t, t.muted);
-    ctx.restore();
-
-    // Right Podium (Tall, Illuminated Winner): Ilmu Kimia Pemisahan
-    ctx.save();
-    ctx.globalAlpha = eRight;
-    const rh = 385 * eRight;
-    const ry = 875 - rh;
-    draw3DCylinder(ctx, 575, ry, 320, rh, 26, t.accent2Dark, t.accent2, t.accent2Light);
-    // Volumetric Lab Separation Column & Pure Glowing Crystal above right podium
-    const floatY = Math.sin(globalT * 2.4) * 7;
-    drawGlassVessel(ctx, 682, ry - 195 + floatY, 106, 175, 0.74, t.accent1Light, t.accent1Dark, globalT, t);
-    drawCrystalFacet(ctx, 735, ry - 115 + floatY, 44, t, true);
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('ILMU KIMIA', 735, ry + 118);
-    ctx.fillText('PEMISAHAN', 735, ry + 156);
-    ctx.font = '700 21px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(255,255,255,0.86)';
-    ctx.fillText('★ PEMENANG INDUSTRI', 735, ry + 215);
-
-    drawLabelPill(ctx, 735, ry - 235 + floatY, 'PENGUASA RANTAI PASOK', t, t.accent1);
-    ctx.restore();
-  }
-
-  // S13: Interactive Discussion Ending (Sesuai VO Aktual — Kolom Komentar)
-  function drawScene13(ctx, p, localT, globalT, t) {
-    const eCard = timeIn(localT, 0.0, 0.45);
-    const eDots = timeIn(localT, 0.25, 0.40);
-    const floatY = Math.sin(globalT * 2.3) * 8;
-
-    drawStageSpotlight(ctx, 540, 580, 420, t.stageGlow);
-    drawFloorShadow(ctx, 540, 865, 290, 32, t, eCard);
-
-    // Floating 2.5D Discussion Speech Bubble Card
-    ctx.save();
-    ctx.globalAlpha = eCard;
-    const cx = 175, cy = 360 + floatY + (1 - eCard) * 32, cw = 730, ch = 390;
-    drawEditorialCard(ctx, cx, cy, cw, ch, 38, t, {
-      fill: t.surface, stroke: t.accent2, accentTop: t.accent2, shadow: 18
-    });
-    // Speech bubble pointer triangle
-    ctx.beginPath();
-    ctx.moveTo(495, cy + ch - 2);
-    ctx.lineTo(540, cy + ch + 46);
-    ctx.lineTo(585, cy + ch - 2);
-    ctx.closePath();
-    ctx.fillStyle = t.surface;
-    ctx.fill();
-    ctx.strokeStyle = t.accent2;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Mini Indonesia Contour inside top of card
-    drawIndonesiaMap(ctx, 540, cy + 128, 0.92,
-      t.isDark ? 'rgba(56,189,248,0.22)' : 'rgba(31,122,110,0.18)',
-      t.accent2);
-
-    ctx.textAlign = 'center';
-    ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = t.ink;
-    ctx.fillText('SUDAH SIAPKAH INDONESIA?', 540, cy + 252);
-
-    // 3 Animated 3D Typing Dots
-    ctx.globalAlpha = eDots;
-    for (let i = 0; i < 3; i++) {
-      const bounce = Math.sin(globalT * 4.5 - i * 0.9) * 8;
-      draw3DSphere(ctx, 488 + i * 52, cy + 322 + bounce, 14,
-        i === 1 ? t.accent1Light : t.accent2Light,
-        i === 1 ? t.accent1 : t.accent2,
-        i === 1 ? t.accent1Dark : t.accent2Dark);
-    }
-    ctx.restore();
-
-    ctx.save();
-    ctx.globalAlpha = eDots;
-    drawLabelPill(ctx, 540, 308, 'DISKUSI DI KOLOM KOMENTAR', t, t.accent1);
-    ctx.restore();
-  }
-
-  // =========================================================================
-  // 5. TIMELINE DEFINITION (MAPPED 100% TO ACTUAL VO + AUTO-SCALED ON UPLOAD)
-  // =========================================================================
-  const BASE_TIMELINE = [
-    {
-      start: 0.00, end: 5.60,
-      headline: 'CADANGAN *$200 MILIAR*',
-      subline: 'Potensi besar Logam Tanah Jarang Indonesia',
-      sub: 'Indonesia baru aja disebut punya cadangan logam tanah jarang senilai lebih dari 200 miliar US dolar,',
-      draw: drawScene1
-    },
-    {
-      start: 5.60, end: 9.20,
-      headline: 'FAKTANYA: *NGGAK JARANG*',
-      subline: 'Nama "Rare Earth" sering bikin salah paham',
-      sub: 'tapi faktanya, logam ini sebenarnya sama sekali nggak jarang.',
-      draw: drawScene2
-    },
-    {
-      start: 9.20, end: 15.20,
-      headline: '*17 UNSUR* KIMIA',
-      subline: 'Baris bawah Tabel Periodik (Lantanida + Sc & Y)',
-      sub: 'Namanya memang rare earth atau logam tanah jarang. Ini adalah kelompok 17 unsur kimia di bawah tabel periodik',
-      draw: drawScene3
-    },
-    {
-      start: 15.20, end: 20.20,
-      headline: 'BAHAN WAJIB *TEKNOLOGI*',
-      subline: 'Magnet mobil listrik, layar HP, hingga radar militer',
-      sub: 'yang jadi bahan wajib untuk magnet mobil listrik, layar HP, sampai radar militer.',
-      draw: drawScene4
-    },
-    {
-      start: 20.20, end: 25.50,
-      headline: 'SERIUM > *TEMBAGA*',
-      subline: 'Di kerak bumi, jumlahnya justru sangat melimpah',
-      sub: 'Padahal di kerak bumi, beberapa unsurnya seperti serium justru lebih melimpah daripada tembaga.',
-      draw: drawScene5
-    },
-    {
-      start: 25.50, end: 31.80,
-      headline: 'BUKAN *JUMLAH*, TAPI *SIFAT*',
-      subline: 'Kenapa jadi rebutan dunia? Jawabannya di tingkat atom',
-      sub: 'Lalu kenapa disebut jarang dan jadi rebutan dunia? Masalahnya bukan pada jumlahnya, melainkan pada sifat kimianya.',
-      draw: drawScene6
-    },
-    {
-      start: 31.80, end: 38.40,
-      headline: 'KONFIGURASI *IDENTIK*',
-      subline: '15 unsur lantanida punya ukuran ion & elektron terluar nyaris sama',
-      sub: 'Ke-15 unsur lantanida di dalamnya punya ukuran ion dan konfigurasi elektron terluar yang hampir identik satu sama lain.',
-      draw: drawScene7
-    },
-    {
-      start: 38.40, end: 43.80,
-      headline: 'SEPERTI *15 KEMBAR*',
-      subline: 'Selalu bercampur di alam dan sangat sulit dibedakan',
-      sub: 'Akibatnya di alam mereka selalu bercampur dan jadi satu seperti belasan anak kembar yang sulit dibedakan.',
-      draw: drawScene8
-    },
-    {
-      start: 43.80, end: 50.20,
-      headline: '*RATUSAN* TAHAP EKSTRAKSI',
-      subline: 'Pemisahan pelarut kimia yang sangat rumit & mahal',
-      sub: 'Untuk memisahkan satu unsur murni saja, dibutuhkan ratusan tahap ekstraksi pelarut kimia yang rumit dan mahal.',
-      draw: drawScene9
-    },
-    {
-      start: 50.20, end: 57.60,
-      headline: 'BERCAMPUR *RADIOAKTIF*',
-      subline: 'Tersimpan di limbah timah bersama unsur Torium (Th)',
-      sub: 'Apalagi di Indonesia, logam ini banyak tersimpan di limbah tambang timah yang juga sering bercampur dengan unsur radioaktif seperti torium.',
-      draw: drawScene10
-    },
-    {
-      start: 57.60, end: 61.50,
-      headline: 'CADANGAN SAJA *BELUM CUKUP*',
-      subline: 'Potensi di dalam tanah masih berupa bahan mentah',
-      sub: 'Jadi, punya cadangan melimpah di dalam tanah saja belum cukup.',
-      draw: drawScene11
-    },
-    {
-      start: 61.50, end: 69.00,
-      headline: 'KUNCI: *KIMIA PEMISAHAN*',
-      subline: 'Pemenang sejati bukan pemilik tambang terbesar',
-      sub: 'Dalam industri logam tanah jarang, pemenang sebenarnya bukan negara yang punya tambang terbesar, melainkan negara yang menguasai ilmu kimia pemisahannya.',
-      draw: drawScene12
-    },
-    {
-      start: 69.00, end: 74.50,
-      headline: 'INDONESIA *SUDAH MAMPU?*',
-      subline: 'Tulis pendapatmu di kolom komentar',
-      sub: 'Menurut kalian, apakah Indonesia sendiri sudah mampu untuk mengelolanya? Coba tulis di kolom komentar.',
-      draw: drawScene13
-    }
-  ];
-
-  let TIMELINE = BASE_TIMELINE.map(s => ({ ...s }));
-  const MIN_SCENE_DUR = 0.25;
-
-  // =========================================================================
-  // 6. STATE, LIVE THEME CACHE & CANVAS CONTEXT
-  // =========================================================================
-  const stageCanvas = document.getElementById('stageCanvas');
-  const ctx = stageCanvas.getContext('2d', { alpha: false });
-  const waveCanvas = document.getElementById('waveCanvas');
-  const wctx = waveCanvas.getContext('2d');
-
   let activeThemeKey = 'warmLight';
   let theme = PALETTES[activeThemeKey];
-  let platform = 'off';
+  let activePlatform = 'ig';
   let showSubtitle = true;
   let showSafeZone = false;
-  let linkBoundaries = true;
 
-  let isPlaying = false;
-  let isRecording = false;
-  let playOffset = 0;
-  let playStartAC = 0;
-  let playStartPerf = 0;
-  let lastActiveSceneIdx = -1;
-  let rafId = null;
-
-  // Tap-to-Sync state
-  let tapSyncArmed = false;
-  let tapNextIdx = 1;
-
-  // Audio Buffers & DSP state
-  let AC = null;
-  let masterBus = null, masterLimiter = null, recDest = null;
-  let voGain = null, voAnalyser = null, voTimeData = null;
-  let bgmUserGain = null, bgmDuckGain = null, sfxGain = null;
-  let voSource = null, bgmSource = null, bgmTestSource = null;
-
-  let originalVoBuffer = null;   // Untouched uploaded VO
-  let rawWorkingBuffer = null;   // Either original or dead-space trimmed (pre-DSP)
-  let activeVoBuffer = null;     // Processed studio vocal buffer
-  let preTrimTimeline = null;
-  let bgmBuffer = null;
-  let bgmMuted = false;
-  let bgmVolume = 0.24;
-  let autoDuckEnabled = true;
-  let sfxEnabled = true;
-  let sfxVolume = 0.30;
-  let abBypassActive = false;
-
-  let currentVocalPreset = 'broadcast';
-  let noiseOverride = 0.55;
-  let clarityOverride = 0.78;
-  let dspDebounceTimer = null;
-  let wavePeaks = null;
-  let draggingBoundaryIdx = -1;
-  let scrubbingWave = false;
-
+  const canvas = document.getElementById('stageCanvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
   const bgCanvas = document.createElement('canvas');
   bgCanvas.width = 1080; bgCanvas.height = 1920;
 
@@ -2140,1303 +597,346 @@
   }
 
   // =========================================================================
-  // 7. WEB AUDIO ROUTER + STUDIO MICRO-SFX + AUDIO STUDIO PRO DSP ENGINE
+  // 2. EASING, VERBATIM HEADER, KINETIC ANCHOR & 2.5D KIT
   // =========================================================================
-  function ensureAudioContext() {
-    if (AC) return AC;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    AC = new AudioCtx();
-
-    masterBus = AC.createGain();
-    masterLimiter = AC.createDynamicsCompressor();
-    masterLimiter.threshold.value = -1.5;
-    masterLimiter.knee.value = 3;
-    masterLimiter.ratio.value = 12;
-    masterLimiter.attack.value = 0.002;
-    masterLimiter.release.value = 0.08;
-
-    recDest = AC.createMediaStreamDestination();
-    masterBus.connect(masterLimiter);
-    masterLimiter.connect(AC.destination);
-    masterLimiter.connect(recDest);
-
-    voGain = AC.createGain();
-    voAnalyser = AC.createAnalyser();
-    voAnalyser.fftSize = 512;
-    voTimeData = new Float32Array(voAnalyser.fftSize);
-    voGain.connect(voAnalyser);
-    voAnalyser.connect(masterBus);
-
-    bgmUserGain = AC.createGain();
-    bgmDuckGain = AC.createGain();
-    bgmUserGain.gain.value = bgmVolume;
-    bgmDuckGain.gain.value = 1.0;
-    bgmUserGain.connect(bgmDuckGain);
-    bgmDuckGain.connect(masterBus);
-
-    sfxGain = AC.createGain();
-    sfxGain.gain.value = sfxVolume;
-    sfxGain.connect(masterBus);
-    return AC;
-  }
-
-  function fftInPlace(re, im, invert) {
-    const n = re.length;
-    for (let i = 1, j = 0; i < n; i++) {
-      let bit = n >> 1;
-      for (; j & bit; bit >>= 1) j ^= bit;
-      j ^= bit;
-      if (i < j) {
-        let t = re[i]; re[i] = re[j]; re[j] = t;
-        t = im[i]; im[i] = im[j]; im[j] = t;
-      }
-    }
-    for (let len = 2; len <= n; len <<= 1) {
-      const ang = (2 * Math.PI / len) * (invert ? 1 : -1);
-      const wRe = Math.cos(ang), wIm = Math.sin(ang);
-      for (let i = 0; i < n; i += len) {
-        let curRe = 1, curIm = 0;
-        const half = len >> 1;
-        for (let j = 0; j < half; j++) {
-          const uRe = re[i + j], uIm = im[i + j];
-          const vRe = re[i + j + half] * curRe - im[i + j + half] * curIm;
-          const vIm = re[i + j + half] * curIm + im[i + j + half] * curRe;
-          re[i + j] = uRe + vRe; im[i + j] = uIm + vIm;
-          re[i + j + half] = uRe - vRe; im[i + j + half] = uIm - vIm;
-          const nRe = curRe * wRe - curIm * wIm;
-          curIm = curRe * wIm + curIm * wRe;
-          curRe = nRe;
-        }
-      }
-    }
-    if (invert) {
-      for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
-    }
-  }
-
-  function spectralVoiceIsolate(ac, srcBuf, strength = 0.55) {
-    if (strength <= 0.02) return srcBuf;
-    const sr = srcBuf.sampleRate, len = srcBuf.length, chCount = srcBuf.numberOfChannels;
-    const N = 1024, hop = 256, half = N >> 1;
-    const win = new Float32Array(N);
-    for (let i = 0; i < N; i++) win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / N));
-
-    const mono = new Float32Array(len);
-    for (let c = 0; c < chCount; c++) {
-      const d = srcBuf.getChannelData(c);
-      for (let i = 0; i < len; i++) mono[i] += d[i] / chCount;
-    }
-    const numFrames = Math.max(1, Math.ceil((len - N) / hop) + 1);
-    const frameEnergies = [];
-    for (let f = 0; f < numFrames; f++) {
-      const pos = f * hop;
-      let sq = 0;
-      for (let i = 0; i < N && pos + i < len; i++) sq += mono[pos + i] * mono[pos + i];
-      const rms = Math.sqrt(sq / N);
-      if (rms > 1e-5) frameEnergies.push({ f, rms });
-    }
-    frameEnergies.sort((a, b) => a.rms - b.rms);
-    const noiseCount = Math.min(60, Math.max(4, Math.floor(frameEnergies.length * 0.12)));
-
-    const noisePow = new Float32Array(half + 1);
-    const re = new Float32Array(N), im = new Float32Array(N);
-    for (let idx = 0; idx < Math.min(noiseCount, frameEnergies.length); idx++) {
-      const pos = frameEnergies[idx].f * hop;
-      re.fill(0); im.fill(0);
-      for (let i = 0; i < N && pos + i < len; i++) re[i] = mono[pos + i] * win[i];
-      fftInPlace(re, im, false);
-      for (let k = 0; k <= half; k++) noisePow[k] += (re[k] * re[k] + im[k] * im[k]) / noiseCount;
-    }
-
-    const out = ac.createBuffer(chCount, len, sr);
-    const floorBeta = Math.max(0.05, 0.24 - strength * 0.19);
-    for (let c = 0; c < chCount; c++) {
-      const src = srcBuf.getChannelData(c), dst = out.getChannelData(c);
-      const norm = new Float32Array(len);
-      const prevG = new Float32Array(half + 1).fill(1.0);
-      for (let f = 0; f < numFrames; f++) {
-        const pos = f * hop;
-        re.fill(0); im.fill(0);
-        for (let i = 0; i < N && pos + i < len; i++) re[i] = src[pos + i] * win[i];
-        fftInPlace(re, im, false);
-        for (let k = 0; k <= half; k++) {
-          const freq = (k * sr) / N;
-          const mag2 = re[k] * re[k] + im[k] * im[k];
-          let bandW = 1.15;
-          if (freq < 95 || freq > 9200) bandW = 1.75;
-          else if (freq >= 150 && freq <= 5200) bandW = 0.92;
-          const alpha = (1.15 + strength * 2.55) * bandW;
-          const rawG = Math.max(floorBeta, 1 - (alpha * noisePow[k]) / (mag2 + 1e-12));
-          const smoothG = 0.55 * prevG[k] + 0.45 * rawG;
-          prevG[k] = smoothG;
-          re[k] *= smoothG; im[k] *= smoothG;
-          if (k > 0 && k < half) { re[N - k] *= smoothG; im[N - k] *= smoothG; }
-        }
-        fftInPlace(re, im, true);
-        for (let i = 0; i < N && pos + i < len; i++) {
-          dst[pos + i] += re[i] * win[i];
-          norm[pos + i] += win[i] * win[i];
-        }
-      }
-      for (let i = 0; i < len; i++) dst[i] = norm[i] > 1e-4 ? dst[i] / norm[i] : src[i];
-    }
-    return out;
-  }
-
-  function applySmoothExpander(ac, srcBuf, depth = 0.25) {
-    const sr = srcBuf.sampleRate, len = srcBuf.length, chCount = srcBuf.numberOfChannels;
-    const out = ac.createBuffer(chCount, len, sr);
-    const win = Math.max(64, Math.floor(sr * 0.02)), hop = Math.max(32, Math.floor(sr * 0.01));
-    const numFrames = Math.ceil(len / hop), frameDb = new Float32Array(numFrames), active = [];
-    for (let f = 0; f < numFrames; f++) {
-      const s = f * hop, e = Math.min(len, s + win);
-      let sum = 0;
-      for (let c = 0; c < chCount; c++) {
-        const d = srcBuf.getChannelData(c);
-        for (let i = s; i < e; i++) sum += d[i] * d[i];
-      }
-      const db = 20 * Math.log10(Math.sqrt(sum / Math.max(1, (e - s) * chCount)) + 1e-7);
-      frameDb[f] = db;
-      if (db > -72) active.push(db);
-    }
-    active.sort((a, b) => a - b);
-    const floor = active.length ? Math.min(-26, Math.max(-60, active[Math.floor(active.length * 0.14)])) : -50;
-    const openTh = floor + 7.0, closeTh = floor + 2.0;
-    const tgt = new Float32Array(numFrames);
-    let hold = 0;
-    for (let f = 0; f < numFrames; f++) {
-      const cur = Math.max(frameDb[f], frameDb[Math.min(numFrames - 1, f + 2)]);
-      if (cur >= openTh) { tgt[f] = 1; hold = 14; }
-      else if (hold > 0) { tgt[f] = 1; hold--; }
-      else if (cur <= closeTh) tgt[f] = depth;
-      else tgt[f] = depth + (1 - depth) * ((cur - closeTh) / Math.max(1, openTh - closeTh));
-    }
-    const att = 1 - Math.exp(-1 / (sr * 0.008)), rel = 1 - Math.exp(-1 / (sr * 0.15));
-    const env = new Float32Array(len);
-    let g = depth;
-    for (let i = 0; i < len; i++) {
-      const tVal = tgt[Math.min(numFrames - 1, Math.floor(i / hop))];
-      g += (tVal > g ? att : rel) * (tVal - g);
-      env[i] = g;
-    }
-    for (let c = 0; c < chCount; c++) {
-      const s = srcBuf.getChannelData(c), d = out.getChannelData(c);
-      for (let i = 0; i < len; i++) d[i] = s[i] * env[i];
-    }
-    return out;
-  }
-
-  const VOCAL_PRESETS = {
-    off:       { label: 'Off (Asli)',          noise: 0.00, clarity: 0.00, targetDb: -16.0, lpf: 18000, expander: false },
-    broadcast: { label: 'Studio Broadcast',    noise: 0.55, clarity: 0.78, targetDb: -15.5, lpf: 13500, expander: false },
-    isolation: { label: 'Voice Isolation Max', noise: 0.86, clarity: 0.85, targetDb: -15.0, lpf: 10500, expander: true  },
-    podcast:   { label: 'Crisp Podcast',       noise: 0.30, clarity: 0.95, targetDb: -15.0, lpf: 14000, expander: false }
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeOutQuart = t => 1 - Math.pow(1 - clamp01(t), 4);
+  const easeInOutCubic = t => {
+    t = clamp01(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   };
+  const timeIn = (localT, delaySec = 0, durSec = 0.45) => easeOutQuart((localT - delaySec) / Math.max(0.05, durSec));
+  const segProg = (p, start, dur) => clamp01((p - start) / Math.max(0.001, dur));
 
-  function normalizeBroadcastBuffer(ac, srcBuf, targetRmsDb = -15.5) {
-    const sr = srcBuf.sampleRate, len = srcBuf.length, chCount = srcBuf.numberOfChannels;
-    const out = ac.createBuffer(chCount, len, sr);
-    const hop = Math.max(64, Math.floor(sr * 0.02));
-    let activeSum = 0, activeN = 0;
-    for (let s = 0; s < len; s += hop) {
-      const e = Math.min(len, s + hop);
-      let sq = 0;
-      for (let c = 0; c < chCount; c++) {
-        const d = srcBuf.getChannelData(c);
-        for (let i = s; i < e; i++) sq += d[i] * d[i];
-      }
-      const rms = Math.sqrt(sq / Math.max(1, (e - s) * chCount));
-      if (20 * Math.log10(rms + 1e-7) > -44) { activeSum += sq; activeN += (e - s) * chCount; }
-    }
-    const speechRms = activeN ? Math.sqrt(activeSum / activeN) : 0.1;
-    const gain = Math.min(4.5, Math.max(0.45, Math.pow(10, targetRmsDb / 20) / Math.max(1e-4, speechRms)));
-    for (let c = 0; c < chCount; c++) {
-      const src = srcBuf.getChannelData(c), dst = out.getChannelData(c);
-      for (let i = 0; i < len; i++) {
-        let v = src[i] * gain;
-        const av = Math.abs(v);
-        if (av > 0.85) v = Math.sign(v) * (0.85 + 0.07 * Math.tanh((av - 0.85) / 0.07));
-        dst[i] = v;
-      }
-    }
-    return out;
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
   }
 
-  async function renderStudioVocal(ac, rawBuf, presetKey, nOver, cOver) {
-    if (!rawBuf || presetKey === 'off') return rawBuf;
-    const p = VOCAL_PRESETS[presetKey] || VOCAL_PRESETS.broadcast;
-    const noise = nOver !== undefined ? nOver : p.noise;
-    const clarity = cOver !== undefined ? cOver : p.clarity;
+  function drawSocialHeader(ctx, platform, theme) {
+    if (!platform || platform === 'clean') return;
+    const map = {
+      ig:     { label: '@bram_adjie',        type: 'ig' },
+      tiktok: { label: 'sakasaku05',         type: 'tiktok' },
+      yt:     { label: 'Brahmanti Adjiesaka', type: 'yt' }
+    };
+    const info = map[platform];
+    if (!info) return;
 
-    let buf = spectralVoiceIsolate(ac, rawBuf, noise);
-    if (p.expander || noise >= 0.75) buf = applySmoothExpander(ac, buf, 0.24);
-
-    const off = new OfflineAudioContext(buf.numberOfChannels, buf.length, buf.sampleRate);
-    const src = off.createBufferSource(); src.buffer = buf;
-
-    const hpf1 = off.createBiquadFilter(); hpf1.type = 'highpass'; hpf1.frequency.value = 88; hpf1.Q.value = 0.7;
-    const hpf2 = off.createBiquadFilter(); hpf2.type = 'highpass'; hpf2.frequency.value = 88; hpf2.Q.value = 0.7;
-    const warmth = off.createBiquadFilter(); warmth.type = 'peaking'; warmth.frequency.value = 135; warmth.Q.value = 1.0; warmth.gain.value = 2.0 * clarity;
-    const demud = off.createBiquadFilter(); demud.type = 'peaking'; demud.frequency.value = 300; demud.Q.value = 1.3; demud.gain.value = -3.0 * clarity;
-    const presence = off.createBiquadFilter(); presence.type = 'peaking'; presence.frequency.value = 3100; presence.Q.value = 1.05; presence.gain.value = 3.0 * clarity;
-    const deesser = off.createBiquadFilter(); deesser.type = 'peaking'; deesser.frequency.value = 6400; deesser.Q.value = 3.0; deesser.gain.value = -2.6;
-    const air = off.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 9500; air.gain.value = 1.5 * clarity;
-    const lpf = off.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = p.lpf; lpf.Q.value = 0.7;
-
-    const comp1 = off.createDynamicsCompressor();
-    comp1.threshold.value = -24; comp1.knee.value = 18; comp1.ratio.value = 2.6; comp1.attack.value = 0.018; comp1.release.value = 0.20;
-    const comp2 = off.createDynamicsCompressor();
-    comp2.threshold.value = -7; comp2.knee.value = 6; comp2.ratio.value = 7.0; comp2.attack.value = 0.003; comp2.release.value = 0.08;
-
-    src.connect(hpf1); hpf1.connect(hpf2); hpf2.connect(warmth); warmth.connect(demud);
-    demud.connect(presence); presence.connect(deesser); deesser.connect(air); air.connect(lpf);
-    lpf.connect(comp1); comp1.connect(comp2); comp2.connect(off.destination);
-    src.start(0);
-
-    const mastered = await off.startRendering();
-    return normalizeBroadcastBuffer(ac, mastered, p.targetDb);
-  }
-
-  function trimDeadSpaceWithMap(ac, srcBuf, relThreshDb = -28, minSilenceSec = 0.38) {
-    const sr = srcBuf.sampleRate, len = srcBuf.length, chCount = srcBuf.numberOfChannels;
-    const hop = Math.max(64, Math.floor(sr * 0.01)), win = Math.max(128, Math.floor(sr * 0.02));
-    const numFrames = Math.ceil(len / hop), frameDb = new Float32Array(numFrames), active = [];
-    for (let f = 0; f < numFrames; f++) {
-      const s = f * hop, e = Math.min(len, s + win);
-      let sq = 0;
-      for (let c = 0; c < chCount; c++) {
-        const d = srcBuf.getChannelData(c);
-        for (let i = s; i < e; i++) sq += d[i] * d[i];
-      }
-      const db = 20 * Math.log10(Math.sqrt(sq / Math.max(1, (e - s) * chCount)) + 1e-7);
-      frameDb[f] = db;
-      if (db > -65) active.push(db);
-    }
-    active.sort((a, b) => a - b);
-    const speechRefDb = active.length ? active[Math.floor(active.length * 0.75)] : -20;
-    const threshDb = speechRefDb + relThreshDb;
-    const prePad = Math.floor(sr * 0.09), postPad = Math.floor(sr * 0.14);
-    const minGapSamples = Math.floor(sr * minSilenceSec);
-
-    const rawSegs = [];
-    let inSpeech = false, segStart = 0;
-    for (let f = 0; f < numFrames; f++) {
-      if (frameDb[f] >= threshDb && !inSpeech) { inSpeech = true; segStart = f * hop; }
-      else if (frameDb[f] < threshDb && inSpeech) { inSpeech = false; rawSegs.push([segStart, Math.min(len, f * hop + win)]); }
-    }
-    if (inSpeech) rawSegs.push([segStart, len]);
-    if (!rawSegs.length) return { buffer: srcBuf, map: [{ oldStart: 0, oldEnd: srcBuf.duration, newStart: 0, newEnd: srcBuf.duration }] };
-
-    const merged = [];
-    for (const [s, e] of rawSegs) {
-      const ps = Math.max(0, s - prePad), pe = Math.min(len, e + postPad);
-      if (!merged.length || ps - merged[merged.length - 1][1] > minGapSamples) merged.push([ps, pe]);
-      else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], pe);
-    }
-
-    const xfade = Math.min(Math.floor(sr * 0.015), 1024);
-    let totalLen = 0;
-    for (let k = 0; k < merged.length; k++) {
-      const segLen = merged[k][1] - merged[k][0];
-      totalLen += k === 0 ? segLen : Math.max(1, segLen - Math.min(xfade, Math.floor(segLen / 3)));
-    }
-
-    const out = ac.createBuffer(chCount, Math.max(1, totalLen), sr);
-    const map = [];
-    let writePos = 0;
-    for (let k = 0; k < merged.length; k++) {
-      const [s, e] = merged[k];
-      const segLen = e - s;
-      const cf = k === 0 ? 0 : Math.min(xfade, Math.floor(segLen / 3), writePos);
-      const startWrite = writePos - cf;
-      for (let c = 0; c < chCount; c++) {
-        const src = srcBuf.getChannelData(c), dst = out.getChannelData(c);
-        for (let i = 0; i < segLen; i++) {
-          const sample = src[s + i];
-          if (cf > 0 && i < cf) {
-            const tVal = i / cf;
-            dst[startWrite + i] = dst[startWrite + i] * Math.cos(tVal * Math.PI * 0.5) + sample * Math.sin(tVal * Math.PI * 0.5);
-          } else dst[startWrite + i] = sample;
-        }
-      }
-      map.push({ oldStart: s / sr, oldEnd: e / sr, newStart: startWrite / sr, newEnd: (startWrite + segLen) / sr });
-      writePos = startWrite + segLen;
-    }
-    return { buffer: out, map };
-  }
-
-  function remapTimestamp(oldT, map) {
-    if (!map || !map.length) return oldT;
-    for (let i = 0; i < map.length; i++) {
-      const m = map[i];
-      if (oldT <= m.oldStart) return m.newStart;
-      if (oldT >= m.oldStart && oldT <= m.oldEnd) {
-        return m.newStart + ((oldT - m.oldStart) / Math.max(1e-5, m.oldEnd - m.oldStart)) * (m.newEnd - m.newStart);
-      }
-    }
-    return map[map.length - 1].newEnd;
-  }
-
-  function playWhooshSfx() {
-    if (!sfxEnabled || !AC || AC.state !== 'running') return;
-    const dur = 0.22, len = Math.floor(AC.sampleRate * dur);
-    const buf = AC.createBuffer(1, len, AC.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
-    const src = AC.createBufferSource(); src.buffer = buf;
-    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.6;
-    const now = AC.currentTime;
-    bp.frequency.setValueAtTime(320, now);
-    bp.frequency.exponentialRampToValueAtTime(1450, now + dur * 0.65);
-    const env = AC.createGain();
-    env.gain.setValueAtTime(0.001, now);
-    env.gain.linearRampToValueAtTime(0.28, now + dur * 0.4);
-    env.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    src.connect(bp); bp.connect(env); env.connect(sfxGain);
-    src.start(now); src.stop(now + dur + 0.02);
-  }
-
-  function stopAudioSources() {
-    if (voSource) { try { voSource.stop(); } catch (_) {} voSource.disconnect(); voSource = null; }
-    if (bgmSource) { try { bgmSource.stop(); } catch (_) {} bgmSource.disconnect(); bgmSource = null; }
-    if (bgmTestSource) { try { bgmTestSource.stop(); } catch (_) {} bgmTestSource.disconnect(); bgmTestSource = null; }
-  }
-
-  function startAudioSources(offsetSec) {
-    ensureAudioContext();
-    stopAudioSources();
-    const t0 = AC.currentTime + 0.02;
-    masterBus.gain.cancelScheduledValues(t0);
-    masterBus.gain.setValueAtTime(1.0, t0);
-    if (activeVoBuffer) {
-      voSource = AC.createBufferSource();
-      voSource.buffer = abBypassActive && rawWorkingBuffer ? rawWorkingBuffer : activeVoBuffer;
-      voSource.connect(voGain);
-      voSource.start(t0, Math.max(0, Math.min(offsetSec, Math.max(0, voSource.buffer.duration - 0.01))));
-    }
-    if (bgmBuffer && !bgmMuted && bgmVolume > 0.001) {
-      bgmSource = AC.createBufferSource();
-      bgmSource.buffer = bgmBuffer;
-      bgmSource.loop = true;
-      bgmSource.connect(bgmUserGain);
-      bgmUserGain.gain.setValueAtTime(bgmVolume, t0);
-      bgmDuckGain.gain.setValueAtTime(1.0, t0);
-      bgmSource.start(t0, offsetSec % Math.max(0.1, bgmBuffer.duration));
-    }
-    return t0;
-  }
-
-  function updateBgmAutoDucking() {
-    if (!AC || !bgmBuffer || !bgmSource) return;
-    if (!autoDuckEnabled) { bgmDuckGain.gain.setTargetAtTime(1.0, AC.currentTime, 0.06); return; }
-    voAnalyser.getFloatTimeDomainData(voTimeData);
-    let sum = 0;
-    for (let i = 0; i < voTimeData.length; i++) sum += voTimeData[i] * voTimeData[i];
-    const rms = Math.sqrt(sum / voTimeData.length);
-    const targetDuck = rms > 0.016 ? 0.42 : 1.0;
-    bgmDuckGain.gain.setTargetAtTime(targetDuck, AC.currentTime, rms > 0.016 ? 0.06 : 0.18);
-  }
-
-  // =========================================================================
-  // 8. CORE RENDERING, DURATION & TRANSPORT ENGINE
-  // =========================================================================
-  function getTotalDuration() {
-    if (activeVoBuffer) return activeVoBuffer.duration;
-    return TIMELINE[TIMELINE.length - 1].end;
-  }
-
-  function getCurrentTime() {
-    const dur = getTotalDuration();
-    if (!isPlaying) return Math.max(0, Math.min(dur, playOffset));
-    if (AC && activeVoBuffer) {
-      return Math.max(0, Math.min(dur, playOffset + Math.max(0, AC.currentTime - playStartAC)));
-    }
-    return Math.max(0, Math.min(dur, playOffset + (performance.now() - playStartPerf) / 1000));
-  }
-
-  function findSceneIndex(tSec) {
-    for (let i = 0; i < TIMELINE.length; i++) {
-      if (tSec >= TIMELINE[i].start && tSec < TIMELINE[i].end) return i;
-    }
-    return TIMELINE.length - 1;
-  }
-
-  function formatTime(sec) {
-    const s = Math.max(0, sec);
-    const mm = String(Math.floor(s / 60)).padStart(2, '0');
-    const ss = String(Math.floor(s % 60)).padStart(2, '0');
-    const ds = Math.floor((s % 1) * 10);
-    return `${mm}:${ss}.${ds}`;
-  }
-
-  function renderFrame(tSec) {
-    const dur = Math.max(0.1, getTotalDuration());
-    const idx = findSceneIndex(tSec);
-    const sc = TIMELINE[idx];
-    const scDur = Math.max(0.05, sc.end - sc.start);
-    const localT = Math.max(0, tSec - sc.start);
-    const p = clamp01(localT / scDur);
-
-    if (isPlaying && idx !== lastActiveSceneIdx && lastActiveSceneIdx !== -1) {
-      playWhooshSfx();
-    }
-    lastActiveSceneIdx = idx;
-
-    // 1. Offscreen Cached Background
-    ctx.drawImage(bgCanvas, 0, 0);
-
-    // 2. Top Progress Line (5px)
-    ctx.fillStyle = theme.accent1;
-    ctx.fillRect(0, 0, 1080 * clamp01(tSec / dur), 5);
-
-    // 3. Clean Social Header (y = 148)
-    drawSocialHeader(ctx, platform, theme);
-
-    // 4. Hero Visual Stage (y = 230..1015)
     ctx.save();
-    sc.draw(ctx, p, localT, tSec, theme);
+    ctx.globalAlpha = 0.78;
+    ctx.font = '600 28px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+    const textW = ctx.measureText(info.label).width;
+    const iconW = info.type === 'yt' ? 34 : 28;
+    const gap = 12;
+    const totalW = iconW + gap + textW;
+    const sx = 540 - totalW / 2;
+    const cy = 148;
+
+    ctx.strokeStyle = theme.ink;
+    ctx.fillStyle = theme.ink;
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (info.type === 'ig') {
+      roundRectPath(ctx, sx, cy - 14, 28, 28, 7.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sx + 14, cy, 6.4, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(sx + 21.5, cy - 7.5, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (info.type === 'tiktok') {
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.arc(sx + 10.5, cy + 6.5, 6.2, -0.35 * Math.PI, 1.25 * Math.PI, false);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(sx + 16.5, cy + 6.5);
+      ctx.lineTo(sx + 16.5, cy - 13);
+      ctx.bezierCurveTo(sx + 17.5, cy - 6, sx + 22, cy - 4.5, sx + 26.5, cy - 4.5);
+      ctx.stroke();
+    } else if (info.type === 'yt') {
+      roundRectPath(ctx, sx, cy - 12, 34, 24, 6.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(sx + 13.5, cy - 5.5);
+      ctx.lineTo(sx + 23.5, cy);
+      ctx.lineTo(sx + 13.5, cy + 5.5);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(info.label, sx + iconW + gap, cy + 1);
     ctx.restore();
+  }
 
-    // 5. Kinetic Anchor Headline & Subline (y = 1050..1355)
-    drawKineticAnchor(ctx, sc.headline, sc.subline, localT, theme);
-
-    // 6. Subtitle Pill (y = 1410..1585)
-    drawSubtitle(ctx, sc.sub, p, theme);
-
-    // 7. Safe Zone Overlay (Preview Only — Hidden during export)
-    if (showSafeZone && !isRecording) drawSafeZoneOverlay(ctx);
-
-    if (!isRecording) {
-      document.getElementById('timerDisplay').textContent = `${formatTime(tSec)} / ${formatTime(dur)}`;
-      document.getElementById('activeSceneLabel').textContent = `S${idx + 1} / ${TIMELINE.length}`;
-      highlightManualRow(idx);
+  function wrapLines(ctx, text, maxW) {
+    const words = String(text || '').replace(/\*/g, '').split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = '';
+    for (const w of words) {
+      const test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+      else line = test;
     }
+    if (line) lines.push(line);
+    return lines;
   }
 
-  function buildWavePeaks(buf) {
-    if (!buf) { wavePeaks = null; return; }
-    const bins = 260;
-    const ch = buf.getChannelData(0);
-    const step = Math.max(1, Math.floor(ch.length / bins));
-    const arr = new Float32Array(bins);
-    for (let i = 0; i < bins; i++) {
-      let max = 0;
-      const start = i * step;
-      for (let j = 0; j < step && start + j < ch.length; j += 4) {
-        const v = Math.abs(ch[start + j]);
-        if (v > max) max = v;
-      }
-      arr[i] = max;
+  function parseHighlightTokens(str) {
+    const tokens = [];
+    const regex = /\*([^*]+)\*/g;
+    let lastIdx = 0, match;
+    const pushChunk = (chunk, hl) => {
+      const clean = chunk.replace(/\*/g, '').trim();
+      if (!clean) return;
+      clean.split(/\s+/).forEach(word => {
+        if (word) tokens.push({ text: word, hl });
+      });
+    };
+    while ((match = regex.exec(str)) !== null) {
+      if (match.index > lastIdx) pushChunk(str.slice(lastIdx, match.index), false);
+      pushChunk(match[1], true);
+      lastIdx = regex.lastIndex;
     }
-    wavePeaks = arr;
+    if (lastIdx < str.length) pushChunk(str.slice(lastIdx), false);
+    return tokens;
   }
 
-  function drawWaveform() {
-    const w = waveCanvas.width, h = waveCanvas.height;
-    const dur = Math.max(0.1, getTotalDuration());
-    wctx.clearRect(0, 0, w, h);
-    wctx.fillStyle = '#11151E';
-    wctx.fillRect(0, 0, w, h);
+  function drawKineticAnchor(ctx, headline, subline, localT, theme, accentOverride = null) {
+    const xCenter = 540, maxW = 900;
+    const e1 = timeIn(localT, 0.04, 0.42);
+    const e2 = timeIn(localT, 0.20, 0.40);
+    const accent = accentOverride || theme.accent1;
+    const rawTokens = parseHighlightTokens(String(headline || ''));
 
-    // Alternating subtle scene tint bands
-    TIMELINE.forEach((sc, i) => {
-      const x1 = (sc.start / dur) * w;
-      const x2 = (sc.end / dur) * w;
-      wctx.fillStyle = i % 2 === 0 ? 'rgba(59,130,246,0.06)' : 'rgba(16,185,129,0.05)';
-      wctx.fillRect(x1, 0, Math.max(1, x2 - x1), h);
-    });
+    ctx.save();
+    const plainLen = rawTokens.map(t => t.text).join(' ').length;
+    const fontSize = plainLen > 24 ? 54 : 64;
+    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
 
-    // Waveform bars
-    if (wavePeaks) {
-      const bw = w / wavePeaks.length;
-      wctx.fillStyle = '#475569';
-      for (let i = 0; i < wavePeaks.length; i++) {
-        const bh = Math.max(4, wavePeaks[i] * (h * 0.82));
-        wctx.fillRect(i * bw, (h - bh) / 2, Math.max(1.5, bw - 1), bh);
-      }
-    } else {
-      wctx.strokeStyle = 'rgba(148,163,184,0.22)';
-      wctx.lineWidth = 2;
-      wctx.beginPath(); wctx.moveTo(0, h / 2); wctx.lineTo(w, h / 2); wctx.stroke();
-    }
-
-    // Draggable scene boundary markers
-    TIMELINE.forEach((sc, i) => {
-      if (i === TIMELINE.length - 1) return;
-      const bx = (sc.end / dur) * w;
-      wctx.strokeStyle = draggingBoundaryIdx === i ? '#F59E0B' : '#3B82F6';
-      wctx.lineWidth = draggingBoundaryIdx === i ? 4 : 2.5;
-      wctx.beginPath(); wctx.moveTo(bx, 0); wctx.lineTo(bx, h); wctx.stroke();
-      wctx.fillStyle = draggingBoundaryIdx === i ? '#F59E0B' : '#60A5FA';
-      wctx.font = '700 18px "JetBrains Mono", monospace';
-      wctx.fillText(`S${i + 2}`, bx + 4, 20);
-    });
-
-    // Active playhead
-    const curT = getCurrentTime();
-    const px = (curT / dur) * w;
-    wctx.strokeStyle = '#10B981';
-    wctx.lineWidth = 3;
-    wctx.beginPath(); wctx.moveTo(px, 0); wctx.lineTo(px, h); wctx.stroke();
-  }
-
-  function mainLoop() {
-    if (!isPlaying) return;
-    const tSec = getCurrentTime();
-    const dur = getTotalDuration();
-    updateBgmAutoDucking();
-    renderFrame(tSec);
-    if (!isRecording) drawWaveform();
-
-    if (tSec >= dur) {
-      if (!isRecording) {
-        pausePlayback(true);
-        playOffset = 0;
-        renderFrame(0);
-        drawWaveform();
-      }
-      return;
-    }
-    rafId = requestAnimationFrame(mainLoop);
-  }
-
-  async function startPlayback(fromSec = null) {
-    ensureAudioContext();
-    if (AC.state === 'suspended') await AC.resume();
-    if (fromSec !== null) playOffset = Math.max(0, Math.min(getTotalDuration() - 0.01, fromSec));
-    if (playOffset >= getTotalDuration() - 0.05) playOffset = 0;
-    lastActiveSceneIdx = findSceneIndex(playOffset);
-    playStartAC = startAudioSources(playOffset);
-    playStartPerf = performance.now();
-    isPlaying = true;
-    document.getElementById('btnPlay').textContent = '⏸ Pause';
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(mainLoop);
-  }
-
-  function pausePlayback(keepOffset = true) {
-    if (isPlaying && keepOffset) playOffset = getCurrentTime();
-    isPlaying = false;
-    stopAudioSources();
-    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    document.getElementById('btnPlay').textContent = '▶ Play';
-    renderFrame(playOffset);
-    drawWaveform();
-  }
-
-  function seekTo(sec) {
-    const clamped = Math.max(0, Math.min(getTotalDuration(), sec));
-    if (isPlaying) {
-      startPlayback(clamped);
-    } else {
-      playOffset = clamped;
-      lastActiveSceneIdx = findSceneIndex(clamped);
-      renderFrame(clamped);
-      drawWaveform();
-    }
-  }
-
-  // =========================================================================
-  // 9. LINKED MANUAL QUICK-SYNC & WAVEFORM DRAG
-  // =========================================================================
-  function scaleTimelineToDuration(newDur) {
-    const oldDur = TIMELINE[TIMELINE.length - 1].end;
-    if (!oldDur || !newDur) return;
-    const ratio = newDur / oldDur;
-    TIMELINE.forEach((sc, i) => {
-      sc.start = i === 0 ? 0 : TIMELINE[i - 1].end;
-      sc.end = i === TIMELINE.length - 1 ? Math.round(newDur * 100) / 100 : Math.round(sc.end * ratio * 100) / 100;
-    });
-    renderManualSyncList();
-    drawWaveform();
-  }
-
-  function updateSceneBoundary(idx, field, rawVal, opts = {}) {
-    const dur = getTotalDuration();
-    let val = Number(rawVal);
-    if (!Number.isFinite(val)) return;
-    val = Math.round(val * 100) / 100;
-
-    if (field === 'end') {
-      const minVal = TIMELINE[idx].start + MIN_SCENE_DUR;
-      const isLast = idx === TIMELINE.length - 1;
-      const maxVal = isLast ? dur : (linkBoundaries ? TIMELINE[idx + 1].end - MIN_SCENE_DUR : dur);
-      val = Math.max(minVal, Math.min(maxVal, val));
-      TIMELINE[idx].end = Math.round(val * 100) / 100;
-      if (linkBoundaries && !isLast) {
-        TIMELINE[idx + 1].start = TIMELINE[idx].end;
-        const nextStartEl = document.querySelector(`input[data-scene="${idx + 1}"][data-field="start"]`);
-        if (nextStartEl && document.activeElement !== nextStartEl) nextStartEl.value = TIMELINE[idx + 1].start.toFixed(2);
-      }
-    } else if (field === 'start') {
-      if (idx === 0) {
-        TIMELINE[0].start = Math.round(Math.max(0, Math.min(TIMELINE[0].end - MIN_SCENE_DUR, val)) * 100) / 100;
+    const lines = [];
+    let curLine = [], curW = 0;
+    const spaceW = ctx.measureText(' ').width;
+    for (const tok of rawTokens) {
+      const w = ctx.measureText(tok.text).width;
+      if (curLine.length && curW + spaceW + w > maxW) {
+        lines.push({ tokens: curLine, width: curW });
+        curLine = [tok]; curW = w;
       } else {
-        const minVal = linkBoundaries ? TIMELINE[idx - 1].start + MIN_SCENE_DUR : 0;
-        const maxVal = TIMELINE[idx].end - MIN_SCENE_DUR;
-        TIMELINE[idx].start = Math.round(Math.max(minVal, Math.min(maxVal, val)) * 100) / 100;
-        if (linkBoundaries) {
-          TIMELINE[idx - 1].end = TIMELINE[idx].start;
-          const prevEndEl = document.querySelector(`input[data-scene="${idx - 1}"][data-field="end"]`);
-          if (prevEndEl && document.activeElement !== prevEndEl) prevEndEl.value = TIMELINE[idx - 1].end.toFixed(2);
-        }
+        if (curLine.length) curW += spaceW;
+        curLine.push(tok); curW += w;
       }
     }
-    if (opts.syncSelf) {
-      const selfEl = document.querySelector(`input[data-scene="${idx}"][data-field="${field}"]`);
-      if (selfEl) selfEl.value = TIMELINE[idx][field].toFixed(2);
-    }
-    drawWaveform();
-    renderFrame(getCurrentTime());
-  }
+    if (curLine.length) lines.push({ tokens: curLine, width: curW });
 
-  function renderManualSyncList() {
-    const list = document.getElementById('syncList');
-    list.innerHTML = '';
-    TIMELINE.forEach((sc, i) => {
-      const item = document.createElement('div');
-      item.className = 'sync-item';
-      item.dataset.idx = i;
-      item.innerHTML = `
-        <div class="sync-row-top">
-          <button class="btn sm primary" data-jump="${i}">S${i + 1}</button>
-          <span style="font-size:11px;color:var(--muted);">Start</span>
-          <input class="sync-input" type="number" step="0.05" data-scene="${i}" data-field="start" value="${sc.start.toFixed(2)}" />
-          <span style="font-size:11px;color:var(--muted);">End</span>
-          <input class="sync-input" type="number" step="0.05" data-scene="${i}" data-field="end" value="${sc.end.toFixed(2)}" />
-          <button class="btn sm" data-nudge="${i}" data-delta="-0.1">-0.1</button>
-          <button class="btn sm" data-nudge="${i}" data-delta="0.1">+0.1</button>
-          <button class="btn sm warning" data-setnow="${i}">Set End = Now</button>
-        </div>
-        <input class="sync-text" type="text" data-sub="${i}" value="${sc.sub.replace(/"/g, '&quot;')}" />
-      `;
-      list.appendChild(item);
+    const clippedLines = lines.slice(0, 3);
+    const lh = fontSize * 1.18;
+    const startY = 1140 - ((clippedLines.length - 1) * lh) / 2;
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    clippedLines.forEach((ln, idx) => {
+      const y = startY + idx * lh;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(50, y - lh * 0.62, 980, lh * 1.24); ctx.clip();
+      ctx.globalAlpha = e1;
+      let dx = xCenter - ln.width / 2;
+      ln.tokens.forEach((tok, ti) => {
+        ctx.fillStyle = tok.hl ? accent : theme.ink;
+        ctx.fillText(tok.text, dx, y + (1 - e1) * 40);
+        dx += ctx.measureText(tok.text).width + (ti < ln.tokens.length - 1 ? spaceW : 0);
+      });
+      ctx.restore();
     });
+
+    if (subline) {
+      ctx.textAlign = 'center';
+      ctx.globalAlpha = e2;
+      ctx.font = `500 31px "Plus Jakarta Sans", -apple-system, sans-serif`;
+      ctx.fillStyle = theme.muted;
+      const subLines = wrapLines(ctx, subline, maxW).slice(0, 2);
+      subLines.forEach((sl, i) => ctx.fillText(sl, xCenter, 1285 + i * 42 + (1 - e2) * 14));
+    }
+    ctx.restore();
   }
 
-  function highlightManualRow(activeIdx) {
-    const items = document.querySelectorAll('.sync-item');
-    items.forEach(el => {
-      el.classList.toggle('active-scene', Number(el.dataset.idx) === activeIdx);
-    });
+  function drawStageSpotlight(ctx, cx, cy, radius, color) {
+    ctx.save();
+    const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
+    g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 
-  document.getElementById('syncList').addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    if (btn.dataset.jump !== undefined) {
-      seekTo(TIMELINE[Number(btn.dataset.jump)].start);
-    } else if (btn.dataset.nudge !== undefined) {
-      const i = Number(btn.dataset.nudge);
-      const delta = Number(btn.dataset.delta);
-      updateSceneBoundary(i, 'end', TIMELINE[i].end + delta, { syncSelf: true });
-    } else if (btn.dataset.setnow !== undefined) {
-      const i = Number(btn.dataset.setnow);
-      updateSceneBoundary(i, 'end', getCurrentTime(), { syncSelf: true });
-    }
-  });
-
-  document.getElementById('syncList').addEventListener('change', (e) => {
-    const inp = e.target;
-    if (inp.dataset.scene !== undefined) {
-      updateSceneBoundary(Number(inp.dataset.scene), inp.dataset.field, inp.value, { syncSelf: true });
-    } else if (inp.dataset.sub !== undefined) {
-      TIMELINE[Number(inp.dataset.sub)].sub = inp.value;
-      renderFrame(getCurrentTime());
-    }
-  });
-
-  // Draggable Waveform Boundary & Seek Pointer Events
-  function waveClientToSec(clientX) {
-    const rect = waveCanvas.getBoundingClientRect();
-    const frac = clamp01((clientX - rect.left) / Math.max(1, rect.width));
-    return frac * getTotalDuration();
+  function drawFloorShadow(ctx, cx, cy, rx, ry, theme, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const g = ctx.createRadialGradient(cx, cy, rx * 0.1, cx, cy, rx);
+    g.addColorStop(0, theme.floorShadow); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.translate(cx, cy); ctx.scale(1, ry / Math.max(1, rx));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 
-  function findNearbyBoundary(clientX) {
-    const rect = waveCanvas.getBoundingClientRect();
-    const px = clientX - rect.left;
-    const dur = getTotalDuration();
-    for (let i = 0; i < TIMELINE.length - 1; i++) {
-      const bx = (TIMELINE[i].end / dur) * rect.width;
-      if (Math.abs(px - bx) <= 8) return i;
+  function draw3DSphere(ctx, x, y, r, colorLight, colorMid, colorDark, glowColor = null) {
+    ctx.save();
+    if (glowColor) {
+      const gg = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 2.0);
+      gg.addColorStop(0, glowColor); gg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, r * 2.0, 0, Math.PI * 2); ctx.fill();
     }
-    return -1;
+    const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+    g.addColorStop(0, colorLight); g.addColorStop(0.55, colorMid); g.addColorStop(1, colorDark);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.68)';
+    ctx.beginPath(); ctx.ellipse(x - r * 0.3, y - r * 0.32, r * 0.22, r * 0.13, -0.6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 
-  waveCanvas.addEventListener('pointerdown', (e) => {
-    waveCanvas.setPointerCapture(e.pointerId);
-    const bIdx = findNearbyBoundary(e.clientX);
-    if (bIdx !== -1) {
-      draggingBoundaryIdx = bIdx;
-      drawWaveform();
-    } else {
-      scrubbingWave = true;
-      seekTo(waveClientToSec(e.clientX));
-    }
-  });
+  function draw3DCylinder(ctx, x, y, w, h, r, cDark, cMid, cLight, horizontal = false) {
+    ctx.save();
+    const g = horizontal
+      ? ctx.createLinearGradient(x, y, x, y + h)
+      : ctx.createLinearGradient(x, y, x + w, y);
+    g.addColorStop(0.00, cDark); g.addColorStop(0.28, cLight);
+    g.addColorStop(0.58, cMid);  g.addColorStop(0.88, cDark); g.addColorStop(1.00, cMid);
+    roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = g; ctx.fill();
+    ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    if (horizontal) ctx.fillRect(x, y + h * 0.16, w, h * 0.15);
+    else ctx.fillRect(x + w * 0.18, y, w * 0.14, h);
+    ctx.restore(); ctx.restore();
+  }
 
-  waveCanvas.addEventListener('pointermove', (e) => {
-    if (draggingBoundaryIdx !== -1) {
-      updateSceneBoundary(draggingBoundaryIdx, 'end', waveClientToSec(e.clientX), { syncSelf: true });
-    } else if (scrubbingWave) {
-      seekTo(waveClientToSec(e.clientX));
-    } else {
-      waveCanvas.style.cursor = findNearbyBoundary(e.clientX) !== -1 ? 'ew-resize' : 'pointer';
-    }
-  });
+  function drawFacetedCrystal(ctx, cx, cy, w, h, cLight, cMid, cDark) {
+    ctx.save();
+    const topY = cy - h * 0.5, botY = cy + h * 0.5;
+    const midY = cy - h * 0.12, hw = w * 0.5;
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx - hw, midY); ctx.lineTo(cx - hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
+    ctx.fillStyle = cLight; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx + hw, midY); ctx.lineTo(cx + hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
+    ctx.fillStyle = cMid; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx, midY + h * 0.08); ctx.lineTo(cx + hw, midY); ctx.lineTo(cx + hw * 0.65, botY); ctx.lineTo(cx, botY); ctx.closePath();
+    ctx.fillStyle = cDark; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, botY); ctx.stroke();
+    ctx.restore();
+  }
 
-  const endWaveDrag = () => {
-    draggingBoundaryIdx = -1;
-    scrubbingWave = false;
-    drawWaveform();
-  };
-  waveCanvas.addEventListener('pointerup', endWaveDrag);
-  waveCanvas.addEventListener('pointercancel', endWaveDrag);
+  function drawGlassVessel(ctx, x, y, w, h, fillRatio, liquidLight, liquidDark, globalT, theme) {
+    ctx.save();
+    const r = Math.min(28, w * 0.22);
+    roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = theme.glassFill; ctx.fill();
+    ctx.save(); ctx.clip();
+    const liqH = Math.max(0, Math.min(1, fillRatio)) * (h - 24);
+    const liqY = y + h - liqH;
+    if (liqH > 4) {
+      const lg = ctx.createLinearGradient(x, liqY, x + w, liqY + liqH);
+      lg.addColorStop(0, liquidLight); lg.addColorStop(0.55, liquidDark); lg.addColorStop(1, liquidDark);
+      ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, liqY);
+      for (let px = 0; px <= w; px += 12) ctx.lineTo(x + px, liqY + Math.sin(px * 0.045 + globalT * 3.0) * 4.5);
+      ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fillStyle = lg; ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.26)';
+      ctx.beginPath(); ctx.ellipse(x + w / 2, liqY + 2, w * 0.48, 8, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    const spec = ctx.createLinearGradient(x, y, x + w * 0.35, y);
+    spec.addColorStop(0, 'rgba(255,255,255,0.34)'); spec.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = spec; ctx.fillRect(x + 12, y + 10, w * 0.22, h - 20);
+    ctx.restore();
+    roundRectPath(ctx, x, y, w, h, r); ctx.lineWidth = 2.5; ctx.strokeStyle = theme.glassRim; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawEditorialCard(ctx, x, y, w, h, r, theme, opts = {}) {
+    const { fill = theme.surface, stroke = theme.border, accentTop = null, shadow = 12 } = opts;
+    ctx.save();
+    if (shadow > 0) {
+      roundRectPath(ctx, x, y + shadow, w, h, r); ctx.fillStyle = theme.floorShadow; ctx.fill();
+    }
+    roundRectPath(ctx, x, y, w, h, r); ctx.fillStyle = fill; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke();
+    ctx.save(); roundRectPath(ctx, x, y, w, h, r); ctx.clip();
+    ctx.fillStyle = accentTop || (theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.85)');
+    ctx.fillRect(x, y, w, accentTop ? 7 : 3);
+    ctx.restore(); ctx.restore();
+  }
 
   // =========================================================================
-  // 10. UI EVENT WIRING (VO, DSP, TRIMMER, THEME, PLATFORM, TAP-SYNC, BGM)
+  // 3. TIMELINE (STRICT VO FIDELITY + CONTEXTUAL AUTO-SFX)
   // =========================================================================
-  async function reprocessVocal() {
-    if (!rawWorkingBuffer) return;
-    const statusEl = document.getElementById('vocalStatus');
-    const p = VOCAL_PRESETS[currentVocalPreset] || VOCAL_PRESETS.broadcast;
-    statusEl.textContent = `Memproses ${p.label} (STFT Spectral Isolation + Broadcast Mastering)...`;
-    const wasPlaying = isPlaying;
-    const curT = getCurrentTime();
-    if (wasPlaying) pausePlayback(true);
-    try {
-      ensureAudioContext();
-      activeVoBuffer = await renderStudioVocal(AC, rawWorkingBuffer, currentVocalPreset, noiseOverride, clarityOverride);
-      buildWavePeaks(activeVoBuffer);
-      drawWaveform();
-      statusEl.textContent = `${p.label} • Spectral De-Noise ${Math.round(noiseOverride * 100)}% • Clarity ${Math.round(clarityOverride * 100)}% • ${p.targetDb} dBFS`;
-      if (wasPlaying) startPlayback(curT);
-    } catch (err) {
-      statusEl.textContent = `Gagal memproses DSP: ${err.message}`;
-      activeVoBuffer = rawWorkingBuffer;
-    }
-  }
+  const BASE_TIMELINE = [
+    {
+      id: 'S1', start: 0.0, end: 8.1,
+      headline: 'CADANGAN *$200 MILIAR*, TAPI *NGGAK JARANG*',
+      subline: 'Fakta di balik Logam Tanah Jarang Indonesia',
+      accent: 'accent1',
+      subs: [
+        'Indonesia baru aja disebut punya cadangan logam tanah jarang',
+        'senilai lebih dari 200 miliar US dolar,',
+        'tapi faktanya, logam ini sebenarnya sama sekali nggak jarang.'
+      ],
+      sfx: [
+        { at: 0.05, type: 'thump' },
+        { at: 0.35, type: 'typewriter', count: 6, gap: 0.05 },
+        { at: 4.90, type: 'pop' }
+      ],
+      draw: drawScene01_Hook
+    },
+    {
+      id: 'S2', start: 8.1, end: 18.8,
+      headline: '*17 UNSUR* KUNCI *TEKNOLOGI MODERN*',
+      subline: 'Magnet mobil listrik · Layar HP · Radar militer',
+      accent: 'accent2',
+      subs: [
+        'Namanya memang rare earth atau logam tanah jarang.',
+        'Ini adalah kelompok 17 unsur kimia di bawah tabel periodik',
+        'yang jadi bahan wajib untuk magnet mobil listrik, layar HP, sampai radar militer.'
+      ],
+      sfx: [
+        { at: 0.00, type: 'whoosh' },
+        { at: 1.50, type: 'tick' },
+        { at: 2.10, type: 'tick' },
+        { at: 5.80, type: 'pop' },
+        { at: 7.20, type: 'pop' },
+        { at: 8.60, type: 'scan' }
+      Siap Mas Bram, ini *blueprint* dan *storyboard motion graphics* dari VO tersebut—langsung dibagi ke 7 *scene* mengikuti alur narasi *hook–twist–penjelasan kimia–CTA*[span_0](start_span)[span_0](end_span).
 
-  async function handleVoFile(file) {
-    if (!file) return;
-    pausePlayback(false);
-    const badge = document.getElementById('voBadge');
-    badge.className = 'badge warn';
-    badge.textContent = `Mendekode ${file.name}...`;
-    try {
-      ensureAudioContext();
-      const arr = await file.arrayBuffer();
-      const decoded = await AC.decodeAudioData(arr);
-      originalVoBuffer = decoded;
-      rawWorkingBuffer = decoded;
-      preTrimTimeline = null;
-      await reprocessVocal();
-      scaleTimelineToDuration(activeVoBuffer.duration);
-      playOffset = 0;
-      badge.className = 'badge ok';
-      badge.textContent = `VO Aktif: ${file.name} • ${activeVoBuffer.duration.toFixed(2)}s`;
-      document.getElementById('trimBadge').classList.add('hidden');
-      document.getElementById('btnAB').disabled = false;
-      document.getElementById('btnTrimDeadSpace').disabled = false;
-      document.getElementById('btnRestoreVo').disabled = true;
-      renderFrame(0);
-      drawWaveform();
-    } catch (err) {
-      badge.className = 'badge err';
-      badge.textContent = `Gagal membaca audio: ${err.message}`;
-    }
-  }
+## Arahan Gaya Visual (Creative Brief)
+* **Gaya Grafis:** *Modern Editorial Motion* (gaya *Vox* / *Kurzgesagt* versi lebih *clean* & tajam)—kombinasi vektor 2D geometris, tekstur *grain/paper* tipis, dan animasi UI/infografis data.
+* **Palet Warna:** Latar *deep slate/charcoal* (`#12161F`) agar elemen neon & metalik menonjol; aksen *amber/gold* untuk nilai ekonomi & tembaga, *electric cyan* untuk teknologi & kimia, serta *hazard yellow/green* khusus saat masuk segmen torium[span_1](start_span)[span_1](end_span).
+* **Pacing & Audio:** Mulai cepat dengan *riser* di *hook*, sedikit melambat dengan *ambient synth* ritmis saat penjelasan unsur lantanida, lalu naik lagi dengan *percussive beat* di segmen pemisahan kimia dan penutup[span_2](start_span)[span_2](end_span).
 
-  const voDropzone = document.getElementById('voDropzone');
-  const voFileInput = document.getElementById('voFileInput');
-  voFileInput.addEventListener('change', e => handleVoFile(e.target.files[0]));
-  voDropzone.addEventListener('dragover', e => { e.preventDefault(); voDropzone.classList.add('dragover'); });
-  voDropzone.addEventListener('dragleave', () => voDropzone.classList.remove('dragover'));
-  voDropzone.addEventListener('drop', e => {
-    e.preventDefault(); voDropzone.classList.remove('dragover');
-    if (e.dataTransfer.files[0]) handleVoFile(e.dataTransfer.files[0]);
-  });
+---
 
-  // Vocal Presets & Fine-Tune Sliders
-  document.getElementById('vocalPresetGroup').addEventListener('click', (e) => {
-    const btn = e.target.closest('.pill');
-    if (!btn) return;
-    currentVocalPreset = btn.dataset.preset;
-    document.querySelectorAll('#vocalPresetGroup .pill').forEach(b => b.classList.toggle('active', b === btn));
-    const p = VOCAL_PRESETS[currentVocalPreset];
-    noiseOverride = p.noise;
-    clarityOverride = p.clarity;
-    document.getElementById('noiseSlider').value = Math.round(noiseOverride * 100);
-    document.getElementById('noiseVal').textContent = `${Math.round(noiseOverride * 100)}%`;
-    document.getElementById('claritySlider').value = Math.round(clarityOverride * 100);
-    document.getElementById('clarityVal').textContent = `${Math.round(clarityOverride * 100)}%`;
-    if (rawWorkingBuffer) reprocessVocal();
-    else document.getElementById('vocalStatus').textContent = `${p.label} • Spectral De-Noise ${Math.round(noiseOverride * 100)}% • ${p.targetDb} dBFS`;
-  });
+## Storyboard Motion Graphics
 
-  const scheduleDsp = () => {
-    clearTimeout(dspDebounceTimer);
-    dspDebounceTimer = setTimeout(() => { if (rawWorkingBuffer) reprocessVocal(); }, 200);
-  };
-  document.getElementById('noiseSlider').addEventListener('input', (e) => {
-    noiseOverride = Number(e.target.value) / 100;
-    document.getElementById('noiseVal').textContent = `${e.target.value}%`;
-    if (currentVocalPreset === 'off' && noiseOverride > 0) currentVocalPreset = 'broadcast';
-    scheduleDsp();
-  });
-  document.getElementById('claritySlider').addEventListener('input', (e) => {
-    clarityOverride = Number(e.target.value) / 100;
-    document.getElementById('clarityVal').textContent = `${e.target.value}%`;
-    if (currentVocalPreset === 'off' && clarityOverride > 0) currentVocalPreset = 'broadcast';
-    scheduleDsp();
-  });
+| Scene | Inti Narasi VO | Arahan Visual & Motion | Kinetic Type & SFX |
+| :--- | :--- | :--- | :--- |
+| **1. Hook** | Cadangan logam tanah jarang Indonesia disebut >200 miliar USD, padahal faktanya tidak jarang[span_3](start_span)[span_3](end_span). | Peta topografi Indonesia muncul dengan efek *scanline*, lalu tumpukan bongkahan mineral/batuan menyala dari bawah tanah. Saat kata *"enggak jarang"*, muncul cap stempel/garis coret diagonal membelah teks *"JARANG"*[span_4](start_span)[span_4](end_span). | **Teks:** `>$200 MILIAR` → `LOGAM TANAH ~~JARANG~~`[span_5](start_span)[span_5](end_span)<br>**SFX:** *Whoosh*, bunyi *cash counter*, lalu *record scratch / heavy thud*. |
+| **2. Definisi & Aplikasi** | *Rare earth* terdiri dari 17 unsur kimia di bawah tabel periodik; bahan wajib magnet mobil listrik, layar HP, hingga radar militer[span_6](start_span)[span_6](end_span). | Tabel periodik muncul penuh, lalu kamera *zoom-in* menyorot blok bawah (15 lantanida) plus sorotan tipis ke Sc & Y di golongan 3 agar tetap akurat secara kimia (total 17 unsur)[span_7](start_span)[span_7](end_span). Unsur-unsur itu pecah jadi partikel cahaya yang mengalir masuk membentuk siluet motor magnet EV, layar *smartphone*, dan sapuan layar radar hijau[span_8](start_span)[span_8](end_span). | **Teks:** `17 UNSUR KIMIA` / label singkat `EV • HP • RADAR`[span_9](start_span)[span_9](end_span)<br>**SFX:** *Pop* beruntun, *hum* elektrik, *ping* radar. |
+| **3. Plot Twist Kelimpahan** | Di kerak bumi, beberapa unsurnya seperti serium justru lebih melimpah daripada tembaga[span_10](start_span)[span_10](end_span). | Transisi *match-cut* ke potongan penampang kerak bumi (*cross-section*). Muncul grafik batang (*bar chart*) perbandingan massa yang naik cepat: batang **Serium (Ce)** melesat lebih tinggi melampaui batang **Tembaga (Cu)**[span_11](start_span)[span_11](end_span). | **Teks:** `Ce (Serium) > Cu (Tembaga)`[span_12](start_span)[span_12](end_span)<br>**SFX:** *Slide-up chime*, *ding* saat Ce melewati Cu. |
+| **4. Akar Masalah** | Kenapa disebut jarang dan jadi rebutan dunia? Masalahnya bukan di jumlah, melainkan sifat kimianya[span_13](start_span)[span_13](end_span). | Bola dunia berputar dengan ikon-ikon panah rebutan dari berbagai negara, lalu mendadak *freeze* dan memudar. Kamera masuk (*zoom through*) ke dalam satu bongkahan batu hingga ke skala mikroskopis atom[span_14](start_span)[span_14](end_span). | **Teks:** `Bukan Jumlahnya` → `SIFAT KIMIANYA`[span_15](start_span)[span_15](end_span)<br>**SFX:** *Low-pass filter sweep*, efek *zoom suction*. |
+| **5. Kembar Lantanida** | 15 unsur lantanida punya ukuran ion dan konfigurasi elektron terluar hampir identik, sehingga selalu bercampur seperti belasan anak kembar yang sulit dibedakan[span_16](start_span)[span_16](end_span). | 15 lingkaran atom lantanida muncul berjejer dengan diameter hampir persis sama dan cincin elektron terluar yang berkedip serempak. Transisi *morphing*: lingkaran atom berubah jadi 15 karakter siluet "anak kembar" identik yang berkumpul rapat dan saling bertukar posisi (*shuffle*) di dalam satu wadah batuan[span_17](start_span)[span_17](end_span). | **Teks:** `15 Lantanida` • `Ukuran Ion & Elektron Hampir Identik`[span_18](start_span)[span_18](end_span)<br>**SFX:** *Blip* ritmis seragam, bunyi langkah cepat/acak. |
+| **6. Ekstraksi & Limbah Timah** | Memisahkan satu unsur murni butuh ratusan tahap ekstraksi pelarut kimia yang rumit dan mahal; di Indonesia tersimpan di limbah tambang timah dan sering bercampur torium radioaktif[span_19](start_span)[span_19](end_span). | Ilustrasi sistem *mixer-settler* (rangkaian tabung/tangki ekstraksi pelarut bertingkat yang memanjang horizontal tanpa henti dengan kamera *panning* cepat ke kanan, simbol mata uang `$` terus menyala)[span_20](start_span)[span_20](end_span). Transisi *wipe* ke tumpukan tailing/limbah tambang timah; saat disorot sinar-X, muncul partikel bercahaya hijau dengan simbol radiasi **Torium (Th)** di tengah campuran[span_21](start_span)[span_21](end_span). | **Teks:** `100+ Tahap Ekstraksi` → `Limbah Timah + Torium (Radioaktif)`[span_22](start_span)[span_22](end_span)<br>**SFX:** Gelembung cairan kimia, *geiger counter click* pelan saat torium muncul. |
+| **7. Kesimpulan & CTA** | Cadangan melimpah tidak cukup; pemenangnya adalah negara yang menguasai kimia pemisahannya. Pertanyaan CTA ke kolom komentar soal kesiapan Indonesia[span_23](start_span)[span_23](end_span). | *Split-screen*: sisi kiri menampilkan ilustrasi tambang galian (*raw*) yang perlahan redup/monokrom; sisi kanan menampilkan fasilitas laboratorium/pabrik pemurnian modern bercahaya terang yang melebar memenuhi layar[span_24](start_span)[span_24](end_span). Di akhir, muncul kotak komentar interaktif dengan ikon bendera Indonesia dan tanda tanya besar[span_25](start_span)[span_25](end_span). | **Teks:** `Pemenang = Penguasa Kimia Pemisahan` / `Indonesia Sudah Mampu?`[span_26](start_span)[span_26](end_span)<br>**SFX:** *Impact boom* pelan, *notification pop* untuk CTA. |
 
-  // A/B Compare Hold Button
-  const btnAB = document.getElementById('btnAB');
-  const setABBypass = (active) => {
-    if (!rawWorkingBuffer || abBypassActive === active) return;
-    abBypassActive = active;
-    btnAB.classList.toggle('holding', active);
-    if (isPlaying) startPlayback(getCurrentTime());
-  };
-  btnAB.addEventListener('pointerdown', () => setABBypass(true));
-  btnAB.addEventListener('pointerup', () => setABBypass(false));
-  btnAB.addEventListener('pointerleave', () => setABBypass(false));
-  btnAB.addEventListener('pointercancel', () => setABBypass(false));
+---
 
-  // Smart Dead-Space Trimmer
-  document.getElementById('trimDbSlider').addEventListener('input', e => {
-    document.getElementById('trimDbVal').textContent = `${e.target.value} dB`;
-  });
-  document.getElementById('trimMinSlider').addEventListener('input', e => {
-    document.getElementById('trimMinVal').textContent = `${Number(e.target.value).toFixed(2)}s`;
-  });
+## Catatan Teknis Biar Visualnya Tajam
+* **Akurasi Scene 2 (17 Unsur):** Karena VO menyebut *"17 unsur kimia di bawah tabel periodik"*[span_27](start_span)[span_27](end_span), secara visual blok bawahnya berisi 15 unsur (La–Lu). Supaya rapi dan akurat, nyalakan dulu 15 unsur di baris lantanida lalu sambungkan garis tipis ke Sc dan Y agar angka 17-nya pas saat dihitung mata penonton.
+* **Metafora Scene 5:** Buat pembeda warna sangat halus (misal beda saturasi 5% saja antar 15 karakter/ion) agar penonton langsung *ngerasain* betapa susahnya membedakan unsur-unsur tersebut secara visual[span_28](start_span)[span_28](end_span).
+* **Scene 6 (Pacing Ratusan Tahap):** Manfaatkan teknik *looping parallax* untuk deretan tangki ekstraksi pelarut sehingga kesan "ratusan tahap yang rumit[span_29](start_span)"[span_29](end_span) terasa tanpa harus menggambar 100 aset unik.
 
-  document.getElementById('btnTrimDeadSpace').addEventListener('click', async () => {
-    if (!originalVoBuffer) return;
-    pausePlayback(false);
-    ensureAudioContext();
-    const relDb = Number(document.getElementById('trimDbSlider').value);
-    const minSil = Number(document.getElementById('trimMinSlider').value);
-    if (!preTrimTimeline) preTrimTimeline = TIMELINE.map(s => ({ ...s }));
-    const oldDur = rawWorkingBuffer.duration;
-    const { buffer, map } = trimDeadSpaceWithMap(AC, originalVoBuffer, relDb, minSil);
-    rawWorkingBuffer = buffer;
-    await reprocessVocal();
-    // Exact piecewise time-remap of scene boundaries
-    TIMELINE.forEach((sc, i) => {
-      sc.start = i === 0 ? 0 : Math.round(remapTimestamp(preTrimTimeline[i].start, map) * 100) / 100;
-      sc.end = i === TIMELINE.length - 1
-        ? Math.round(activeVoBuffer.duration * 100) / 100
-        : Math.round(remapTimestamp(preTrimTimeline[i].end, map) * 100) / 100;
-      if (sc.end <= sc.start + MIN_SCENE_DUR) sc.end = Math.min(activeVoBuffer.duration, sc.start + MIN_SCENE_DUR);
-      if (i > 0) sc.start = TIMELINE[i - 1].end;
-    });
-    const saved = Math.max(0, originalVoBuffer.duration - activeVoBuffer.duration);
-    const tb = document.getElementById('trimBadge');
-    tb.className = 'badge ok';
-    tb.textContent = `Terpangkas -${saved.toFixed(2)}s (dari ${oldDur.toFixed(1)}s → ${activeVoBuffer.duration.toFixed(1)}s)`;
-    document.getElementById('btnRestoreVo').disabled = false;
-    playOffset = 0;
-    renderManualSyncList();
-    renderFrame(0);
-    drawWaveform();
-  });
+---
 
-  document.getElementById('btnRestoreVo').addEventListener('click', async () => {
-    if (!originalVoBuffer) return;
-    pausePlayback(false);
-    rawWorkingBuffer = originalVoBuffer;
-    await reprocessVocal();
-    if (preTrimTimeline) {
-      TIMELINE = preTrimTimeline.map((s, i) => ({ ...s, draw: BASE_TIMELINE[i].draw }));
-      preTrimTimeline = null;
-    } else {
-      scaleTimelineToDuration(activeVoBuffer.duration);
-    }
-    document.getElementById('trimBadge').classList.add('hidden');
-    document.getElementById('btnRestoreVo').disabled = true;
-    playOffset = 0;
-    renderManualSyncList();
-    renderFrame(0);
-    drawWaveform();
-  });
-
-  // Live Theme Switcher & Platform Selector
-  document.getElementById('themeGroup').addEventListener('click', (e) => {
-    const btn = e.target.closest('.pill');
-    if (!btn) return;
-    document.querySelectorAll('#themeGroup .pill').forEach(b => b.classList.toggle('active', b === btn));
-    setCanvasTheme(btn.dataset.theme);
-  });
-
-  document.getElementById('platformGroup').addEventListener('click', (e) => {
-    const btn = e.target.closest('.pill');
-    if (!btn) return;
-    platform = btn.dataset.platform;
-    document.querySelectorAll('#platformGroup .pill').forEach(b => b.classList.toggle('active', b === btn));
-    renderFrame(getCurrentTime());
-  });
-
-  // Transport Controls
-  document.getElementById('btnPlay').addEventListener('click', () => {
-    if (isPlaying) pausePlayback(true);
-    else startPlayback();
-  });
-  document.getElementById('btnRestart').addEventListener('click', () => startPlayback(0));
-
-  // Tap-to-Sync (Spacebar)
-  const tapPreviewEl = document.getElementById('tapPreview');
-  const btnTapSync = document.getElementById('btnTapSync');
-  function updateTapUI() {
-    if (!tapSyncArmed) {
-      btnTapSync.textContent = '⏱ Tap-to-Sync (Spasi)';
-      btnTapSync.classList.remove('warning');
-      btnTapSync.classList.add('primary');
-      tapPreviewEl.innerHTML = 'Mode Tap-to-Sync nonaktif. Klik tombol di atas lalu tekan <strong>Spasi</strong> tepat saat kalimat scene berikutnya dimulai.';
-      return;
-    }
-    btnTapSync.textContent = `● Tap Aktif (Tekan Spasi → S${tapNextIdx + 1})`;
-    btnTapSync.classList.remove('primary');
-    btnTapSync.classList.add('warning');
-    const nextSc = TIMELINE[tapNextIdx];
-    tapPreviewEl.innerHTML = nextSc
-      ? `Berikutnya <strong>S${tapNextIdx + 1}/${TIMELINE.length}</strong>: "${nextSc.sub.slice(0, 88)}${nextSc.sub.length > 88 ? '…' : ''}"`
-      : 'Semua scene telah disinkronkan!';
-  }
-
-  btnTapSync.addEventListener('click', () => {
-    tapSyncArmed = !tapSyncArmed;
-    if (tapSyncArmed) {
-      tapNextIdx = 1;
-      startPlayback(0);
-    }
-    updateTapUI();
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.code !== 'Space') return;
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (tapSyncArmed && isPlaying) {
-      e.preventDefault();
-      const nowT = getCurrentTime();
-      if (tapNextIdx < TIMELINE.length) {
-        const prevLinked = linkBoundaries;
-        linkBoundaries = true;
-        updateSceneBoundary(tapNextIdx - 1, 'end', nowT, { syncSelf: true });
-        linkBoundaries = prevLinked;
-        tapNextIdx++;
-        if (tapNextIdx >= TIMELINE.length) tapSyncArmed = false;
-        updateTapUI();
-      }
-    }
-  });
-
-  // Save / Load Sync JSON & Manual Toggle
-  document.getElementById('btnToggleManual').addEventListener('click', () => {
-    document.getElementById('manualSyncPanel').classList.toggle('hidden');
-  });
-  document.getElementById('chkLinkBoundaries').addEventListener('change', e => {
-    linkBoundaries = e.target.checked;
-  });
-
-  document.getElementById('btnSaveJson').addEventListener('click', () => {
-    const payload = {
-      version: '7.2',
-      theme: activeThemeKey,
-      platform,
-      scenes: TIMELINE.map(({ start, end, headline, subline, sub }) => ({ start, end, headline, subline, sub }))
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'edu-sync-rare-earth.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-  });
-
-  document.getElementById('btnLoadJson').addEventListener('click', () => document.getElementById('jsonFileInput').click());
-  document.getElementById('jsonFileInput').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const data = JSON.parse(await file.text());
-      if (Array.isArray(data.scenes) && data.scenes.length === TIMELINE.length) {
-        data.scenes.forEach((sc, i) => {
-          TIMELINE[i].start = Number(sc.start);
-          TIMELINE[i].end = Number(sc.end);
-          if (sc.sub) TIMELINE[i].sub = sc.sub;
-          if (sc.headline) TIMELINE[i].headline = sc.headline;
-          if (sc.subline) TIMELINE[i].subline = sc.subline;
-        });
-        if (data.theme && PALETTES[data.theme]) {
-          document.querySelectorAll('#themeGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.theme === data.theme));
-          setCanvasTheme(data.theme);
-        }
-        renderManualSyncList();
-        drawWaveform();
-        renderFrame(getCurrentTime());
-      }
-    } catch (err) {
-      alert('File JSON sync tidak valid: ' + err.message);
-    }
-    e.target.value = '';
-  });
-
-  // Display, BGM & Micro-SFX Controls
-  document.getElementById('chkSubtitle').addEventListener('change', e => {
-    showSubtitle = e.target.checked; renderFrame(getCurrentTime());
-  });
-  document.getElementById('chkSafeZone').addEventListener('change', e => {
-    showSafeZone = e.target.checked; renderFrame(getCurrentTime());
-  });
-
-  async function handleBgmFile(file) {
-    if (!file) return;
-    const badge = document.getElementById('bgmBadge');
-    badge.className = 'badge warn';
-    badge.textContent = `Mendekode BGM ${file.name}...`;
-    try {
-      ensureAudioContext();
-      bgmBuffer = await AC.decodeAudioData(await file.arrayBuffer());
-      bgmMuted = false;
-      badge.className = 'badge ok';
-      badge.textContent = `BGM Aktif: ${file.name} • Loop`;
-      document.getElementById('btnTestBgm').disabled = false;
-      document.getElementById('btnRemoveBgm').disabled = false;
-      if (isPlaying) startPlayback(getCurrentTime());
-    } catch (err) {
-      badge.className = 'badge err';
-      badge.textContent = `Gagal baca BGM: ${err.message}`;
-    }
-  }
-  const bgmDropzone = document.getElementById('bgmDropzone');
-  document.getElementById('bgmFileInput').addEventListener('change', e => handleBgmFile(e.target.files[0]));
-  bgmDropzone.addEventListener('dragover', e => { e.preventDefault(); bgmDropzone.classList.add('dragover'); });
-  bgmDropzone.addEventListener('dragleave', () => bgmDropzone.classList.remove('dragover'));
-  bgmDropzone.addEventListener('drop', e => {
-    e.preventDefault(); bgmDropzone.classList.remove('dragover');
-    if (e.dataTransfer.files[0]) handleBgmFile(e.dataTransfer.files[0]);
-  });
-
-  document.getElementById('btnTestBgm').addEventListener('click', async () => {
-    if (!bgmBuffer) return;
-    ensureAudioContext();
-    if (AC.state === 'suspended') await AC.resume();
-    if (bgmTestSource) { try { bgmTestSource.stop(); } catch (_) {} bgmTestSource = null; }
-    bgmTestSource = AC.createBufferSource();
-    bgmTestSource.buffer = bgmBuffer;
-    bgmTestSource.connect(bgmUserGain);
-    bgmUserGain.gain.setValueAtTime(bgmVolume, AC.currentTime);
-    bgmDuckGain.gain.setValueAtTime(1.0, AC.currentTime);
-    bgmTestSource.start(0);
-    bgmTestSource.stop(AC.currentTime + 3.0);
-  });
-
-  document.getElementById('btnRemoveBgm').addEventListener('click', () => {
-    bgmBuffer = null;
-    if (bgmSource) { try { bgmSource.stop(); } catch (_) {} bgmSource = null; }
-    const badge = document.getElementById('bgmBadge');
-    badge.className = 'badge';
-    badge.textContent = 'BGM belum diunggah';
-    document.getElementById('btnTestBgm').disabled = true;
-    document.getElementById('btnRemoveBgm').disabled = true;
-  });
-
-  document.getElementById('bgmVolSlider').addEventListener('input', e => {
-    bgmVolume = Number(e.target.value) / 100;
-    document.getElementById('bgmVolVal').textContent = `${e.target.value}%`;
-    if (AC && bgmUserGain) bgmUserGain.gain.setTargetAtTime(bgmVolume, AC.currentTime, 0.04);
-  });
-  document.getElementById('chkAutoDuck').addEventListener('change', e => { autoDuckEnabled = e.target.checked; });
-
-  document.getElementById('sfxVolSlider').addEventListener('input', e => {
-    sfxVolume = Number(e.target.value) / 100;
-    document.getElementById('sfxVolVal').textContent = `${e.target.value}%`;
-    if (AC && sfxGain) sfxGain.gain.setTargetAtTime(sfxVolume, AC.currentTime, 0.04);
-  });
-  document.getElementById('chkSfx').addEventListener('change', e => { sfxEnabled = e.target.checked; });
-
-  // =========================================================================
-  // 11. ZERO-FREEZE MEDIARECORDER EXPORTER + STALL WATCHDOG
-  // =========================================================================
-  let mediaRecorder = null;
-  let exportCancelled = false;
-  let lastExportFilename = 'edu-video-off.webm';
-
-  function pickMimeType() {
-    const candidates = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/mp4'];
-    for (const m of candidates) {
-      if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
-    }
-    return '';
-  }
-
-  document.getElementById('btnExport').addEventListener('click', async () => {
-    if (isRecording) return;
-    ensureAudioContext();
-    if (AC.state === 'suspended') await AC.resume();
-    pausePlayback(false);
-
-    const statusEl = document.getElementById('exportStatus');
-    const progBar = document.getElementById('exportProgressBar');
-    const btnExp = document.getElementById('btnExport');
-    const btnCancel = document.getElementById('btnCancelExport');
-    const btnDl = document.getElementById('btnDownload');
-
-    const mimeType = pickMimeType();
-    const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
-    lastExportFilename = `edu-video-${platform}.${ext}`;
-
-    isRecording = true;
-    exportCancelled = false;
-    btnExp.disabled = true;
-    btnCancel.classList.remove('hidden');
-    btnDl.classList.add('hidden');
-    progBar.style.width = '0%';
-    statusEl.textContent = `Merekam 1080×1920 (${mimeType || 'default'})... Jangan tutup tab.`;
-
-    const videoStream = stageCanvas.captureStream(30);
-    const combined = new MediaStream([
-      ...videoStream.getVideoTracks(),
-      ...recDest.stream.getAudioTracks()
-    ]);
-
-    const chunks = [];
-    try {
-      mediaRecorder = new MediaRecorder(combined, mimeType ? { mimeType, videoBitsPerSecond: 6_000_000 } : { videoBitsPerSecond: 6_000_000 });
-    } catch (err) {
-      isRecording = false;
-      btnExp.disabled = false;
-      btnCancel.classList.add('hidden');
-      statusEl.textContent = `MediaRecorder gagal diinisialisasi: ${err.message}`;
-      return;
-    }
-
-    mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-    mediaRecorder.onerror = (ev) => {
-      exportCancelled = true;
-      statusEl.textContent = `Error perekaman: ${ev.error?.message || 'Codec error'}`;
-      finishRecording();
-    };
-    mediaRecorder.onstop = () => {
-      videoStream.getTracks().forEach(tr => tr.stop());
-      isRecording = false;
-      btnExp.disabled = false;
-      btnCancel.classList.add('hidden');
-      if (exportCancelled) {
-        progBar.style.width = '0%';
-        return;
-      }
-      const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
-      const url = URL.createObjectURL(blob);
-      btnDl.href = url;
-      btnDl.download = lastExportFilename;
-      btnDl.textContent = `⬇ Download ${lastExportFilename} (${(blob.size / (1024 * 1024)).toFixed(1)} MB)`;
-      btnDl.classList.remove('hidden');
-      progBar.style.width = '100%';
-      statusEl.textContent = `Selesai! Video Full HD siap diunduh (${lastExportFilename}).`;
-    };
-
-    const dur = getTotalDuration();
-    playOffset = 0;
-    lastActiveSceneIdx = 0;
-    renderFrame(0);
-
-    mediaRecorder.start(250);
-    playStartAC = startAudioSources(0);
-    playStartPerf = performance.now();
-    isPlaying = true;
-
-    let lastDomUpdate = 0;
-    let lastClockVal = -1;
-    let lastClockMovePerf = performance.now();
-    let fadeTriggered = false;
-
-    function finishRecording() {
-      isPlaying = false;
-      stopAudioSources();
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        try { mediaRecorder.stop(); } catch (_) {}
-      }
-    }
-
-    function recordTick() {
-      if (!isRecording || exportCancelled) return;
-      const elapsed = AC && activeVoBuffer
-        ? Math.max(0, AC.currentTime - playStartAC)
-        : (performance.now() - playStartPerf) / 1000;
-      const clampedT = Math.min(dur, elapsed);
-
-      // Stall watchdog (> 3s without progress)
-      const nowP = performance.now();
-      if (Math.abs(elapsed - lastClockVal) > 0.005) {
-        lastClockVal = elapsed;
-        lastClockMovePerf = nowP;
-      } else if (nowP - lastClockMovePerf > 3000) {
-        exportCancelled = true;
-        statusEl.textContent = 'Ekspor dibatalkan otomatis: Stall Watchdog mendeteksi tab tidak aktif > 3 detik.';
-        finishRecording();
-        return;
-      }
-
-      updateBgmAutoDucking();
-      renderFrame(clampedT);
-
-      if (nowP - lastDomUpdate >= 250) {
-        lastDomUpdate = nowP;
-        const pct = Math.min(100, Math.round((clampedT / Math.max(0.1, dur)) * 100));
-        progBar.style.width = `${pct}%`;
-        statusEl.textContent = `Merender ${pct}% (${formatTime(clampedT)} / ${formatTime(dur)}) • 1080×1920 30 FPS`;
-      }
-
-      // Smooth fade-out 0.35s & auto-stop 0.45s after VO finishes
-      if (elapsed >= dur && !fadeTriggered) {
-        fadeTriggered = true;
-        if (AC && masterBus) {
-          masterBus.gain.setValueAtTime(1.0, AC.currentTime);
-          masterBus.gain.linearRampToValueAtTime(0.001, AC.currentTime + 0.35);
-        }
-      }
-      if (elapsed >= dur + 0.45) {
-        finishRecording();
-        return;
-      }
-      requestAnimationFrame(recordTick);
-    }
-    requestAnimationFrame(recordTick);
-  });
-
-  document.getElementById('btnCancelExport').addEventListener('click', () => {
-    if (!isRecording) return;
-    exportCancelled = true;
-    isPlaying = false;
-    stopAudioSources();
-    document.getElementById('exportStatus').textContent = 'Ekspor dibatalkan oleh pengguna.';
-    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-  });
-
-  document.getElementById('btnCopyFfmpeg').addEventListener('click', async () => {
-    const outName = lastExportFilename.replace(/\.\w+$/, '.mp4');
-    const cmd = `ffmpeg -i ${lastExportFilename} -c:v libx264 -pix_fmt yuv420p -crf 18 -r 30 -c:a aac -b:a 192k -movflags +faststart ${outName}`;
-    try {
-      await navigator.clipboard.writeText(cmd);
-      document.getElementById('exportStatus').textContent = 'Command ffmpeg berhasil disalin ke clipboard!';
-    } catch (_) {
-      prompt('Salin command ffmpeg berikut:', cmd);
-    }
-  });
-
-  // =========================================================================
-  // 12. INITIAL BOOTSTRAP
-  // =========================================================================
-  rebuildBgCache();
-  renderManualSyncList();
-  renderFrame(0);
-  drawWaveform();
-})();
-</script>
-</body>
-</html>
+Supaya lanjut ke tahap eksekusi berikutnya makin pas, ada beberapa hal yang perlu kita kunci bareng nih, Mas Bram:
+1. **Format & Platform:** Ini mau dibuat vertikal **9:16** (Reels/TikTok/Shorts) atau horizontal **16:9** (YouTube)? Pengaruh banget ke tata letak tabel periodik di Scene 2 dan *split-screen* di Scene 7.
+2. **Alur Produksi & Software:** Mas Bram ngerjain animasinya di After Effects, CapCut/Alight Motion, atau pakai bantuan *asset generator* dulu?
+3. **Langkah Berikutnya:** Mau langsung kita pecah jadi **Asset List & Prompt Gambar/Vektor per scene**, atau bikin **Timecode Sheet detik-per-detik** yang sinkron dengan audio VO-nya?
