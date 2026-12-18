@@ -63,9 +63,31 @@
   .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
   .photo-slot{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:6px}
   .photo-slot-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:11px}
-  .cue-box{background:#0d1118;border:1px solid var(--border);border-radius:10px;padding:10px;display:grid;gap:6px;margin-top:8px}
-  .cue-active{color:#fff;font-weight:700;font-size:13px}
-  .cue-next{color:var(--muted);font-size:12px}
+  /* Full-Script Teleprompter Tap-to-Sync */
+  .cue-box{background:#0d1118;border:1px solid var(--border);border-radius:10px;padding:10px;display:grid;gap:7px;margin-top:8px}
+  .cue-box.tap-on{border-color:var(--accent);box-shadow:0 0 0 1px rgba(200,32,42,.35)}
+  .cue-card{border-radius:8px;padding:8px 10px;border:1px solid #232c3d;background:#131823}
+  .cue-card.prev{opacity:.68;background:#0f141d}
+  .cue-card.active{border-color:var(--accent);background:rgba(200,32,42,.13)}
+  .cue-card.next{border-color:#2563eb;background:rgba(59,130,246,.09)}
+  .cue-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:10px;color:#94a3b8;margin-bottom:4px;text-transform:uppercase}
+  .cue-card.active .cue-meta{color:#fca5a5;font-weight:700}
+  .cue-card.next .cue-meta{color:#93c5fd;font-weight:700}
+  .cue-text{font-size:12.5px;line-height:1.5;color:#e2e8f0}
+  .cue-card.active .cue-text{font-size:13.5px;font-weight:700;color:#fff}
+  .cue-tail{color:#fcd34d;text-decoration:underline;text-underline-offset:3px}
+  .cue-lead{color:#93c5fd;font-weight:700}
+  .script-list{max-height:230px;overflow-y:auto;margin-top:8px;border:1px solid var(--border);border-radius:10px;background:#0d1118;padding:6px;display:flex;flex-direction:column;gap:5px}
+  .srow{border:1px solid #1e2636;background:#121722;border-radius:8px;padding:7px 9px;cursor:pointer;transition:.12s}
+  .srow:hover{border-color:#475569;background:#182030}
+  .srow.is-done{opacity:.62;border-color:#1c2c27}
+  .srow.is-active{border-color:var(--accent);background:rgba(200,32,42,.16)}
+  .srow.is-next{border-color:#2563eb;background:rgba(59,130,246,.10)}
+  .srow-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#94a3b8;margin-bottom:3px}
+  .srow.is-active .srow-head{color:#fca5a5;font-weight:700}
+  .srow.is-next .srow-head{color:#93c5fd;font-weight:700}
+  .srow-body{font-size:12px;color:#e2e8f0;line-height:1.45}
+  .srow.is-active .srow-body{color:#fff;font-weight:600}
   .qs-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px}
   .qs-table th,.qs-table td{border-bottom:1px solid var(--border);padding:5px 4px;text-align:left}
   .qs-table input{width:64px;background:#0d1118;color:#fff;border:1px solid var(--border);border-radius:5px;padding:3px 5px;font-family:"IBM Plex Mono",monospace}
@@ -77,7 +99,7 @@
 <body>
 <div class="topbar">
   <div class="brand"><span class="dot"></span>Evidence Board Studio v2.4 <span class="tag">BIAS SAMPEL VAPE 97,2%</span></div>
-  <div class="row" style="margin:0"><span class="tag" id="activeBeatBadge">BEAT: INTRO</span><span class="tag">6 SLOT ARSIP DOKUMEN</span></div>
+  <div class="row" style="margin:0"><span class="tag" id="activeBeatBadge">BEAT: INTRO</span><span class="tag">FULL-SCRIPT TAP-TO-SYNC</span></div>
 </div>
 
 <div class="app">
@@ -178,25 +200,48 @@
 
     <!-- CARD 4 -->
     <div class="card">
-      <h3>4. Sinkronisasi Intuitif & Timeline (Auto-Sync, .SRT & Tap-to-Sync 2.0)</h3>
+      <h3>4. Sinkronisasi Intuitif & Full-Script Tap-to-Sync 2.0</h3>
       <div class="row">
         <button id="btnAutoSync" class="sec">⚡ Auto-Sync ke Jeda VO</button>
-        <button id="btnTapSync">🥁 Tap-to-Sync (Spasi)</button>
-        <button id="btnUndoTap" class="btn-ghost">↩ Undo 1 Tap</button>
-        <label class="dropzone" style="padding:6px 10px">📄 Import .SRT<input id="srtFileInput" type="file" accept=".srt,text/plain" /></label>
-        <button id="btnSaveJson" class="btn-ghost">Save JSON</button>
+        <button id="btnTapSync" class="primary">🥁 Mulai Tap-to-Sync (Spasi)</button>
+        <button id="btnTapNow" disabled>⏎ Tap Ganti Scene (Spasi)</button>
+        <button id="btnUndoTap" class="btn-ghost">↩ Undo 1 Tap (Backspace)</button>
+      </div>
+      <div class="row">
+        <label class="dropzone" style="padding:5px 10px">📄 Import .SRT<input id="srtFileInput" type="file" accept=".srt,text/plain" /></label>
+        <span id="srtStatusPill" class="status-pill idle">Belum ada .SRT</span>
+        <button id="btnClearSrt" class="btn-ghost">Hapus .SRT</button>
+        <button id="btnSaveJson" class="btn-ghost" style="margin-left:auto">Save JSON</button>
         <label class="btn-ghost" style="cursor:pointer">Load JSON<input id="jsonFileInput" type="file" accept=".json" style="display:none" /></label>
       </div>
       <div class="row">
-        <span id="srtStatusPill" class="status-pill idle">Belum ada .SRT</span>
-        <button id="btnClearSrt" class="btn-ghost">Hapus .SRT</button>
-        <span id="syncStatus" class="hint" style="margin-left:auto">Siap sinkronisasi.</span>
+        <span id="syncStatus" class="hint">Klik "Mulai Tap-to-Sync", dengarkan VO, lalu tekan SPASI persis saat kata bergaris kuning di kotak Aktif selesai diucapkan.</span>
       </div>
-      <div class="cue-box">
-        <div class="cue-active" id="cueActive">Aktif: —</div>
-        <div class="cue-next" id="cueNext">Berikutnya: —</div>
-        <div class="hint">Hotkey Tap-to-Sync: Spasi = Next • Backspace = Undo • ←/→ = ±0.2s • Esc = Keluar</div>
+
+      <!-- 3-Tier Full-Script Before / Active / Next Teleprompter -->
+      <div class="cue-box" id="cueBox">
+        <div class="cue-card prev">
+          <div class="cue-meta"><span id="cuePrevMeta">SEBELUMNYA</span><span id="cuePrevTime">—</span></div>
+          <div class="cue-text" id="cuePrevText">Awal timeline — belum ada scene sebelumnya.</div>
+        </div>
+        <div class="cue-card active">
+          <div class="cue-meta"><span id="cueActiveMeta">AKTIF SEKARANG</span><span id="cueActiveTime">—</span></div>
+          <div class="cue-text" id="cueActiveText">—</div>
+        </div>
+        <div class="cue-card next">
+          <div class="cue-meta"><span id="cueNextMeta">BERIKUTNYA (MASUK SAAT TEKAN SPASI)</span><span id="cueNextTime">—</span></div>
+          <div class="cue-text" id="cueNextText">—</div>
+        </div>
+        <div class="hint">Hotkey Tap-to-Sync: <strong>Spasi</strong> = Pindah ke Scene Berikutnya • <strong>Backspace</strong> = Undo & Mundur • <strong>←/→</strong> = Geser ±0.2s • <strong>Esc</strong> = Keluar</div>
       </div>
+
+      <!-- Scrollable Full-Script List for All Scenes -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <span class="hint" style="font-weight:700;color:#cbd5e1">Daftar Full Script Semua Frame (Klik frame untuk lompat / mulai tap dari situ):</span>
+        <span class="tag" id="tapProgressBadge">SCENE 1 / 15</span>
+      </div>
+      <div class="script-list" id="fullScriptList"></div>
+
       <details>
         <summary>Manual Quick-Sync (Auto-Ripple Elastis)</summary>
         <div class="row" style="margin-top:8px"><label class="chk"><input id="chkLinkBoundaries" type="checkbox" checked /> Auto-Sambung Batas Scene</label></div>
@@ -329,8 +374,9 @@ let showIntroGlitch = true, showCtaCard = true, showOutroGlitch = true;
 let showSubtitles = true, showSafeZone = false, enableAutoSfx = true, enableDucking = true;
 let linkBoundaries = true, outroTailSec = 1.5, waveZoom = 1;
 let isPlaying = false, isRecording = false, tapSyncActive = false, tapIdx = 0;
+let tapHistory = [], lastRenderedCueIdx = -1;
 let playOffset = 0, playStartAc = 0, playStartWall = 0;
-let lastExportExt = 'webm';
+let lastExportExt = 'webm', exportSafetyTimer = null;
 
 const uploadedPhotos = new Map();
 const grainCanvas = document.createElement('canvas');
@@ -358,6 +404,7 @@ const fmtClock = s => {
   const v = Math.max(0, Number(s) || 0);
   return `${String(Math.floor(v / 60)).padStart(2, '0')}:${(v % 60).toFixed(1).padStart(4, '0')}`;
 };
+const escHtml = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setStatusPill(id, cls, txt) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -385,7 +432,6 @@ function rebuildBoardStaticCache() {
   g.addColorStop(0, pal.boardLight); g.addColorStop(0.6, pal.board); g.addColorStop(1, pal.boardDark);
   b.fillStyle = g; b.fillRect(0, 0, BOARD_W, BOARD_H);
 
-  // Archival faint coordinate grid & map contours
   b.strokeStyle = pal.mapLine; b.lineWidth = 1.4;
   for (let x = 240; x < BOARD_W; x += 240) { b.beginPath(); b.moveTo(x, 0); b.lineTo(x, BOARD_H); b.stroke(); }
   for (let y = 240; y < BOARD_H; y += 240) { b.beginPath(); b.moveTo(0, y); b.lineTo(BOARD_W, y); b.stroke(); }
@@ -776,7 +822,6 @@ const BOARD_CONFIG = {
 };
 
 const BOARD_ITEMS = [
-  // ROW 1 (y = 400, h = 440 -> 180..620)
   {
     id:'ex01', code:'EX. 01', type:'compare', x:520, y:400, w:640, h:440, rot:-0.018,
     title:'ANALOGI RUANG UGD', stamp:'BIAS LOGIKA',
@@ -804,8 +849,6 @@ const BOARD_ITEMS = [
     docKind:'bnn', tag:'ASAL 1.802 SAMPEL', badge:'BARANG BUKTI',
     lines:['KLARIFIKASI BNN DES 2026', 'Seluruh 1.802 sampel = bukti penyidik', 'Bukan sampel acak toko resmi']
   },
-
-  // ROW 2 (y = 1090, h = 440 -> 870..1310, gap >= 250px)
   {
     id:'ex05', code:'EX. 05', type:'diagram', x:520, y:1090, w:660, h:440, rot:0.014,
     title:'BIAS PEMISAHAN SAMPEL', stamp:'BIAS SAMPEL', mode:'funnel'
@@ -828,8 +871,6 @@ const BOARD_ITEMS = [
     docKind:'permenkes', tag:'LAMPIRAN // GOLONGAN II', badge:'ETOMIDAT',
     lines:['PERMENKES NO. 15 / 2025', 'Etomidat masuk daftar zat terlarang', 'Kategori Narkotika Golongan II']
   },
-
-  // ROW 3 (y = 1780, h = 440 -> 1560..2000, gap >= 250px)
   {
     id:'ex09', code:'EX. 09', type:'compare', x:520, y:1780, w:660, h:440, rot:-0.014,
     title:'JALUR GELAP VS BERIZIN', stamp:'TERPISAH',
@@ -1010,6 +1051,29 @@ const TIMELINE = [
 
 const ITEM_MAP = new Map(BOARD_ITEMS.map(it => [it.id, it]));
 
+function getSceneFullScript(sc) {
+  if (!sc) return '';
+  if (sc.isOutroTail) return '[Closing Outro Banner Otomatis — Tanpa VO]';
+  const joined = (sc.subs || []).map(x => typeof x === 'string' ? x : (x.text || '')).filter(Boolean).join(' ');
+  return joined || sc.subtitle || '—';
+}
+function getSceneTitleTag(sc, idx) {
+  const it = sc.item ? ITEM_MAP.get(sc.item) : null;
+  const exLabel = it ? `${it.code} · ${it.title}` : sc.beat;
+  return `Frame #${idx + 1} · ${exLabel}`;
+}
+function formatWithHighlightTail(text) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 4) return `<span class="cue-tail">${escHtml(text)}</span>`;
+  const splitAt = Math.max(1, words.length - 4);
+  return `${escHtml(words.slice(0, splitAt).join(' '))} <span class="cue-tail">${escHtml(words.slice(splitAt).join(' '))}</span>`;
+}
+function formatWithHighlightLead(text) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 4) return `<span class="cue-lead">${escHtml(text)}</span>`;
+  return `<span class="cue-lead">${escHtml(words.slice(0, 4).join(' '))}</span> ${escHtml(words.slice(4).join(' '))}`;
+}
+
 // 6. DYNAMIC ADAPTIVE MASTER DURATION, SUBTITLES, SRT & RENDERER
 function getVoScenes() { return TIMELINE.filter(s => !s.isOutroTail); }
 function getOutroScene() { return TIMELINE.find(s => s.isOutroTail) || null; }
@@ -1117,8 +1181,8 @@ function applyImportedSrt(fileName, rawText) {
     }
     voScenes[voScenes.length - 1].end = Number(totalVoDur.toFixed(2));
   }
-  syncMasterDuration(); recomputeSubTimings(); renderQuickSync();
-  updateDualCueUI(getSceneIndexAt(getCurrentTime()));
+  syncMasterDuration(); recomputeSubTimings(); renderQuickSync(); renderFullScriptList();
+  updateDualCueUI(tapSyncActive ? tapIdx : getSceneIndexAt(getCurrentTime()), true);
   setStatusPill('srtStatusPill', 'ok', `✓ ${fileName} · ${cues.length} baris terkunci`);
   drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime());
   return true;
@@ -1128,8 +1192,8 @@ function clearImportedSrt() {
   customSrtCues = null;
   const inp = document.getElementById('srtFileInput'); if (inp) inp.value = '';
   setStatusPill('srtStatusPill', 'idle', 'Belum ada .SRT');
-  syncMasterDuration(); recomputeSubTimings(); renderQuickSync();
-  updateDualCueUI(getSceneIndexAt(getCurrentTime()));
+  syncMasterDuration(); recomputeSubTimings(); renderQuickSync(); renderFullScriptList();
+  updateDualCueUI(tapSyncActive ? tapIdx : getSceneIndexAt(getCurrentTime()), true);
   drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime());
 }
 function recomputeSubTimings() {
@@ -1223,7 +1287,6 @@ function drawCardItem(ctx, it, prog, isActive, dimAlpha, pal) {
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
   ctx.strokeStyle = isBlueprint ? pal.blueprintGrid : pal.paperShadow; ctx.lineWidth = 2; ctx.stroke();
 
-  // Header strip & EX code
   const inkCol = isBlueprint ? pal.blueprintInk : pal.ink;
   ctx.fillStyle = pal.red; ctx.fillRect(-w / 2 + 24, -h / 2 + 22, 86, 26);
   ctx.fillStyle = '#fff'; ctx.font = '700 15px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1240,18 +1303,15 @@ function drawCardItem(ctx, it, prog, isActive, dimAlpha, pal) {
     if (up) {
       ctx.drawImage(up, px + 6, py + 6, pw - 12, ph - 12);
     } else {
-      // Procedural archival official document / clipping illustration
       ctx.fillStyle = '#e5dcc6'; ctx.fillRect(px + 10, py + 10, pw - 20, ph - 20);
       ctx.strokeStyle = 'rgba(29,27,24,0.22)'; ctx.lineWidth = 1.4;
       ctx.strokeRect(px + 20, py + 20, pw - 40, ph - 40);
-      // Top archival seal + badge
       ctx.fillStyle = pal.ink; ctx.fillRect(px + 30, py + 32, pw - 60, 38);
       ctx.fillStyle = '#f2eee3'; ctx.font = '700 17px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
       ctx.fillText(it.tag || 'DOKUMEN ARSIP', px + 44, py + 52, pw - 210);
       ctx.fillStyle = pal.red; ctx.fillRect(px + pw - 175, py + 37, 134, 28);
       ctx.fillStyle = '#fff'; ctx.font = '700 14px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
       ctx.fillText(it.badge || 'ARSIP', px + pw - 108, py + 51);
-      // Document lines
       ctx.textAlign = 'left';
       (it.lines || []).forEach((ln, idx) => {
         const ly = py + 112 + idx * 54;
@@ -1264,7 +1324,6 @@ function drawCardItem(ctx, it, prog, isActive, dimAlpha, pal) {
       ctx.fillStyle = 'rgba(29,27,24,0.42)'; ctx.font = '600 13px "IBM Plex Mono", monospace';
       ctx.fillText('[DROP SCREENSHOT ASLI DI KARTU 3 UNTUK MENGGANTI ARSIP INI]', px + 36, py + ph - 26, pw - 72);
     }
-    // Bottom name tag
     ctx.fillStyle = pal.tagBg; ctx.fillRect(-w / 2 + 24, h / 2 - 46, w - 48, 30);
     ctx.fillStyle = pal.tagText; ctx.font = '600 14px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
     ctx.fillText(`> ${it.tag || it.title}${Math.floor(prog * 8) % 2 ? '_' : ''}`, -w / 2 + 36, h / 2 - 31, w - 72);
@@ -1279,9 +1338,8 @@ function drawCardItem(ctx, it, prog, isActive, dimAlpha, pal) {
       ctx.font = '700 16px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
       ctx.fillText(side.head, sx + colW / 2, topY + 34);
       ctx.fillStyle = pal.ink; ctx.font = '800 58px Georgia, serif';
-      const valStr = side.val;
-      ctx.fillText(valStr, sx + colW / 2, topY + 135 * (0.4 + 0.6 * f1));
-      if (side.bad && isActive) drawTextWobbleCircle(ctx, valStr, sx + colW / 2, topY + 135, { align:'center', progress: f2, color: pal.red, padX: 24, padY: 16 });
+      ctx.fillText(side.val, sx + colW / 2, topY + 135 * (0.4 + 0.6 * f1));
+      if (side.bad && isActive) drawTextWobbleCircle(ctx, side.val, sx + colW / 2, topY + 135, { align:'center', progress: f2, color: pal.red, padX: 24, padY: 16 });
       ctx.fillStyle = pal.mutedInk; ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(side.sub, sx + colW / 2, topY + boxH - 46, colW - 24);
     });
@@ -1307,7 +1365,6 @@ function drawCardItem(ctx, it, prog, isActive, dimAlpha, pal) {
     ctx.fillStyle = pal.mutedInk; ctx.font = '600 15px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
     ctx.fillText('ANGKA TERUS BERGERAK — KONTEKS ASAL SAMPEL HILANG DI JUDUL', 0, h / 2 - 34);
   } else if (it.type === 'chart') {
-    // True-to-scale bar chart (33 vs 254)
     const gx = -w / 2 + 76, gy = -h / 2 + 92, gw = w - 130, gh = h - 186;
     ctx.strokeStyle = pal.paperRule; ctx.lineWidth = 1.2;
     for (let k = 0; k <= 4; k++) {
@@ -1333,46 +1390,38 @@ function drawCardItem(ctx, it, prog, isActive, dimAlpha, pal) {
     ctx.fillStyle = pal.mutedInk; ctx.font = '600 14px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
     ctx.fillText(it.note, 0, h / 2 - 22);
   } else if (it.type === 'diagram') {
-    // Blueprint grid
     ctx.strokeStyle = pal.blueprintGrid; ctx.lineWidth = 1;
     for (let x = -w / 2 + 24; x < w / 2 - 24; x += 32) { ctx.beginPath(); ctx.moveTo(x, -h / 2 + 72); ctx.lineTo(x, h / 2 - 24); ctx.stroke(); }
     for (let y = -h / 2 + 72; y < h / 2 - 24; y += 32) { ctx.beginPath(); ctx.moveTo(-w / 2 + 24, y); ctx.lineTo(w / 2 - 24, y); ctx.stroke(); }
     if (it.mode === 'funnel') {
-      // Sample selection bias funnel diagram
       ctx.strokeStyle = pal.blueprintInk; ctx.lineWidth = 2.4;
       roundRectPath(ctx, -w / 2 + 38, -95, 220, 110, 8); ctx.stroke();
       ctx.fillStyle = pal.blueprintInk; ctx.font = '700 16px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
       ctx.fillText('BARANG BUKTI', -w / 2 + 148, -52);
       ctx.fillStyle = pal.red; ctx.font = '700 26px Georgia, serif'; ctx.fillText('1.802', -w / 2 + 148, -16);
-      // Arrow to Lab
       ctx.strokeStyle = pal.red; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(-w / 2 + 266, -40); ctx.lineTo(-w / 2 + 266 + 110 * f1, -40); ctx.stroke();
       roundRectPath(ctx, 72, -95, 220, 110, 8); ctx.strokeStyle = pal.red; ctx.stroke();
       ctx.fillStyle = pal.blueprintInk; ctx.font = '700 16px "IBM Plex Mono", monospace'; ctx.fillText('HASIL LAB SAH', 182, -52);
       ctx.fillStyle = pal.red; ctx.font = '800 30px Georgia, serif'; ctx.fillText('97,2%', 182, -14);
-      // Blocked path to Toko Resmi
       roundRectPath(ctx, -w / 2 + 38, 66, w - 76, 98, 8);
       ctx.strokeStyle = 'rgba(230,239,233,0.45)'; ctx.setLineDash([8, 6]); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = pal.blueprintInk; ctx.font = '700 18px "IBM Plex Mono", monospace';
       ctx.fillText('ETALASE TOKO RESMI  ≠  MEJA PENYIDIK', 0, 115);
     } else {
-      // Legal liquid heating aerosol diagram
       const bx = -w / 2 + 44, bw = 165;
       roundRectPath(ctx, bx, -56, bw, 140, 8); ctx.strokeStyle = pal.blueprintInk; ctx.lineWidth = 2.4; ctx.stroke();
       ctx.fillStyle = pal.blueprintInk; ctx.font = '700 16px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
       ctx.fillText('CAIRAN LEGAL', bx + bw / 2, -6); ctx.fillText('(PG / VG / NIK)', bx + bw / 2, 26);
-      // Heating coil
       ctx.strokeStyle = pal.red; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(-88, 12);
       for (let k = 0; k < 6; k++) ctx.lineTo(-74 + k * 24, k % 2 ? -24 : 46);
       ctx.lineTo(74, 12); ctx.stroke();
       ctx.fillStyle = '#fbbf24'; ctx.font = '700 15px "IBM Plex Mono", monospace'; ctx.fillText('PEMANASAN COIL', 0, -48);
-      // Aerosol output
       roundRectPath(ctx, 102, -56, 184, 140, 8); ctx.strokeStyle = pal.red; ctx.lineWidth = 2.4; ctx.stroke();
       ctx.fillStyle = pal.red; ctx.font = '700 18px "IBM Plex Mono", monospace'; ctx.fillText('UAP / AEROSOL', 194, -12);
       ctx.fillStyle = pal.blueprintInk; ctx.font = '600 15px "IBM Plex Mono", monospace';
       ctx.fillText('Potensi senyawa', 194, 22); ctx.fillText('berbahaya tetap ada', 194, 46);
-      // Rising thermal particles
       for (let i = 0; i < 5; i++) {
         ctx.fillStyle = `rgba(251,191,36,${(0.35 + 0.45 * f1).toFixed(2)})`;
         ctx.beginPath(); ctx.arc(130 + i * 32, -74 - ((prog * 40 + i * 9) % 28), 5, 0, Math.PI * 2); ctx.fill();
@@ -1380,11 +1429,7 @@ function drawCardItem(ctx, it, prog, isActive, dimAlpha, pal) {
     }
   }
 
-  // Auto-Fit Rubber Stamp (Phase 2)
-  if (it.stamp && (isActive ? f2 > 0.02 : true)) {
-    drawAutoFitStamp(ctx, it.stamp, w, h, isActive ? f2 : 1, pal, 'br');
-  }
-  // Smooth Subtle Active Card Dimming (~28%) for non-active cards
+  if (it.stamp && (isActive ? f2 > 0.02 : true)) drawAutoFitStamp(ctx, it.stamp, w, h, isActive ? f2 : 1, pal, 'br');
   if (dimAlpha > 0.01) {
     roundRectPath(ctx, -w / 2, -h / 2, w, h, 8);
     ctx.fillStyle = pal.isDark ? `rgba(8,12,12,${(0.28 * dimAlpha).toFixed(3)})` : `rgba(220,212,198,${(0.34 * dimAlpha).toFixed(3)})`;
@@ -1402,8 +1447,7 @@ function drawGlitchOverlay(ctx, title, sub, kicker, localT, isOutro, dur, pal) {
   ctx.fillStyle = `rgba(8,10,11,${bgAlpha.toFixed(3)})`;
   ctx.fillRect(0, 0, canvasW, canvasH);
   ctx.globalAlpha = fadeOut;
-  const cx = canvasW * 0.5, cy = canvasH * (isWide ? 0.50 : 0.46);
-  const fs = isWide ? 72 : 64;
+  const cx = canvasW * 0.5, cy = canvasH * (isWide ? 0.50 : 0.46), fs = isWide ? 72 : 64;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (kicker) {
     ctx.fillStyle = 'rgba(235,228,208,0.72)'; ctx.font = `600 ${isWide ? 22 : 24}px "IBM Plex Mono", monospace`;
@@ -1411,7 +1455,7 @@ function drawGlitchOverlay(ctx, title, sub, kicker, localT, isOutro, dur, pal) {
   }
   ctx.font = `900 ${fs}px Georgia, "Times New Roman", serif`;
   if (glitch) {
-    const jx = (Math.sin(localT * 190) * 10);
+    const jx = Math.sin(localT * 190) * 10;
     ctx.fillStyle = 'rgba(255,40,60,0.75)'; ctx.fillText(title, cx + jx, cy, canvasW - 100);
     ctx.fillStyle = 'rgba(56,189,248,0.72)'; ctx.fillText(title, cx - jx, cy + 2, canvasW - 100);
   }
@@ -1476,15 +1520,12 @@ function renderFrame(t) {
   ctx.save();
   ctx.fillStyle = pal.boardDark; ctx.fillRect(0, 0, canvasW, canvasH);
 
-  // World Transform (C0-Continuous Camera Spline)
   ctx.save();
   ctx.translate(canvasW * 0.5, canvasH * 0.5);
   ctx.rotate(-cam.rot); ctx.scale(cam.zoom, cam.zoom); ctx.translate(-cam.x, -cam.y);
 
-  // Z-ORDER 1: Static board cache
+  // Z-ORDER 1-3: Board + Under-Card Edge-Pin Strings + Teaser String
   ctx.drawImage(boardCacheCanvas, 0, 0);
-
-  // Z-ORDER 2: Static red strings UNDER cards via edge-pin
   ctx.save();
   ctx.strokeStyle = 'rgba(200,32,42,0.55)'; ctx.lineWidth = 2.8;
   BOARD_STRINGS.forEach(([aId, bId]) => {
@@ -1494,22 +1535,17 @@ function renderFrame(t) {
     ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.quadraticCurveTo(mx, my, p2.x, p2.y); ctx.stroke();
   });
   ctx.restore();
-
-  // Z-ORDER 3: Animated Teaser String UNDER cards via edge-pin
   if (cam.activeItemId && cam.nextItemId) {
     drawTeaserString(ctx, ITEM_MAP.get(cam.activeItemId), ITEM_MAP.get(cam.nextItemId), cam.p, pal);
   }
 
-  // Z-ORDER 4: Board Cards + Smooth Subtle Dimming
+  // Z-ORDER 4-5: Cards + Subtle Active Dimming + Edge-Pin Heads
   BOARD_ITEMS.forEach(it => {
-    const isAct = it.id === cam.activeItemId;
-    const wasPrev = it.id === cam.prevItemId;
+    const isAct = it.id === cam.activeItemId, wasPrev = it.id === cam.prevItemId;
     let dim = 0;
     if (cam.activeItemId) dim = isAct ? (1 - cam.tr) : (wasPrev ? cam.tr : 1);
     drawCardItem(ctx, it, isAct ? cam.p : 1, isAct, dim, pal);
   });
-
-  // Z-ORDER 5: Edge-Pin red pushpin heads on card rims
   ctx.fillStyle = pal.red;
   BOARD_STRINGS.forEach(([aId, bId]) => {
     const a = ITEM_MAP.get(aId), b = ITEM_MAP.get(bId); if (!a || !b) return;
@@ -1519,22 +1555,19 @@ function renderFrame(t) {
   });
   ctx.restore();
 
-  // Atmosphere: Desk Lamp Pool + Vignette + Film Grain
+  // Atmosphere
   const lx = canvasW * (0.5 + Math.sin(t * 0.4) * 0.14), ly = canvasH * (0.36 + Math.cos(t * 0.3) * 0.08);
   const lg = ctx.createRadialGradient(lx, ly, 40, lx, ly, canvasW * 0.72);
   lg.addColorStop(0, pal.lampColor); lg.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = lg; ctx.fillRect(0, 0, canvasW, canvasH);
-
   const vg = ctx.createRadialGradient(canvasW / 2, canvasH / 2, canvasW * 0.25, canvasW / 2, canvasH / 2, canvasH * 0.68);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, pal.vignette);
   ctx.fillStyle = vg; ctx.fillRect(0, 0, canvasW, canvasH);
-
   ctx.save(); ctx.globalAlpha = 0.05;
   const pat = ctx.createPattern(grainCanvas, 'repeat');
   if (pat) { ctx.translate(-((t * 97) % 256), -((t * 61) % 256)); ctx.fillStyle = pat; ctx.fillRect(0, 0, canvasW + 256, canvasH + 256); }
   ctx.restore();
 
-  // Beat Overlays
   if (sc.beat === 'INTRO_TITLE_GLITCH' && showIntroGlitch) {
     drawGlitchOverlay(ctx, BOARD_CONFIG.introTitle, BOARD_CONFIG.introSub, BOARD_CONFIG.introKicker, cam.localT, false, cam.sceneDur, pal);
   } else if (sc.beat === 'THESIS') {
@@ -1545,7 +1578,6 @@ function renderFrame(t) {
     drawGlitchOverlay(ctx, BOARD_CONFIG.outroTitle, BOARD_CONFIG.outroSub, 'ARSIP SELESAI', cam.localT, true, cam.sceneDur, pal);
   }
 
-  // Social Header + Full-Script Subtitles + Optional Safe Zone
   drawSocialHeader(ctx, activePlatform, pal);
   if (!sc.isOutroTail) drawSubtitlePill(ctx, getActiveSubtitleCue(t), pal);
   if (showSafeZone) {
@@ -1567,7 +1599,6 @@ async function ensureAudio() {
     recDest = AC.createMediaStreamDestination();
     masterBus.connect(masterLimiter); masterLimiter.connect(AC.destination); masterLimiter.connect(recDest);
 
-    // Live Vocal Rack Chain
     const hpf1 = AC.createBiquadFilter(); hpf1.type = 'highpass'; hpf1.frequency.value = 92;
     const hpf2 = AC.createBiquadFilter(); hpf2.type = 'highpass'; hpf2.frequency.value = 92;
     const warmth = AC.createBiquadFilter(); warmth.type = 'lowshelf'; warmth.frequency.value = 135;
@@ -1584,14 +1615,12 @@ async function ensureAudio() {
     comp.connect(gain); gain.connect(voAnalyser); voAnalyser.connect(masterBus);
     voNodes = { hpf1, hpf2, warmth, deMud, clarity, deEss, airShelf, lpf, comp, gain };
 
-    // BGM Chain
     bgmUserGain = AC.createGain(); bgmUserGain.gain.value = volBgm;
     const bgmHpf = AC.createBiquadFilter(); bgmHpf.type = 'highpass'; bgmHpf.frequency.value = 58;
     const bgmPocket = AC.createBiquadFilter(); bgmPocket.type = 'peaking'; bgmPocket.frequency.value = 2200; bgmPocket.Q.value = 1.1; bgmPocket.gain.value = -3.5;
     bgmDuckGain = AC.createGain(); bgmDuckGain.gain.value = 1.0;
     bgmUserGain.connect(bgmHpf); bgmHpf.connect(bgmPocket); bgmPocket.connect(bgmDuckGain); bgmDuckGain.connect(masterBus);
 
-    // SFX Chain
     sfxBus = AC.createGain(); sfxGain = AC.createGain(); sfxGain.gain.value = volSfx;
     const sfxComp = AC.createDynamicsCompressor(); sfxComp.threshold.value = -14; sfxComp.ratio.value = 4;
     sfxDuckGain = AC.createGain(); sfxDuckGain.gain.value = 1.0;
@@ -1637,14 +1666,12 @@ function normalizeBroadcastBuffer(ac, srcBuf, targetDbfs = -14.5) {
   return out;
 }
 
-// Offline Spectral Noise Gate & Smoothing (debounced)
 function runOfflineDenoise(srcBuf, strength) {
   if (!AC || !srcBuf) return srcBuf;
   if (strength <= 0.01) return normalizeBroadcastBuffer(AC, srcBuf, -14.5);
   const sr = srcBuf.sampleRate, len = srcBuf.length, src = srcBuf.getChannelData(0);
   const out = AC.createBuffer(1, len, sr), dst = out.getChannelData(0);
-  const win = Math.max(128, Math.floor(sr * 0.015));
-  const envs = [];
+  const win = Math.max(128, Math.floor(sr * 0.015)), envs = [];
   for (let i = 0; i < len; i += win) {
     let sq = 0; const e = Math.min(len, i + win);
     for (let j = i; j < e; j++) sq += src[j] * src[j];
@@ -1662,7 +1689,6 @@ function runOfflineDenoise(srcBuf, strength) {
   return normalizeBroadcastBuffer(AC, out, -14.5);
 }
 
-// 6 Native Offline Ambient Drone BGM + Stereo Reverb
 function makeReverbIR(ac, sec = 2.4, decay = 2.8) {
   const len = Math.floor(ac.sampleRate * sec), ir = ac.createBuffer(2, len, ac.sampleRate);
   for (let c = 0; c < 2; c++) {
@@ -1696,19 +1722,14 @@ async function generateNativeBgm(key) {
     osc.start(0); lfo.start(0); osc.stop(dur); lfo.stop(dur);
   });
   const rendered = await oac.startRendering();
-  // Seamless crossfade edges
   const fadeN = Math.floor(sr * 0.4);
   for (let c = 0; c < 2; c++) {
     const d = rendered.getChannelData(c);
-    for (let i = 0; i < fadeN; i++) {
-      const u = i / fadeN;
-      d[i] = d[i] * u + d[d.length - fadeN + i] * (1 - u);
-    }
+    for (let i = 0; i < fadeN; i++) { const u = i / fadeN; d[i] = d[i] * u + d[d.length - fadeN + i] * (1 - u); }
   }
   return normalizeBroadcastBuffer(AC, rendered, -24);
 }
 
-// 16 Auto-SFX Table-Driven (±6% Pitch Jitter)
 function playSfx(type) {
   if (!AC || !sfxBus || !enableAutoSfx) return;
   const now = AC.currentTime, jit = v => v * (0.94 + Math.random() * 0.12);
@@ -1796,7 +1817,6 @@ function autoCalibrateMix() {
   if (AC && voNodes) { voNodes.gain.gain.value = volVo; bgmUserGain.gain.value = volBgm; sfxGain.gain.value = volSfx; }
 }
 
-// Acoustic Auto-Sync (VO-only + Dynamic Outro Tail)
 function autoAlignTimelineToVo(buf) {
   const voScenes = getVoScenes();
   if (!buf || !voScenes.length) return { snapped: 0 };
@@ -1856,9 +1876,7 @@ function trimDeadSpaceWithMap() {
     const e = Math.min(src.length, i + hop); let pk = 0;
     for (let j = i; j < e; j++) { const a = Math.abs(src[j]); if (a > pk) pk = a; }
     if (pk < thr) silRun++; else silRun = 0;
-    if (silRun <= maxSilFrames) {
-      keep.push([i, e]); mapOldToNew.push([i / sr, outPos / sr]); outPos += (e - i);
-    }
+    if (silRun <= maxSilFrames) { keep.push([i, e]); mapOldToNew.push([i / sr, outPos / sr]); outPos += (e - i); }
   }
   const out = AC.createBuffer(1, Math.max(hop, outPos), sr), dst = out.getChannelData(0);
   let ptr = 0; keep.forEach(([s, e]) => { dst.set(src.subarray(s, e), ptr); ptr += (e - s); });
@@ -1869,23 +1887,98 @@ function trimDeadSpaceWithMap() {
   activeVoBuffer = normalizeBroadcastBuffer(AC, out, -14.5);
   getVoScenes().forEach(sc => { sc.start = Number(remap(sc.start).toFixed(2)); sc.end = Number(remap(sc.end).toFixed(2)); });
   if (Array.isArray(customSrtCues)) customSrtCues.forEach(c => { c.start = remap(c.start); c.end = Math.max(c.start + 0.15, remap(c.end)); });
-  syncMasterDuration(); recomputeSubTimings(); renderQuickSync(); drawWaveform(); updateTimeLabel(0);
+  syncMasterDuration(); recomputeSubTimings(); renderQuickSync(); renderFullScriptList(); drawWaveform(); updateTimeLabel(0);
   setStatusPill('voStatusPill', 'ok', `✓ ${voMeta ? voMeta.name : 'VO'} · ${fmtClock(activeVoBuffer.duration)} · Trimmed`);
 }
 
-// 8. PLAYBACK, WAVEFORM DRAG, UI BINDINGS & ZERO-FREEZE EXPORTER
+// 8. PLAYBACK, FULL-SCRIPT TELEPROMPTER, WAVEFORM DRAG, TAP-TO-SYNC 2.0 & ZERO-FREEZE EXPORTER
+function getElapsedPlayback() {
+  return AC ? (AC.currentTime - playStartAc) : ((performance.now() - playStartWall) / 1000);
+}
 function getCurrentTime() {
   if (!isPlaying) return playOffset;
-  const elapsed = AC ? (AC.currentTime - playStartAc) : ((performance.now() - playStartWall) / 1000);
-  return Math.max(0, Math.min(getMasterDuration(), playOffset + elapsed));
+  return Math.max(0, Math.min(getMasterDuration(), playOffset + getElapsedPlayback()));
 }
 function updateTimeLabel(t) {
   document.getElementById('timeLabel').textContent = `${fmtClock(t)} / ${fmtClock(getMasterDuration())}`;
 }
-function updateDualCueUI(idx) {
-  const sc = TIMELINE[idx] || TIMELINE[0], nxt = TIMELINE[idx + 1];
-  document.getElementById('cueActive').textContent = `Aktif [${idx + 1} · ${sc.beat}]: ${(sc.subs && sc.subs[0]) || 'Closing Outro Banner'}`;
-  document.getElementById('cueNext').textContent = nxt ? `Berikutnya [${idx + 2} · ${nxt.beat}]: ${(nxt.subs && nxt.subs[0]) || 'Closing Outro Banner'}` : 'Akhir Timeline';
+
+function renderFullScriptList() {
+  const wrap = document.getElementById('fullScriptList'); if (!wrap) return;
+  wrap.innerHTML = '';
+  TIMELINE.forEach((sc, i) => {
+    const div = document.createElement('div');
+    div.className = 'srow';
+    div.dataset.sidx = String(i);
+    div.innerHTML = `
+      <div class="srow-head">
+        <span>${escHtml(getSceneTitleTag(sc, i))}</span>
+        <span data-stime="${i}">${fmtClock(sc.start)} → ${fmtClock(sc.end)}</span>
+      </div>
+      <div class="srow-body">${escHtml(getSceneFullScript(sc))}</div>`;
+    div.addEventListener('click', () => {
+      if (isRecording) return;
+      if (tapSyncActive && !sc.isOutroTail) {
+        tapIdx = i;
+        updateDualCueUI(tapIdx, true);
+        startPlayback(sc.start);
+        document.getElementById('syncStatus').textContent = `Tap-to-Sync lompat ke Frame #${i + 1}. Tekan SPASI saat teks kuning selesai.`;
+      } else {
+        playOffset = sc.start;
+        if (isPlaying) startPlayback(playOffset);
+        else { renderFrame(playOffset); drawWaveform(); updateTimeLabel(playOffset); updateDualCueUI(i, true); }
+      }
+    });
+    wrap.appendChild(div);
+  });
+  updateDualCueUI(tapSyncActive ? tapIdx : getSceneIndexAt(getCurrentTime()), true);
+}
+
+function refreshFullScriptTimes() {
+  TIMELINE.forEach((sc, i) => {
+    const el = document.querySelector(`[data-stime="${i}"]`);
+    if (el) el.textContent = `${fmtClock(sc.start)} → ${fmtClock(sc.end)}`;
+  });
+}
+
+function updateDualCueUI(idx, force = false) {
+  const safeIdx = Math.max(0, Math.min(TIMELINE.length - 1, idx));
+  if (!force && safeIdx === lastRenderedCueIdx) return;
+  lastRenderedCueIdx = safeIdx;
+
+  const prev = safeIdx > 0 ? TIMELINE[safeIdx - 1] : null;
+  const cur = TIMELINE[safeIdx];
+  const nxt = safeIdx + 1 < TIMELINE.length ? TIMELINE[safeIdx + 1] : null;
+  const voTotal = getVoScenes().length;
+
+  document.getElementById('cueBox').classList.toggle('tap-on', tapSyncActive);
+  document.getElementById('tapProgressBadge').textContent = cur.isOutroTail ? 'OUTRO AUTO' : `FRAME ${Math.min(safeIdx + 1, voTotal)} / ${voTotal}`;
+
+  document.getElementById('cuePrevMeta').textContent = prev ? `SEBELUMNYA — ${getSceneTitleTag(prev, safeIdx - 1)}` : 'SEBELUMNYA';
+  document.getElementById('cuePrevTime').textContent = prev ? `${fmtClock(prev.start)} → ${fmtClock(prev.end)}` : '—';
+  document.getElementById('cuePrevText').textContent = prev ? getSceneFullScript(prev) : 'Awal timeline — belum ada frame sebelumnya.';
+
+  document.getElementById('cueActiveMeta').textContent = `AKTIF SEKARANG — ${getSceneTitleTag(cur, safeIdx)}`;
+  document.getElementById('cueActiveTime').textContent = `${fmtClock(cur.start)} → ${fmtClock(cur.end)}`;
+  document.getElementById('cueActiveText').innerHTML = cur.isOutroTail
+    ? escHtml(getSceneFullScript(cur))
+    : formatWithHighlightTail(getSceneFullScript(cur));
+
+  document.getElementById('cueNextMeta').textContent = nxt ? `BERIKUTNYA (MASUK SAAT SPASI) — ${getSceneTitleTag(nxt, safeIdx + 1)}` : 'BERIKUTNYA';
+  document.getElementById('cueNextTime').textContent = nxt ? `${fmtClock(nxt.start)} → ${fmtClock(nxt.end)}` : 'SELESAI';
+  document.getElementById('cueNextText').innerHTML = nxt
+    ? (nxt.isOutroTail ? escHtml(getSceneFullScript(nxt)) : formatWithHighlightLead(getSceneFullScript(nxt)))
+    : 'Akhir timeline.';
+
+  const list = document.getElementById('fullScriptList');
+  if (list) {
+    list.querySelectorAll('.srow').forEach((row, i) => {
+      row.classList.toggle('is-done', i < safeIdx);
+      row.classList.toggle('is-active', i === safeIdx);
+      row.classList.toggle('is-next', i === safeIdx + 1);
+      if (i === safeIdx) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
 }
 
 function drawWaveform() {
@@ -1895,14 +1988,12 @@ function drawWaveform() {
   const W = wc.width, H = wc.height;
   wctx.fillStyle = '#0d1118'; wctx.fillRect(0, 0, W, H);
 
-  // Shade Elastic Outro Tail zone
   const outro = getOutroScene();
   if (outro && showOutroGlitch) {
     const ox = (outro.start / masterDur) * W;
     wctx.fillStyle = 'rgba(200,32,42,0.16)'; wctx.fillRect(ox, 0, W - ox, H);
     wctx.fillStyle = '#fca5a5'; wctx.font = '700 10px "IBM Plex Mono", monospace'; wctx.fillText('OUTRO', ox + 6, 14);
   }
-  // Waveform bars (VO proportional to masterDur)
   if (activeVoBuffer) {
     const d = activeVoBuffer.getChannelData(0), voW = (activeVoBuffer.duration / masterDur) * W;
     const step = Math.max(1, Math.floor(d.length / Math.max(1, voW)));
@@ -1914,11 +2005,9 @@ function drawWaveform() {
       wctx.fillRect(x, (H - bh) / 2, 1, bh);
     }
   }
-  // Subtitle sub-chunk ticks
   wctx.strokeStyle = 'rgba(148,163,184,0.22)'; wctx.lineWidth = 1;
   FLAT_SUBS.forEach(c => { const x = (c.start / masterDur) * W; wctx.beginPath(); wctx.moveTo(x, H - 14); wctx.lineTo(x, H); wctx.stroke(); });
 
-  // Draggable VO scene boundaries
   getVoScenes().forEach((sc, i) => {
     const x = (sc.end / masterDur) * W;
     wctx.strokeStyle = '#ef4444'; wctx.lineWidth = 2;
@@ -1927,7 +2016,6 @@ function drawWaveform() {
     wctx.fillStyle = '#fff'; wctx.font = '700 9px "IBM Plex Mono", monospace'; wctx.textAlign = 'center';
     wctx.fillText(`S${i + 1}`, x, 12);
   });
-  // Playhead
   const px = (getCurrentTime() / masterDur) * W;
   wctx.strokeStyle = '#fbbf24'; wctx.lineWidth = 2.2;
   wctx.beginPath(); wctx.moveTo(px, 0); wctx.lineTo(px, H); wctx.stroke();
@@ -1969,7 +2057,7 @@ function renderQuickSync() {
     if (isNaN(val)) return;
     if (inp.dataset.qs === 'end') moveSceneBoundary(idx, val);
     else { TIMELINE[idx].start = Math.max(0, Number(val.toFixed(2))); syncMasterDuration(); recomputeSubTimings(); }
-    renderQuickSync(); drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime());
+    renderQuickSync(); refreshFullScriptTimes(); drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime());
   }));
 }
 
@@ -1998,9 +2086,9 @@ async function handleVoUpload(file) {
     activeVoBuffer = cleanVoBuffer;
     voMeta = { name: file.name, dur: decoded.duration };
     const res = autoAlignTimelineToVo(activeVoBuffer);
-    renderQuickSync(); drawWaveform(); updateDualCueUI(0); renderFrame(0); updateTimeLabel(0);
+    renderQuickSync(); renderFullScriptList(); drawWaveform(); updateDualCueUI(0, true); renderFrame(0); updateTimeLabel(0);
     setStatusPill('voStatusPill', 'ok', `✓ ${file.name} · ${fmtClock(decoded.duration)} · Siap Diputar`);
-    document.getElementById('syncStatus').textContent = res.mode === 'srt-locked' ? 'Timing terkunci ke .SRT.' : `Auto-Sync aktif (${res.snapped} batas terkunci ke jeda VO).`;
+    document.getElementById('syncStatus').textContent = res.mode === 'srt-locked' ? 'Timing terkunci ke .SRT.' : `Auto-Sync aktif (${res.snapped} batas terkunci ke jeda VO). Siap Tap-to-Sync manual jika perlu.`;
   } catch (err) {
     setStatusPill('voStatusPill', 'err', `✕ Gagal memuat VO: ${err.message || 'format tidak didukung'}`);
   } finally {
@@ -2048,13 +2136,73 @@ function updateExportNamePreview() {
   document.getElementById('exportNamePreview').textContent = `${getExportBaseName()}.${lastExportExt}`;
 }
 
+// Tap-to-Sync 2.0 Actions
+function setTapSyncMode(active, startFromIdx = 0) {
+  tapSyncActive = active;
+  document.activeElement?.blur();
+  document.getElementById('btnTapSync').classList.toggle('active', tapSyncActive);
+  document.getElementById('btnTapSync').textContent = tapSyncActive ? '⏹ Selesai Tap-to-Sync' : '🥁 Mulai Tap-to-Sync (Spasi)';
+  document.getElementById('btnTapNow').disabled = !tapSyncActive;
+  if (tapSyncActive) {
+    tapIdx = Math.max(0, Math.min(getVoScenes().length - 1, startFromIdx));
+    tapHistory = [];
+    updateDualCueUI(tapIdx, true);
+    startPlayback(TIMELINE[tapIdx].start);
+    document.getElementById('syncStatus').textContent = `Tap-to-Sync AKTIF di Frame #${tapIdx + 1}: Tekan SPASI tepat saat kata bergaris kuning selesai diucapkan.`;
+  } else {
+    renderQuickSync(); refreshFullScriptTimes();
+    updateDualCueUI(getSceneIndexAt(getCurrentTime()), true);
+    document.getElementById('syncStatus').textContent = 'Tap-to-Sync selesai & timeline tersimpan.';
+  }
+}
+
+function performTapAdvance() {
+  if (!tapSyncActive || isRecording) return;
+  const voScenes = getVoScenes();
+  if (tapIdx >= voScenes.length - 1) { setTapSyncMode(false); return; }
+  tapHistory.push({ tapIdx, snap: TIMELINE.map(s => ({ start: s.start, end: s.end })) });
+  const nowT = getCurrentTime();
+  moveSceneBoundary(tapIdx, nowT);
+  tapIdx++;
+  refreshFullScriptTimes();
+  drawWaveform();
+  updateTimeLabel(nowT);
+  renderFrame(nowT);
+  if (tapIdx >= voScenes.length - 1) {
+    setTapSyncMode(false);
+    document.getElementById('syncStatus').textContent = '✓ Semua batas scene VO sudah ter-tap! Silakan preview lalu Export.';
+  } else {
+    updateDualCueUI(tapIdx, true);
+    document.getElementById('syncStatus').textContent = `✓ Batas Frame #${tapIdx} dikunci di ${fmtClock(nowT)}. Tunggu akhir Frame #${tapIdx + 1} lalu tekan SPASI.`;
+  }
+}
+
+function performTapUndo() {
+  if (isRecording) return;
+  if (!tapHistory.length) {
+    if (tapIdx > 0) { tapIdx--; updateDualCueUI(tapIdx, true); }
+    return;
+  }
+  const prev = tapHistory.pop();
+  prev.snap.forEach((b, i) => { if (TIMELINE[i]) { TIMELINE[i].start = b.start; TIMELINE[i].end = b.end; } });
+  syncMasterDuration(); recomputeSubTimings();
+  tapIdx = prev.tapIdx;
+  refreshFullScriptTimes(); renderQuickSync(); drawWaveform();
+  updateDualCueUI(tapIdx, true);
+  const rewindT = Math.max(0, TIMELINE[tapIdx].start);
+  if (isPlaying) startPlayback(rewindT); else { playOffset = rewindT; renderFrame(rewindT); updateTimeLabel(rewindT); }
+  document.getElementById('syncStatus').textContent = `↩ Undo berhasil — kembali ke Frame #${tapIdx + 1} (${fmtClock(rewindT)}).`;
+}
+
 // Main Loop
 let rafId = null;
 function tickLoop() {
   if (!isPlaying) return;
-  const t = getCurrentTime(), masterDur = getMasterDuration();
+  const elapsed = getElapsedPlayback(), masterDur = getMasterDuration();
+  const t = Math.max(0, Math.min(masterDur, playOffset + elapsed));
   renderFrame(t); drawWaveform(); updateTimeLabel(t);
-  updateDualCueUI(getSceneIndexAt(t));
+  // IMPORTANT: During Tap-to-Sync, keep teleprompter locked to tapIdx!
+  if (!tapSyncActive) updateDualCueUI(getSceneIndexAt(t));
   updateDynamicMix(t);
   TIMELINE.forEach((sc, i) => (sc.sfx || []).forEach((ev, j) => {
     const key = `${i}_${j}`, cueT = sc.start + ev.at * Math.max(0.3, sc.end - sc.start);
@@ -2064,9 +2212,7 @@ function tickLoop() {
     const pct = Math.min(100, (t / masterDur) * 100);
     document.getElementById('exportBar').style.width = `${pct.toFixed(1)}%`;
     document.getElementById('exportStatus').textContent = `Merekam... ${pct.toFixed(1)}% (${fmtClock(t)} / ${fmtClock(masterDur)})`;
-    if (t >= masterDur + 0.08 || (t >= masterDur && AC && (AC.currentTime - playStartAc) >= masterDur + 0.10)) {
-      finishRecording(); return;
-    }
+    if (playOffset + elapsed >= masterDur + 0.10) { finishRecording(); return; }
   } else if (t >= masterDur) {
     pausePlayback(0); return;
   }
@@ -2092,6 +2238,7 @@ function pausePlayback(resetTo = null) {
 async function startExport() {
   if (isRecording) return;
   if (!activeVoBuffer) { document.getElementById('exportStatus').textContent = '⚠ Upload audio VO terlebih dahulu di Kartu 1.'; return; }
+  if (tapSyncActive) setTapSyncMode(false);
   pausePlayback(0); syncMasterDuration(); await ensureAudio();
   const exportDur = getMasterDuration();
   const chosenMime = pickSupportedRecorderMime();
@@ -2104,6 +2251,7 @@ async function startExport() {
   mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
   mediaRecorder.onstop = () => {
     isRecording = false;
+    if (exportSafetyTimer) { clearTimeout(exportSafetyTimer); exportSafetyTimer = null; }
     document.getElementById('btnExport').disabled = false; document.getElementById('btnCancelExport').disabled = true;
     if (recCancel || !recChunks.length) { document.getElementById('exportStatus').textContent = 'Ekspor dibatalkan.'; return; }
     const blob = new Blob(recChunks, { type: chosenMime || 'video/webm' });
@@ -2113,15 +2261,19 @@ async function startExport() {
     document.getElementById('exportBar').style.width = '100%';
     document.getElementById('exportStatus').textContent = `✓ Selesai! File ${outName} siap diunduh (${fmtClock(exportDur)}).`;
   };
-  mediaRecorder.onerror = () => { isRecording = false; document.getElementById('btnExport').disabled = false; document.getElementById('btnCancelExport').disabled = true; };
+  mediaRecorder.onerror = () => {
+    isRecording = false;
+    if (exportSafetyTimer) { clearTimeout(exportSafetyTimer); exportSafetyTimer = null; }
+    document.getElementById('btnExport').disabled = false; document.getElementById('btnCancelExport').disabled = true;
+  };
   mediaRecorder.start(250);
   playOffset = 0; playStartAc = AC.currentTime; playStartWall = performance.now();
   isPlaying = true; resetSfxCues(0); startAudioSources(0);
   rafId = requestAnimationFrame(tickLoop);
-  // Safety hard-stop slightly past masterDur + 0.10s
-  setTimeout(() => { if (isRecording) finishRecording(); }, (exportDur + 0.25) * 1000);
+  exportSafetyTimer = setTimeout(() => { if (isRecording) finishRecording(); }, (exportDur + 0.35) * 1000);
 }
 function finishRecording() {
+  if (exportSafetyTimer) { clearTimeout(exportSafetyTimer); exportSafetyTimer = null; }
   isPlaying = false; stopAudioSources(); if (rafId) cancelAnimationFrame(rafId);
   if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
 }
@@ -2131,8 +2283,8 @@ document.getElementById('btnPlay').onclick = () => isPlaying ? pausePlayback() :
 document.getElementById('btnRestart').onclick = () => isPlaying ? startPlayback(0) : pausePlayback(0);
 document.getElementById('btnSnapBoundary').onclick = () => {
   if (isRecording) return;
-  const t = getCurrentTime(), idx = getSceneIndexAt(t);
-  moveSceneBoundary(idx, t); renderQuickSync(); drawWaveform(); renderFrame(t); updateTimeLabel(t);
+  const t = getCurrentTime(), idx = tapSyncActive ? tapIdx : getSceneIndexAt(t);
+  moveSceneBoundary(idx, t); renderQuickSync(); refreshFullScriptTimes(); drawWaveform(); renderFrame(t); updateTimeLabel(t);
 };
 document.querySelectorAll('[data-wzoom]').forEach(b => b.onclick = () => {
   waveZoom = +b.dataset.wzoom;
@@ -2151,7 +2303,7 @@ waveCanvas.addEventListener('pointerdown', e => {
   let hit = -1;
   voScenes.forEach((sc, i) => { if (Math.abs((sc.end / masterDur) * waveCanvas.width - x) <= 12) hit = i; });
   if (hit >= 0) { dragSceneIdx = hit; waveCanvas.setPointerCapture(e.pointerId); }
-  else { playOffset = Math.max(0, Math.min(masterDur, tClick)); if (isPlaying) startPlayback(playOffset); else { renderFrame(playOffset); drawWaveform(); updateTimeLabel(playOffset); } }
+  else { playOffset = Math.max(0, Math.min(masterDur, tClick)); if (isPlaying) startPlayback(playOffset); else { renderFrame(playOffset); drawWaveform(); updateTimeLabel(playOffset); if (!tapSyncActive) updateDualCueUI(getSceneIndexAt(playOffset), true); } }
 });
 waveCanvas.addEventListener('pointermove', e => {
   if (dragSceneIdx < 0 || isRecording) return;
@@ -2162,7 +2314,7 @@ waveCanvas.addEventListener('pointermove', e => {
   });
 });
 waveCanvas.addEventListener('pointerup', () => {
-  if (dragSceneIdx >= 0) { dragSceneIdx = -1; renderQuickSync(); updateDualCueUI(getSceneIndexAt(getCurrentTime())); }
+  if (dragSceneIdx >= 0) { dragSceneIdx = -1; renderQuickSync(); refreshFullScriptTimes(); updateDualCueUI(tapSyncActive ? tapIdx : getSceneIndexAt(getCurrentTime()), true); }
 });
 
 // Card 1 Bindings
@@ -2216,7 +2368,7 @@ document.getElementById('btnTrimDeadSpace').onclick = trimDeadSpaceWithMap;
 document.getElementById('btnRestoreVo').onclick = () => {
   if (!originalVoBuffer || isRecording) return;
   activeVoBuffer = normalizeBroadcastBuffer(AC, originalVoBuffer, -14.5);
-  autoAlignTimelineToVo(activeVoBuffer); renderQuickSync(); drawWaveform(); updateTimeLabel(0);
+  autoAlignTimelineToVo(activeVoBuffer); renderQuickSync(); renderFullScriptList(); drawWaveform(); updateTimeLabel(0);
   setStatusPill('voStatusPill', 'ok', `✓ ${voMeta ? voMeta.name : 'VO'} · ${fmtClock(activeVoBuffer.duration)} · Asli`);
 };
 
@@ -2236,43 +2388,35 @@ document.querySelectorAll('[data-platform]').forEach(b => b.onclick = () => {
 });
 document.getElementById('chkIntroGlitch').onchange = e => { showIntroGlitch = e.target.checked; renderFrame(getCurrentTime()); };
 document.getElementById('chkCtaCard').onchange = e => { showCtaCard = e.target.checked; renderFrame(getCurrentTime()); };
-document.getElementById('chkOutroGlitch').onchange = e => { showOutroGlitch = e.target.checked; syncMasterDuration(); drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime()); };
+document.getElementById('chkOutroGlitch').onchange = e => { showOutroGlitch = e.target.checked; syncMasterDuration(); refreshFullScriptTimes(); drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime()); };
 document.getElementById('outroTailRange').oninput = e => {
   outroTailSec = parseFloat(e.target.value) || 1.5;
   document.getElementById('outroTailLabel').textContent = `+${outroTailSec.toFixed(1)}s setelah VO`;
-  syncMasterDuration(); drawWaveform(); updateTimeLabel(getCurrentTime());
+  syncMasterDuration(); refreshFullScriptTimes(); drawWaveform(); updateTimeLabel(getCurrentTime());
 };
 
 // Card 4 Bindings (Auto-Sync, Tap-to-Sync 2.0, SRT, JSON)
 document.getElementById('btnAutoSync').onclick = () => {
   if (!activeVoBuffer || isRecording) return;
   const r = autoAlignTimelineToVo(activeVoBuffer);
-  renderQuickSync(); drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime());
+  renderQuickSync(); refreshFullScriptTimes(); drawWaveform(); renderFrame(getCurrentTime()); updateTimeLabel(getCurrentTime());
   document.getElementById('syncStatus').textContent = `Auto-Sync selesai (${r.snapped} batas terkunci).`;
 };
-document.getElementById('btnTapSync').onclick = () => {
-  if (isRecording) return;
-  tapSyncActive = !tapSyncActive; document.activeElement?.blur();
-  document.getElementById('btnTapSync').classList.toggle('active', tapSyncActive);
-  if (tapSyncActive) { tapIdx = 0; startPlayback(0); document.getElementById('syncStatus').textContent = 'Tap-to-Sync AKTIF: Tekan Spasi setiap ganti scene.'; }
-  else document.getElementById('syncStatus').textContent = 'Tap-to-Sync selesai.';
-};
-document.getElementById('btnUndoTap').onclick = () => { if (tapIdx > 0) { tapIdx--; updateDualCueUI(tapIdx); } };
+document.getElementById('btnTapSync').onclick = () => { if (!isRecording) setTapSyncMode(!tapSyncActive, 0); };
+document.getElementById('btnTapNow').onclick = performTapAdvance;
+document.getElementById('btnUndoTap').onclick = performTapUndo;
+
 window.addEventListener('keydown', e => {
   if (!tapSyncActive || isRecording) return;
   if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
-  const voScenes = getVoScenes();
-  if (e.code === 'Space') {
-    e.preventDefault();
-    moveSceneBoundary(tapIdx, getCurrentTime());
-    tapIdx++;
-    if (tapIdx >= voScenes.length - 1) { tapSyncActive = false; document.getElementById('btnTapSync').classList.remove('active'); renderQuickSync(); }
-    updateDualCueUI(Math.min(tapIdx, TIMELINE.length - 1)); drawWaveform();
-  } else if (e.code === 'Backspace') { e.preventDefault(); if (tapIdx > 0) { tapIdx--; updateDualCueUI(tapIdx); } }
+  if (e.code === 'Space') { e.preventDefault(); performTapAdvance(); }
+  else if (e.code === 'Backspace') { e.preventDefault(); performTapUndo(); }
   else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
-    e.preventDefault(); const idx = Math.max(0, tapIdx - 1);
-    moveSceneBoundary(idx, TIMELINE[idx].end + (e.code === 'ArrowRight' ? 0.2 : -0.2)); drawWaveform();
-  } else if (e.code === 'Escape') { tapSyncActive = false; document.getElementById('btnTapSync').classList.remove('active'); renderQuickSync(); }
+    e.preventDefault();
+    const idx = Math.max(0, tapIdx - 1);
+    moveSceneBoundary(idx, TIMELINE[idx].end + (e.code === 'ArrowRight' ? 0.2 : -0.2));
+    refreshFullScriptTimes(); drawWaveform();
+  } else if (e.code === 'Escape') { e.preventDefault(); setTapSyncMode(false); }
 });
 document.getElementById('srtFileInput').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -2291,7 +2435,7 @@ document.getElementById('jsonFileInput').onchange = async e => {
     const data = JSON.parse(await f.text());
     if (Array.isArray(data.timeline)) data.timeline.forEach((s, i) => { if (TIMELINE[i]) { TIMELINE[i].start = s.start; TIMELINE[i].end = s.end; } });
     if (data.outroTailSec) { outroTailSec = data.outroTailSec; document.getElementById('outroTailRange').value = outroTailSec; }
-    syncMasterDuration(); recomputeSubTimings(); renderQuickSync(); drawWaveform(); renderFrame(getCurrentTime());
+    syncMasterDuration(); recomputeSubTimings(); renderQuickSync(); renderFullScriptList(); drawWaveform(); renderFrame(getCurrentTime());
   } catch (_) {}
   e.target.value = '';
 };
@@ -2334,7 +2478,7 @@ document.getElementById('btnCopyFfmpeg').onclick = () => {
 // 9. BOOT
 function boot() {
   buildGrainCache(); rebuildBoardStaticCache(); syncMasterDuration(); recomputeSubTimings();
-  renderPhotoUploadSlots(); renderQuickSync(); updateDualCueUI(0);
+  renderPhotoUploadSlots(); renderQuickSync(); renderFullScriptList();
   updateExportNamePreview(); drawWaveform(); renderFrame(0); updateTimeLabel(0);
 }
 boot();
